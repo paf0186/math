@@ -125,7 +125,7 @@ private theorem sign_mul {a b : ℤ} (ha : a = 1 ∨ a = -1) (hb : b = 1 ∨ b =
   rcases ha with rfl | rfl <;> rcases hb with rfl | rfl <;> decide
 
 omit [Fintype G] in
-private theorem cell_sign_iff_mask (hs : ∀ i x, f i x = 1 ∨ f i x = -1)
+theorem cell_sign_iff_mask (hs : ∀ i x, f i x = 1 ∨ f i x = -1)
     (h : G) (c : Cell) (hc : c.Valid) (x : G) :
     ((∑ p : Fin 8, c.coeff p * channel h f p x) = 1 ∨
       (∑ p : Fin 8, c.coeff p * channel h f p x) = -1) ↔

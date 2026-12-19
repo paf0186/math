@@ -2,6 +2,11 @@ module
 
 public import TwoPair.Converse
 public import TwoPair.Example
+public import TwoPair.Interpolation
+public import TwoPair.FourthPowers
+public import TwoPair.Separation
+public import TwoPair.Recovery
+public import TwoPair.BorderExample
 
 /-!
 # Two pairs of reversal masks for Hadamard orders 20m and 28m

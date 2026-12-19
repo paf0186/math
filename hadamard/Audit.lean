@@ -20,3 +20,76 @@ open TwoPair
 
 -- The strict example also supplies concrete witnesses for the two conclusions.
 example : HasHadamard 220 ∧ HasHadamard 308 := cyclic example_hyp
+
+-- The product hypotheses and the unconditional recursion.
+#print CommonCut
+#print Sparse.Encoded
+#print Sparse.Split
+#print Sparse.Flat
+#check product_order
+#check no_inherited_pair
+#check recenter_iff
+#check Five.iff_balanced
+#check Sparse.Flat.mul
+#check Sparse.extend_paired
+#check Sparse.paired_fourth
+#check Sparse.fourth_two_cuts
+#check Sparse.fourth_two_powers
+#check two_pair_border
+#check bordered_product
+#check multiplier_matched
+#check Nineteen.no_common
+#check Bin.mod8_iff
+#check Bin.Bezout.iff
+#check Bin.Family.mod16_iff
+#check Bin.Family.interpolate
+
+#print axioms goethals_seidel
+#print axioms product_order
+#print axioms compose_total
+#print axioms no_inherited_pair
+#print axioms recenter_iff
+#print axioms Recovery.recovered
+#print axioms Five.iff_balanced
+#print axioms Five.of_symmetric
+#print axioms Five.multiply
+#print axioms Sparse.Split.paired
+#print axioms Sparse.Flat.mul
+#print axioms Sparse.extend_paired
+#print axioms Sparse.five_not_flat
+#print axioms Directions.flat_prime
+#print axioms Sparse.paired_fourth
+#print axioms Sparse.fourth_two_cuts
+#print axioms Sparse.fourth_two_powers
+#print axioms Base.BS.paired
+#print axioms strict_power_input
+#print axioms two_pair_border
+#print axioms bordered_gs
+#print axioms bordered_product
+#print axioms BorderExample.test_even
+#print axioms BorderExample.test_odd
+#print axioms multiplier_matched
+#print axioms Nineteen.no_common
+#print axioms Nineteen.exists_paired
+#print axioms Nineteen.no_triple
+#print axioms Bin.mod8_iff
+#print axioms Bin.reconstruct
+#print axioms Bin.build_mod8
+#print axioms Bin.necessary
+#print axioms Bin.Bezout.iff
+#print axioms Bin.cubic_inverse
+#print axioms Bin.Inverse.iff
+#print axioms Bin.Family.exact_iff
+#print axioms Bin.Family.mod16_iff
+#print axioms Bin.Family.mod32_shift
+#print axioms Bin.Family.direction
+#print axioms Bin.Family.diag_unique
+#print axioms Bin.Family.williamson
+#print axioms Bin.Family.repeated_repair
+#print axioms Bin.Family.silent
+#print axioms Bin.Family.interpolate
+#print axioms Bin.Family.read_bil
+
+-- The same orders by the even border. Also check a recovered product as a factor.
+example : HasHadamard 220 ∧ HasHadamard 308 := two_pair_border BorderExample.test_even
+example : HasHadamard 180 := multiply_power Recovery.recovered 1
