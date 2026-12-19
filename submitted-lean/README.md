@@ -1,0 +1,9 @@
+# Lean proofs accompanying submitted papers
+
+Each directory is a standalone Lake project for one paper. The links in the papers use a full Git commit identifier. Once a paper is posted, leave its snapshot unchanged. Put a later version that needs different proofs in a new directory.
+
+| Paper | Project |
+|---|---|
+| Two pairs of reversal masks for Hadamard matrices of orders $20m$ and $28m$ | [two-pair-masks](two-pair-masks/) |
+
+Development continues separately in [hadamard](../hadamard/).

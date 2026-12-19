@@ -135,3 +135,8 @@ example : HasHadamard 180 := multiply_power Recovery.recovered 1
 #print axioms Bin.Spectrum.labels_count
 #print axioms Bin.Spectrum.missed_count
 #print axioms Bin.Spectrum.candidates_count
+
+#check Complementary.no_shared_of_constant
+#check power_no_shared
+#print axioms Complementary.no_shared_of_constant
+#print axioms power_no_shared
