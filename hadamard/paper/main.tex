@@ -1,6 +1,4 @@
 % Standalone pdfLaTeX source. Run twice to resolve cross-references.
-% Before deposit, replace the draft line with the names of the human
-% contributors and review the provenance statement and references.
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amsthm,amssymb}
@@ -11,13 +9,13 @@
 \usepackage{xcolor,fancyhdr}
 \definecolor{ink}{RGB}{22,67,95}
 \usepackage[colorlinks=true,allcolors=ink,
-  pdftitle={Two pairs of reversal masks for Hadamard matrices of orders 20m and 28m}]{hyperref}
+  pdfauthor={Patrick Farrell},pdftitle={Two pairs of reversal masks for Hadamard matrices of orders 20m and 28m}]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\ind}[1]{[\,#1\,]}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\tp}{^{\mathsf T}}
-\newcommand{\draftline}{Draft for contributor review}
+\newcommand{\contributor}{Patrick Farrell}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\textsc{Two pairs of reversal masks}}
@@ -31,7 +29,7 @@
   {\LARGE\bfseries Two pairs of reversal masks for\\[3pt]
     Hadamard matrices of orders \(20m\) and \(28m\)\par}
   \vspace{.7em}
-  {\itshape\draftline}
+  {\itshape\contributor}
 \end{center}
 
 \begin{abstract}
@@ -43,9 +41,9 @@ incidence graph of even and odd labels consists of two disjoint copies
 of \(K_{2,2}\). Each component requires one common reversal mask, and
 the two masks can differ. We give a direct correlation proof over finite
 abelian groups and a length-eleven example in which no three masks can
-be made equal by independent translations. We also separate the two
-existence questions in a fixed multiplier class and give a border for
-both parities of the input length.
+be made equal by independent translations. We separate the two existence questions
+in a fixed multiplier class, give an infinite family of separating inputs
+and construct a border for both parities of the input length.
 \end{abstract}
 
 \section{The two-pair criterion}
@@ -371,24 +369,35 @@ to \((10,-2,-2)\) and \((-10,2,2)\). All nonzero shifts occur up to
 sign and multiplication by \(K\). This verifies both requirements.
 \end{proof}
 
-The exclusion concerns the specified invariant class. For these
-particular four words, an additional check of the nineteen centres per
-word as in \S4 shows that no three masks can be aligned even by
-independently translating the words.
+The exclusion concerns this multiplier class. For the witness above,
+checking the nineteen centres per word as in \S4 also excludes alignment
+of any three masks after independent translations.
 
-The companion draft \emph{Products of paired complementary quadruples}
-constructs such examples at every length
-\(m=25\cdot9^j a^4(2^{k+1}+1)\), with \(a\) positive and odd and
-\(j,k\ge0\). They satisfy \eqref{eq:p} and \eqref{eq:masks}, and no three
-masks can be aligned. Thus both matrix orders follow unconditionally
-there. This separates the hypotheses on the same input and leaves
-open which other inputs might give the same orders.
+\paragraph{An infinite family for shared reflections.}
+For odd \(m>1\), no complementary quadruple with constant pointwise
+product can have one common mask. Indeed, at any \(d\ne0\), each edge
+\(x\to x+d\) contributes a sum of four signs of product \(+1\), hence a
+multiple of four. A common mask \(r\) would multiply this contribution
+by \(r(x)r(x+d)\) on the reflected edge \(h-x-d\to h-x\).
+Distinct paired edges would thus sum to zero modulo eight. The unique
+fixed edge, given by \(2x=h-d\), contributes \(4r(x)\), a contradiction.
+
+For instance, take a binary Golay pair \(a,b\) of length \(L=2^k\),
+\(k\ge1\) \cite{G}. Starting at \((1),(1)\), concatenate
+\((a,b)\mapsto(a\Vert b,a\Vert(-b))\). Cross terms cancel, so
+the sum of the aperiodic autocorrelations stays zero at nonzero lags.
+On \(\Z/(L+1)\Z\) take
+\((a\Vert 1,a\Vert(-1),b\Vert 1,b\Vert(-1))\).
+The singleton cross terms cancel in each pair, leaving twice the Golay
+sum folded modulo \(L+1\). Both pair products are negative only at \(L\),
+fixed by reflection with \(h=L-1\). Thus \eqref{eq:masks} holds and
+the fourfold product is constant. These examples distinguish input
+conditions without claiming new orders.
 
 \section{A border for both parities}
 
-The same two tables also accept a constant discrepancy. This is the
-analogue of the border in \cite[Theorem~4.1(b)]{S}. It gives a choice of
-search lengths \(m\) and \(m-1\) for the same pair of target orders.
+This analogue of \cite[Theorem~4.1(b)]{S} gives a choice of search
+lengths \(m\) and \(m-1\) for the same orders.
 
 \begin{theorem}\label{thm:border}
 Assume the paired masks \eqref{eq:masks} and replace \eqref{eq:p} by
@@ -438,14 +447,17 @@ They give \(s=(2,0,0,0)\) and the required discrepancy at all nine shifts.
 At odd length three, four copies of \((+,-,+)\) suffice.
 
 \paragraph{Formal verification.}
-The Lean proofs \texttt{TwoPair.two\_pair} and
-\texttt{TwoPair.two\_pair\_iff} establish Theorem~\ref{thm:pair} using integer channels in Mathlib v4.35.0.
+The \href{https://github.com/paf0186/math/tree/9088efd8199fadb8e7b5b52d16ea3eda0fd1917b/submitted-lean/two-pair-masks}{archived Lean project}
+includes build instructions, data and an axiom audit.
+In the namespace \texttt{TwoPair},
+\texttt{two\_pair} and \texttt{two\_pair\_iff} prove Theorem~\ref{thm:pair}
+with Mathlib v4.35.0.
 For each identity in \eqref{eq:w} Lean checks the 64 differences \(d_{pq}\) between the
 two sides at once by proving \(\sum_{p,q}d_{pq}256^{8p+q}=0\).
 Each \(|d_{pq}|\le 2n+2t<256\), so successive reduction modulo \(256\)
 and division by \(256\) force each difference to vanish.
-The modules \texttt{Separation} and \texttt{TableBorder} verify
-Theorems~\ref{thm:19} and~\ref{thm:border}, respectively.
+\texttt{Separation} and \texttt{TableBorder} verify Theorems~\ref{thm:19}
+and~\ref{thm:border}. The family in \S5 is checked in \texttt{ConstantProduct}.
 
 \paragraph{Data.}
 The incidence counts and Lean tables derive from Austin Schumer's
@@ -455,13 +467,16 @@ We relabelled variables and converted signs to coefficients and directions.
 
 \paragraph{Use of AI.}
 OpenAI Codex developed the two-pair argument and the examples, prepared
-the Lean formalization and wrote this draft.
+the Lean formalization and wrote the paper.
 
 \begingroup\small
 \begin{thebibliography}{HK}
 \bibitem[DK]{DK} D.~\v{Z}.~{\DJ}okovi\'c and I.~S.~Kotsireas,
 \emph{Goethals--Seidel difference families with symmetric or skew base blocks},
 \href{https://arxiv.org/abs/1802.00556}{arXiv:1802.00556} (2018).
+\bibitem[G]{G} M.~J.~E.~Golay,
+\href{https://doi.org/10.1109/TIT.1961.1057620}{\emph{Complementary series}},
+IRE Trans. Inform. Theory \textbf{7} (1961), 82--87.
 \bibitem[HK]{HK} W.~H.~Holzmann and H.~Kharaghani,
 \href{https://ajc.maths.uq.edu.au/pdf/22/ocr-ajc-v22-p287.pdf}{\emph{On the Plotkin arrays}},
 Australas. J. Combin. \textbf{22} (2000), 287--299.

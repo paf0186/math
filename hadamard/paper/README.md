@@ -1,40 +1,15 @@
 # Two pairs of reversal masks for Hadamard matrices of orders 20m and 28m
 
-[Four-page draft](main.pdf) · [pdfLaTeX source](main.tex) · [Lean statements](../TwoPair.lean) · [Schumer, version 2](https://hexagonmath.org/2612.04079v2)
+[Six-page paper](main.pdf) · [pdfLaTeX source](main.tex) · [Lean statements](../../submitted-lean/two-pair-masks/TwoPair.lean) · [Schumer, version 2](https://hexagonmath.org/2612.04079v2)
 
 Take four complementary sign functions on a finite abelian group of order $m$. For one reflection $x\mapsto h-x$, write $r_i(x)=f_i(x)f_i(h-x)$. If $r_0=r_1$ and $r_2=r_3$, then both Hadamard orders $20m$ and $28m$ exist. These conditions are also necessary for each of the two **fixed** block constructions in the note. The theorem leaves existence of suitable inputs at a given length open.
 
 The key observation comes from the even and odd labels of Schumer's coupled arrays in §9. Each incidence graph has two connected components. Within each component, one mask determines where to use the even parts and where to use the odd parts. The length-11 example satisfies the resulting condition even though no triple can share a mask after independent translations. Schumer's separate $3+1$ question for arrays of orders 40 and 56 remains open here.
 
-## Check the proof
+The length-19 result separates existence within a specified multiplier class. The Golay examples at lengths $2^k+1$, $k\geq 1$, work with two pairs but have no common mask at any shared reflection. The border theorem gives orders $20(m+1)$ and $28(m+1)$ when the off-peak sum is $-4$.
 
-From the repository root, with [Elan](https://github.com/leanprover/elan) installed, run
+## Submitted version
 
-```sh
-cd hadamard
-lake exe cache get Mathlib.LinearAlgebra.Matrix.HadamardMatrix Mathlib.Tactic.Abel \
-  Mathlib.Tactic.Ring Mathlib.Data.ZMod.Defs Mathlib.Algebra.BigOperators.Fin \
-  Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.Order.BigOperators.Group.Finset
-lake build
-lake env lean Audit.lean
-LEAN_NUM_THREADS=2 lake env leanchecker --verbose TwoPair
-```
+Submitted to Hexagon on 19 December 2026 by Patrick Farrell under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [source](main.tex) is the exact file deposited. The [PDF](main.pdf) was compiled locally by running `pdflatex main.tex` twice. The source includes attribution for Austin Schumer’s tables and a statement describing the use of AI.
 
-Lean and Mathlib are pinned to v4.35.0. The cache step downloads prebuilt dependencies. The last command replays the project modules through Lean's kernel. [Audit.lean](../Audit.lean) prints the assumptions and conclusions, checks the example against the cyclic result, and lists the axioms. The only axioms reported are `propext`, `Classical.choice` and `Quot.sound`.
-
-| What to check | Where to look |
-|---|---|
-| Both orders, the cyclic corollary, and the converse | [TwoPair.lean](../TwoPair.lean) — `two_pair`, `cyclic`, `two_pair_iff` |
-| Sign inputs, summed correlations, and the two mask equalities | [Sequences.lean](../TwoPair/Sequences.lean) — `Hyp`, `channel_total`, `cell_sign`, `cell_mask` |
-| The row inner product before imposing complementarity | [Gram.lean](../TwoPair/Gram.lean) — `row_inner` |
-| Exact integer matrices satisfying Mathlib's `Matrix.IsHadamard` | [Construction.lean](../TwoPair/Construction.lean) and [Converse.lean](../TwoPair/Converse.lean) |
-| Which pairs occur and the finite identities in Lemma 2 | [Cover.lean](../TwoPair/Cover.lean), [Tables.lean](../TwoPair/Tables.lean) and [Check.lean](../TwoPair/Check.lean) |
-| Strictness after independently translating the words | [Example.lean](../TwoPair/Example.lean) — `example_hyp`, `example_strict` |
-
-The kernel checks every table identity by exact integer arithmetic. The [bound](../TwoPair/Bounds.lean) and [digit argument](../TwoPair/Injective.lean) justify checking 64 coefficients together. To compare the input data with [Schumer's JSON files](../TwoPair/data/README.md), run `python3 TwoPair/check_tables.py` in `hadamard`. It accepts an optional path to the original source ZIP. Python is independent of the Lean proof.
-
-## Hexagon preparation
-
-The [source](main.tex) is self-contained. Run `pdflatex main.tex` twice from this directory. Before deposit, the human contributors should review the draft and AI disclosure, replace the draft line with their names, provide their ORCID details, and choose a distribution license. The supplied attribution for Schumer's data should remain.
-
-[Hexagon's source requirements](https://hexagonmath.org/about) call for pdfLaTeX and exclude code from the submission. Upload the reviewed TeX file separately. For a public proof link, first release the Lean files somewhere readers can access them, such as TauCeti, and cite that version in the formal verification paragraph.
+The [standalone Lean project at the cited commit](https://github.com/paf0186/math/tree/9088efd8199fadb8e7b5b52d16ea3eda0fd1917b/submitted-lean/two-pair-masks) contains the formal proofs, build instructions, axiom audit, and independent Python checks of the arrays and examples. This snapshot stays fixed. Later research uses the separate development project in [hadamard](../).
