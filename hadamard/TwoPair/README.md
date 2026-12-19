@@ -30,10 +30,12 @@ All names are under `TwoPair`. Import the root [TwoPair.lean](../TwoPair.lean) t
 | Can a common cut be recognized after independently reversing words? | [`reversible_iff`, `reversible_order`](Reversal.lean) |
 | Is a rotated input strict at every shared centre? | [`Sparse.extend_four`, `Sparse.extend_axis`, `Sparse.extend_no_common`](StrictRotation.lean) |
 | Do examples resist independent translations? | [`Separated.no_triple`, `agrees.axis`](Profiles.lean), [`Sparse.seed_robust`](TwentyFive.lean), [`Sparse.Robust.mul`](SparseProfiles.lean), [`Sparse.extend_separated`](RotationProfiles.lean), [`Sparse.resistant_with_power`](Resistant.lean) |
+| Is there an unconditional family of actual matrices? | [`infinite_family`, `separated_arrays`](../TwoPair.lean) |
 | What gives reusable inputs? | [`Sparse.Split.paired`](Sparse.lean), [`Sparse.Flat.mul`](Turyn.lean), [`Sparse.Supply.iterate`](Recursion.lean), [`Sparse.extend_paired`](Rotation.lean) |
 | Can the recursion absorb arbitrary odd fourth powers? | [`Directions.flat_prime`](Eigen.lean), [`Sparse.Supply.fourth`, `Sparse.paired_fourth`, `Sparse.fourth_two_powers`](FourthPowers.lean) |
 | Which other starting points are available? | [`Base.BS.paired`, `strict_power_input`](BaseInput.lean), [`Five.iff_balanced`, `Five.of_symmetric`](Five.lean) |
 | Can the mod-8 search generate all paired labels? | [`Bin.mod8_iff`](ModEight.lean), [`Bin.reconstruct`, `Bin.build_mod8`](Labels.lean), [`Bin.Bezout.iff`](Param.lean), [`Bin.cubic_inverse`](Units.lean) |
+| How many cyclic words survive modulo eight? | [`Bin.Spectrum.candidates_count`](Census.lean), [`labels_count`, `missed_count`](Counting.lean), [doubling orbits](Doubling.lean), [Fourier inversion](Fourier.lean) |
 | What is exact about the filters? | [`Bin.Family.exact_iff`, `mod16_iff`](Lift.lean), [`direction`, `diag_unique`, `repeated_repair`](Repair.lean), [`silent`, `interpolate`, `read_bil`](Interpolation.lean) |
 
 ## Mathematical scope

@@ -124,3 +124,14 @@ example : HasHadamard 180 := multiply_power Recovery.recovered 1
 #print axioms separated_arrays
 #print axioms separated_orders
 #print axioms infinite_family
+
+-- Invariant words and the number of solutions lost when requiring a unit.
+#print Bin.Spectrum.Candidates
+#print Bin.Spectrum.Good
+#print Bin.Spectrum.Neither
+#check Bin.Spectrum.candidates_count
+#check Bin.Spectrum.missed_count
+#print axioms Bin.Spectrum.lin_iff
+#print axioms Bin.Spectrum.labels_count
+#print axioms Bin.Spectrum.missed_count
+#print axioms Bin.Spectrum.candidates_count

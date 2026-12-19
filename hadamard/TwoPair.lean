@@ -2,7 +2,7 @@ module
 
 public import TwoPair.Converse
 public import TwoPair.Example
-public import TwoPair.Interpolation
+public import TwoPair.Census
 public import TwoPair.FourthPowers
 public import TwoPair.Separation
 public import TwoPair.Recovery
