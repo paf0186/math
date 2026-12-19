@@ -1,0 +1,430 @@
+[
+  {
+    "m": 7,
+    "h": 2,
+    "k": 1,
+    "cycles": [
+      1
+    ],
+    "branch": "unit-orbit",
+    "raw": 64,
+    "mod8": 16,
+    "mod16": 4,
+    "mod32": 0,
+    "exact": 0,
+    "equal": 0,
+    "opposite": 0,
+    "common_cut": 0,
+    "reversible": 0,
+    "cut_symmetric": 0,
+    "unit_difference": 0,
+    "nonunit_exact": 0,
+    "nonunit_labels": 0,
+    "classes16": 2,
+    "classes32": 0,
+    "classes_exact": 0,
+    "consistent": 2,
+    "labels": 4,
+    "consistent_ranks": {
+      "1": 2
+    },
+    "examples": {}
+  },
+  {
+    "m": 13,
+    "h": 3,
+    "k": 2,
+    "cycles": [
+      2
+    ],
+    "branch": "unit-orbit",
+    "raw": 4096,
+    "mod8": 256,
+    "mod16": 64,
+    "mod32": 40,
+    "exact": 40,
+    "equal": 0,
+    "opposite": 0,
+    "common_cut": 0,
+    "reversible": 32,
+    "cut_symmetric": 0,
+    "unit_difference": 40,
+    "nonunit_exact": 0,
+    "nonunit_labels": 0,
+    "classes16": 10,
+    "classes32": 6,
+    "classes_exact": 6,
+    "consistent": 10,
+    "labels": 16,
+    "consistent_ranks": {
+      "1": 6,
+      "2": 4
+    },
+    "examples": {
+      "other": {
+        "labels": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "words": [
+          7568,
+          2954,
+          8090,
+          8090
+        ]
+      }
+    }
+  },
+  {
+    "m": 19,
+    "h": 7,
+    "k": 3,
+    "cycles": [
+      3
+    ],
+    "branch": "unit-orbit",
+    "raw": 262144,
+    "mod8": 4096,
+    "mod16": 640,
+    "mod32": 192,
+    "exact": 192,
+    "equal": 0,
+    "opposite": 48,
+    "common_cut": 0,
+    "reversible": 96,
+    "cut_symmetric": 0,
+    "unit_difference": 192,
+    "nonunit_exact": 0,
+    "nonunit_labels": 0,
+    "classes16": 62,
+    "classes32": 12,
+    "classes_exact": 12,
+    "consistent": 48,
+    "labels": 64,
+    "consistent_ranks": {
+      "1": 4,
+      "2": 20,
+      "3": 24
+    },
+    "examples": {
+      "other": {
+        "labels": [
+          6,
+          7,
+          5,
+          4
+        ],
+        "words": [
+          238624,
+          465906,
+          324876,
+          283484
+        ]
+      },
+      "opposite": {
+        "labels": [
+          7,
+          0,
+          5,
+          4
+        ],
+        "words": [
+          463728,
+          240802,
+          268674,
+          311250
+        ]
+      }
+    }
+  },
+  {
+    "m": 21,
+    "h": 4,
+    "k": 4,
+    "cycles": [
+      1,
+      1,
+      2
+    ],
+    "branch": "unit-orbit",
+    "raw": 16777216,
+    "mod8": 65536,
+    "mod16": 4000,
+    "mod32": 112,
+    "exact": 64,
+    "equal": 0,
+    "opposite": 0,
+    "common_cut": 0,
+    "reversible": 0,
+    "cut_symmetric": 0,
+    "unit_difference": 0,
+    "nonunit_exact": 0,
+    "nonunit_labels": 0,
+    "classes16": 272,
+    "classes32": 6,
+    "classes_exact": 2,
+    "consistent": 146,
+    "labels": 256,
+    "consistent_ranks": {
+      "2": 12,
+      "3": 68,
+      "4": 66
+    },
+    "examples": {
+      "other": {
+        "labels": [
+          14,
+          7,
+          9,
+          8
+        ],
+        "words": [
+          554056,
+          1783034,
+          2008608,
+          2025120
+        ]
+      }
+    }
+  },
+  {
+    "m": 31,
+    "h": 5,
+    "k": 5,
+    "cycles": [
+      5
+    ],
+    "branch": "unit-orbit",
+    "raw": 1073741824,
+    "mod8": 1048576,
+    "mod16": 29440,
+    "mod32": 1840,
+    "exact": 1392,
+    "equal": 0,
+    "opposite": 0,
+    "common_cut": 0,
+    "reversible": 160,
+    "cut_symmetric": 0,
+    "unit_difference": 1392,
+    "nonunit_exact": 0,
+    "nonunit_labels": 0,
+    "classes16": 1594,
+    "classes32": 82,
+    "classes_exact": 58,
+    "consistent": 654,
+    "labels": 1024,
+    "consistent_ranks": {
+      "3": 14,
+      "4": 224,
+      "5": 416
+    },
+    "examples": {
+      "other": {
+        "labels": [
+          29,
+          30,
+          7,
+          6
+        ],
+        "words": [
+          1291905864,
+          992829222,
+          1877129322,
+          1607404646
+        ]
+      }
+    }
+  },
+  {
+    "m": 37,
+    "h": 10,
+    "k": 6,
+    "cycles": [
+      6
+    ],
+    "branch": "unit-orbit",
+    "raw": 68719476736,
+    "mod8": 16777216,
+    "mod16": 264704,
+    "mod32": 6496,
+    "exact": 1968,
+    "equal": 0,
+    "opposite": 16,
+    "common_cut": 0,
+    "reversible": 64,
+    "cut_symmetric": 0,
+    "unit_difference": 1968,
+    "nonunit_exact": 0,
+    "nonunit_labels": 0,
+    "classes16": 10336,
+    "classes32": 246,
+    "classes_exact": 60,
+    "consistent": 3022,
+    "labels": 4096,
+    "consistent_ranks": {
+      "3": 2,
+      "4": 118,
+      "5": 746,
+      "6": 2156
+    },
+    "examples": {
+      "other": {
+        "labels": [
+          62,
+          61,
+          19,
+          18
+        ],
+        "words": [
+          60446876128,
+          97680682150,
+          77227903000,
+          108917066076
+        ]
+      },
+      "opposite": {
+        "labels": [
+          19,
+          44,
+          1,
+          0
+        ],
+        "words": [
+          132745676952,
+          63959090330,
+          133367832198,
+          133367832198
+        ]
+      }
+    }
+  },
+  {
+    "m": 43,
+    "h": 6,
+    "k": 7,
+    "cycles": [
+      7
+    ],
+    "branch": "unit-orbit",
+    "raw": 4398046511104,
+    "mod8": 268435456,
+    "mod16": 2157568,
+    "mod32": 23240,
+    "exact": 9152,
+    "equal": 0,
+    "opposite": 128,
+    "common_cut": 0,
+    "reversible": 128,
+    "cut_symmetric": 0,
+    "unit_difference": 9152,
+    "nonunit_exact": 0,
+    "nonunit_labels": 0,
+    "classes16": 68748,
+    "classes32": 676,
+    "classes_exact": 234,
+    "consistent": 14074,
+    "labels": 16384,
+    "consistent_ranks": {
+      "4": 2,
+      "5": 112,
+      "6": 2432,
+      "7": 11528
+    },
+    "examples": {
+      "other": {
+        "labels": [
+          122,
+          126,
+          105,
+          104
+        ],
+        "words": [
+          3851829595944,
+          7936285131258,
+          7673442233034,
+          7136110699738
+        ]
+      },
+      "opposite": {
+        "labels": [
+          75,
+          52,
+          45,
+          44
+        ],
+        "words": [
+          7627267926944,
+          3688561435002,
+          8214705896134,
+          7686672150750
+        ]
+      }
+    }
+  },
+  {
+    "m": 49,
+    "h": 18,
+    "k": 8,
+    "cycles": [
+      1,
+      7
+    ],
+    "branch": "unit-orbit",
+    "raw": 281474976710656,
+    "mod8": 4294967296,
+    "mod16": 16803328,
+    "mod32": 95720,
+    "exact": 13184,
+    "equal": 0,
+    "opposite": 128,
+    "common_cut": 0,
+    "reversible": 288,
+    "cut_symmetric": 0,
+    "unit_difference": 5888,
+    "nonunit_exact": 0,
+    "nonunit_labels": 0,
+    "classes16": 459752,
+    "classes32": 2546,
+    "classes_exact": 280,
+    "consistent": 57538,
+    "labels": 65536,
+    "consistent_ranks": {
+      "5": 10,
+      "6": 266,
+      "7": 7232,
+      "8": 50030
+    },
+    "examples": {
+      "other": {
+        "labels": [
+          231,
+          230,
+          181,
+          180
+        ],
+        "words": [
+          460990078152888,
+          279204782744914,
+          268590325609232,
+          187892987193080
+        ]
+      },
+      "opposite": {
+        "labels": [
+          162,
+          93,
+          39,
+          38
+        ],
+        "words": [
+          240669297829352,
+          295476036176966,
+          383216626811792,
+          434103128795708
+        ]
+      }
+    }
+  }
+]

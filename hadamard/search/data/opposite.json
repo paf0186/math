@@ -1,0 +1,553 @@
+[
+  {
+    "m": 7,
+    "h": 2,
+    "k": 1,
+    "cycles": [
+      1
+    ],
+    "branch": "one-opposite",
+    "raw": 64,
+    "mod8": 8,
+    "mod16": 0,
+    "mod32": 0,
+    "exact": 0,
+    "equal": 0,
+    "opposite": 0,
+    "common_cut": 0,
+    "reversible": 0,
+    "cut_symmetric": 0,
+    "unit_difference": 0,
+    "nonunit_exact": 0,
+    "nonunit_labels": 0,
+    "classes16": 0,
+    "classes32": 0,
+    "classes_exact": 0,
+    "consistent": 0,
+    "labels": 2,
+    "consistent_ranks": {},
+    "examples": {}
+  },
+  {
+    "m": 13,
+    "h": 3,
+    "k": 2,
+    "cycles": [
+      2
+    ],
+    "branch": "one-opposite",
+    "raw": 4096,
+    "mod8": 64,
+    "mod16": 8,
+    "mod32": 0,
+    "exact": 0,
+    "equal": 0,
+    "opposite": 0,
+    "common_cut": 0,
+    "reversible": 0,
+    "cut_symmetric": 0,
+    "unit_difference": 0,
+    "nonunit_exact": 0,
+    "nonunit_labels": 0,
+    "classes16": 2,
+    "classes32": 0,
+    "classes_exact": 0,
+    "consistent": 2,
+    "labels": 4,
+    "consistent_ranks": {
+      "2": 2
+    },
+    "examples": {}
+  },
+  {
+    "m": 19,
+    "h": 7,
+    "k": 3,
+    "cycles": [
+      3
+    ],
+    "branch": "one-opposite",
+    "raw": 262144,
+    "mod8": 512,
+    "mod16": 80,
+    "mod32": 48,
+    "exact": 48,
+    "equal": 0,
+    "opposite": 48,
+    "common_cut": 0,
+    "reversible": 32,
+    "cut_symmetric": 0,
+    "unit_difference": 48,
+    "nonunit_exact": 0,
+    "nonunit_labels": 0,
+    "classes16": 6,
+    "classes32": 4,
+    "classes_exact": 4,
+    "consistent": 4,
+    "labels": 8,
+    "consistent_ranks": {
+      "1": 2,
+      "3": 2
+    },
+    "examples": {
+      "opposite": {
+        "labels": [
+          0,
+          7,
+          4,
+          5
+        ],
+        "words": [
+          268674,
+          311250,
+          463728,
+          240802
+        ]
+      }
+    }
+  },
+  {
+    "m": 21,
+    "h": 4,
+    "k": 4,
+    "cycles": [
+      1,
+      1,
+      2
+    ],
+    "branch": "one-opposite",
+    "raw": 16777216,
+    "mod8": 4096,
+    "mod16": 320,
+    "mod32": 0,
+    "exact": 0,
+    "equal": 0,
+    "opposite": 0,
+    "common_cut": 0,
+    "reversible": 0,
+    "cut_symmetric": 0,
+    "unit_difference": 0,
+    "nonunit_exact": 0,
+    "nonunit_labels": 0,
+    "classes16": 24,
+    "classes32": 0,
+    "classes_exact": 0,
+    "consistent": 10,
+    "labels": 16,
+    "consistent_ranks": {
+      "2": 2,
+      "3": 4,
+      "4": 4
+    },
+    "examples": {}
+  },
+  {
+    "m": 31,
+    "h": 5,
+    "k": 5,
+    "cycles": [
+      5
+    ],
+    "branch": "one-opposite",
+    "raw": 1073741824,
+    "mod8": 32768,
+    "mod16": 1024,
+    "mod32": 0,
+    "exact": 0,
+    "equal": 0,
+    "opposite": 0,
+    "common_cut": 0,
+    "reversible": 0,
+    "cut_symmetric": 0,
+    "unit_difference": 0,
+    "nonunit_exact": 0,
+    "nonunit_labels": 0,
+    "classes16": 36,
+    "classes32": 0,
+    "classes_exact": 0,
+    "consistent": 16,
+    "labels": 32,
+    "consistent_ranks": {
+      "3": 4,
+      "4": 4,
+      "5": 8
+    },
+    "examples": {}
+  },
+  {
+    "m": 37,
+    "h": 10,
+    "k": 6,
+    "cycles": [
+      6
+    ],
+    "branch": "one-opposite",
+    "raw": 68719476736,
+    "mod8": 262144,
+    "mod16": 3584,
+    "mod32": 16,
+    "exact": 16,
+    "equal": 0,
+    "opposite": 16,
+    "common_cut": 0,
+    "reversible": 0,
+    "cut_symmetric": 0,
+    "unit_difference": 16,
+    "nonunit_exact": 0,
+    "nonunit_labels": 0,
+    "classes16": 132,
+    "classes32": 2,
+    "classes_exact": 2,
+    "consistent": 38,
+    "labels": 64,
+    "consistent_ranks": {
+      "4": 2,
+      "5": 12,
+      "6": 24
+    },
+    "examples": {
+      "opposite": {
+        "labels": [
+          19,
+          44,
+          1,
+          0
+        ],
+        "words": [
+          132745676952,
+          63959090330,
+          133367832198,
+          133367832198
+        ]
+      }
+    }
+  },
+  {
+    "m": 43,
+    "h": 6,
+    "k": 7,
+    "cycles": [
+      7
+    ],
+    "branch": "one-opposite",
+    "raw": 4398046511104,
+    "mod8": 2097152,
+    "mod16": 15360,
+    "mod32": 288,
+    "exact": 128,
+    "equal": 0,
+    "opposite": 128,
+    "common_cut": 0,
+    "reversible": 0,
+    "cut_symmetric": 0,
+    "unit_difference": 128,
+    "nonunit_exact": 0,
+    "nonunit_labels": 0,
+    "classes16": 528,
+    "classes32": 6,
+    "classes_exact": 2,
+    "consistent": 84,
+    "labels": 128,
+    "consistent_ranks": {
+      "5": 6,
+      "6": 18,
+      "7": 60
+    },
+    "examples": {
+      "opposite": {
+        "labels": [
+          52,
+          75,
+          44,
+          45
+        ],
+        "words": [
+          8214705896134,
+          7686672150750,
+          7627267926944,
+          3688561435002
+        ]
+      }
+    }
+  },
+  {
+    "m": 49,
+    "h": 18,
+    "k": 8,
+    "cycles": [
+      1,
+      7
+    ],
+    "branch": "one-opposite",
+    "raw": 281474976710656,
+    "mod8": 16777216,
+    "mod16": 66560,
+    "mod32": 128,
+    "exact": 128,
+    "equal": 0,
+    "opposite": 128,
+    "common_cut": 0,
+    "reversible": 0,
+    "cut_symmetric": 0,
+    "unit_difference": 128,
+    "nonunit_exact": 0,
+    "nonunit_labels": 0,
+    "classes16": 1840,
+    "classes32": 2,
+    "classes_exact": 2,
+    "consistent": 192,
+    "labels": 256,
+    "consistent_ranks": {
+      "6": 10,
+      "7": 38,
+      "8": 144
+    },
+    "examples": {
+      "opposite": {
+        "labels": [
+          93,
+          162,
+          38,
+          39
+        ],
+        "words": [
+          383216626811792,
+          434103128795708,
+          240669297829352,
+          295476036176966
+        ]
+      }
+    }
+  },
+  {
+    "m": 61,
+    "h": 13,
+    "k": 10,
+    "cycles": [
+      10
+    ],
+    "branch": "one-opposite",
+    "raw": 1152921504606846976,
+    "mod8": 1073741824,
+    "mod16": 1089536,
+    "mod32": 1120,
+    "exact": 128,
+    "equal": 0,
+    "opposite": 128,
+    "common_cut": 0,
+    "reversible": 0,
+    "cut_symmetric": 0,
+    "unit_difference": 128,
+    "nonunit_exact": 0,
+    "nonunit_labels": 0,
+    "classes16": 24032,
+    "classes32": 22,
+    "classes_exact": 2,
+    "consistent": 884,
+    "labels": 1024,
+    "consistent_ranks": {
+      "7": 4,
+      "8": 16,
+      "9": 104,
+      "10": 760
+    },
+    "examples": {
+      "opposite": {
+        "labels": [
+          238,
+          785,
+          645,
+          644
+        ],
+        "words": [
+          1136736133402826560,
+          2000681170704727882,
+          1988184321325812276,
+          2275255188952007228
+        ]
+      }
+    }
+  },
+  {
+    "m": 67,
+    "h": 29,
+    "k": 11,
+    "cycles": [
+      11
+    ],
+    "branch": "one-opposite",
+    "raw": 73786976294838206464,
+    "mod8": 8589934592,
+    "mod16": 4198400,
+    "mod32": 2720,
+    "exact": 32,
+    "equal": 0,
+    "opposite": 32,
+    "common_cut": 0,
+    "reversible": 0,
+    "cut_symmetric": 0,
+    "unit_difference": 32,
+    "nonunit_exact": 0,
+    "nonunit_labels": 0,
+    "classes16": 85696,
+    "classes32": 60,
+    "classes_exact": 2,
+    "consistent": 1856,
+    "labels": 2048,
+    "consistent_ranks": {
+      "9": 4,
+      "10": 182,
+      "11": 1670
+    },
+    "examples": {
+      "opposite": {
+        "labels": [
+          110,
+          1937,
+          145,
+          144
+        ],
+        "words": [
+          64260425579050925616,
+          133217256464430690834,
+          126097130719290017428,
+          121559789249017301684
+        ]
+      }
+    }
+  },
+  {
+    "m": 73,
+    "h": 8,
+    "k": 12,
+    "cycles": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "branch": "one-opposite",
+    "raw": 4722366482869645213696,
+    "mod8": 68719476736,
+    "mod16": 16744448,
+    "mod32": 4944,
+    "exact": 128,
+    "equal": 0,
+    "opposite": 128,
+    "common_cut": 0,
+    "reversible": 0,
+    "cut_symmetric": 0,
+    "unit_difference": 128,
+    "nonunit_exact": 0,
+    "nonunit_labels": 0,
+    "classes16": 319104,
+    "classes32": 90,
+    "classes_exact": 2,
+    "consistent": 3822,
+    "labels": 4096,
+    "consistent_ranks": {
+      "10": 6,
+      "11": 248,
+      "12": 3568
+    },
+    "examples": {
+      "opposite": {
+        "labels": [
+          1607,
+          2488,
+          233,
+          232
+        ],
+        "words": [
+          7503645745497087863336,
+          3412882231915322303994,
+          3253452512774743486532,
+          2888931016071844461716
+        ]
+      }
+    }
+  },
+  {
+    "m": 79,
+    "h": 23,
+    "k": 13,
+    "cycles": [
+      13
+    ],
+    "branch": "one-opposite",
+    "raw": 302231454903657293676544,
+    "mod8": 549755813888,
+    "mod16": 67305472,
+    "mod32": 9920,
+    "exact": 256,
+    "equal": 0,
+    "opposite": 256,
+    "common_cut": 0,
+    "reversible": 0,
+    "cut_symmetric": 0,
+    "unit_difference": 256,
+    "nonunit_exact": 0,
+    "nonunit_labels": 0,
+    "classes16": 1222912,
+    "classes32": 180,
+    "classes_exact": 4,
+    "consistent": 7854,
+    "labels": 8192,
+    "consistent_ranks": {
+      "11": 8,
+      "12": 338,
+      "13": 7508
+    },
+    "examples": {
+      "opposite": {
+        "labels": [
+          1559,
+          6632,
+          7441,
+          7440
+        ],
+        "words": [
+          545471042373079165621600,
+          262455137549822719778114,
+          504694265832194273349638,
+          523264213603727625623590
+        ]
+      }
+    }
+  },
+  {
+    "m": 91,
+    "h": 9,
+    "k": 15,
+    "cycles": [
+      1,
+      2,
+      12
+    ],
+    "branch": "one-opposite",
+    "raw": 1237940039285380274899124224,
+    "mod8": 35184372088832,
+    "mod16": 1073086464,
+    "mod32": 33728,
+    "exact": 0,
+    "equal": 0,
+    "opposite": 0,
+    "common_cut": 0,
+    "reversible": 0,
+    "cut_symmetric": 0,
+    "unit_difference": 0,
+    "nonunit_exact": 0,
+    "nonunit_labels": 0,
+    "classes16": 18286592,
+    "classes32": 566,
+    "classes_exact": 0,
+    "consistent": 31966,
+    "labels": 32768,
+    "consistent_ranks": {
+      "13": 12,
+      "14": 746,
+      "15": 31208
+    },
+    "examples": {}
+  }
+]
