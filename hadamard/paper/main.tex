@@ -43,7 +43,9 @@ incidence graph of even and odd labels consists of two disjoint copies
 of \(K_{2,2}\). Each component requires one common reversal mask, and
 the two masks can differ. We give a direct correlation proof over finite
 abelian groups and a length-eleven example in which no three masks can
-be made equal by independent translations.
+be made equal by independent translations. We also separate the two
+existence questions in a fixed multiplier class and give a border for
+both parities of the input length.
 \end{abstract}
 
 \section{The two-pair criterion}
@@ -301,6 +303,140 @@ the centre. Evaluating at all eleven centres gives
 No value occurs in three sets. The example separates the hypotheses
 even after translations and permutations of the four words.
 
+\section{Distinguishing a class of inputs}
+
+We can also separate the two existence questions if we specify a common
+multiplier group, as in the searches discussed in \cite[\S7]{S}.
+Write \(s_i=\sum_x f_i(x)\) and normalize each \(f_i(0)=1\). Negating
+a whole word affects neither its mask nor its autocorrelation.
+
+\begin{lemma}\label{lem:weights}
+Let \(m,d\) be odd. Suppose each word has a multiple of \(d\) negative
+entries. Then \(s_i\equiv m\pmod{2d}\). Moreover, equality of the masks
+of \(f_i,f_j\) for \(h=0\) implies
+\[
+                         s_i\equiv s_j\pmod{4d}.
+\]
+The weight hypothesis holds for words invariant under a group of
+multipliers of order \(d\) acting freely away from zero.
+\end{lemma}
+\begin{proof}
+The negative sets have sizes \(w_i\) with \(s_i=m-2w_i\), and in the
+multiplier case each is a union of orbits of size \(d\). When the two
+masks agree, the set where the words disagree is invariant under negation and
+excludes zero. Its size is even since \(m\) is odd. Thus \(w_i-w_j\)
+is even and divisible by \(d\), hence divisible by \(2d\).
+\end{proof}
+
+\newpage
+\begin{theorem}\label{thm:19}
+On \(\Z/19\Z\), among quadruples invariant under multiplication by
+\(7\), a complementary quadruple with the two paired masks exists.
+No complementary quadruple in this class has one common mask for
+any shared reflection.
+\end{theorem}
+
+\begin{proof}
+If the masks agree at parameter \(h\), then each product
+\(w=f_0 f_i\) is invariant under \(x\mapsto h-x\). Conjugating this
+map by multiplication by \(7\) gives the reflection with parameter
+\(7h\). Hence \(6h\) is a period of \(w\). Three times this period
+is \(-h\), so \(w(-x)=w(h-x)=w(x)\). We may therefore use
+Lemma~\ref{lem:weights} at the origin.
+
+The multiplier group is \(K=\{1,7,11\}\). Complementarity implies
+\(\sum_i s_i^2=76\), by summing \eqref{eq:p} over all shifts. Since
+\(s_i\equiv1\pmod6\) and \(|s_i|<9\), the only possibilities are
+\(-5,1,7\). A common mask forces the sums into one residue class
+modulo \(12\). Either all equal \(1\), or every square is at least
+\(25\). Neither case has sum of squares \(76\).
+
+For existence, take \(h=0\) and give word \(i\) the value \(-1\) on the
+union of the orbits \(aK\) in its row and \(+1\) elsewhere.
+The last column lists mask values at \(1,2,4\).
+\begin{center}
+\begin{tabular}{clrc}
+\toprule
+\(i\)&Representatives \(a\)&\(s_i\)&Mask\\
+\midrule
+0&\(1,2,8,10\)&\(-5\)&\((+,-,-)\)\\
+1&\(2,10\)&\(7\)&\((+,-,-)\)\\
+2&\(4,8,10\)&\(1\)&\((-,+,+)\)\\
+3&\(2,5,8\)&\(1\)&\((-,+,+)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the same three shifts the pair autocorrelations sum respectively
+to \((10,-2,-2)\) and \((-10,2,2)\). All nonzero shifts occur up to
+sign and multiplication by \(K\). This verifies both requirements.
+\end{proof}
+
+The exclusion concerns the specified invariant class. For these
+particular four words, an additional check of the nineteen centres per
+word as in \S4 shows that no three masks can be aligned even by
+independently translating the words.
+
+The companion draft \emph{Products of paired complementary quadruples}
+constructs such examples at every length
+\(m=25\cdot9^j a^4(2^{k+1}+1)\), with \(a\) positive and odd and
+\(j,k\ge0\). They satisfy \eqref{eq:p} and \eqref{eq:masks}, and no three
+masks can be aligned. Thus both matrix orders follow unconditionally
+there. This separates the hypotheses on the same input and leaves
+open which other inputs might give the same orders.
+
+\section{A border for both parities}
+
+The same two tables also accept a constant discrepancy. This is the
+analogue of the border in \cite[Theorem~4.1(b)]{S}. It gives a choice of
+search lengths \(m\) and \(m-1\) for the same pair of target orders.
+
+\begin{theorem}\label{thm:border}
+Assume the paired masks \eqref{eq:masks} and replace \eqref{eq:p} by
+\(P(d)=-4\) for every \(d\ne0\). There are Hadamard matrices of
+orders \(20(m+1)\) and \(28(m+1)\).
+\end{theorem}
+
+\newpage
+\begin{proof}
+Use the notation of \S2. For a four-vector \(v\) put
+\(A(v)_{ij}=a_{ij}v_{e_{ij}}\). Restricting Lemma~\ref{lem:w} to the
+even labels and adding the two direction classes gives
+\(A(v)A(v)\tp=t\|v\|^2I_n\). In particular, sign vectors produce
+Hadamard matrices of order \(n=4t\).
+
+Write \(S=A(s)\) and \(\Pi=I_n\otimes\mathbf{1}_m\), with
+\(\mathbf{1}_m\) a column of ones. Summing all shifts now gives
+\(\|s\|^2=4m-4(m-1)=4\), so \(SS\tp=nI_n\).
+The odd channels sum to zero and the even ones have sums \(s_i\).
+Thus \(M\Pi=\Pi S\), and the last row calculation of \S3 gives
+\[
+                 MM\tp=n(m+1)I_{nm}-n\Pi\Pi\tp .
+\]
+We need two sign Hadamard matrices \(U,L\) of order \(n\) with
+\(UL\tp+SU\tp=0\).
+
+If \(m\) is odd, every \(s_i\) is odd, hence a sign. Take \(U=S\)
+and \(L=-S\). If \(m\) is even, one sum is \(\pm2\) and the others
+are zero. Put \(u_i=-1\) for \(s_i<0\) and \(u_i=1\) otherwise.
+Then \(u\) and \(s-u\) are sign vectors. Take \(U=A(u)\) and
+\(L=A(s-u)\). As \(S=U+L\), we have
+\[
+ UL\tp+SU\tp=SS\tp-LL\tp=0 .
+\]
+In either case form the sign matrix
+\[
+             \begin{pmatrix} L&U\Pi\tp\\ \Pi U&M\end{pmatrix}.
+\]
+The lower diagonal block of its row Gram matrix is
+\(n\Pi\Pi\tp+MM\tp\), the upper is \(nI_n+mnI_n\), and the lower
+off-diagonal block is \(\Pi(UL\tp+SU\tp)=0\). This proves the claim.
+\end{proof}
+
+For a check at even length, take \(G=\Z/10\Z\), \(h=0\), and negative sets
+\(\{0,1,4,5\}\), \(\{1,3,4,5,7\}\), \(\{1,2,3,5,6\}\), \(\{1,3,5,6,8\}\).
+They give \(s=(2,0,0,0)\) and the required discrepancy at all nine shifts.
+At odd length three, four copies of \((+,-,+)\) suffice.
+
 \paragraph{Formal verification.}
 The Lean proofs \texttt{TwoPair.two\_pair} and
 \texttt{TwoPair.two\_pair\_iff} establish Theorem~\ref{thm:pair} using integer channels in Mathlib v4.35.0.
@@ -308,6 +444,8 @@ For each identity in \eqref{eq:w} Lean checks the 64 differences \(d_{pq}\) betw
 two sides at once by proving \(\sum_{p,q}d_{pq}256^{8p+q}=0\).
 Each \(|d_{pq}|\le 2n+2t<256\), so successive reduction modulo \(256\)
 and division by \(256\) force each difference to vanish.
+The modules \texttt{Separation} and \texttt{TableBorder} verify
+Theorems~\ref{thm:19} and~\ref{thm:border}, respectively.
 
 \paragraph{Data.}
 The incidence counts and Lean tables derive from Austin Schumer's
@@ -316,7 +454,7 @@ The incidence counts and Lean tables derive from Austin Schumer's
 We relabelled variables and converted signs to coefficients and directions.
 
 \paragraph{Use of AI.}
-OpenAI Codex developed the two-pair argument and the example, prepared
+OpenAI Codex developed the two-pair argument and the examples, prepared
 the Lean formalization and wrote this draft.
 
 \begingroup\small

@@ -41,4 +41,31 @@ theorem two_pair_iff {G : Type} [AddCommGroup G] [Fintype G] [DecidableEq G]
     ((assemble table7 (channel h f)).IsHadamard ↔ Hyp h f) :=
   ⟨certified_iff cert5 (by decide) covers5 hs, certified_iff cert7 (by decide) covers7 hs⟩
 
+/-- The very same input with no alignable triple works in both coupled arrays. -/
+theorem separated_arrays {m : ℕ} (h : Sparse.SeparatedInput m) :
+    ∃ (G : Type) (_ : AddCommGroup G) (_ : Fintype G) (_ : DecidableEq G) (f : Fin 4 → G → ℤ),
+      Fintype.card G = m ∧ Hyp 0 f ∧ Separated f ∧
+      (assemble table5 (channel 0 f)).IsHadamard ∧
+      (assemble table7 (channel 0 f)).IsHadamard := by
+  classical
+  obtain ⟨G,_,_,f,hm,hf,hs⟩ := h
+  have e := two_pair_iff (0:G) hf.sign
+  exact ⟨G,_,_,inferInstance,f,hm,hf,hs,e.1.mpr hf,e.2.mpr hf⟩
+
+theorem separated_orders {m : ℕ} (h : Sparse.SeparatedInput m) :
+    HasHadamard (4*m) ∧ HasHadamard (20*m) ∧ HasHadamard (28*m) ∧
+      ∀ l : ℕ, HasHadamard (4*(m*(2^l+1))) := by
+  have hp := h.finish
+  obtain ⟨_,_,_,_,rfl,hf,_⟩ := h
+  exact ⟨goethals_seidel hf.complementary,(two_pair hf).1,(two_pair hf).2,hp⟩
+
+/-- Unconditional existence, including the inputs. No primality or search
+hypothesis is imposed on the odd parameter. -/
+theorem infinite_family {a : ℕ} (ha : Odd a) (j k : ℕ) :
+    let m := (2^(k+1)+1) * (a^4*(9^j*25))
+    Sparse.SeparatedInput m ∧ HasHadamard (4*m) ∧ HasHadamard (20*m) ∧
+      HasHadamard (28*m) ∧ ∀ l : ℕ, HasHadamard (4*(m*(2^l+1))) := by
+  have h := Sparse.resistant_with_power ha j k
+  exact ⟨h,separated_orders h⟩
+
 end TwoPair

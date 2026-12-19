@@ -117,3 +117,10 @@ example : HasHadamard 180 := multiply_power Recovery.recovered 1
 #print axioms Sparse.resistant_fourth
 #print axioms Sparse.resistant_with_power
 #print axioms Sparse.SeparatedInput.finish
+
+-- The same quadruple certifies both coupled arrays at each length.
+#check separated_arrays
+#check infinite_family
+#print axioms separated_arrays
+#print axioms separated_orders
+#print axioms infinite_family
