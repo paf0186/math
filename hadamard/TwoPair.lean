@@ -6,6 +6,7 @@ public import TwoPair.Interpolation
 public import TwoPair.FourthPowers
 public import TwoPair.Separation
 public import TwoPair.Recovery
+public import TwoPair.Resistant
 public import TwoPair.BorderExample
 
 /-!

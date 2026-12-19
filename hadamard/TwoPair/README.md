@@ -27,6 +27,9 @@ All names are under `TwoPair`. Import the root [TwoPair.lean](../TwoPair.lean) t
 | Can the same two tables accept residual $-4$? | [`two_pair_border`, `bordered_gs`](TableBorder.lean), [both parities](BorderExample.lean) |
 | Can one border just the defective axis after a product? | [`Border.axis_order`](Fold.lean), [`bordered_product`](ProductBorder.lean) |
 | Which products are terminal? | [`compose_total`, `compose_complementary`, `product_order`](Product.lean), [`no_inherited_pair`](Reuse.lean), [`recenter_iff`, `Recovery.recovered`](Recovery.lean) |
+| Can a common cut be recognized after independently reversing words? | [`reversible_iff`, `reversible_order`](Reversal.lean) |
+| Is a rotated input strict at every shared centre? | [`Sparse.extend_four`, `Sparse.extend_axis`, `Sparse.extend_no_common`](StrictRotation.lean) |
+| Do examples resist independent translations? | [`Separated.no_triple`, `agrees.axis`](Profiles.lean), [`Sparse.seed_robust`](TwentyFive.lean), [`Sparse.Robust.mul`](SparseProfiles.lean), [`Sparse.extend_separated`](RotationProfiles.lean), [`Sparse.resistant_with_power`](Resistant.lean) |
 | What gives reusable inputs? | [`Sparse.Split.paired`](Sparse.lean), [`Sparse.Flat.mul`](Turyn.lean), [`Sparse.Supply.iterate`](Recursion.lean), [`Sparse.extend_paired`](Rotation.lean) |
 | Can the recursion absorb arbitrary odd fourth powers? | [`Directions.flat_prime`](Eigen.lean), [`Sparse.Supply.fourth`, `Sparse.paired_fourth`, `Sparse.fourth_two_powers`](FourthPowers.lean) |
 | Which other starting points are available? | [`Base.BS.paired`, `strict_power_input`](BaseInput.lean), [`Five.iff_balanced`, `Five.of_symmetric`](Five.lean) |
@@ -36,5 +39,7 @@ All names are under `TwoPair`. Import the root [TwoPair.lean](../TwoPair.lean) t
 ## Mathematical scope
 
 The product in [Yang.lean](Yang.lean) uses the Lagrange identity in [Munemasa and Putri](https://arxiv.org/abs/1705.05062v4). The sparse recurrence in [Turyn.lean](Turyn.lean) uses two paired sums on one side and individual perfect functions on the other. The multiplier proof uses a square and a nonsquare subfield direction, related to Chen's construction reviewed by [Momihara and Xiang, §2](https://arxiv.org/abs/1905.08470v1). [Projection.lean](Projection.lean) and [LineSum.lean](LineSum.lean) derive the required autocorrelations without importing an existence theorem.
+
+A stronger conclusion holds for the explicitly generated inputs in [Resistant.lean](Resistant.lean). At lengths $25\cdot 9^j a^4$ and $(2^{k+1}+1)25\cdot 9^j a^4$ with $a$ odd, **no three of their words** can share a reversal mask, even allowing an independent translation for each word. The key implication [`agrees.fibre`](Profiles.lean) uses products of signs over group fibres. No search through larger groups is involved.
 
 The recursively generated groups are direct products and can be noncyclic. The solutions distinguish a shared centre from independent translations. Results about a particular substitution, multiplier, centre or restricted family use only the stated quantifiers. The formalization makes no claim about priority or previously open matrix orders.

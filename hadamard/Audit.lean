@@ -93,3 +93,27 @@ example : HasHadamard 220 ∧ HasHadamard 308 := cyclic example_hyp
 -- The same orders by the even border. Also check a recovered product as a factor.
 example : HasHadamard 220 ∧ HasHadamard 308 := two_pair_border BorderExample.test_even
 example : HasHadamard 180 := multiply_power Recovery.recovered 1
+
+-- Recognizing additional orientations of the cut factor and separating masks
+-- after independent translations of the four output words.
+#print Reversible
+#print Separated
+#print Sparse.SeparatedInput
+#check reversible_iff
+#check Sparse.extend_no_common
+#check Separated.no_triple
+#check Sparse.resistant_with_power
+#print axioms reversible_iff
+#print axioms reversible_order
+#print axioms Sparse.extend_four
+#print axioms Sparse.extend_no_common
+#print axioms Separated.no_triple
+#print axioms agrees.axis
+#print axioms Sparse.seed_split
+#print axioms Sparse.seed_robust
+#print axioms Sparse.seed_not_flat
+#print axioms Sparse.Robust.mul
+#print axioms Sparse.extend_separated
+#print axioms Sparse.resistant_fourth
+#print axioms Sparse.resistant_with_power
+#print axioms Sparse.SeparatedInput.finish
