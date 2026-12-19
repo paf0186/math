@@ -1,0 +1,175 @@
+order,odd_part,cp_v2_gap,august_12,eklo_v3_table6,eklo_v1_gap,eklo_v3_gap,explorer_v73_gap,status,construction,witness
+668,167,1,1,0,0,0,0,checked,"G(B(166,1))",https://www.math74.com/Hadamard/00/Hadamard_0668.png
+716,179,1,1,0,0,0,0,checked,"G(B(178,1))",https://www.math74.com/Hadamard/00/Hadamard_0716.png
+892,223,1,1,0,0,0,0,checked,G(A(223)),https://www.math74.com/Hadamard/00/Hadamard_0892.png
+1132,283,1,1,0,0,0,0,checked,G(A(283)),https://www.math74.com/Hadamard/01/Hadamard_1132.png
+1244,311,1,1,0,0,0,0,checked,G(A(311)),https://www.math74.com/Hadamard/01/Hadamard_1244.png
+1388,347,1,1,0,0,0,0,checked,"G(B(342,5))",https://www.math74.com/Hadamard/01/Hadamard_1388.png
+1436,359,1,1,0,0,0,0,checked,"G(B(352,7))",https://www.math74.com/Hadamard/01/Hadamard_1436.png
+1676,419,1,1,0,0,0,0,checked,"G(B(418,1))",https://www.math74.com/Hadamard/01/Hadamard_1676.png
+1772,443,1,1,0,0,0,0,checked,"G(B(442,1))",https://www.math74.com/Hadamard/01/Hadamard_1772.png
+1916,479,1,1,0,0,0,0,checked,"G(B(476,3))",https://www.math74.com/Hadamard/01/Hadamard_1916.png
+1948,487,1,1,0,0,0,0,checked,G(A(487)),https://www.math74.com/Hadamard/01/Hadamard_1948.png
+1964,491,1,1,0,0,0,0,checked,G(A(491)),https://www.math74.com/Hadamard/01/Hadamard_1964.png
+2060,515,1,0,0,0,0,0,checked,"G(TM(103),W(5))",https://www.math74.com/Hadamard/02/Hadamard_2060.png
+2076,519,0,0,1,0,0,0,checked,"G(T(3),M2(SBH(86)))",https://www.math74.com/Hadamard/02/Hadamard_2076.png
+2092,523,1,0,1,0,0,0,checked,"G(B(522,1))",https://www.math74.com/Hadamard/02/Hadamard_2092.png
+2148,537,1,0,1,0,0,0,checked,"G(B(534,3))",https://www.math74.com/Hadamard/02/Hadamard_2148.png
+2284,571,1,0,1,0,0,0,checked,G(A(571)),https://www.math74.com/Hadamard/02/Hadamard_2284.png
+2292,573,1,0,1,0,0,0,checked,"G(B(572,1))",https://www.math74.com/Hadamard/02/Hadamard_2292.png
+2396,599,1,0,1,1,0,0,checked,"G(B(594,5))",https://www.math74.com/Hadamard/02/Hadamard_2396.png
+2572,643,1,0,1,1,0,0,checked,CY(2572),https://www.math74.com/Hadamard/02/Hadamard_2572.png
+2588,647,1,0,1,0,0,0,checked,"G(B(646,1))",https://www.math74.com/Hadamard/02/Hadamard_2588.png
+2636,659,1,0,1,0,0,0,checked,"G(B(656,3))",https://www.math74.com/Hadamard/02/Hadamard_2636.png
+2676,669,1,0,1,1,0,0,checked,"G(B(666,3))",https://www.math74.com/Hadamard/02/Hadamard_2676.png
+2872,359,1,0,0,0,0,0,checked,"K(S(2), G(B(352,7)))",https://www.math74.com/Hadamard/02/Hadamard_2872.png
+2876,719,1,0,1,1,0,0,checked,"G(B(714,5))",https://www.math74.com/Hadamard/02/Hadamard_2876.png
+2884,721,1,0,0,0,0,0,checked,"G(TM(103),W(7))",https://www.math74.com/Hadamard/02/Hadamard_2884.png
+2956,739,1,0,1,1,0,0,checked,"G(B(738,1))",https://www.math74.com/Hadamard/02/Hadamard_2956.png
+3004,751,1,0,1,1,0,0,checked,"G(B(750,1))",https://www.math74.com/Hadamard/03/Hadamard_3004.png
+3156,789,1,0,1,0,0,0,checked,"G(T(3),P1(1052))",https://www.math74.com/Hadamard/03/Hadamard_3156.png
+3292,823,1,0,0,0,0,0,checked,Y(3292),https://www.math74.com/Hadamard/03/Hadamard_3292.png
+3356,839,1,0,1,1,0,0,checked,"G(B(832,7))",https://www.math74.com/Hadamard/03/Hadamard_3356.png
+3436,859,1,0,1,1,0,0,checked,CY(3436),https://www.math74.com/Hadamard/03/Hadamard_3436.png
+3452,863,1,0,0,1,1,1,gap,,
+3460,865,0,0,1,0,0,0,checked,"G(T(5),M2(SBH(86)))",https://www.math74.com/Hadamard/03/Hadamard_3460.png
+3532,883,1,0,0,0,0,0,checked,Y(3532),https://www.math74.com/Hadamard/03/Hadamard_3532.png
+3628,907,1,0,0,1,1,1,gap,,
+3668,917,1,0,0,0,0,0,checked,"G(T(131),W(7))",https://www.math74.com/Hadamard/03/Hadamard_3668.png
+3676,919,1,0,1,0,0,0,checked,G(A(919)),https://www.math74.com/Hadamard/03/Hadamard_3676.png
+3732,933,1,0,1,0,0,0,checked,G(A(933)),https://www.math74.com/Hadamard/03/Hadamard_3732.png
+3788,947,1,0,0,1,1,1,gap,,
+3820,955,1,0,1,1,0,0,checked,CY(3820),https://www.math74.com/Hadamard/03/Hadamard_3820.png
+3832,479,1,0,0,0,0,0,checked,"K(S(2), G(B(476,3)))",https://www.math74.com/Hadamard/03/Hadamard_3832.png
+3884,971,1,0,0,1,1,0,checked,"G(B(970,1))",https://www.math74.com/Hadamard/03/Hadamard_3884.png
+3928,491,1,0,0,0,0,0,checked,"K(S(2), G(A(491)))",https://www.math74.com/Hadamard/03/Hadamard_3928.png
+3964,991,1,0,1,0,0,0,checked,"G(B(988,3))",https://www.math74.com/Hadamard/03/Hadamard_3964.png
+4076,1019,1,0,0,1,1,1,gap,,
+4124,1031,1,0,1,1,0,0,checked,"G(B(1024,7))",https://www.math74.com/Hadamard/04/Hadamard_4124.png
+4156,1039,1,0,1,1,0,0,checked,"G(B(1036,3))",https://www.math74.com/Hadamard/04/Hadamard_4156.png
+4204,1051,1,0,1,1,0,0,checked,CY(4204),https://www.math74.com/Hadamard/04/Hadamard_4204.png
+4252,1063,1,0,0,0,0,0,checked,Y(4252),https://www.math74.com/Hadamard/04/Hadamard_4252.png
+4348,1087,1,0,0,1,1,1,checked,Espera: border 12,https://raw.githubusercontent.com/nia-e/hadamard-adjacent-stuff/c46690919172b037c9b4351a88bfed0340a1d8ae/output/matrices/H4348.txt.gz
+4412,1103,1,0,1,1,0,0,checked,G(A(1103)),https://www.math74.com/Hadamard/04/Hadamard_4412.png
+4460,1115,1,0,1,1,0,0,checked,"G(B(1110,5))",https://www.math74.com/Hadamard/04/Hadamard_4460.png
+4492,1123,1,0,1,0,0,0,checked,G(A(1123)),https://www.math74.com/Hadamard/04/Hadamard_4492.png
+4532,1133,1,0,0,0,0,0,checked,"G(TM(103),W(11))",https://www.math74.com/Hadamard/04/Hadamard_4532.png
+4676,1169,1,0,0,1,1,1,gap,,
+4748,1187,1,0,0,1,1,1,gap,,
+4792,599,1,0,1,1,0,0,checked,CG(WT(23)),https://www.math74.com/Hadamard/04/Hadamard_4792.png
+4844,1211,0,0,1,0,0,0,checked,"G(T(7),M2(SBH(86)))",https://www.math74.com/Hadamard/04/Hadamard_4844.png
+4892,1223,1,0,1,1,0,0,checked,"G(B(1216,7))",https://www.math74.com/Hadamard/04/Hadamard_4892.png
+5020,1255,1,0,1,0,0,0,checked,G(A(1255)),https://www.math74.com/Hadamard/05/Hadamard_5020.png
+5028,1257,1,0,0,1,1,0,checked,BN(5028),https://www.math74.com/Hadamard/05/Hadamard_5028.png
+5036,1259,1,0,0,1,1,0,checked,"G(B(1258,1))",https://www.math74.com/Hadamard/05/Hadamard_5036.png
+5132,1283,1,0,1,1,0,0,checked,"G(B(1280,3))",https://www.math74.com/Hadamard/05/Hadamard_5132.png
+5164,1291,1,0,1,1,0,0,checked,KW(5164),https://www.math74.com/Hadamard/05/Hadamard_5164.png
+5212,1303,1,0,0,0,0,0,checked,Y(5212),https://www.math74.com/Hadamard/05/Hadamard_5212.png
+5260,1315,1,0,1,0,0,0,checked,"G(T(5),P1(1052))",https://www.math74.com/Hadamard/05/Hadamard_5260.png
+5272,659,1,0,0,0,0,0,checked,"K(S(2), G(B(656,3)))",https://www.math74.com/Hadamard/05/Hadamard_5272.png
+5276,1319,1,0,0,1,1,1,gap,,
+5308,1327,1,0,0,1,1,0,checked,"G(B(1326,1))",https://www.math74.com/Hadamard/05/Hadamard_5308.png
+5436,1359,1,0,1,0,0,0,checked,"G(TM(151),W(9))",https://www.math74.com/Hadamard/05/Hadamard_5436.png
+5468,1367,1,0,0,1,1,1,gap,,
+5692,1423,1,0,0,1,1,1,gap,,
+5708,1427,1,0,0,1,1,1,gap,,
+5748,1437,1,0,0,1,1,0,checked,BN(5748),https://www.math74.com/Hadamard/05/Hadamard_5748.png
+5752,719,1,0,1,1,0,0,checked,"K(S(2), G(B(714,5)))",https://www.math74.com/Hadamard/05/Hadamard_5752.png
+5756,1439,1,0,0,1,1,1,gap,,
+5764,1441,1,0,0,0,0,0,checked,"G(T(131),W(11))",https://www.math74.com/Hadamard/05/Hadamard_5764.png
+5788,1447,1,0,1,0,0,0,checked,"G(B(1444,3))",https://www.math74.com/Hadamard/05/Hadamard_5788.png
+5804,1451,1,0,0,1,1,1,gap,,
+5860,1465,0,0,1,0,0,0,checked,"G(T(5),P1(1172))",https://www.math74.com/Hadamard/05/Hadamard_5860.png
+5884,1471,1,0,0,1,1,1,gap,,
+5892,1473,1,0,1,1,0,0,checked,"G(B(1472,1))",https://www.math74.com/Hadamard/05/Hadamard_5892.png
+5912,739,1,0,1,1,0,0,checked,"G(B(1477,1))",https://www.math74.com/Hadamard/05/Hadamard_5912.png
+5932,1483,1,0,1,0,0,0,checked,G(A(1483)),https://www.math74.com/Hadamard/05/Hadamard_5932.png
+5948,1487,1,0,0,1,1,1,gap,,
+5996,1499,1,0,0,1,1,1,gap,,
+6036,1509,1,0,1,0,0,0,checked,"G(T(3),P1(2012))",https://www.math74.com/Hadamard/06/Hadamard_6036.png
+6108,1527,1,0,1,0,0,0,checked,"G(T(3),M(WT(127)))",https://www.math74.com/Hadamard/06/Hadamard_6108.png
+6172,1543,1,0,1,1,0,0,checked,"G(B(1536,7))",https://www.math74.com/Hadamard/06/Hadamard_6172.png
+6228,1557,0,0,1,0,0,0,checked,"G(T(9),M2(SBH(86)))",https://www.math74.com/Hadamard/06/Hadamard_6228.png
+6236,1559,1,0,0,1,1,1,gap,,
+6268,1567,1,0,0,1,1,1,gap,,
+6284,1571,1,0,0,1,1,1,gap,,
+6316,1579,1,0,0,1,1,1,gap,,
+6332,1583,1,0,0,1,1,1,gap,,
+6356,1589,1,0,1,0,0,0,checked,"G(T(7),P1(908))",https://www.math74.com/Hadamard/06/Hadamard_6356.png
+6476,1619,1,0,0,1,1,1,gap,,
+6644,1661,1,0,1,0,0,0,checked,"G(TM(151),W(11))",https://www.math74.com/Hadamard/06/Hadamard_6644.png
+6652,1663,1,0,0,1,1,1,gap,,
+6668,1667,1,0,0,1,1,1,gap,,
+6712,839,1,0,0,1,0,0,checked,"K(S(2), G(B(832,7)))",https://www.math74.com/Hadamard/06/Hadamard_6712.png
+6756,1689,1,0,1,0,0,0,checked,"G(T(3),P1(2252))",https://www.math74.com/Hadamard/06/Hadamard_6756.png
+6796,1699,1,0,1,1,0,0,checked,CY(6796),https://www.math74.com/Hadamard/06/Hadamard_6796.png
+6812,1703,1,0,0,0,0,0,checked,"G(T(131),W(13))",https://www.math74.com/Hadamard/06/Hadamard_6812.png
+6852,1713,1,0,0,1,1,1,checked,Schumer: Plotkin 12 x 571,https://hexagonmath.org/src/2612.04079v2
+6876,1719,1,0,1,1,0,0,checked,"G(B(1710,9))",https://www.math74.com/Hadamard/06/Hadamard_6876.png
+6988,1747,1,0,0,1,1,1,gap,,
+7004,1751,1,0,0,0,0,0,checked,"G(TM(103),W(17))",https://www.math74.com/Hadamard/07/Hadamard_7004.png
+7132,1783,1,0,1,1,0,0,checked,"G(B(1782,1))",https://www.math74.com/Hadamard/07/Hadamard_7132.png
+7148,1787,1,0,0,1,1,1,gap,,
+7172,1793,1,0,1,0,0,0,checked,"G(TM(163),W(11))",https://www.math74.com/Hadamard/07/Hadamard_7172.png
+7180,1795,1,0,1,1,0,0,checked,"G(B(1792,3))",https://www.math74.com/Hadamard/07/Hadamard_7180.png
+7292,1823,1,0,0,0,0,0,checked,MC(7292),https://www.math74.com/Hadamard/07/Hadamard_7292.png
+7324,1831,1,0,0,1,1,1,gap,,
+7364,1841,1,0,1,0,0,0,checked,"G(T(7),P1(1052))",https://www.math74.com/Hadamard/07/Hadamard_7364.png
+7388,1847,1,0,0,1,1,1,gap,,
+7464,933,1,0,0,0,0,0,checked,"K(S(2), G(A(933)))",https://www.math74.com/Hadamard/07/Hadamard_7464.png
+7484,1871,1,0,0,1,1,1,gap,,
+7516,1879,1,0,1,1,0,0,checked,KW(7516),https://www.math74.com/Hadamard/07/Hadamard_7516.png
+7532,1883,1,0,1,0,0,0,checked,"G(T(7),M(WT(67)))",https://www.math74.com/Hadamard/07/Hadamard_7532.png
+7572,1893,1,0,1,1,0,0,checked,"G(TM(631),W(3))",https://www.math74.com/Hadamard/07/Hadamard_7572.png
+7612,1903,0,0,1,0,0,0,checked,"G(T(11),M2(SBH(86)))",https://www.math74.com/Hadamard/07/Hadamard_7612.png
+7628,1907,1,0,0,1,1,1,gap,,
+7660,1915,1,0,1,0,0,0,checked,"G(T(5),P1(1532))",https://www.math74.com/Hadamard/07/Hadamard_7660.png
+7716,1929,1,0,0,1,1,1,gap,,
+7768,971,1,0,0,0,0,0,checked,"K(S(2), G(B(970,1)))",https://www.math74.com/Hadamard/07/Hadamard_7768.png
+7796,1949,1,0,0,0,0,0,checked,M(G(A(487))),https://www.math74.com/Hadamard/07/Hadamard_7796.png
+7828,1957,1,0,0,0,0,0,checked,"G(TM(103),W(19))",https://www.math74.com/Hadamard/07/Hadamard_7828.png
+7852,1963,1,0,1,0,0,0,checked,"G(TM(151),W(13))",https://www.math74.com/Hadamard/07/Hadamard_7852.png
+7856,491,1,0,0,0,0,0,checked,"K(S(4), G(A(491)))",https://www.math74.com/Hadamard/07/Hadamard_7856.png
+7876,1969,1,0,0,1,1,1,gap,,
+7916,1979,1,0,0,1,1,1,gap,,
+7924,1981,1,0,0,1,1,1,gap,,
+7948,1987,1,0,0,1,1,1,gap,,
+8108,2027,1,0,0,1,1,1,gap,,
+8156,2039,1,0,0,1,1,1,gap,,
+8204,2051,0,0,1,0,0,0,checked,"G(T(7),P1(1172))",https://www.math74.com/Hadamard/08/Hadamard_8204.png
+8248,1031,1,0,0,1,0,0,checked,"K(S(2), G(B(1024,7)))",https://www.math74.com/Hadamard/08/Hadamard_8248.png
+8252,2063,1,0,0,1,1,1,gap,,
+8332,2083,1,0,1,1,0,0,checked,KW(8332),https://www.math74.com/Hadamard/08/Hadamard_8332.png
+8348,2087,1,0,0,1,1,1,gap,,
+8380,2095,1,0,0,1,1,1,gap,,
+8396,2099,1,0,0,1,1,1,gap,,
+8476,2119,1,0,1,0,0,0,checked,"G(TM(163),W(13))",https://www.math74.com/Hadamard/08/Hadamard_8476.png
+8572,2143,1,0,0,0,0,0,checked,Y(8572),https://www.math74.com/Hadamard/08/Hadamard_8572.png
+8620,2155,1,0,1,0,0,0,checked,"G(T(5),P1(1724))",https://www.math74.com/Hadamard/08/Hadamard_8620.png
+8684,2171,1,0,0,1,1,1,gap,,
+8696,1087,0,0,0,1,0,0,checked,SY(1087),https://www.math74.com/Hadamard/08/Hadamard_8696.png
+8812,2203,1,0,0,1,1,1,gap,,
+8828,2207,1,0,0,1,1,1,gap,,
+8860,2215,1,0,1,1,0,0,checked,"G(B(2210,5))",https://www.math74.com/Hadamard/08/Hadamard_8860.png
+8908,2227,1,0,0,0,0,0,checked,"G(T(131),W(17))",https://www.math74.com/Hadamard/08/Hadamard_8908.png
+8996,2249,0,0,1,0,0,0,checked,"G(T(13),M2(SBH(86)))",https://www.math74.com/Hadamard/08/Hadamard_8996.png
+9004,2251,1,0,0,1,1,1,gap,,
+9148,2287,1,0,0,1,1,1,gap,,
+9172,2293,1,0,1,0,0,0,checked,"M(G(B(572,1)))",https://www.math74.com/Hadamard/09/Hadamard_9172.png
+9260,2315,1,0,1,1,0,0,checked,"G(TM(463),W(5))",https://www.math74.com/Hadamard/09/Hadamard_9260.png
+9308,2327,1,0,0,1,1,1,gap,,
+9340,2335,1,0,0,0,0,0,checked,"G(T(5),P1(1868))",https://www.math74.com/Hadamard/09/Hadamard_9340.png
+9352,1169,1,0,0,0,0,0,checked,"AG(P1(28), G(B(166,1)))",https://www.math74.com/Hadamard/09/Hadamard_9352.png
+9356,2339,1,0,0,1,1,1,gap,,
+9388,2347,1,0,0,1,1,1,gap,,
+9476,2369,1,0,0,0,0,0,checked,"G(TM(103),W(23))",https://www.math74.com/Hadamard/09/Hadamard_9476.png
+9484,2371,1,0,0,1,1,1,gap,,
+9532,2383,1,0,0,1,1,1,checked,Espera: symmetric Yamada-Kiyasu,https://raw.githubusercontent.com/nia-e/hadamard-adjacent-stuff/c46690919172b037c9b4351a88bfed0340a1d8ae/output/matrices/H9532.txt.gz
+9584,599,1,0,0,0,0,0,checked,"K(S(2), CG(WT(23)))",https://www.math74.com/Hadamard/09/Hadamard_9584.png
+9596,2399,1,0,0,1,1,1,gap,,
+9692,2423,1,0,0,1,1,1,gap,,
+9708,2427,0,0,1,0,0,0,checked,"G(T(3),M(PG(404)))",https://www.math74.com/Hadamard/09/Hadamard_9708.png
+9716,2429,1,0,0,1,1,1,gap,,
+9784,1223,1,0,0,0,0,0,checked,"K(S(2), G(B(1216,7)))",https://www.math74.com/Hadamard/09/Hadamard_9784.png
+9836,2459,1,0,0,1,1,1,gap,,
+9956,2489,1,0,0,0,0,0,checked,"G(T(131),W(19))",https://www.math74.com/Hadamard/09/Hadamard_9956.png
