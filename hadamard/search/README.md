@@ -25,6 +25,18 @@ For example, the second command returns a paired input on $C_5\times C_3^2\times
 
 [check_borders.py](check_borders.py) independently reads the two source tables, expands the signed matrices for one input of each parity and checks the exact row Gram matrices. It checks both coupled borders and six products with a border on one coordinate. Repeated orders correspond to different tests.
 
+## Check the actual matrices
+
+Run `python3 matrices.py` to assemble both matrices from each of the length-11, 19, 25 and 75 examples. This checks every shift, all triples of translated profiles and every pair of distinct matrix rows. A negative control keeps the original assignment of even and odd labels. For example at length 11 that assignment has 5,280 entries outside $\{-1,1\}$ in the $220$ by $220$ matrix. Relabelling within the two tables removes them all. See the [source tables and credit](../TwoPair/data/README.md).
+
+```sh
+python3 matrices.py --out examples
+python3 construction.py --resistant --k 1 > input.json
+python3 matrices.py input.json --out from-json
+```
+
+The second and third commands reproduce the length-75 case, including the direct-product indexing. The sign matrices have one line per row. Storage grows quadratically in the order and a full row-pair check is intended for small verification examples.
+
 ## Exact cyclic census
 
 ```sh

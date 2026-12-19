@@ -1,0 +1,856 @@
+% Standalone pdfLaTeX source. Run twice to resolve cross-references.
+% Before deposit, replace the draft line with the names of the human
+% contributors and review the provenance statement and references.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs}
+\usepackage[margin=30mm,top=28mm,bottom=29mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{22,67,95}
+\usepackage[colorlinks=true,allcolors=ink,
+  pdftitle={Products of paired complementary quadruples}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ind}[1]{[\,#1\,]}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\draftline}{Draft for contributor review}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Products of paired complementary quadruples}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+
+\newcommand{\Pa}{\mathcal P}
+\newcommand{\size}[1]{\lvert #1\rvert}
+\newcommand{\T}{\mathcal T}
+\newcommand{\pr}{\mathcal R}
+\newcommand{\C}{\mathcal C}
+\newcommand{\wt}{\widetilde}
+
+\begin{center}
+ {\LARGE\bfseries Products of paired complementary quadruples\par}
+ \vspace{.7em}
+ {\itshape\draftline}
+\end{center}
+
+\begin{abstract}
+For four complementary binary words, suppose reversal changes signs
+at the same positions within each of two pairs. We construct inputs with
+this property at lengths \(25\cdot9^j a^4\) and
+\((2^{k+1}+1)25\cdot9^j a^4\) for all odd \(a>0\) and \(j,k\ge0\).
+No three of the constructed words have matching reversal masks, even
+after independent translations. A variant of Turyn multiplication preserves
+two sums of autocorrelations, allowing a starting input whose individual
+autocorrelations need not vanish. A second operation uses base sequences.
+Products of signs over fibres transfer the obstruction to matching three
+masks. We also determine why a periodic Yang product need not provide
+another paired input.
+\end{abstract}
+
+\section{The question about inputs}
+
+Write \(C_{u,v}(d)=\sum_x u(x)v(x+d)\), \(P_u=C_{u,u}\) and
+\(\Pa_f=\sum_{i=0}^3P_{f_i}\) on a finite abelian group \(G\) of order
+\(m\). Let \(\delta\) denote the indicator of the origin. A quadruple of
+sign functions \(f=(f_0,f_1,f_2,f_3)\) is \emph{complementary} if
+\(\Pa_f=4m\delta\). Its masks for a reflection \(x\mapsto h-x\) are
+\(r_i(x)=f_i(x)f_i(h-x)\). Call it \emph{paired} at \(h\) if it is
+complementary and \(r_0=r_1,\ r_2=r_3\).
+The stronger \emph{common cut} condition we sometimes impose on a
+paired input is
+\[
+              f_0f_1=f_2f_3\qquad\text{pointwise}.
+\]
+Indeed, in either pair the pointwise product is reflection-invariant,
+marking where the two words agree.
+
+The motivation comes from Schumer's coupled Plotkin arrays
+\cite[Remark 4.2 and \S9]{S}. His sufficient condition for orders
+\(20m,28m\) uses one common mask. Permuting the even and odd labels
+independently reduces it to pairing \cite{Pair}. How much of that extra
+freedom persists when we build longer inputs?
+
+\begin{theorem}\label{thm:main}
+Let \(a\) be positive and odd, \(j\ge0\) and \(N=25\cdot9^j a^4\).
+There is a paired input on a group of size \(N\) such that no three of
+the words have the same mask after independent translations.
+If a paired common-cut input of odd length \(m\) is available, the same
+conclusion holds at \(mN\). One may take \(m=2^{k+1}+1\) for any
+\(k\ge0\).
+\end{theorem}
+
+All lengths here are group cardinalities. Products use direct products
+of groups and do not require coprimality. Our conclusions distinguish
+particular inputs. At \(M=(2^{k+1}+1)N\) both arrays in \cite{Pair}
+therefore give Hadamard matrices, of orders \(20M,28M\).
+We show in \S8 how these orders also follow from earlier constructions.
+
+\section{Two sums in sparse coordinates}
+
+Use integer columns \(g(y)=(g_0(y),\ldots,g_3(y))^\mathsf T\) on a
+group \(H\) of order \(n\). Allow
+\begin{equation}\label{eq:letters}
+   g(0)=\one,\qquad
+   g(y)\in\{\pm2e_0,\ldots,\pm2e_3\}\quad(y\ne0),
+\end{equation}
+where \(\one\) is the column of four ones. Call such a system
+\emph{split} if
+\begin{equation}\label{eq:split}
+            P_{g_0}+P_{g_1}=P_{g_2}+P_{g_3}=2n\delta .
+\end{equation}
+Write \(D=J/2-I_4\), with \(J\) the all-ones matrix. The matrix \(D\)
+is an orthogonal involution. It sends \(\one\) to itself and
+\(2e_i\) to the sign column with the single minus sign at \(i\).
+
+\begin{lemma}\label{lem:decode}
+If \(g\) is split, \(w=Dg\) is paired at zero and
+\(\prod_i w_i(y)=1\) exactly at \(y=0\).
+\end{lemma}
+\begin{proof}
+Orthogonality gives \(\Pa_w=\Pa_g\). For \(y\ne0\), all terms of
+\(P_{g_i}(y)\) except the two meeting the origin are multiples of four.
+Hence \(P_{g_i}(y)\equiv g_i(y)+g_i(-y)\pmod4\). Apply this to the
+first pair in \eqref{eq:split}. The active coordinate at \(y\) belongs
+to that pair if and only if the one at \(-y\) does. For either decoded
+pair its pointwise product is negative exactly when its pair is active.
+These products are therefore symmetric. The assertion on the fourfold
+product follows from the columns.
+\end{proof}
+
+\paragraph{An explicit starting point.}
+A signed symbol \(s\) in the following list means
+\(2\operatorname{sgn}(s)e_{|s|-1}\). Use the list in order on the
+nonzero residues \(1,\dots,24\) of \(H=\Z/25\Z\), with column \(\one\)
+at zero.
+\begin{equation}\label{eq:seed}
+\begin{array}{rrrrrrrrrrrr}
+-1&-2&-1&4&-2&1&-3&3&-1&-3&-4&-3\\
+-3&-3&3&-1&4&-3&2&2&-4&1&-1&-1
+\end{array}
+\end{equation}
+For clarity we give the finite checks used below. The four energies are
+\(33,17,33,17\). For \(d=1,\ldots,12\), summing
+\(g_i(y)g_i(y+d)\) for \(y=0,\ldots,24\) gives zero in each pair
+after addition. At \(d=1\) the four values are \((-4,4,0,0)\).
+Thus the individual functions need not be perfect.
+
+Define the \emph{profile} of a word \(w\) at \(b\) by
+\(\pr_w(b)(y)=w(b+y)w(b-y)\). Two words can be aligned if their
+sets of profiles intersect. For odd order this includes every reflection
+after translation, since \(h=2b\) has a unique solution. Whole-word
+sign changes and reversal leave the set of profiles unchanged.
+
+\paragraph{The finite obstruction.}
+We shall use both choices of a common central sign \(d=\pm1\) for the
+four decoded words, leaving the other positions fixed. This is only a
+test of profiles. No correlation claim is needed after changing the centre.
+For each \(i\) form the set
+\[
+ L_i=\left\{\sum_{t=1}^{12}2^{t-1}
+             \ind{w_i(b+t)\ne w_i(b-t)} : 0\le b<25\right\}.
+\]
+These codes determine each profile. Direct evaluation of \eqref{eq:seed}
+gives the following intersection sizes.
+\begin{center}
+\begin{tabular}{crrrrrr}
+\toprule
+Central sign & \(01\)&\(02\)&\(03\)&\(12\)&\(13\)&\(23\)\\
+\midrule
+\(+1\)&1&0&0&0&1&1\\
+\(-1\)&1&1&0&0&0&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+In both rows \(03\) and \(12\) are forbidden. Every triple contains
+one of these pairs. Call a split system \emph{resistant} when these
+two intersections are empty for both choices of central sign.
+The finite calculation only has 25 centres per word. The Lean proof
+compares profiles directly, without encoding the bits as integers.
+
+\section{Which multiplication can be repeated?}
+
+A \emph{flat} factor \(u\) on \(G\) satisfies \eqref{eq:letters},
+\(P_{u_i}=m\delta\) for each \(i\), and
+\[
+       C_{u_0,u_1}=C_{u_1,u_0},\qquad C_{u_2,u_3}=C_{u_3,u_2}.
+\]
+The mixed identities hold in particular for symmetric functions.
+Below, products between groups denote \(a(x)b(y)\) on \(G\times H\).
+
+\newpage
+Put
+\(U=(u_0+u_1)/2,\ V=(u_0-u_1)/2,\ W=(u_2+u_3)/2,\ Z=(u_2-u_3)/2\).
+For a split \(g\), define \(z=u\circledast g\) by
+\begin{equation}\label{eq:join}
+\begin{array}{ll}
+ z_0=U g_0+V g_2,& z_1=U g_1-V g_3,\\
+ z_2=W g_2+Z g_0,& z_3=W g_3-Z g_1.
+\end{array}
+\end{equation}
+
+\begin{theorem}\label{thm:step}
+The product \eqref{eq:join} is split, with \(z(x,0)=u(x)\) and
+\(z(0,y)=g(y)\). If \(m\) is odd and \(g\) is resistant, so is \(z\).
+\end{theorem}
+
+The rule is in the tradition of Turyn's product for special Williamson
+matrices and Menon--Hadamard difference sets \cite{T,MX}. Here only
+the left factor has individual delta autocorrelations. The right factor
+can be \eqref{eq:seed}. The resulting system can take the right-hand
+position again without any tests on its new words.
+
+\begin{proof}
+Substitution at the two origins gives the claimed restrictions. When
+\(x\ne0\), exactly one of the pairs \((U,V),(W,Z)\) consists of two
+signs and the other vanishes. For \(y\ne0\) the single active coordinate
+of \(g(y)\) therefore produces exactly one entry \(\pm2\).
+This proves \eqref{eq:letters} for \(z\).
+
+For the first row of \eqref{eq:join}, set
+\(X=C_{g_0,g_2}-C_{g_1,g_3}\), \(\wt X(e)=X(-e)\). Expanding gives
+\[
+\begin{split}
+ P_{z_0}+P_{z_1}={}&P_U(P_{g_0}+P_{g_1})+P_V(P_{g_2}+P_{g_3})\\
+                  &+C_{U,V}X+C_{V,U}\wt X .
+\end{split}
+\]
+But \(4C_{U,V}=P_{u_0}-P_{u_1}+C_{u_1,u_0}-C_{u_0,u_1}=0\),
+and \(P_U+P_V=m\delta\). Thus this sum is \(2mn\delta\). Interchange
+the two pairs in each factor for the second row.
+
+Now let \(v=Dz\). Individual perfection implies that for each \(x\),
+\(u(-x)=\epsilon(x)u(x)\) for some sign \(\epsilon(x)\).
+Indeed, the congruence in Lemma~\ref{lem:decode} for each coordinate
+forces the active coordinate to be the same at \(x,-x\).
+By linearity the same sign relates \(v_i(-x,y)\) to \(v_i(x,y)\)
+for every \(y\). This stays true if we replace the four signs at
+\((0,0)\) by a common \(d\), taking \(\epsilon(0)=1\).
+
+For any word \(v_i\) on \(G\times H\), write
+\(B_i(y)=\prod_{x\in G}v_i(x,y)\). Multiplying a profile at
+\((a,b)\) over all first coordinates gives
+\begin{equation}\label{eq:project}
+ \prod_{x\in G}v_i(a+x,b+y)v_i(a-x,b-y)=B_i(b+y)B_i(b-y).
+\end{equation}
+The two occurrences of \(x\) may be reindexed independently. In our
+case, for any \(s,t\), the function
+\(x\mapsto v_i(x,s)v_i(x,t)\) is even. Since \(m\) is odd, all
+nonzero \(x\) cancel in opposite pairs in its product. Consequently
+\[
+  B_i(s)B_i(t)=v_i(0,s)v_i(0,t).
+\]
+The axis \(x=0\) recovers \(Dg\), with the same change of central sign
+if one was made. Any two full profiles that agree would project to
+agreeing profiles of these shorter words. Both forbidden pairs remain
+forbidden for both choices of \(d\).
+\end{proof}
+
+\paragraph{A shorter seed for a weaker conclusion.}
+The signed list \((-1,-3,4,2)\) on the four nonzero residues modulo
+five is split. At \(1\) the two decoded pairs have different masks.
+The axis restriction retains this difference at zero under every step.
+A common mask at parameter \(h\) would make the fourfold product
+invariant under \(x\mapsto h-x\). Its unique positive site forces
+\(h=0\). This argument uses a single shared reflection. The stronger
+conclusion about independent shifts uses the larger seed.
+
+\section{Absorbing an additional common cut}
+
+There is a second way to multiply a split system. Let \(f\) be a paired
+common-cut input on \(G\) with parameter \(h\). Put
+\[
+ a=(f_0+f_1)/2,\quad c=(f_0-f_1)/2,\qquad
+ b=(f_2+f_3)/2,\quad d=(f_2-f_3)/2 .
+\]
+At each \(x\) either \(a,b\) are signs and \(c,d\) vanish or the roles
+are reversed. The choice is unchanged at \(h-x\). For \(g\) split on
+\(H\), use \(q^*(y)=q(-y)\) to form
+\begin{equation}\label{eq:rot}
+\begin{array}{ll}
+ t_0=a g_0-c g_1^*,&t_1=a g_1+c g_0^*,\\
+ t_2=b g_2-d g_3^*,&t_3=b g_3+d g_2^*,
+\end{array}
+\qquad v=Dt .
+\end{equation}
+
+\begin{theorem}\label{thm:rot}
+The quadruple \(v\) in \eqref{eq:rot} is a paired sign input at
+\((h,0)\) of length \(mn\). Its fourfold product is positive exactly
+on \(G\times\{0\}\). If \(g\) is resistant and \(m\) odd, one can choose
+the origin and whole-word signs of \(f\) so that no three of the words
+of \(v\) have profiles in common.
+\end{theorem}
+
+\begin{proof}
+The two mixed terms in \(P_{t_0}+P_{t_1}\) and their transposes
+cancel because \(C_{g_0,g_1^*}=C_{g_1,g_0^*}\). Hence
+\[
+ P_{t_0}+P_{t_1}=(P_a+P_c)(P_{g_0}+P_{g_1})
+                =(P_{f_0}+P_{f_1})n\delta_H .
+\]
+The second pair gives the remaining two terms. Orthogonality of
+\(D\) yields \(\Pa_v=\Pa_f n\delta_H\).
+
+At \(y=0\) the column \(t\) is \((f_1,f_0,f_3,f_2)^\mathsf T\).
+Its product is positive. Inspection of the cases \(f_0=f_1\) and
+\(f_0=-f_1\) gives \(v(x,0)=\lambda(x)f(x)\) with a single sign
+\(\lambda(x)\). In fact \(\lambda=f_0 f_2\) in the first case and
+\(\lambda=1\) in the second. At \(y\ne0\), the column \(t\) has one
+entry \(\pm2\) and three zeros. The active pair is the same as at
+\(g(y)\), since the reflected column \(g(-y)\) has that same pair.
+It follows that \(v\) has sign entries, with the stated fourfold product.
+The two within-pair products at \(y=0\) are the common cut of \(f\).
+At other \(y\) they depend only on which pair is active, exactly as
+for \(Dg\). These products are invariant under \((x,y)\mapsto(h-x,-y)\).
+This proves pairing.
+
+For the remaining assertion, translate \(f\) to make \(h=0\), then
+multiply each word by its value at zero. The fourfold product stays
+positive since it was positive at the old centre. Now \(f_i(0)=1\)
+for every \(i\). Write \(w=Dg\).
+
+Take the products \(B_i(y)=\prod_x v_i(x,y)\) from \eqref{eq:project}.
+Put \(F_i=\prod_x f_i(x)\). Symmetry and the value at zero of the
+common cut give \(F_0=F_1=A\), \(F_2=F_3=B\). For a sign \(L\),
+\begin{equation}\label{eq:fold}
+ \begin{split}
+ B_i(0)&=L F_i,\qquad L=\prod_x\lambda(x),\\
+ B_i(y)&=\begin{cases}A w_i(y)&\text{first pair active},\\
+                       B w_i(y)&\text{second pair active}
+         \end{cases}\qquad (y\ne0).
+ \end{split}
+\end{equation}
+To see the second identity, fix \(y\ne0\). In the first case divide
+\(v_i(x,y)\) by \(f_0(x)\), in the second by \(f_2(x)\). What remains
+depends on \(x\) only through the choice of half-sums or
+half-differences. Thus it is even in \(x\) and its product over \(G\)
+is its value at zero, namely \(w_i(y)\).
+
+If \(A=B\), scaling all the \(B_i\) by \(A\) recovers \(w\) with
+central sign \(L\). If \(A=-B\), multiply each \(B_i\) by \(-F_i\).
+This gives \(w_1,w_0,w_3,w_2\) with central sign \(-L\).
+Indeed at \(y\ne0\) a word and its mate have opposite signs just
+when their pair is active. The permutation interchanges the forbidden
+pairs \(03,12\). Equation~\eqref{eq:project} therefore rules out a
+match in either pair in the full group, proving the assertion.
+\end{proof}
+
+\paragraph{A source of common cuts.}
+Take base sequences \(A,B,C,D'\) of lengths \(u,u,v,v\), respectively.
+This means that the sum of their four aperiodic autocorrelations at
+every positive shift is zero. Concatenate to get periodic words
+\begin{equation}\label{eq:bs}
+ (A\Vert C,\ A\Vert(-C),\ B\Vert D',\ B\Vert(-D'))
+ \qquad\text{on }\Z/(u+v)\Z .
+\end{equation}
+The reflection with parameter \(u-1\) preserves the two intervals.
+Both cuts are positive on the first interval and negative on the second.
+In a pair the cross-interval contributions cancel. At cyclic shift
+\(0<t<u+v\), the remaining sum is twice the aperiodic total at
+\(t\) plus twice the total at \(u+v-t\), hence zero. This works also
+for \(u=v\).
+
+In particular, take a binary Golay pair of length \(2^k\) and two
+singletons. Starting from the pair \((1),(1)\), replace \(X,Y\)
+by \(X\Vert Y,X\Vert(-Y)\) at each step. The same cancellation
+doubles the sum of aperiodic autocorrelations and preserves its
+vanishing at positive shifts. Thus \(2^k+1\) is available for every
+\(k\ge0\), and is odd for \(k\ge1\).
+
+\section{Flat multipliers at odd fourth powers}
+
+The positive input to Theorem~\ref{thm:step} draws on classical
+difference-set constructions. Turyn's product and the order-nine
+factor are described in \cite[\S1]{MX}. The fourth-power supply is
+closely related to the construction of Chen \cite{C} in the framework
+of Wilson and Xiang \cite{WX}. We give a direct proof of the precise
+sparse coordinates needed here. Line sums replace the use of a
+difference-set existence theorem.
+
+At size nine take \(G=\F_3^2\). On its four lines \(L_i\) through zero
+put \(u_i=3\delta-2\one_{L_i}\). These are symmetric and satisfy
+\eqref{eq:letters}. As \(P_{\one_{L_i}}=3\one_{L_i}\), expansion gives
+\(P_{u_i}=9\delta\).
+
+For an odd prime \(p\), put \(F=\F_{p^2}\), \(r=p^2\) and
+\(K=\F_p\). Let \(\chi\) be the quadratic character of \(F\) with
+\(\chi(0)=0\). Every element of \(K^\times\) is a square in \(F\).
+On the directions \(\mathcal L=F\cup\{\infty\}\) define the symmetric
+matrix
+\[
+ M_{ij}=\chi(j-i)\quad(i,j\in F),\qquad
+ M_{i\infty}=M_{\infty i}=1\quad(i\in F),\qquad M_{\infty\infty}=0 .
+\]
+Symmetry uses \(\chi(-1)=1\).
+
+\begin{lemma}\label{lem:axes}
+There are two sign columns \(A,B\) with \(MA=pA\) and \(MB=-pB\).
+\end{lemma}
+\begin{proof}
+Choose a nonsquare \(\alpha\) in \(F\). Write \(x=z+\alpha w\)
+with \(z,w\in K\). Choose any signs \(s,t\) on \(K\) each summing to one.
+Set
+\[
+     A_x=s(w),\quad A_\infty=1,\qquad
+     B_x=t(z),\quad B_\infty=-1 .
+\]
+The sum of \(\chi\) over \(K\) is \(p-1\). Over every other coset of
+\(K\) it is \(-1\), since \(K^\times\) acts transitively on those cosets
+and the full sum vanishes. Over cosets of \(\alpha K\) the two values
+are negated. For a fixed row \(x\in F\) of \(MA\) the finite terms
+therefore give \(p s(w)-1\). Adding the infinite term gives \(pA_x\).
+For \(MB\) the finite terms give \(-p t(z)+1\), and the infinite
+term subtracts one. At infinity both row sums are \(p\).
+\end{proof}
+
+Put \(\phi_0=(A+B)/2\), \(\phi_1=(A-B)/2\). Then
+\(M\phi_t=p\phi_{1-t}\). Their disjoint supports \(S_0,S_1\)
+partition \(\mathcal L\) into equal halves since \(A^\mathsf T B=0\).
+The size \((p^2+1)/2\) of each half is odd. Choose \(d_t\) supported
+on \(S_t\) with values \(\pm1\) there and sum one.
+
+\newpage
+\begin{proposition}\label{prop:prime}
+On \(F^2\) there is a symmetric flat factor of length \(p^4\).
+\end{proposition}
+\begin{proof}
+Parametrize the lines by \(v_j(x)=(x,jx)\) for \(j\in F\) and
+\(v_\infty(x)=(0,x)\). Use the four functions \(q_{t,\pm}\), for
+\(t=0,1\), defined by
+\[
+ q_{t,\pm}(0)=1,\qquad
+ q_{t,\pm}(v_j(x))=d_t(j)\pm\phi_t(j)\chi(x)\quad(x\ne0).
+\]
+They are even. At each nonzero vector precisely one function takes a
+value \(\pm2\), the other three vanish.
+
+To check perfection fix \(q=q_{t,\pm}\). For finite \(i\) put
+\(\ell_i(x,y)=y-ix\), and put \(\ell_\infty(x,y)=x\). Let
+\(Q_i(z)=\sum_{\ell_i(v)=z} q(v)\). Then
+\begin{equation}\label{eq:proj}
+ Q_i(z)=1+d_t(i)(r\delta(z)-1)
+                   \pm p\phi_{1-t}(i)\chi(z).
+\end{equation}
+Indeed, for \(z=0\) only the line \(i\) contributes away from the
+origin, giving \((r-1)d_t(i)\). For \(z\ne0\) each other line meets
+the fibre once. The constants add to \(1-d_t(i)\), and the character
+sum is \(\chi(z)(M\phi_t)_i\) before the choice of sign. Here
+\(\chi(\ell_i(v_j(1)))=M_{ij}\), including the infinite direction.
+
+If \(i\in S_t\), the projection is \(r\delta\) or \(2-r\delta\).
+Both have autocorrelation \(r^2\delta\). Otherwise it is
+\(1\pm p\chi\), with the same autocorrelation because
+\(P_\chi=r\delta-1\). For a nonzero shift \(b\) the latter identity
+follows by substituting \(x/(x+b)\), which runs over \(F\setminus\{1\}\)
+as \(x\) runs over \(F\setminus\{-b\}\).
+
+Grouping ordered pairs by their projected difference gives
+\(P_{Q_i}(z)=\sum_{\ell_i(v)=z}P_q(v)\).
+Thus \(R=P_q-r^2\delta\) has sum zero on every affine line, and
+in total. Sum the \(r+1\) line sums through any point \(v\). Every
+other point occurs once, so the result is \(r R(v)+\sum_w R(w)=0\).
+This proves \(P_q=r^2\delta\). Evenness supplies the mixed correlation
+identities required for flatness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Start with \eqref{eq:seed}. Apply Theorem~\ref{thm:step} on the left
+\(j\) times with the order-nine factor. For each prime factor of
+\(a\), counted with multiplicity, apply it with
+Proposition~\ref{prop:prime}. Decode by Lemma~\ref{lem:decode}.
+For the second assertion use Theorem~\ref{thm:rot} on the final split
+system and the given common cut. Formula~\eqref{eq:bs} gives the
+stated special case.
+\end{proof}
+
+\section{A product that terminates in complementary words}
+
+We next allow any paired input \(u\) on \(G\) at \(h\) and a paired
+common-cut input \(v\) on \(H\) at \(k\). In particular \(u\) may be
+the output of Theorem~\ref{thm:main}. Define \(a,c,b,d\) from \(u\)
+as for \eqref{eq:rot}, and put
+\[
+ f=(v_0+v_1)/2,\quad e=(v_0-v_1)/2,\qquad
+ g=(v_2+v_3)/2,\quad l=(v_2-v_3)/2 .
+\]
+Here a star reflects about the specified parameter of the factor,
+so \(a^*(x)=a(h-x)\), \(f^*(y)=f(k-y)\). Use Yang's Lagrange identity
+\cite{Y} in the notation of \cite[(2)--(3)]{MP} to form
+\begin{equation}\label{eq:yang}
+\begin{aligned}
+ z_0&=a f^*+c g-b^*e+d l, & z_1&=b f^*+d g^*+a^*e-c l^*,\\
+ z_2&=a g^*-c f-b l-d^*e, & z_3&=b g-d f+a l^*+c^*e .
+\end{aligned}
+\end{equation}
+
+\newpage
+\begin{proposition}\label{prop:yang}
+The output is a complementary sign quadruple on \(G\times H\).
+It gives a Hadamard matrix of order \(4mn\).
+\end{proposition}
+\begin{proof}
+Of \(a,c\) exactly one is active at \(x\) and the same one is active
+at \(h-x\). Likewise for \(b,d\). At \(y,k-y\) either \(f,g\) or
+\(e,l\) are active. Thus each of the four rows has exactly one nonzero
+term at every site and that term is a sign.
+
+For clarity, the periodic norm identity with arbitrary centres is
+\begin{equation}\label{eq:norm}
+              4\Pa_z(x,y)=\Pa_u(x)\Pa_v(y).
+\end{equation}
+Expand by bilinearity using \(C_{ab,cd}=C_{a,c} C_{b,d}\) for products
+on separate coordinates. The mixed terms cancel in pairs by
+\(C_{a^*,b^*}=C_{b,a}\), \(C_{a^*,b}=C_{b^*,a}\) and
+\(C_{a,b^*}=C_{b,a^*}\). For instance the product of \(af^*\) and
+\(cg\) cancels against the product of \(ag^*\) and \(-cf\).
+The diagonal terms give
+\((P_a+P_b+P_c+P_d)(P_e+P_f+P_g+P_l)\), which equals the
+right-hand side of \eqref{eq:norm} divided by four.
+The Goethals--Seidel array \cite{GS} now gives the matrix.
+\end{proof}
+
+The array works on any finite abelian group. With
+\(A,B,C,D'\) the matrices \(w(y-x)\) of the four words and \(R\)
+the permutation of negation, it is
+\[
+ \begin{pmatrix}
+ A&BR&CR&D'R\\
+ -BR&A&-{D'}^\mathsf T R&C^\mathsf T R\\
+ -CR&{D'}^\mathsf T R&A&-B^\mathsf T R\\
+ -D'R&-C^\mathsf T R&B^\mathsf T R&A
+ \end{pmatrix}.
+\]
+These group matrices and their transposes commute, and
+\(RAR=A^\mathsf T\), etc. Hence the row Gram matrix is block diagonal,
+with each diagonal block given by the summed autocorrelation.
+
+\paragraph{Scope of the order statement.}
+Taking a Kronecker product of two already assembled matrices of orders
+\(4m\) and \(4n\) gives order \(16mn\). Formula~\eqref{eq:yang}
+multiplies inputs and uses the array once. That saving alone is
+classical. For example Yang's theorem on two systems
+\(BS(s+1,s), BS(t+1,t)\) already gives \(BS(N,N)\) with
+\(N=(2s+1)(2t+1)\) \cite[Theorem 1.1]{MP}. Periodizing its four
+length-\(N\) words gives order \(4N\) directly. Cooper--Wallis
+\cite{CW} is another classical way to combine structured factors
+before assembling a matrix. Our interest is in the periodic
+hypotheses and the fate of the masks.
+
+Combining Theorem~\ref{thm:main} and Proposition~\ref{prop:yang}
+gives orders \(4mnN\) for \(N=25\cdot9^j a^4\), a common cut of
+odd length \(m\) and a common cut of any length \(n\). The profile
+conclusion applies at the intermediate length \(mN\).
+If one needs pairing only, take \(N=5\cdot9^j a^4\) and allow
+either parity in both common cuts. In particular the construction gives
+\[
+           4(2^k+1)(5\cdot9^j a^4)(2^l+1)\qquad (j,k,l\ge0).
+\]
+
+\paragraph{Recognizing a usable factor.}
+Independently reflecting words of a paired \(u\) about \(h\) preserves
+the four masks and autocorrelations. The fourfold product \(Q=\prod_i u_i\)
+is multiplied by \(r_0\) if an odd number of the first pair is
+reflected, and by \(r_2\) if an odd number of the second pair is
+reflected. Therefore a common cut is obtainable by these operations
+if and only if
+\[
+                        Q\in\{1,r_0,r_2,r_0 r_2\}
+\]
+as functions. These choices change presentations of an input. For
+odd length one can first centre the reflection and make each word
+positive at zero to account for arbitrary whole-word sign changes.
+
+\newpage
+\begin{lemma}\label{lem:constant}
+On a nontrivial group of odd order, a complementary sign quadruple
+with constant fourfold product cannot have a common mask.
+\end{lemma}
+\begin{proof}
+Centre the reflection at zero and normalize the words at zero. The
+fourfold product is now positive. In \(\F_2[G]\) let \(X_i\) indicate
+the negative sets, star denote negation of the argument, and
+\(S=X_0+X_1,\ T=X_2+X_3,\ A=X_0+X_0^*,\ B=X_2+X_2^*\).
+Then \(S=T=S^*\) and \(A=B\). Consequently
+\[
+    \sum_i X_i X_i^*=S(S+A)+T(T+B)=0
+\]
+with convolution multiplication. But expanding
+\(u_i=1-2X_i\) over the integers gives, at every nonzero shift,
+\(0=\Pa_u/4=m-\sum_i |X_i|+\sum_i X_i X_i^*\).
+Here \(|X_i|\) counts the negative sites. Their total is even by
+the positive product, so reduction modulo two gives a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:no}
+Let \(m,n>1\) both be odd. In \eqref{eq:yang}, no other output
+word has the same mask as \(z_0\) at the inherited parameter \((h,k)\).
+In particular, no permutation restores pairing there.
+\end{theorem}
+\begin{proof}
+Use \(r_i,s_i,t_i\) for the masks of \(u,v,z\).
+Write \(\alpha=r_0r_2\), \(\beta=s_0s_2\), \(Q=\prod_i u_i\).
+The nonzero terms in \eqref{eq:yang} give the following products
+of masks at a site \((x,y)\).
+\[
+\begin{array}{c|ccc}
+       & t_0t_1 & t_0t_2 & t_0t_3\\ \hline
+ Q(x)=+1 & \alpha(x)&\beta(y)&\alpha(x)\beta(y)\\
+ Q(x)=-1 & \alpha(x)\beta(y)&\beta(y)&\alpha(x)
+\end{array}
+\]
+For example, when \(f,g\) are active, \(z_0\) uses \(af^*\)
+or \(cg\) and \(z_2\) uses \(ag^*\) or \(-cf\).
+The \(u\) masks agree and the \(v\) masks have ratio \(\beta\).
+When \(e,l\) are active, \(z_0,z_2\) take the other \(u\) pair and
+again the two different \(v\) pairs. Reading \(z_1,z_3\) the same
+way, the choice of the \(v\) pair agrees with that for \(z_0\)
+according as the two \(u\) cuts agree or differ. This gives the table.
+
+At the fixed point of the second reflection, \(\beta=1\).
+Somewhere \(\beta=-1\) by Lemma~\ref{lem:constant} applied to \(v\).
+This excludes \(t_2=t_0\). Either remaining match forces
+\(\alpha\equiv1\) by the fixed point, then forces \(Q\) constant
+by the other site. Lemma~\ref{lem:constant} applied to \(u\) excludes
+this as well.
+\end{proof}
+
+The same lemma gives a useful consequence of \eqref{eq:rot}.
+If \(m>1\) is odd, its output admits no common mask at any shared
+reflection. The fourfold product forces that reflection to have
+second parameter zero. On the central slice \(v(x,0)=\lambda(x)f(x)\),
+so all pairwise products are those of \(f\). A common mask there
+would give one on the common-cut input \(f\).
+
+\paragraph{Independent translations change the question.}
+In odd order two words can be aligned precisely when their sets of
+profiles meet. Consequently a complementary quadruple can be
+independently shifted and reordered into a paired input if and only
+if some partition into pairs has both intersections nonempty. The
+two pairs use disjoint sets of translation variables. This requires
+only four sets of profiles and three possible pairings.
+
+With the pairing fixed on the inputs, take all ordered, centrally
+normalized paired \(u\) on \(\Z/3\Z\) and similarly all common-cut
+\(v\) on \(\Z/n\Z\), both at zero. The finite test succeeds on 136 of
+160 products for \(n=3\) and 1,856 of 1,920 for \(n=5\).
+These counts are computational checks. A particular recovery for
+\(n=5\) is also verified in Lean.
+
+\newpage
+\section{Two further ways to use the inputs}
+
+\paragraph{Bordering only one coordinate.}
+Let \(u\) satisfy the paired mask equalities on \(G\), now with
+\(\Pa_u=4(m+1)\delta-4\) in place of complementarity. Keep \(v\)
+as in Proposition~\ref{prop:yang}. In \eqref{eq:yang} the entries remain
+signs, and \eqref{eq:norm} gives
+\[
+          \Pa_z(x,y)=4n\big((m+1)\delta(x)-1\big)\delta(y).
+\]
+It follows that one can form a Hadamard matrix of order \(4(m+1)n\).
+
+Here are details. Group the rows and columns of the Goethals--Seidel
+matrix \(M\) of \(z\) into \(4n\) blocks of size \(m\), and put
+\(q=4n,\ \Pi=I_q\otimes\one_m\), using a column of ones.
+The row Gram calculation gives
+\[
+      MM^\mathsf T=q(m+1)I-q\Pi\Pi^\mathsf T,\qquad M\Pi=\Pi S ,
+\]
+where \(S\) is the same array on \(H\) applied to the four functions
+\(\sum_x z_i(x,y)\). This summation evaluates the formula
+\eqref{eq:yang} with the first input replaced by the four sums
+\(s_i=\sum_xu_i(x)\), because reflection preserves sums.
+The resulting array depends linearly on \(s\). Further,
+\(\|s\|^2=4\), and summing \(\Pa_z(x,y)\) in \(x\) shows
+\(SS^\mathsf T=qI\).
+
+If \(m\) is odd, the four sums are signs. Thus \(S\) is a sign
+Hadamard matrix by the singleton version of \eqref{eq:yang}.
+Take \(U=S,\ L=-S\). If \(m\) is even, one sum is \(\pm2\) and
+the others zero. Write \(s\) as a sum of two sign vectors. Applying
+the singleton construction to them gives two sign Hadamard matrices
+\(U,L\) with \(S=U+L\). In either case \(UL^\mathsf T+SU^\mathsf T=0\).
+As in the border of \cite{Pair}, the required matrix is
+\[
+                \begin{pmatrix} L&U\Pi^\mathsf T\\\Pi U&M\end{pmatrix}.
+\]
+
+\paragraph{A fivefold substitution.}
+A separate test can supply paired words without a common cut
+or sparse coordinates. For a paired \(u\) at \(h\), form \(z\) on
+\(\Z/5\Z\times G\) by reading the following array by columns
+\(0,1,2,3,4\), with \(\pm i\) standing for \(\pm u_{i-1}\).
+\[
+ \begin{pmatrix}
+  1&3&2&2&-3\\
+  2&-4&-1&-1&4\\
+  3&4&-2&2&4\\
+  4&-3&-1&1&-3
+ \end{pmatrix}.
+\]
+Comparing columns \(b,-b\) gives the two equalities of masks at
+\((0,h)\). Put \(K_{ij}=C_{u_i,u_j}-C_{u_j,u_i}\).
+Expanding the five column correlations at each shift in the first
+coordinate gives, as functions on \(G\),
+\[
+ \Pa_z(0,\cdot)=5\Pa_u,\quad
+ \Pa_z(\pm1,\cdot)=\mp(K_{03}+K_{12}),\quad
+ \Pa_z(\pm2,\cdot)=\pm(K_{02}-K_{13}).
+\]
+Thus the exact additional conditions are \(K_{03}+K_{12}=0\)
+and \(K_{02}=K_{13}\).
+
+The two conditions hold if all words are symmetric about the given
+reflection, by the reflected correlation identity. They need not
+survive iteration. Starting with the four positive singletons gives
+paired inputs after one and two applications. After a third application
+the sum of autocorrelations is \(8\) at shift \((1,2,1)\), with the
+newest coordinate written first.
+
+\section{Which orders already follow from earlier work?}
+
+Theorem~\ref{thm:main} separates the input conditions. It is important
+to distinguish this from a separation of sets of matrix orders. In
+particular, the numerical consequences \(4M,20M,28M\) with
+\[
+       w=9^j a^4,\qquad y=2^{k+1}+1,\qquad M=25yw
+\]
+all follow from classical results without using these particular words.
+We give the comparison since the factor of four saved over a Kronecker
+product might otherwise suggest a new existence range.
+
+By \cite[Proposition~2.1]{D}, a Yang number \(y\), a
+Baumert--Hall--Welch array of order \(4h\), base sequences \(BS(r,s)\)
+and Williamson-type matrices of order \(w\) give a Hadamard matrix of
+order \(4yh(r+s)w\). Take \(h=5\). A Golay pair of length \(2^k\)
+gives normal sequences of length \(2^k\), so the displayed \(y\)
+is a Yang number. The short base sequences in the table are in
+the known range \cite[\S\S2--3]{D}.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Target&\(h\)&\((r,s)\)&\(4yh(r+s)w\)\\
+\midrule
+\(4M\)&5&\((3,2)\)&\(100yw\)\\
+\(20M\)&5&\((13,12)\)&\(500yw\)\\
+\(28M\)&5&\((18,17)\)&\(700yw\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here is the justification for the Williamson-type factor, including the
+case of several different odd primes. Take the Klein group \(K\).
+Muzychuk and Xiang \cite[proof of Theorem~3.5]{MuX} construct a
+reversible Hadamard difference set on \(K\times W\) with \(|W|=a^4\).
+Turyn's composition theorem \cite[Theorem~3.3]{MuX} allows factors
+of size nine for \(W\) as well. For this factor use the four lines
+through zero in \(\F_3^2\), taking three lines and the complement
+of the fourth as the four slices. The slice signs, negative on the
+sets, have sums \(3,3,3,-3\). At a nontrivial character of
+\(\F_3^2\), just one slice transform is nonzero, of magnitude six.
+Thus at every character of the product the sign transform has
+magnitude six, including the four characters trivial on the plane.
+This verifies the reversible difference set and the slice sizes
+required for composition, up to renumbering.
+
+In this way \(|W|=w\) is available. The case \(w=1\) is immediate.
+The four slice signs on \(W\) are symmetric, so their group matrices
+commute and are symmetric. Their autocorrelation sum is \(4w\delta\)
+by restricting the autocorrelation on \(K\times W\) to shifts with
+zero \(K\)-coordinate. These are Williamson-type matrices as required.
+
+The same comparison covers \(4(2^k+1)(5w)(2^l+1)\) when \(k\ge1\)
+by taking Yang number \(2^k+1\), \(h=5\) and \(BS(2^l,1)\).
+Interchanging the exponents covers \(l\ge1\). For \(k=l=0\) use
+two doublings from order \(20w\). This argument makes no priority
+claim for the more general product with two arbitrary common cuts.
+
+\newpage
+\section{Verification and scope}
+
+The Lean 4 proofs use Mathlib v4.35.0 and integer \texttt{Matrix.IsHadamard}.
+The following names are relative to \texttt{TwoPair}.
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+Claim &Lean name\\
+\midrule
+Seed and profile test&\texttt{Sparse.seed\_split}, \texttt{Sparse.seed\_robust}\\
+Split recursion&\texttt{Sparse.Flat.mul}, \texttt{Sparse.Robust.mul}\\
+Projection of profiles&\texttt{agrees.fibre}, \texttt{agrees.axis}\\
+Rotation&\texttt{Sparse.extend\_paired}, \texttt{Sparse.extend\_separated}\\
+Prime factor&\texttt{Directions.flat\_prime}\\
+Theorem~\ref{thm:main}&\texttt{Sparse.resistant\_fourth}, \texttt{Sparse.Resistant.extend}\\
+Power family&\texttt{Sparse.resistant\_with\_power}, \texttt{Separated.no\_triple}\\
+Coupled matrices&\texttt{separated\_arrays}, \texttt{infinite\_family}\\
+Periodic Yang product&\texttt{compose\_total}, \texttt{product\_order}, \texttt{no\_inherited\_pair}\\
+Other operations&\texttt{bordered\_product}, \texttt{Five.iff\_balanced}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The recovery counts, the third fivefold application and the comparison
+in \S8 are separate from the Lean proof.
+
+The number of distinct orders at most \(X\) in either
+displayed power family, with the two outer factors of the form
+\(2^k+1,2^l+1\), is \(\Theta(X^{1/4})\). Fixing \(j,k,l\) and varying
+odd \(a\) gives the lower bound. For the upper bound, the number of
+choices of \(a\) for given \(j,k,l\) is at most
+\(X^{1/4}9^{-j/4}2^{-(k+l)/4}\), whose sum converges after removing
+the factor \(X^{1/4}\). This explicit subfamily therefore has density zero, even
+though it accepts arbitrary odd composite fourth powers.
+
+
+
+\paragraph{Use of AI.}
+OpenAI Codex developed the arguments and calculations, prepared the
+Lean proofs and wrote this draft. Priority of individual results
+requires comparison with the wider literature.
+
+\begingroup\footnotesize
+\begin{thebibliography}{MuX}
+\raggedright\setlength{\itemsep}{1pt}
+\bibitem[C]{C} Y.~Q.~Chen, \emph{On the existence of abelian Hadamard
+difference sets and a new family of difference sets}, Finite Fields Appl.
+\textbf{3} (1997), 234--256.
+\bibitem[CW]{CW} J.~Cooper and J.~Wallis, \emph{A construction for
+Hadamard arrays}, Bull. Austral. Math. Soc. \textbf{7} (1972), 269--277.
+\bibitem[D]{D} D.~\v{Z}.~{\DJ}okovi\'c, \emph{Hadamard matrices of small order
+and Yang conjecture}, \href{https://arxiv.org/abs/0912.5091v1}{arXiv:0912.5091v1}.
+\bibitem[GS]{GS} J.-M.~Goethals and J.~J.~Seidel, \emph{A skew Hadamard
+matrix of order 36}, J. Austral. Math. Soc. \textbf{11} (1970), 343--344.
+\bibitem[MP]{MP} A.~Munemasa and P.~E.~Putri, \emph{A matrix approach
+to the Yang multiplication theorem},
+\href{https://arxiv.org/abs/1705.05062v4}{arXiv:1705.05062v4}.
+\bibitem[MX]{MX} K.~Momihara and Q.~Xiang, \emph{Generalized constructions of
+Menon--Hadamard difference sets},
+\href{https://arxiv.org/abs/1905.08470v1}{arXiv:1905.08470v1}.
+\bibitem[MuX]{MuX} M.~Muzychuk and Q.~Xiang, \emph{Symmetric Bush-type Hadamard
+matrices of order \(4m^4\) exist for all odd \(m\)},
+\href{https://arxiv.org/abs/math/0501026v1}{arXiv:math/0501026v1}.
+\bibitem[P]{Pair} \emph{Two pairs of reversal masks for Hadamard matrices of
+orders \(20m\) and \(28m\)}, companion draft.
+\bibitem[S]{S} A.~Schumer, \emph{Hadamard matrices of order 6852},
+\href{https://hexagonmath.org/2612.04079v2}{Hexagon 2612.04079v2} (2026).
+\bibitem[T]{T} R.~J.~Turyn, \href{https://doi.org/10.1016/0097-3165(84)90083-9}{\emph{A special class of Williamson matrices and difference sets}},
+J. Combin. Theory Ser. A \textbf{36} (1984), 111--115.
+\bibitem[WX]{WX} R.~M.~Wilson and Q.~Xiang, \emph{Constructions of Hadamard
+difference sets}, J. Combin. Theory Ser. A \textbf{77} (1997), 148--160.
+\bibitem[Y]{Y} C.~H.~Yang, \emph{On composition of four-symbol \(\delta\)-codes
+and Hadamard matrices}, Proc. Amer. Math. Soc. \textbf{107} (1989), 763--776.
+\end{thebibliography}
+\endgroup
+\end{document}

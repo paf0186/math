@@ -51,14 +51,23 @@ def border(n, m, side, corner, core):
     return len(rows)
 
 
-def coupled(n, q):
+def cell_table(n, relabel=True):
     """Use the original four sign tables with the two independent relabellings."""
     data = json.loads((FOLDER / f'coupled{2*n}.json').read_text())
     E, O = {20: ((0, 2, 1, 3), (2, 0, 1, 3)),
             28: ((0, 2, 3, 1), (2, 3, 0, 1))}[n]
+    if not relabel:
+        E = O = tuple(range(4))
     def cell(i, j):
         a, c, d = (1 if data[z][i][j] == '+' else -1 for z in 'ACD')
         return E[int(data['even'][i][j])-1], O[int(data['odd'][i][j])-1], a, c, a*d
+    return tuple(tuple(cell(i, j) for j in range(n)) for i in range(n))
+
+
+def coupled(n, q):
+    table = cell_table(n)
+    def cell(i, j):
+        return table[i][j]
     m = len(q.columns)
     def core(i, j, x, y):
         e, o, a, c, direction = cell(i, j)
