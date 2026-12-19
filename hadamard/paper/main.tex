@@ -1,0 +1,335 @@
+% Standalone pdfLaTeX source. Run twice to resolve cross-references.
+% Before deposit, replace the draft line with the names of the human
+% contributors and review the provenance statement and references.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs}
+\usepackage[margin=30mm,top=28mm,bottom=29mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{22,67,95}
+\usepackage[colorlinks=true,allcolors=ink,
+  pdftitle={Two pairs of reversal masks for Hadamard matrices of orders 20m and 28m}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ind}[1]{[\,#1\,]}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\draftline}{Draft for contributor review}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Two pairs of reversal masks}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+  {\LARGE\bfseries Two pairs of reversal masks for\\[3pt]
+    Hadamard matrices of orders \(20m\) and \(28m\)\par}
+  \vspace{.7em}
+  {\itshape\draftline}
+\end{center}
+
+\begin{abstract}
+Schumer used two coupled Plotkin arrays to construct Hadamard matrices
+of orders \(20m\) and \(28m\) from four complementary sign sequences
+of length \(m\) that change sign at the same positions under reflection.
+We show that agreement within two pairs suffices. In both arrays the
+incidence graph of even and odd labels consists of two disjoint copies
+of \(K_{2,2}\). Each component requires one common reversal mask, and
+the two masks can differ. We give a direct correlation proof over finite
+abelian groups and a length-eleven example in which no three masks can
+be made equal by independent translations.
+\end{abstract}
+
+\section{The two-pair criterion}
+
+Let \(G\) be a finite abelian group of order \(m\).
+The functions \(f_0,\ldots,f_3\colon G\to\{\pm1\}\) are
+\emph{complementary} if their periodic autocorrelations satisfy
+\begin{equation}\label{eq:p}
+  P(d)=\sum_{\ell=0}^3\sum_{u\in G} f_\ell(u)f_\ell(u+d)
+       =4m\ind{d=0}\qquad(d\in G),
+\end{equation}
+where brackets denote indicators. For \(h\in G\) define the
+\emph{reversal mask} \(r_\ell(u)=f_\ell(u)f_\ell(h-u)\).
+The mask is \(+1\) where the sign survives reflection and \(-1\) where it changes.
+
+\begin{theorem}\label{thm:pair}
+Suppose the four functions are complementary. If for some \(h\in G\)
+the functions can be numbered so that
+\begin{equation}\label{eq:masks}
+                r_0=r_1,\qquad r_2=r_3,
+\end{equation}
+then there are Hadamard matrices of orders \(20m\) and \(28m\).
+For either of the two fixed substitutions in \S2, conditions
+\eqref{eq:p} and \eqref{eq:masks} are also necessary.
+\end{theorem}
+
+Here a Hadamard matrix of order \(n\) is an \(n\times n\) sign matrix
+\(M\) with \(MM\tp=nI_n\). The theorem is conditional on the four
+functions. It requires no restriction on the parity of \(m\) and no
+choice of a half of \(h\).
+
+Schumer \cite[Remark~4.2 and \S9]{S} put two Plotkin arrays of Holzmann and
+Kharaghani \cite[Theorem~1 and Tables~5 and~6]{HK} in coupled form
+and obtained these orders when all four masks coincide. We retain his
+arrays and substitution. The change is to permute the even and odd
+labels independently before substituting. The resulting \(2+2\)
+condition differs from the \(3+1\) condition in Schumer's order-\(12m\)
+theorem \cite[Theorem~4.1(a)]{S}. This leaves open the question in
+\cite[\S9]{S} of finding coupled arrays of orders \(40\) and \(56\)
+for the \(3+1\) condition.
+
+For a fixed reflection, \eqref{eq:masks} is easy to impose before
+testing complementarity. Write the words as \(f,fs,g,gv\), with
+pointwise products and \(s,v\) any reflection-invariant sign functions.
+This describes exactly the allowed quadruples, since \(r_0=r_1\) is
+equivalent to the reflection invariance of \(s=f_0 f_1\), and likewise
+for the other pair.
+
+A familiar special case comes from cyclic Goethals--Seidel families of
+type \((kkss)\), which give \(G\)-matrices \cite[\S1]{DK}. At \(h=0\)
+the two skew words have mask \(-1\) away from zero and \(+1\) at zero.
+The two symmetric words have constant mask \(+1\).
+
+\newpage
+\section{Which labels must agree?}
+
+Fix \(t=5\) or \(7\) and put \(n=4t\). Use the \(n\times n\) cell
+table of \cite[Proposition~9.1]{S} for the coupled design of order
+\(8t\). The source files are
+\href{https://hexagonmath.org/src/2612.04079v2}{\texttt{anc/coupled40.json}
+and \texttt{anc/coupled56.json}}. Each cell has two labels,
+\texttt{even} and \texttt{odd}, and four signs \(A,B,C,D\).
+Set \(a=A,\ c=C,\ \delta=AD\). Then \(B=-c\delta\) and \(D=a\delta\).
+
+Count cells by their even label (rows) and odd label (columns), in
+file order \(1,2,3,4\). The two incidence matrices are
+\[
+ N_5=\begin{pmatrix}
+ 0&40&60&0\\40&0&0&60\\0&60&40&0\\60&0&0&40
+ \end{pmatrix},\qquad
+ N_7=\begin{pmatrix}
+ 0&0&140&56\\140&56&0&0\\56&140&0&0\\0&0&56&140
+ \end{pmatrix}.
+\]
+Join an even label to an odd label whenever the corresponding entry
+is positive. In \(N_5\), for instance, rows \(1,3\) meet just columns
+\(2,3\) and rows \(2,4\) meet just columns \(1,4\). In each graph the
+two components are complete bipartite graphs \(K_{2,2}\).
+
+Assign the following sequence indices to the four labels on each side.
+Each tuple lists the images of \(1,2,3,4\) in that order.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+\(t\)& Even labels \(e\)& Odd labels \(o\)\\
+\midrule
+5 & \((0,2,1,3)\) & \((2,0,1,3)\)\\
+7 & \((0,2,3,1)\) & \((2,3,0,1)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus \(e_{ij},o_{ij}\) belong to the same pair in every cell.
+These independent permutations simply rename the eight indeterminates
+of the orthogonal design.
+
+Split each word into two integer-valued functions
+\[
+ u_\ell(w)=\frac{f_\ell(w)+f_\ell(h-w)}{2},\qquad
+ u_{4+\ell}(w)=\frac{f_\ell(w)-f_\ell(h-w)}{2}
+ \quad(0\le\ell<4).
+\]
+The first equals \(f_\ell(w)\) where \(r_\ell(w)=1\) and zero elsewhere.
+The second equals \(f_\ell(w)\) where \(r_\ell(w)=-1\) and zero elsewhere.
+For \(1\le i,j\le n\) and \(x,y\in G\), define
+\begin{equation}\label{eq:m}
+ M_{(i,x),(j,y)}=a_{ij}u_{e_{ij}}(w)+c_{ij}u_{4+o_{ij}}(w),
+ \qquad w=\delta_{ij}y-x.
+\end{equation}
+
+Exactly one summand is nonzero if and only if the two masks at \(w\)
+agree. If they differ, the entry is \(0\) or \(\pm2\). As \(y\) varies,
+\(w\) covers \(G\), so a whole block consists of signs precisely when
+the two endpoint masks agree as functions. Equality propagates along
+paths. For these assignments the exact sign condition is therefore
+\eqref{eq:masks}.
+
+\paragraph{Size of the input class.}
+Suppose \(w\mapsto h-w\) has \(b\) two-element orbits. On each such
+orbit, choose the four values at one point. The four masks determine
+the values at the other point. A common mask permits two choices
+on the orbit, and \eqref{eq:masks} permits four. At fixed points every
+mask is positive. For a fixed pairing, the number of sign quadruples
+therefore grows by a factor \(2^b\) before imposing \eqref{eq:p}.
+For odd \(m\) there is exactly one fixed point, so \(b=(m-1)/2\).
+
+\newpage
+\section{Orthogonality by correlations}
+
+For \(0\le p<8\) put \(\varepsilon_p=1\) for \(p<4\) and \(-1\)
+otherwise. Then \(u_p(h-w)=\varepsilon_pu_p(w)\). Write
+\(b_{ijp}=a_{ij}\ind{p=e_{ij}}+c_{ij}\ind{p=4+o_{ij}}\).
+For fixed block rows \(i,k\) separate the two directions by setting
+\[
+ W^\pm_{pq}=\sum_{j\,:\,\delta_{ij}\delta_{kj}=\pm1}
+                   b_{ijp}b_{kjq}\qquad(0\le p,q<8).
+\]
+
+\begin{lemma}\label{lem:w}
+For both tables and all \(i,k,p,q\) one has
+\begin{equation}\label{eq:w}
+ W^+_{pq}+\varepsilon_p\varepsilon_q W^+_{qp}
+   =2t\ind{i=k}\ind{p=q},\qquad W^-_{pq}+W^-_{qp}=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let \(R=\operatorname{diag}(1,-1)\) and put \(B_p=I_2\) for \(p<4\)
+and \(B_p=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\)
+otherwise. With independent variables \(X_0,\ldots,X_7\), the coupled
+design \cite[(3), Proposition~9.1]{S} has cells
+\[
+ L_{ij}=\begin{pmatrix}
+ aX_e&-c\delta X_{4+o}\\ cX_{4+o}&a\delta X_e
+ \end{pmatrix}
+ =\sum_p b_{ijp}X_p B_p R^{(1-\delta)/2},
+\]
+where we omit \(i,j\) from the labels and signs.
+The \(B_p\) commute, \(B_p\tp=\varepsilon_p B_p\), and
+\(RB_q\tp=B_q R\). The \((i,k)\) block of \(LL\tp\) is therefore
+\[
+ \sum_{p,q} X_pX_q B_pB_q
+  \big(\varepsilon_q W^+_{pq}I_2 + W^-_{pq}R\big)
+   =t\ind{i=k}\Big(\sum_p X_p^2\Big) I_2 .
+\]
+For \(p\ne q\), compare coefficients of \(X_pX_q\), cancel the
+invertible \(B_p B_q\) and use independence of \(I_2,R\).
+Multiplying the \(I_2\) coefficient by \(\varepsilon_q\) gives
+the first identity. The \(R\) coefficient gives the second.
+For \(p=q\), use \(B_p^2=\varepsilon_p I_2\) to get
+\(W^+_{pp}=t\ind{i=k}\) and \(W^-_{pp}=0\).
+\end{proof}
+
+One can also check \eqref{eq:w} from the two files alone. For each
+\(i,k\), start two zero \(8\times8\) matrices. In column \(j\), add
+the outer product of the coefficient vectors \(b_{ij},b_{kj}\) to
+the matrix selected by \(\delta_{ij}\delta_{kj}\). Each update has
+only four nonzero entries. Compare all 64 positions using \eqref{eq:w}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:pair}]
+Set \(C_{pq}(d)=\sum_{w\in G}u_p(w)u_q(w+d)\).
+Changing \(w\) to \(h-w-d\) gives
+\(C_{qp}(d)=\varepsilon_p\varepsilon_q C_{pq}(d)\).
+For each \(\ell\), expanding the half-sums and half-differences gives
+\[
+ C_{\ell\ell}(d)+C_{4+\ell,4+\ell}(d)=
+ \tfrac12\sum_w\big(f_\ell(w)f_\ell(w+d)+
+ f_\ell(h-w)f_\ell(h-w-d)\big).
+\]
+The same change of variable identifies the two sums, so
+\(\sum_p C_{pp}(d)=P(d)\).
+
+In the product of rows \((i,x),(k,z)\) put \(w=\delta_{ij}y-x\).
+The other argument is \(w+x-z\) for equal directions and
+\(-w-x-z=h-(w+h+x+z)\) for opposite directions. Thus
+\[
+ (MM\tp)_{(i,x),(k,z)}=\sum_{p,q}
+ \big(W^+_{pq} C_{pq}(x-z)
+          +\varepsilon_q W^-_{pq} C_{pq}(h+x+z)\big).
+\]
+Average with the same sum with \(p,q\) interchanged. The two
+coefficients of \(C_{pq}\) at the respective shifts become
+\[
+ \tfrac12(W^+_{pq}+\varepsilon_p\varepsilon_q W^+_{qp})
+ \quad\text{and}\quad
+ \tfrac12\varepsilon_q(W^-_{pq}+W^-_{qp}).
+\]
+By \eqref{eq:w} the second vanishes. For \emph{any} four sign functions,
+the first gives
+\[
+ (MM\tp)_{(i,x),(k,z)} = t\ind{i=k}P(x-z).
+\]
+Under \eqref{eq:p} this is \(4tm\ind{i=k}\ind{x=z}\), and
+\eqref{eq:masks} gives sign entries by \S2.
+Conversely, a Hadamard output forces \eqref{eq:masks} by the same sign
+test. Setting \(i=k,\ x=d,\ z=0\) forces \eqref{eq:p} since \(t>0\).
+\end{proof}
+
+\newpage
+\section{A separating example}
+
+Take \(G=\Z/11\Z\) and \(h=0\). The words below start at position
+zero. The last five columns give the individual periodic
+autocorrelations at the indicated shifts.
+\begin{center}
+\begin{tabular}{ccrrrrr}
+\toprule
+\(\ell\)& \(f_\ell\) & 1 & 2 & 3 & 4 & 5\\
+\midrule
+0 & \verb|+++-+--+-++| & \(-1\)& \(3\)& \(3\)&\(-5\)&\(-1\)\\
+1 & \verb|+++--++--++| & \(3\)&\(-5\)&\(-1\)& \(3\)&\(-1\)\\
+2 & \verb|+++++--+++-| & \(3\)&\(-1\)&\(-1\)& \(3\)& \(3\)\\
+3 & \verb|+++-+--+-+-| & \(-5\)& \(3\)&\(-1\)&\(-1\)&\(-1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every column of correlations sums to zero. Autocorrelation is even,
+so this checks \eqref{eq:p}. The first two masks are constant \(+1\).
+The last two are negative exactly at \(\pm1\). Thus the quadruple
+satisfies \eqref{eq:masks} and fails the common-mask hypothesis.
+
+Even allowing each word its own translation cannot make three masks
+coincide. Encode the mask about a centre \(c\) by
+\[
+ D_\ell(c)=\sum_{d=1}^{5}2^{d-1}
+       \ind{f_\ell(c+d)\ne f_\ell(c-d)}.
+\]
+These five bits determine the mask, which is symmetric and positive at
+the centre. Evaluating at all eleven centres gives
+\begin{align*}
+ D_0(G)&=\{0,7,10,18,22,29\},\\
+ D_1(G)&=\{0,3,5,13,25,30\},\\
+ D_2(G)&=\{1,4,7,8,9,13,14,17,19,24,26\},\\
+ D_3(G)&=\{1,14,15,16,18,20,23,25,26,28,30\}.
+\end{align*}
+No value occurs in three sets. The example separates the hypotheses
+even after translations and permutations of the four words.
+
+\paragraph{Formal verification.}
+The Lean proofs \texttt{TwoPair.two\_pair} and
+\texttt{TwoPair.two\_pair\_iff} establish Theorem~\ref{thm:pair} using integer channels in Mathlib v4.35.0.
+For each identity in \eqref{eq:w} Lean checks the 64 differences \(d_{pq}\) between the
+two sides at once by proving \(\sum_{p,q}d_{pq}256^{8p+q}=0\).
+Each \(|d_{pq}|\le 2n+2t<256\), so successive reduction modulo \(256\)
+and division by \(256\) force each difference to vanish.
+
+\paragraph{Data.}
+The incidence counts and Lean tables derive from Austin Schumer's
+\href{https://hexagonmath.org/src/2612.04079v2}{source data} for
+\cite{S} under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+We relabelled variables and converted signs to coefficients and directions.
+
+\paragraph{Use of AI.}
+OpenAI Codex developed the two-pair argument and the example, prepared
+the Lean formalization and wrote this draft.
+
+\begingroup\small
+\begin{thebibliography}{HK}
+\bibitem[DK]{DK} D.~\v{Z}.~{\DJ}okovi\'c and I.~S.~Kotsireas,
+\emph{Goethals--Seidel difference families with symmetric or skew base blocks},
+\href{https://arxiv.org/abs/1802.00556}{arXiv:1802.00556} (2018).
+\bibitem[HK]{HK} W.~H.~Holzmann and H.~Kharaghani,
+\href{https://ajc.maths.uq.edu.au/pdf/22/ocr-ajc-v22-p287.pdf}{\emph{On the Plotkin arrays}},
+Australas. J. Combin. \textbf{22} (2000), 287--299.
+\bibitem[S]{S} A.~Schumer, \emph{Hadamard matrices of order 6852},
+\href{https://hexagonmath.org/2612.04079v2}{Hexagon 2612.04079v2}
+(19 December 2026).
+\end{thebibliography}
+\endgroup
+\end{document}

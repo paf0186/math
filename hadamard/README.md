@@ -2,6 +2,8 @@
 
 **Literature through 19 December 2026** · [Annotated BibTeX](references.bib) · [Order tables and verification](evidence.md)
 
+**Research note** · [Two pairs of reversal masks for orders $20m$ and $28m$](paper/main.pdf) · [Lean theorem](TwoPair.lean) · [Verification and source](paper/README.md)
+
 For every positive multiple $n$ of four, does some $H\in\{-1,1\}^{n\times n}$ satisfy $HH^\top=nI_n$? **The general question remains open.** Two recent results quantify how close we can get. Above every sufficiently large target there is a full matrix within a gap that grows more slowly than any fixed iterate of the logarithm. At the exact target width, the proportion of exactly orthogonal rows we can construct tends to one. Neither statement lets us fill a prescribed square.
 
 The common algebraic idea is to control **where the inner products fail to vanish**. In seven of the twelve August examples a border cancels the remaining correlations. In Young's December construction two extra blocks of columns cancel them. A different line encodes all shifts at once in a polynomial identity and studies the arithmetic of lengths that identity permits.
@@ -78,6 +80,8 @@ The [12 August release](https://epoch.ai/frontiermath/open-problems/hadamard) su
 **Constrain three sequences and derive the fourth.** [Espera's bordered construction](https://github.com/nia-e/hadamard-adjacent-stuff/blob/c46690919172b037c9b4351a88bfed0340a1d8ae/k10/h4348/README.md) sets $D=ABC$ pointwise for signs on $\mathbb F_p$, $p\equiv3\pmod4$ prime. For a fixed nonzero $\lambda$, require $P_F(h)+P_F(\lambda h)+P_F(\lambda^2h)$ to equal $-3$ for each of $A,B,C$ and $+1$ for $D$ at every nonzero shift. These conditions suffice for a width-12 border and order $16p+12$. They also force $3(\sum_xD(x))^2=4p-1$, illustrating the arithmetic restriction introduced by the ansatz.
 
 **Exploit a common reflection.** [Schumer, 18–19 December, Theorem 4.1](https://hexagonmath.org/2612.04079v2) obtains order $12m$ from a complementary quadruple when the last three sequences change sign at exactly the same positions under one reflection $R$. The parts $(f+Rf)/2$ and $(f-Rf)/2$ have disjoint supports. The shared support pattern allows an even part from one sequence and an odd part from another to fill a block entirely with signs. A coupled Plotkin design cancels the cross terms. In the example $m=571$, a multiplier of order three permutes the last three sequences. Demanding invariance of all four under the same larger group would exclude the solution by their row sums.
+
+**A two-pair extension.** For the other two arrays in [Schumer, Remark 4.2 and §9](https://hexagonmath.org/pdf/2612.04079v2), the published sufficient condition requires all four masks to agree. In our [note](paper/main.pdf) we relabel the even and odd variables independently. The incidence graph splits into two components, so agreement within each pair suffices for both $20m$ and $28m$. [Lean](TwoPair.lean) also proves necessity for these fixed substitutions. Finding a complementary quadruple with these masks at a given length remains a separate problem.
 
 ## 4. Design the blocks before filling the square
 
