@@ -7,4 +7,5 @@ and how to repeat it.
 |---|---|
 | [Restrictions at four times an odd integer](wall-4m.md) | Which construction methods for real Hadamard matrices of order $4m$, $m$ odd, are ruled out, with the source and Lean status of each restriction and checks on six constructions |
 | [Separate weights in Verma's construction](verma.md) | Each group of masks can be chosen after the symmetric Hadamard matrix is built. Lean proof of Young's Lemma 3.1(ii) from the packet hypothesis, in [hadamard/verma](../verma/) |
+| [The repair route](repair-route.md) | Working notes on reaching a Hadamard matrix from a near miss: Henriksson's reduction, related papers, the sharp threshold $16n$ for repair within two entries, a family of stuck matrices at $16n$, and open questions |
 | [Paired widths experiments](../paired-widths/experiments.md) | Small completions, extra skew matching tests and a cyclic search on the 47 open orders below 10000, which found no new order |
