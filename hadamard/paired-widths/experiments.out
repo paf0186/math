@@ -1,0 +1,95 @@
+1 []
+3 []
+5 []
+7 [(5, 2, 'e20ea45c79cb379b61ced7169ead58a238589f608b4f040d77d414dc27317751')]
+9 [(5, 4, 'three disjoint rows')]
+11 [(5, 6, 'two squares fail'), (9, 2, '8ead7dedf90550aaa70a197a45b1901f6397bcd26a61f1eb4733b520b907db1c')]
+13 [(9, 4, 'three disjoint rows')]
+15 [(9, 6, 'two squares fail'), (13, 2, 'd193d82eba81175506cd9b8b0df21b0c8ea09406de3aeffbd837c027952da813')]
+17 [(9, 8, 'three disjoint rows'), (13, 4, 'three disjoint rows')]
+19 [(9, 10, 'full V impossible'), (13, 6, 'two squares fail'), (17, 2, '32d02f3783c1afbee2cb539ad832f0d302be892060bca5082485e7cfbfeceaa4')]
+21 [(13, 8, '45046d1c4885bd7e5fd76f0eedd3884487cc81ca8685a0887480433f19833308'), (17, 4, 'three disjoint rows')]
+Fixed first neighbourhood, tested and passed 46144 64
+Local tests {'nine': 37, 'left': 18, 'rank': 2325, 'trace': 1716}
+Cubic tests and passes 16384 0
+n r label last bits rank parity norm deferred passed
+3 5 0 3 5 32 0 0 0 0
+3 7 0 5 5 32 0 0 0 0
+5 3 0 4 16 65212 0 278 38 8
+5 3 0 5 19 264 0 100 4 0
+5 3 0 6 22 24 0 8 0 0
+7 3 6 3 16 65176 94 222 44 0
+7 3 6 0 22 2732 0 84 0 0
+q k raw differences masks signed hits supports
+7 8 768768 15 98 788 2 2
+  -++.+.. -++.+..
+  +.++-.. +.++-..
+7 10 1025024 15 32 1592 4 4
+  ++.+... --+-+++
+  +.++... -+--+++
+  --+-+++ ++.+...
+  -+--+++ +.++...
+11 10 662165504 1 2 200 0 0
+11 16 4889837568 1 0 0 0 0
+11 18 1917583360 1 0 0 0 0
+13 10 5439216640 1 0 0 0 0
+13 18 409541017600 1 4 28224 8 4
+  -+-.++++-.+.. -+-.++++-.+..
+  ++-+++.-.-+.. ++-+++.-.-+..
+  +.-++++.-+-.. +.-++++.-+-..
+  ++.+.+-++--.. ++.+.+-++--..
+15 18 22673679974400 31 10762 37655100 0 0
+15 26 1839118417920 31 0 0 0 0
+19 10 484079366144 1 0 0 0 0
+19 18 8802271391907840 1 20 141120 0 0
+19 36 48309792145408 1 0 0 0 0
+Cyclic exceptional supports 9 16 4 [(1, 3, 4, 7), (1, 4, 6, 7), (2, 3, 5, 8), (2, 5, 6, 8)]
+Cyclic exceptional supports 17 256 0 []
+Order m literal-words (q,k) signed-tests surviving-fields-(p,g,D)
+3452 863 0 [(7, 10)] 1592 [(853, 3, 2)] equal factors []
+3628 907 0 [] 0 [] equal factors []
+3788 947 0 [(7, 10), (15, 18)] 37656692 [(937, 4, 5)] equal factors []
+4076 1019 0 [] 0 [] equal factors []
+4748 1187 0 [] 0 [] equal factors []
+5276 1319 0 [] 0 [] equal factors []
+5468 1367 0 [] 0 [] equal factors []
+5692 1423 0 [] 0 [] equal factors []
+5708 1427 0 [(15, 18)] 37655100 [] equal factors []
+5756 1439 0 [(11, 10), (13, 10)] 200 [] equal factors []
+5804 1451 0 [] 0 [] equal factors []
+5884 1471 0 [] 0 [] equal factors []
+5948 1487 0 [] 0 [] equal factors []
+5996 1499 0 [(13, 18), (19, 18)] 169344 [(1481, 3, 3)] equal factors []
+6236 1559 0 [] 0 [] equal factors []
+6268 1567 0 [] 0 [] equal factors []
+6284 1571 0 [] 0 [] equal factors []
+6316 1579 0 [] 0 [] equal factors []
+6332 1583 0 [] 0 [] equal factors []
+6476 1619 0 [(7, 10)] 1592 [(1609, 7, 7)] equal factors []
+6652 1663 0 [] 0 [] equal factors []
+6988 1747 0 [] 0 [] equal factors []
+7148 1787 0 [(7, 10)] 1592 [(1777, 5, 5)] equal factors []
+7324 1831 0 [] 0 [] equal factors []
+7388 1847 0 [] 0 [] equal factors []
+7484 1871 0 [(7, 10), (19, 10)] 1592 [(1861, 2, 2)] equal factors []
+7628 1907 0 [(15, 18)] 37655100 [] equal factors []
+7716 1929 0 [(11, 16)] 0 [] equal factors [3, 643]
+7916 1979 0 [] 0 [] equal factors []
+7948 1987 0 [] 0 [] equal factors []
+8108 2027 0 [] 0 [] equal factors []
+8156 2039 0 [(7, 10)] 1592 [(2029, 2, 2)] equal factors []
+8252 2063 0 [(13, 10)] 0 [] equal factors []
+8348 2087 0 [(15, 18)] 37655100 [] equal factors []
+8380 2095 0 [(15, 26)] 0 [] equal factors [5]
+8396 2099 0 [(11, 10), (19, 10)] 200 [] equal factors []
+8812 2203 0 [] 0 [] equal factors []
+8828 2207 0 [(7, 10)] 1592 [(2197, 14, 2)] equal factors []
+9004 2251 0 [] 0 [] equal factors []
+9148 2287 0 [] 0 [] equal factors []
+9356 2339 0 [] 0 [] equal factors []
+9388 2347 0 [] 0 [] equal factors []
+9484 2371 0 [] 0 [] equal factors []
+9596 2399 0 [] 0 [] equal factors []
+9692 2423 0 [] 0 [] equal factors []
+9716 2429 0 [(19, 36)] 0 [] equal factors [7, 347]
+9836 2459 0 [(11, 18)] 0 [] equal factors []

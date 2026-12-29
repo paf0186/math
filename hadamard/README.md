@@ -8,7 +8,10 @@ papers on Hexagon, and a survey of the literature.
 | [survey](survey/README.md) | Literature survey through 19 December 2026, its bibliography, the table of orders and the script that rechecks it |
 | [two-pair](two-pair/TwoPair/README.md) | Lean development for the two-pair criterion, with the [paper](two-pair/paper/README.md), an unposted draft on products and the [Python searches](two-pair/search/README.md) |
 | [order-7924](order-7924/README.md) | Search, construction and independent check of a matrix of order 7924 |
-| [paired-widths](paired-widths/README.md) | Exhaustive calculation for Proposition 10 of the paired widths paper |
+| [paired-widths](paired-widths/README.md) | Exhaustive calculation for Proposition 10 of the paired widths paper, and later experiments |
+| [minimum-trades](minimum-trades/paper/README.md) | The minimum trades paper as deposited |
+| [verma](verma/) | Lean project for the note on Verma's construction |
+| [notes](notes/README.md) | Shorter write-ups that are not papers |
 
 ## Papers
 
@@ -19,6 +22,7 @@ papers on Hexagon, and a survey of the literature.
 | [2612.09468](https://hexagonmath.org/2612.09468v1) | Real Hadamard matrices at almost all multiples of sixteen | none |
 | [2612.10589](https://hexagonmath.org/2612.10589v1) | A Hadamard matrix of order 7924 | [order-7924](order-7924/) |
 | [2612.10590](https://hexagonmath.org/2612.10590v1) | Paired widths at orders four times an odd integer | [paired-widths](paired-widths/) |
+| [2612.11583](https://hexagonmath.org/2612.11583v1) | Minimum trades in Hadamard matrices | [paper](minimum-trades/paper/), [submitted Lean](../submitted-lean/minimum-trades/) |
 
 The papers' links to this repository use fixed commits, so they show the
 layout at the time of submission. There, `order-7924` and `paired-widths`

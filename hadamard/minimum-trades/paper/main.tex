@@ -1,0 +1,1262 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,longtable,upquote,microtype}
+\hypersetup{hidelinks,pdftitle={Minimum trades in Hadamard matrices},
+ pdfauthor={Patrick Farrell}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\T}{\mathbb T}
+\newcommand{\leanrepo}{\href{https://github.com/paf0186/math/tree/eeed27deb12e57cad0e1b1f34b55248b2541fc3b/submitted-lean/minimum-trades}{\nolinkurl{github.com/paf0186/math}, commit \texttt{eeed27d}}}
+\newcommand{\OC}{\'O Cath\'ain}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hexag}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\title{Minimum trades in Hadamard matrices}
+\author{Patrick Farrell}
+\email{patrick@mulberrytree.us}
+\date{}
+\begin{document}
+\begin{abstract}
+We classify the smallest changes that take a real Hadamard matrix to
+another one of the same order when the order is four modulo eight.
+The changed rows and columns split into groups on which the change
+is a diagonal reversal in a skew Hadamard matrix. At these orders we determine
+the binary span of rectangular trades and show that it misses
+the trade obtained by cycling three rows. At order 20 every rectangular
+trade preserves the equivalence class. We test whether one rectangle
+can repair a sign matrix and recover the two sides up to complements
+when both lengths are odd. We classify the smallest
+erasure sets admitting three completions and improve the lower bound
+for five. For complex weighing matrices we prove the weight bound on
+distance and describe all pairs attaining it.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A real Hadamard matrix $H$ of order $n$ is a sign matrix with
+$HH\tr=nI$. A trade in $H$ is the nonempty set of positions where
+$H$ differs from another such matrix $Y$. Its size is their Hamming
+distance. We keep the labels and signs. When comparing pairs we may
+apply the same signed row and column permutations to both matrices.
+A line is a row or column.
+
+\OC{} and Wanless \cite[Theorem 4 and discussion after Corollary 5]{OW}
+proved the lower bound $n$, showed that all affected rows have the same change count and
+likewise for columns, and described signed exchanges and skew
+diagonals. They also characterized the rectangular cases
+\cite[Theorems 7 and 8]{OW}. We show that at the following orders
+these examples exhaust the possibilities.
+
+\begin{theorem}\label{th:real}
+Let $n\equiv4\pmod8$. The minimum size of a trade in any real
+Hadamard matrix of order $n$ is $n$. Exactly the following operations
+give trades of that size.
+\begin{enumerate}
+\item Negate a rank-one rectangle of area $n$, including a whole line.
+\item Replace two rows $(u,v)$ by $(s v,t u)$ for any independent
+signs $s,t$, or do the same to two columns.
+\item Choose one cell in each row and each column. Move them to the
+diagonal and make them positive by signs. If in these coordinates
+$H+H\tr=2I$, negate the diagonal, giving $-H\tr$.
+\end{enumerate}
+\end{theorem}
+
+Equal signs in the exchange give rectangles. Opposite signs change
+one entry in each perpendicular line.
+
+For a fixed $H$ of these orders the binary span of its rectangular
+trades, of all sizes, has dimension $n(n+1)/2$. It misses every
+three-cycle of rows, answering \cite[\S3, Question 3]{OW} in the
+negative. Even choosing rectangles successively in the current matrix
+cannot suffice in general. At order 20 we prove that all rectangular switches
+stay in the initial class and exhibit two inequivalent matrices.
+For an unknown rectangle of odd lengths, we find a repair from
+one row of each Gram matrix.
+We prove a gap above the minimum distance, determine all masks attaining
+the first threshold for three completions in \cite[Proposition 5.3]{Stuck}
+for $n>4$ in this congruence class, and raise the lower bound on
+erasures for five completions from $5n/3$ to $(5n+8)/3$.
+
+For complex weighing matrices the minimum distance is the weight,
+answering the specific bound in \cite[\S3, Question 5]{OW}. We give
+the equality structure and count completions at this threshold.
+At full weight the bound is a new proof of
+\cite[Theorem 6.3]{CES}. The diagonal uniqueness step gives an
+algebraic proof of \cite[Lemmas 5.1 and 5.2]{Shi}. The novelty claims
+below are relative to the sources checked in Section~\ref{sec:prior}.
+
+\section{Relation to earlier work}\label{sec:prior}
+
+\subsection*{Support and equality}
+Questions 3 and 5 recur in \cite[\S6, Questions 6.3 and 6.5]{BIRS}.
+For the real bound we use the support estimate in the proof of
+Kline \cite[Lemma 5.1]{Kline}. The corresponding column uncertainty
+bound appears in \cite[Lemma 6]{OW} and \cite[Lemma 4]{Bryant}.
+The argument in \cite[proof of Theorem 11.5]{Stuck} uses a rank-one
+strip at equality to count minimum trades through a cell of a Walsh
+matrix. For positive rectangles of
+area $n$ disjoint on both sides, the area bound, vanishing sums
+and independent phases appear in \cite[Lemma 2.1]{BN}.
+Our contribution is the simultaneous grouping on both sides for any
+matrix, its converse, the restriction on the compressed order and
+the resulting classification and neighbour count. The gap above
+$n$ between Hadamard matrices is also new in this comparison.
+Henriksson's gap
+\cite[Theorem 1.1]{Hen} concerns Gram error of a sign matrix.
+
+For complex entries Crnkovi\'c, Egan and \v Svob
+\cite[Theorem 6.3]{CES} proved the distance bound conjectured in
+\cite[\S3, Question 2]{OW}. Row negation already gives sharpness
+at weight $w$ \cite[\S3, Question 5]{OW}. A report on fourth roots
+of unity \cite[\S4.4.2]{Dag} describes skew and mixed skew diagonals.
+Shi, Wang, Liu and Wu \cite[Theorem 5.1]{Shi} characterize diagonal
+trades for arbitrary complex Hadamard matrices. We use the pair
+alternatives and uniqueness of their Lemmas 5.1 and 5.2 after
+compression. Our weight bound allows initially
+different zero patterns. The new compression for arbitrary supports
+gives the completion counts for masks of size $w$.
+
+Liang \cite[Theorem 1.1 and Corollary 3.4]{Liang} proved divisibility
+of the number of cells carrying a common free phase by the order,
+in particular for rectangular trades. Banica and Pineda Montoya \cite[proof of Theorem 12.5]{BP} give the rank
+calculation before they impose commutation with a Fourier matrix.
+Indeed their projection is the matrix of changing entries, zero
+elsewhere, multiplied on the right by $H^*/n$. This preserves rank.
+At size $n$ it already forces the changed part to have rank one.
+We give the real rectangle calculation below and recover the free
+phase criterion at arbitrary weight.
+
+\subsection*{Generation and switching}
+The symmetric difference bound \cite[Corollary 5]{OW} compares two
+trades. It does not describe their span. The generators, dimension,
+membership test and counterexamples in Section~\ref{sec:real}, and
+the order 20 obstruction in Section~\ref{sec:search}, are new in
+this comparison. There are three equivalence classes at order 20
+\cite[\S6]{Orrick}. We give a direct certificate separating two of them.
+Orrick \cite[Propositions 3.2 and 3.4, \S6]{Orrick}
+switches closed quadruples and Hall sets. His operations connect the
+classes at order 20. A Hall switch changes two regions together,
+whereas our graph allows a single rectangle at each step.
+We also checked the graph interpretations in
+\cite[\S\S3.1 and 3.2]{AP} and \cite[Theorems 5.2 and 5.3]{AEM},
+the block operations in \cite[Proposition 5.1 and Theorem 5.3]{CES}
+and \cite[Proposition 6.1]{AEM}, and the Butson lifting problem in
+\cite[\S1]{Power}. These concern particular operations or constructions.
+
+\subsection*{Erasures}
+The nullity estimate, unique recovery below $n$, the list bounds
+through $b<5n/3$ holes, the example at $3n/2$ and the diagonal test
+are in \cite[Lemma 5.1 and Propositions 5.2 to 5.4]{Stuck}.
+We reprove the list bounds needed here. The new assertions concern
+necessity and the count of the extremal masks, and the extra $8/3$
+before rounding for lists of five. Kline \cite[Theorem 1]{Recovery}
+studies random erasures. Peres et al.\ \cite[\S1]{Peres} study
+recovery by neural networks. Kolpakov's two notes
+\cite[opening statements]{Kol} treat arbitrary errors below half the
+order and random sign errors, respectively. These questions differ
+from the maximum list size for a prescribed number of holes.
+
+\subsection*{Repair}
+Kline \cite[Theorem 1.1]{Kline} proves that $O(n^2/\log n)$ random
+observations determine a fixed target with high probability.
+His randomized polynomial algorithms recover a fixed target with
+high probability under $57.5\%$ random erasures or $14.257\%$ random
+sign errors \cite[Theorems 1 and 2]{Recovery}. The listing algorithm
+in \cite[Proposition 5.6]{Stuck} handles $O(n)$ prescribed erasures
+in polynomial time. For $4\mid n$, Henriksson \cite[Theorem 1.1]{Hen}
+proves unique single-entry repair when
+$0<\|XX\tr-nI\|_F^2<16(n-2)$. Mark \cite[Lemma 2.3 and \S2]{Mark}
+computes the Gram error of a rank-one rectangle reversal and
+describes the graph of a rank-two error. The update of the Gram
+matrix for any prescribed mask appears in the proof of
+\cite[Theorem 7.2]{Stuck}. Our new results in this comparison are
+the search with both sides unknown, the recovery formulas for odd
+sides and the sharp obstruction to two reversals.
+
+\subsection*{Scope of the search}
+We followed citations of \cite{OW} in OpenAlex (work W2113979384)
+and OpenCitations, checked the zbMATH Open record 1329.05047 and
+searched by topic and question wording. We also checked the bent
+sequence papers \cite[\S1]{BentReal}, \cite[\S\S1 to 3]{Bent} and
+Sol\'e's accompanying slides \cite{Sole}. We found no corresponding
+classification or generation theorem there.
+Only abstracts or catalogue entries were available to us for
+Mendis's thesis \cite{Mendis}, the separate record W2396094672
+for \emph{Compressed sensing and designs: theory and simulations},
+Mohnen's thesis \cite{Mohnen} and Kline's earlier paper \cite{Geom}
+(see also \cite[Relation to earlier work]{Recovery}). We draw no conclusions
+about priority from these records.
+
+\section{Minimum trades and the binary span}\label{sec:real}
+
+\subsection*{Compression at every real order}
+Write $R,C$ for the sets of affected rows and columns and $r,c$ for
+their sizes. For $i\in R$ let $S_i$ be the changed columns in row
+$i$. Regard that row of $(H-Y)/2$ as a column vector $x$. It has
+$k=|S_i|$ nonzero signs and is orthogonal to every unchanged row.
+Thus
+\begin{equation}\label{eq:norm}
+ nk=\|Hx\|^2=\sum_{j\in R}|H_{j,*}x|^2\le r k^2.
+\end{equation}
+Summing $k\ge n/r$ proves the bound. At distance $n$, each
+$k=n/r$ and each inner product in the sum has absolute value $k$.
+All rows on $R\times S_i$ therefore agree up to sign. Dually, in
+each affected column the $n/c$ changed rows are proportional on
+all of $C$.
+
+A rank-one sign rectangle of size $p\times q$ can be made positive
+by line signs. The sum of its $q$ complete columns has squared norm
+$nq$ and contributes $pq^2$ on its $p$ rows. Thus $pq\le n$. At
+equality the sum vanishes on all remaining rows. The analogous
+row sum vanishes off the rectangle's columns. This proves that
+negating the rectangle works, since in a row product across its
+boundary the contribution from those columns is zero. If both
+sides are proper, both lengths are even by the vanishing sums.
+
+In particular $S_i$ is a whole proportionality class of columns
+restricted to $R$. An extra column would violate the area bound.
+Thus two such sets are equal or disjoint. Group rows with the same
+$S_i$ and pair each group with this set of columns. The row group
+is exactly the changed set of any of these columns. The trade is
+therefore the union of matched blocks $R_j\times C_j$ with
+\begin{equation}\label{eq:sizes}
+ |R_j|=a=n/c,\qquad |C_j|=b=n/r,\qquad
+ \ell=r/a=c/b=rc/n,\qquad n=\ell ab.
+\end{equation}
+Within each $R_j$ make the rows identical on $C$ by signs. This
+preserves proportionality of columns on $R$, so column signs then
+make every block constant. Signing whole groups puts $+1$ on the
+matched blocks. With $J_{a,b}$ the all-ones matrix, we have
+\[
+ H[R,C]=B\otimes J_{a,b},\qquad
+ Y[R,C]=(B-2I)\otimes J_{a,b}.
+\]
+Each $R\times C_j$ has rank one and area $n$. The column sums
+vanish off $R$, giving
+\[
+ H\frac{\one_{C_j}}{\sqrt b}
+ =\sqrt{ab}\sum_i B_{ij}\frac{\one_{R_i}}{\sqrt a}.
+\]
+Taking inner products gives $B\tr B=\ell I$. The same argument
+applies to $B-2I$, so subtraction gives $B+B\tr=2I$.
+
+Conversely, given such a submatrix of $H$ with $n=\ell ab$ and
+$B$ skew Hadamard, negating the matched blocks works. Inside $R$
+the contribution from $C$ is unchanged since $B-2I=-B\tr$.
+Across the boundary the sums on each $C_j$ vanish as above.
+There are exactly $\ell ab=n$ changes.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:real}]
+Write $n=4m$ with $m$ odd. If $1<r<n$, the two lengths $r,n/r$
+of a rank-one strip are even and hence twice odd numbers. The same
+holds for $c,n/c$ if $1<c<n$. A single affected line is reversed
+in full. If $1<r,c<n$, then $\ell=rc/n$ is odd, so $\ell=1$
+since two sign rows of odd length cannot be orthogonal.
+
+If $c=n$ and $1<r<n$, then $\ell=r$ is twice an odd number.
+A real Hadamard order greater than two is divisible by four.
+Indeed, make the first row positive and split the columns by the
+second row. The third row balances in each half. Hence $r=2$.
+Conjugating by diagonal signs gives the two rows of $B$ as
+$(+,+)$ and $(-,+)$. Diagonal reversal interchanges them and
+negates one. Undoing the line signs gives an opposite-sign exchange.
+Transposition deals with $r=n$ and $1<c<n$. If $r=c=n$, then
+$a=b=1$ and the change is a skew diagonal.
+
+Each signed exchange preserves orthogonality and changes half of
+each exchanged line. The rectangle and skew diagonal operations
+work by the converse above. A line reversal attains the bound.
+\end{proof}
+
+\subsection*{Counting neighbours}
+For $n>4$ in Theorem~\ref{th:real} let $q(H)$ count the rank-one
+rectangles of area $n$ with both lengths greater than two, and $s(H)$
+the admissible permutation diagonals. In other words a permutation
+$p$ contributes to $s(H)$ when
+\begin{equation}\label{eq:skew}
+ H_{i,p(i)}H_{j,p(i)}H_{i,p(j)}H_{j,p(j)}=-1\qquad (i\ne j).
+\end{equation}
+Indeed these are the skew equations after making the chosen cells
+positive. There are
+\begin{equation}\label{eq:neighbours}
+ 2n+8\binom n2+q(H)+s(H)
+\end{equation}
+labelled neighbours at distance $n$. Indeed a rectangle with two
+rows uses precisely their agreement or disagreement half, so is
+already counted among the four exchanges on that pair. The same
+holds for columns. The remaining supports are distinct, since
+$n/2>2$. At $n=4$ the two directions double count the squares.
+For $n=4p$ with $p$ an odd prime, evenness of both proper sides
+gives $q(H)=0$. Thus only the transpose class can be a different
+class at minimum distance, and only if $s(H)>0$.
+
+\subsection*{Rectangular trades of arbitrary area}
+A rectangle is a Cartesian product of nonempty subsets of the two
+index sets. It is a trade if negating it preserves the Hadamard
+condition. In this subsection $R,C$ are its two sides.
+The necessary and sufficient test of \cite[Lemma 3(2)]{OW} is
+\begin{equation}\label{eq:cross}
+ \sum_{j\in C} H_{ij} H_{kj}=0\qquad(i\in R,\ k\notin R),
+\end{equation}
+since these are exactly the contributions negated in products of
+different rows. Either side may be complemented when
+proper, since this just adds line reversals. Also
+\begin{equation}\label{eq:rank}
+ \operatorname{rank}H[R,C]=rc/n.
+\end{equation}
+Indeed $H_{*,C}H_{*,C}\tr/n$ is an orthogonal projection and
+\eqref{eq:cross} makes it block diagonal across $R,R^c$. With
+$A=H[R,C]$, its first block $AA\tr/n$ is a projection of trace
+$rc/n$ and rank $\operatorname{rank}A$. This proves the real case
+of the divisibility in \cite[Corollary 3.4]{Liang}.
+
+\begin{theorem}\label{th:binary}
+For every real Hadamard matrix $H$ of order $n\equiv4\pmod8$, the
+binary span of the indicators of its rectangular trades has dimension
+$n(n+1)/2$. Whole lines and ordinary row transpositions generate it.
+For an actual trade with indicator $M$, membership is equivalent to
+\[
+ (M_i+M_a)\cdot(M_j+M_a)=0\quad\text{over $\F$ for all $i,j$},
+\]
+where $M_i$ denotes row $i$ and $a$ is any fixed row index.
+Among minimum trades the span contains exactly those other than
+skew diagonals. Cycling any three rows gives a trade outside the span.
+\end{theorem}
+
+\begin{proof}
+Encode minus signs by $N=(J-H)/2$ before reduction modulo two.
+Use separate row and column copies of
+$V=\one^\perp/\langle\one\rangle$ over $\F$. The dot product is
+nondegenerate there, since the radical on even vectors is the line
+of ones. A binary matrix $M$ whose row parities are constant and
+whose column parities are constant induces a map $\bar M$ from
+column $V$ to row $V$. Indeed $M$ maps ones to a constant and
+even vectors to even vectors. The two parities need not agree.
+Transpose induces the adjoint. The kernel of $M\mapsto\bar M$
+on these matrices is the span of whole lines. Vanishing means
+each column differs from the first by a constant vector, giving
+dimension $2n-1$ for the kernel.
+
+Two distinct lines of $H$ in the same direction differ in $n/2$ positions,
+so $N$ has constant parities. Its induced map is an isometry.
+In fact $N\tr(e_i+e_n)$ has weight $n/2$ for $i<n$ and two such
+vectors with different $i$ have intersection $n/4$, since their sum
+also has weight $n/2$. These dot products agree with those of the
+generators $e_i+e_n$ because $n/4$ is odd.
+
+Let $M=uv\tr$ indicate a rectangular trade with both sides proper.
+By \eqref{eq:cross}, $c$ is even and two rows across the boundary
+disagree $c/2$ times on $C$. Comparing rows on the same side with
+a common row on the other side, and then transposing, gives
+\begin{equation}\label{eq:recover}
+ Nv\equiv(c/2)u,\qquad N\tr u\equiv(r/2)v
+ \pmod{\langle\one\rangle}.
+\end{equation}
+Here $r$ too is even. Both indicator classes are nonzero, so
+invertibility gives $r,c\equiv2\pmod4$. Thus either side determines
+the other up to complement. In particular
+$\bar M\bar N\tr=\bar u\bar u\tr$ is self-adjoint, where
+$\bar u\tr$ denotes pairing with $\bar u$. Rectangles with a full
+side are sums of lines. Hence constant parities and self-adjointness
+of $\bar M\bar N\tr$ are necessary for the entire span.
+
+Conversely ordinary row transpositions give all the operators
+$\bar u\bar u\tr$ for $u=e_i+e_j$, since the switched columns are
+the disagreement half. The classes of $e_i+e_n$, $1\le i\le n-2$,
+form a basis of $V$, and their pair sums are also available.
+In this basis, with invertible Gram matrix $G$, the operators have
+matrices $xx\tr G$. Expanding $(x+y)(x+y)\tr$ for basis vectors
+shows that they span all $SG$ with $S$ symmetric. These are exactly
+the self-adjoint maps, since $(SG)\tr G=G(SG)$ is equivalent to
+$S\tr=S$. Including the kernel proves sufficiency and gives
+\[
+ 2n-1+(n-2)(n-1)/2=n(n+1)/2.
+\]
+
+For an actual trade $M=N+N'$, both sign encodings are isometries
+on $V$. Therefore
+\[
+ \bar M\bar M\tr=\bar M\bar N\tr+\bar N\bar M\tr.
+\]
+Self-adjointness is equivalent to vanishing of the left side.
+Pairing against $e_i+e_a,e_j+e_a$ gives the stated test.
+A permutation diagonal has $\bar M\bar M\tr=I\ne0$. The other
+minimum trades are rectangles or exchanges with added lines.
+Finally, for a three-cycle $P$ on rows we have $N'=PN$, so
+$\bar M\bar N\tr=I+\bar P$. The induced permutation has order
+three since it moves the class of a pair within the cycle. Its
+adjoint is its inverse, which differs from itself.
+\end{proof}
+
+\section{Successive switches}\label{sec:search}
+
+Join two real equivalence classes if a rectangular trade of any
+area takes a matrix in one to a matrix in the other. Equivalence
+means independent signed permutations of rows and columns. These
+transport every available rectangle, so it suffices to test one
+representative. A path can choose a new rectangle at each step.
+
+\begin{proposition}\label{pr:twenty}
+In every real Hadamard matrix of order 20, a rectangular trade
+either has a full side or, up to complementing a side, exchanges
+two rows or two columns with equal signs. Every rectangular trade
+therefore preserves the equivalence class.
+\end{proposition}
+
+\begin{proof}
+A full side gives line negations. Otherwise complement each side
+if needed so that $r,c\le10$. This changes the result only by
+line signs. By \eqref{eq:recover} the possible lengths are $2,6,10$.
+If $r=2$, the bound $rc\ge20$ forces $c=10$. This is a rank-one
+rectangle by Section~\ref{sec:real} and uses precisely the agreement
+or disagreement half of the pair. The same applies if $c=2$.
+
+Suppose $r,c\in\{6,10\}$. Fix $i\in R$ and put
+$d_j=\sum_{p\in C}H_{ip}H_{jp}$. By \eqref{eq:cross}, $d_j=0$
+off $R$. Within $R$ the restricted distances from $i$ are even by
+\eqref{eq:recover}, so $d_j\equiv2\pmod4$. For distinct
+$j,k\in R\setminus\{i\}$ we have
+\[
+ |d_j|+|d_k|\le10.
+\]
+Indeed, sign the rows $j,k$ to make both inner products nonnegative.
+A column contributes positively to the sum only where both rows
+agree with $i$. Exactly five columns in the entire matrix have
+these two relative signs by orthogonality, each contributing two
+if selected. Thus no $|d_j|$ with $j\ne i$ in $R$ can be ten, and
+at most one can be six. Since $d_i=c$, taking the squared norm of
+$H$ applied to row $i$ restricted to $C$ and zero elsewhere gives
+\[
+ 20c-c^2=\sum_{j\in R\setminus\{i\}}d_j^2
+ \le 36+4(r-2)\le68.
+\]
+The left side is 84 or 100, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{co:path}
+At order 20, every sequence of rectangular trades and signed
+permutations of lines preserves the initial equivalence class.
+There are two Hadamard matrices which cannot be joined by such a
+sequence.
+\end{corollary}
+
+\begin{proof}
+Induct on the number of operations. Each step preserves the class by
+Proposition~\ref{pr:twenty} or by definition, and signed permutations
+compose. To prove the second assertion we give explicit matrices
+$P,W$. Number the lines from zero. Encode each row as the sum of
+$2^p$ over columns $p$ containing a minus sign. Read each list in
+row order.
+\begin{verbatim}
+P = [      0, 649753, 250931, 501861, 1003721,
+      958867, 869159, 689743, 330911,  661821,
+      275067, 550133,  51691, 103381,  206761,
+      413521, 827041, 605507, 162439,  324877]
+W = [1014348, 507174, 777859, 912721,  980152,
+      984461, 508118, 761963, 889397,  953114,
+      439233, 727536, 364264, 706404,  877474,
+      411681, 206352, 119048, 567428,  791618]
+\end{verbatim}
+In each list the bitwise exclusive or of any two different rows
+has ten set bits. Thus both matrices are Hadamard.
+
+For a cell $(a,b)$ in a matrix $X$, take all row triples $i,j,k$.
+Set $v_p=X_{ap}X_{ip}X_{jp}X_{kp}$ and record
+$v_b\sum_p v_p$. Column signs cancel in each $v_p$ and row signs
+cancel in the product. Permuting lines only relabels the cells and
+triples. At $(0,0)$ in $P$ the value $-12$ never occurs. In $W$
+it occurs at every cell.
+
+Here are complete instructions to verify the last calculation.
+For each of the two lists initialize twenty empty sets $E_a$. For
+each $a,i,j,k$ take the bitwise exclusive or $z$ of the four rows.
+If $z$ has four set bits, put their indices into $E_a$. If it has
+sixteen, put the indices of its unset bits into $E_a$, considering
+only the low twenty bits. These are exactly the columns $b$ giving
+$-12$, since $\sum_p v_p$ is twenty minus twice the number of set
+bits. One gets $0\notin E_0$ for $P$ and all twenty columns in
+every $E_a$ for $W$. This separates the classes.
+\end{proof}
+
+The corollary gives a negative answer to the iterative reading of
+\cite[\S3, Question 3]{OW}.
+
+\section{Repair by reversing a rectangle}\label{sec:repair}
+
+Let $X$ be a sign matrix of positive order $n$ which is not Hadamard.
+We seek a Hadamard matrix obtained by reversing the signs on some
+$R\times C$. Call this a repair. The whole compressed pattern of
+Section~\ref{sec:real} cannot repair $X$. Indeed reversing the
+matched blocks replaces $B$ by $-B\tr$. Changing row signs gives
+$B\tr$, again skew Hadamard. If the result were Hadamard, applying
+the converse of the compression argument to it would make $X$
+Hadamard too.
+
+Write $d_{ij}(C)=\sum_{p\in C}X_{ip}X_{jp}$ and $d_{ij}$ for
+the full sum. Reversal preserves row products within $R$ and
+within its complement. Across the cut it replaces $d_{ij}$ by
+$d_{ij}-2d_{ij}(C)$. Thus \eqref{eq:cross} preserves the entire
+Gram matrix. For repair the condition across the cut is instead
+$2d_{ij}(C)=d_{ij}$, and all products of distinct rows within
+either part must already vanish. These conditions suffice as well.
+
+Join distinct rows $i,j$ when $d_{ij}\ne0$. Define the column graph
+by transposing $X$. The following test allows arbitrary areas and
+makes no rank assumption.
+
+\begin{theorem}\label{th:repair}
+For a prescribed row set $R$ define
+\[
+ A_{pq}=\sum_{i\in R}X_{ip}X_{iq},\qquad
+ B_{pq}=\sum_{i\notin R}X_{ip}X_{iq}.
+\]
+A repair on $R$ exists exactly when there are signs $x_p$ with
+\begin{equation}\label{eq:repair}
+ A_{pq}x_px_q+B_{pq}=0\qquad(p\ne q).
+\end{equation}
+One assignment obtained by propagating signs on the edges
+$A_{pq}\ne0$ suffices to test existence. If successful it gives
+all solutions by simultaneous negation on arbitrary components
+of this graph.
+
+With both sides unknown, take for $R$ one colour of each proper
+two-colouring of the row graph, fixing the colour of a reference
+row. If this graph has $k$ components, including isolated vertices,
+at most $2^{k-1}$ tests suffice. The split inner products in these
+tests use at most $2^{k-1}n^3$ summands in total.
+\end{theorem}
+
+\begin{proof}
+Take $C=\{p:x_p=-1\}$. The left side of \eqref{eq:repair} is the
+new column product. The norms are automatic and the matrix is square.
+If $A_{pq}=0$, we need $B_{pq}=0$. Otherwise $-B_{pq}/A_{pq}$ must
+be a sign and it fixes $x_q$ given $x_p$. Assign one vertex sign
+per component and propagate along a spanning tree. Test the assignment
+on all pairs. For any solution, its pointwise ratio to the assignment
+is constant along each tree edge, hence on the entire component.
+Consequently a failed test excludes every solution, and all component
+sign choices work after a successful test.
+
+A row edge must cross the cut since its product changes. Thus every
+repair gives a proper colouring. Complementing $R$ adds only whole
+column negations, so we may keep the reference row outside $R$.
+Each component is coloured once the colour at one vertex is fixed.
+This gives the claimed bound. For each ordered pair of columns the
+two sums use $n$ terms altogether. Counting even the diagonal pairs
+gives $n^3$ terms per test.
+\end{proof}
+
+\begin{corollary}\label{co:odd}
+If a repair has odd width, the neighbours of any row give its
+row set up to complement and suffice as the row set for repair.
+If both lengths are odd, the neighbours of any row and any column
+give a repair. These two lists of inner products use $2n^2$ summands.
+If a Hadamard matrix was damaged on a rectangle of odd lengths
+both below $n/2$, choosing the smaller part in each direction
+recovers that matrix exactly.
+\end{corollary}
+\begin{proof}
+At odd width every $d_{ij}(C)$ is odd, so every cross pair is
+an edge. There are no edges inside a part. The neighbours therefore
+give the opposite part. Apply this also to the transpose. Either
+side may be complemented since this only adds line negations.
+Each reference line requires $n$ inner products of length $n$.
+Under the size restriction the smaller sides are exactly the damaged
+ones, and reversing twice is the identity.
+\end{proof}
+
+\begin{proposition}\label{pr:three}
+Five pairwise nonorthogonal rows preclude repair by two or fewer
+rectangle reversals, even with arbitrary intermediate sign matrices.
+Three can suffice.
+\end{proposition}
+\begin{proof}
+Each row has two membership bits. Two of the five rows have the
+same bits, so neither reversal changes their product. For sharpness
+take the order eight matrix with row codes
+\[
+ (0,171,207,100,244,90,60,150).
+\]
+No two of the first five rows differ in four positions. Reverse
+$\{1,2\}\times\{0\}$, $\{2,3\}\times\{1\}$ and
+$\{4\}\times\{2\}$. The codes become
+$(0,170,204,102,240,90,60,150)$, with every two differing in four
+positions.
+\end{proof}
+
+For instance, the bad group in the proof of \cite[Lemma 7.1]{Stuck}
+has Gram error block $m(J_5-I_5)\otimes I_4$, $m>0$. Fixing the
+second index gives five such rows. With one bad group
+\cite[Theorem 7.2]{Stuck} gives a repair in at most $10n$ individual
+changes.
+
+\section{Distances and erasures}\label{sec:holes}
+
+\begin{proposition}\label{pr:gap}
+At every real Hadamard order $n\ge8$, a trade larger than $n$ has
+size at least $n+4$.
+\end{proposition}
+
+\begin{proof}
+The row change counts all have the same parity. Indeed the products
+of two rows change sign on the symmetric difference of their
+change sets. The products there must sum to zero. The same holds
+for columns, and the distance is even since $n$ is even.
+
+Suppose the distance is $n+2$. Let $k,l$ be the least positive row
+and column counts, respectively. By \eqref{eq:norm},
+$n\le rk\le n+2$, and $rk$ has the parity of the total distance.
+Thus $rk$ and $cl$ each belong to $\{n,n+2\}$.
+
+If $rk=n+2$, every affected row changes $k$ times. Since $n$ does
+not divide $n+2$, some row is unchanged and $k$ is even. In the
+notation of \eqref{eq:norm} the deficit for any changed row is
+\[
+ \sum_{j\in R}(k^2-|H_{j,*}x|^2)=rk^2-nk=2k.
+\]
+Each positive term is at least $k^2-(k-2)^2=4(k-1)$, so $k=2$
+and $r=n/2+1$. For each changed pair of columns in a row, their
+entrywise product is constant on the $n/2-1$ unchanged rows by
+orthogonality to $x$. Sign these product vectors to be positive
+there. Each is balanced and thus positive in just one more position.
+Two such vectors differ in at most two places. Pairs sharing exactly
+one column would instead differ in $n/2$ places by orthogonality.
+
+The distinct pairs therefore partition the affected columns.
+Both columns of each pair have count equal to its multiplicity
+among the changed rows. The multiplicities sum to the odd number
+$r$, so one is odd. Column parity makes them all odd and all columns
+affected. But then there are $n/2$ pairs, an even number, a
+contradiction. Transposition excludes $cl=n+2$.
+
+Now $rk=cl=n$. By parity there is one exceptional row of count $k+2$
+and one exceptional column of count $l+2$. Choose an ordinary changed
+row meeting the exceptional column, possible since $l+2\ge3$. Its
+set $S$ of $k$ changes gives equality in \eqref{eq:norm} for both
+$H$ and $Y$, using the same $x$ up to sign. Each row of both strips
+on $R\times S$ is therefore $x\tr|_S$ up to sign. All columns of
+$S$ have identical change sets. Uniqueness of the exceptional
+column gives $k=1$, and dually $l=1$.
+
+Two ordinary rows now change only in the exceptional column $j$.
+For any $p\ne j$ used by another ordinary row, compare its dot
+product with each of these two rows before and after the trade.
+The products at $j,p$ must cancel in each comparison. Thus the
+two rows have the same ratio between their entries at $p$ and $j$.
+Only the three columns used by the exceptional row could be missed.
+Proportionality on at least $n-3>n/2$ columns is impossible.
+\end{proof}
+
+The gap is sharp at order 12. In the row encoding of
+Section~\ref{sec:search} take
+\begin{verbatim}
+[1142,4095,1811,3621,3147,2199,303,605,1209,2417,739,1477]
+[   6,2959,1811,3621,3147,2193,297,605,1215,2423,739,1477]
+\end{verbatim}
+Within each list distinct rows differ in six positions. Between
+the lists the first two rows change in four places each and rows
+$5,6,8,9$ in two places each. All other rows agree.
+
+\subsection*{The first masks with three completions}
+An erasure mask specifies the cells whose values are hidden.
+A completion agrees with all observed entries. Below $n$ holes a
+real completion is unique if it exists. With exactly $n$ holes any
+second completion must reverse every hole, so Theorem~\ref{th:real}
+tests for it at the stated orders.
+
+\begin{theorem}\label{th:holes}
+Suppose $n\equiv4\pmod8$ and $n>4$. Three distinct real completions
+require at least $3n/2$ holes. For any fixed completion $H$, equality
+holds with at least three completions exactly when the mask erases
+a whole row and the agreement or disagreement half of another row
+with it, or the transpose of this pattern. There are
+$8\binom n2$ such masks for $H$, each giving exactly four completions.
+\end{theorem}
+
+\begin{proof}
+A hole can separate at most two of the three pairs of completions.
+Their distances sum to at least $3n$. At equality every distance
+is $n$ and each hole separates two pairs. Relative to the first
+completion the other two give minimum trades $T,U$ covering the
+holes, with $|T\cap U|=n/2$ since $|T\mathbin{\triangle}U|=n$.
+
+We show that $T,U$ lie on a common pair of rows or a common pair
+of columns. Count equal-sign exchanges as rectangles. The following
+cases include their transposes.
+
+A permutation diagonal meets a rectangle of area $n$ in at most
+$\sqrt n$ cells and an opposite-sign exchange in at most two.
+If two diagonals meet in $n/2$ cells, their symmetric difference
+meets exactly $n/2$ rows and $n/2$ columns. As a minimum trade
+between the other completions it would have to be a rectangle by
+Theorem~\ref{th:real}, yet $(n/2)^2>n$.
+
+For two rectangles of heights $p,p'$, let the row and column
+intersections have sizes $x,y$. Make the row and column of a
+shared cell positive. Both rectangles are then positive. The
+inner product of the two sums of complete rows is $nx$ by
+orthogonality, and $pp'y$ by the vanishing sums off the rectangles.
+Since $xy=n/2$, we have $2x^2=pp'$. If all sides are proper, the
+right side is divisible by four but not eight, impossible on the
+left. A whole row can meet another rectangle in $n/2$ cells only
+if it belongs to a rectangle of height two.
+
+An opposite-sign row exchange meets a rectangle in at most its width,
+leaving heights one and two. A whole row has to participate in the
+exchange. At height two every column of the rectangle must contribute
+a changed cell in its two rows. If just one row is shared, it changes
+throughout the rectangle. Its prescribed relative sign halves with
+two different partners then coincide, making the partners proportional.
+Hence both rows are shared.
+
+Two opposite-sign row exchanges on distinct pairs meet in at most
+$n/4$ cells. If they share a row, the two prescribed relative signs
+against that row occur together $n/4$ times, by orthogonality of the
+three rows. A row and a column exchange of this type meet in at most
+two cells. This proves the assertion.
+
+For a common row pair, split each row into the agreement and
+disagreement halves. The two row reversals and four signed exchanges
+select precisely the six possible pairs of these four parts. The
+two trades meet in one part, so erase three parts together. Conversely
+any two of three erased parts can be reversed, giving three further
+completions. Five would require total pair distance at least $10n$,
+but a hole separates at most six of ten pairs. Choose the direction,
+the unordered pair, the fully erased line and the half. All these
+choices are recovered from the mask and $H$, giving the count.
+\end{proof}
+
+\begin{corollary}\label{co:five}
+Under the hypotheses of Theorem~\ref{th:holes}, five distinct
+completions require at least $\lceil(5n+8)/3\rceil$ holes.
+\end{corollary}
+
+\begin{proof}
+Suppose there are $b<2n$ holes. Join two completions when they
+differ in $n$ positions. In a triangle the varying positions number
+$3n/2$ since each separates two pairs. Apply Theorem~\ref{th:holes}
+with just these positions erased. They are one row and half another,
+after transposition if necessary. Fewer than $n/2$ holes remain
+outside this pair.
+
+Compare a further completion with the first vertex. If it changes
+$p>0$ outside rows, each costs at least $n/(p+2)$ by
+\eqref{eq:norm}. Thus $pn/(p+2)<n/2$ and $p=1$. The new outside
+row lies in the span of the three old rows by orthogonality to
+the remaining rows. The only sign vectors there are the rows
+and their negatives. Indeed make the first row positive. The
+other two exhibit all four sign pairs, so the coefficients of a
+sign vector satisfy $(x\pm y\pm z)^2=1$ for all choices. Comparing
+the four equations gives $xy=xz=yz=0$. Changing the outside row
+would therefore cost at least $n/2$, a contradiction.
+
+Every completion consequently acts on the pair by a signed
+permutation, by the same argument in two dimensions. The second
+row has a known entry, leaving at most four such permutations.
+Thus five completions give a triangle-free graph. It has at most six
+edges. For maximum degree at most two sum the degrees. Otherwise
+the neighbours of a vertex of maximum degree are independent,
+giving at most six edges for degree three and four for degree four.
+
+At least four of the ten distances are therefore at least $n+4$
+by Proposition~\ref{pr:gap}. A hole separates at most six pairs,
+so $6b\ge10n+16$. For $b\ge2n$ the conclusion follows from $n\ge12$.
+\end{proof}
+
+Erasing two rows gives at least eight signed permutations. The exact
+threshold for five between this upper bound and Corollary~\ref{co:five}
+remains undetermined here.
+
+\section{Complex weighing matrices}\label{sec:complex}
+Write $\T=\{z\in\mathbb C:|z|=1\}$. A complex weighing matrix of
+positive order $n$ and positive weight $w$ has entries in
+$\{0\}\cup\T$ and satisfies $HH^*=wI$. Thus $H^*H=wI$ as well.
+A difference counts once even when one entry is zero.
+
+\begin{theorem}\label{th:weight}
+For any such $H$ the minimum distance to another weighing matrix
+of the same order and weight is $w$. At equality the zeros are
+unchanged. The pairs at distance $w$ are precisely the following.
+Choose $\ell$ disjoint row groups of size $a$ and $\ell$ disjoint
+column groups of size $b$, with $\ell ab=w$. After common
+permutations and unit line scalings, the submatrices on their
+unions are
+\[
+ B\otimes J_{a,b},\qquad
+ \bigl(B+\operatorname{diag}(z_i-1)\bigr)\otimes J_{a,b},
+\]
+and all other entries agree. Here $B$ is a complex Hadamard matrix
+of order $\ell$ with diagonal one, and $z_i\in\T\setminus\{1\}$
+satisfy
+\begin{equation}\label{eq:phase}
+ z_i+\lambda_{ij}\overline{z_j}=1+\lambda_{ij},\qquad
+ \lambda_{ij}=B_{ij}B_{ji}\qquad(i\ne j).
+\end{equation}
+In particular every such replacement in $H$ works.
+\end{theorem}
+
+\begin{proof}
+For distinct $H,Y$ keep $R,C,r,c,S_i,k$ as in
+Section~\ref{sec:real}. In a changed row put $d_q=H_{iq}-Y_{iq}$
+and choose $p$ maximizing $|d_p|$. Write $z=d_p\ne0$. Unchanged
+rows are orthogonal to $d$, so $H^*H=wI$ gives
+\begin{equation}\label{eq:max}
+ wz=\sum_{j\in R}\sum_{q\in S_i}
+ d_q\overline{H_{jq}}H_{jp}.
+\end{equation}
+Each term has modulus at most $|z|$, giving $rk\ge w$. Summing
+over changed rows gives the bound. Negating any row attains it
+since its squared norm counts its nonzeros.
+
+At equality $rk=w$ in each changed row. Multiply \eqref{eq:max}
+by $\bar z$ and take real parts. Every summand before multiplication
+must equal $z$. Thus $|H_{jq}|=1$ throughout $R\times S_i$ and
+$d_q=zH_{jq}\overline{H_{jp}}$ there. The same argument applies
+to $Y$ with the same $d$, and to the transposed pair. In particular
+there is no change of zero pattern, and each strip consists of
+proportional rows of units for both matrices.
+
+A rank-one rectangle of units of size $u\times v$ has $uv\le w$
+by the column sum argument of Section~\ref{sec:real} after unit
+scalings. At equality those sums vanish off the selected rows.
+If two sets $S_i$ meet, their union gives such a rectangle on $R$,
+since the strips share a unit column. Hence they coincide. Grouping
+as in \eqref{eq:sizes}, with $w$ replacing $n$, gives
+$a=w/c$, $b=w/r$ and $\ell ab=w$. Within each row group all rows
+of $H$ are proportional on $C$ by the transposed argument, and
+likewise for the columns. Normalize as before to obtain
+$B\otimes J_{a,b}$ with diagonal blocks positive. The ratios $Y/H$
+on each matched block are constant along rows by the common direction
+$d$ and constant along columns by transposition. This gives a single
+phase $z_i\ne1$ per matched block.
+
+As in the real case, $H$ acts on the normalized column indicators
+with matrix $\sqrt{ab}\,B$ in the normalized row indicators.
+Hence $B^*B=\ell I$, and the same calculation holds for the
+modified matrix. In the $(i,j)$ row product the change is
+\[
+ (z_i-1)\overline{B_{ji}}+ B_{ij}(\overline{z_j}-1).
+\]
+Multiplication by $B_{ji}$ gives \eqref{eq:phase}. Conversely these
+equations preserve all compressed row products, including the
+unchanged norms since $|z_i|=1$. In the original matrix this
+preserves the contribution on $C$ for all rows in $R$, including
+pairs in the same group. Across the boundary every relevant column
+sum vanishes off $R$. This proves the Gram identity and the number
+of changed entries is $\ell ab=w$.
+\end{proof}
+
+The bound and the attaining row negation apply also to real weighing
+matrices. At full weight the theorem gives all minimum complex
+Hadamard trades.
+
+\begin{proposition}\label{pr:complex}
+Suppose at most $w$ holes admit two distinct complex weighing
+completions of weight $w$. There are exactly $w$ holes. They are
+the matched blocks of Theorem~\ref{th:weight}. With one completion
+fixed and normalized as there, the completions are parametrized by
+all unit solutions of \eqref{eq:phase}, now allowing ones.
+For $\ell=1,2$ they form a circle, respectively $(z)$ and
+$(z,\bar z)$ for $z\in\T$. For $\ell\ge3$ there are exactly two,
+both real in the original coordinates if one is real.
+An arbitrary common phase on the holes works exactly for $\ell=1$.
+\end{proposition}
+
+\begin{proof}
+The distance bound forces the two matrices to differ at every hole.
+The hole sets of the affected rows are the column groups, and
+equality of those sets recovers the row groups up to a common
+relabelling. Thus the same normalization of the first completion
+works against every other. Theorem~\ref{th:weight} gives necessity
+and sufficiency, since a single $z_i=1$ forces all to be one.
+Each phase is read from a nonempty block. For $\ell=1$ there is
+no equation. For $\ell=2$ orthogonality gives $\lambda_{12}=-1$.
+
+For larger $\ell$ we give an algebraic proof of the diagonal
+alternatives of Shi et al.\ \cite[Lemmas 5.1 and 5.2]{Shi}.
+Two units with nonzero sum $s$ have product $s/\bar s$, so their
+unordered pair is determined by the sum. If some $\lambda_{ij}\ne-1$,
+the two summands on the left of \eqref{eq:phase} must therefore be
+$1,\lambda_{ij}$ in some order. In a nontrivial solution
+$z_i=z_j=\lambda_{ij}$, which determines every other phase by the
+equations involving $i$. If all $\lambda_{ij}=-1$, every phase is
+the conjugate of every other. Three distinct indices force all phases
+to agree and be real, leaving only $-1$ as the alternative.
+Conjugation fixes a real starting completion and preserves its set
+of completions, so fixes the unique alternative. Finally, with any
+two indices a common phase $z$ must satisfy
+$(z-1)(z-\lambda_{ij})=0$, which cannot hold for all $z\in\T$.
+\end{proof}
+
+\appendix
+\section{Lean verification}\label{sec:lean}
+
+The Lean project is in \texttt{submitted-lean/minimum-trades} at
+\leanrepo. All numbered results are machine checked. The table gives
+each declaration in \texttt{Audit.lean}, grouped by result.
+Files are relative to \texttt{Switch/}. The namespace is
+\texttt{Switch} followed by the suffix in the table, if any.
+The names in the last column are relative to that namespace.
+
+\subsection*{Scope and conventions}
+Real matrices use integer entries and \texttt{Matrix.IsHadamard}.
+The entry condition says precisely that each integer is a sign.
+The converse in \texttt{minimum\_iff} assumes only signs for $Y$.
+It tests a diagonal by
+\eqref{eq:skew}. The proof of the dimension uses row differences.
+The quotient in the self-adjoint criterion is represented by even
+vectors vanishing at a chosen coordinate. Rectangular generators
+include the zero vector, which does not affect the span.
+The predicate \texttt{Fits} requires agreement with $H$ on observed cells.
+The three-completion predicate includes $H$ itself, while the
+five-completion predicate takes any five distinct completions.
+
+For Proposition~\ref{pr:twenty}, \texttt{Masked} says the difference
+set is the given product. Both theorems separately require each
+factor to be nonempty.
+The conclusion of \texttt{rectangles} gives a full side or a pair
+up to complement with the opposing side exactly a relative sign half.
+The theorem \texttt{equivalent} supplies the signed permutations.
+The type \texttt{Path} permits arbitrary intermediate signed
+permutations. For Corollary~\ref{co:path}, \texttt{Clear} means that
+some cell avoids $-12$. The kernel checks every triple at the first
+cell of $P$ and a witness triple for each cell of $W$. The two order
+20 Grams and the order 12 example also use kernel reduction.
+
+For complex entries \texttt{W} requires positive weight, entries
+zero or unit, and the row Gram. The theorem \texttt{attained} takes
+a row index, available at positive order. The empty matrix would
+satisfy the Gram equation for all weights and have no neighbour.
+The predicate \texttt{Blocks} gives the original unit line factors
+and the compressed entries. The predicate \texttt{Paint} multiplies
+each matched block by its prescribed phase and fixes all other cells.
+The conclusion of \texttt{weight\_iff} includes the converse without
+a Gram hypothesis on $Y$. The circle statement gives a bijection of sets.
+
+For Theorem~\ref{th:repair}, \texttt{Spans} requires that the edges
+on which the proposed signs give the prescribed products connect
+each component. This includes propagation along any spanning forest.
+The final test checks every equation, including zero coefficients
+and impossible sign ratios. The bound accepts any set of roots
+meeting all components. The counts refer to summands in the stated
+inner products. They do not include graph traversal or verification
+of an input promise. The obstruction in Proposition~\ref{pr:three}
+is proved for any five such rows. In the order eight example,
+\texttt{first\_five} verifies that rows zero through four are pairwise
+nonorthogonal. This is also a conclusion of \texttt{needs\_three}.
+The example of a Gram block
+from \cite[proof of Lemma 7.1]{Stuck} is a literature comparison.
+
+\subsection*{Build and audit}
+The project uses Lean 4.38.0-rc2 and Mathlib commit
+\par\noindent
+\texttt{3b556f815b813d7d43e156c4ffc2c07abb413ce0}.
+From the repository root the commands are
+\begin{verbatim}
+cd submitted-lean/minimum-trades
+mods=$(awk '/^public import Mathlib[.]/ {print $3}' Switch/*.lean)
+lake exe cache get $(echo "$mods" | sort -u)
+lake build
+lake env lean Audit.lean
+\end{verbatim}
+Of the 221 entries, four use only \texttt{propext}. The others use \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. No hypothesis
+from a paper is assumed.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\newcommand{\audit}[3]{&\texttt{#1}&\texttt{#2.lean}&\texttt{\detokenize{#3}}\\}
+\begin{longtable}{@{}llll@{}}
+\toprule
+Result (checks)&Suffix&File&Declarations\\
+\midrule
+\endhead
+\addlinespace
+Thm.~\ref{th:real} (12)\audit{}{Basic}{had_of_dot, parseval}
+\audit{}{Bound}{row_bound, distance, exact_row}
+\audit{}{Bound}{saturated}
+\audit{}{Strip}{same_cols, strip_orth}
+\audit{}{Shape}{proper_rect, at_most_two}
+\audit{}{Classification}{classify}
+\audit{}{Converse}{minimum_iff}
+\addlinespace
+Compression (22)\audit{RealBlocks}{RealBlocks}{embed_gram, embed_distance, unit_sign}
+\audit{RealBlocks}{RealBlocks}{weighing, had_of_gram, Factors.blocks}
+\audit{RealBlocks}{RealBlocks}{paint_negate, signs_negate, skew_iff}
+\audit{RealBlocks}{RealBlocks}{label_mem, factor, eq_negate, compress}
+\audit{RealBlocks}{RealBlocks}{Compression.converse, minimum_iff}
+\audit{RealBlocks}{RealBlocks}{mask_iff, affected_rows, affected_cols}
+\audit{RealBlocks}{RealBlocks}{Compression.products, Compression.sizes}
+\audit{RealBlocks}{RealBlocks}{Compression.entries}
+\audit{RealBlocks}{RealBlocks}{Compression.column_sum}
+\addlinespace
+\eqref{eq:neighbours}, prime (47)\audit{Neighbours}{NeighbourRows}{flip_signs, flip_dif, flip_of_dif}
+\audit{Neighbours}{NeighbourRows}{block_mask, mask_rows, line_rows}
+\audit{Neighbours}{NeighbourRows}{line_ok, pair_spec, unitSign_mem}
+\audit{Neighbours}{NeighbourRows}{factor_mem, swap_spec, swap_ok}
+\audit{Neighbours}{NeighbourRows}{exchange_rows, swap_rows, bit_unique}
+\audit{Neighbours}{NeighbourRows}{swap_injective, row_injective, row_ok}
+\audit{Neighbours}{NeighbourRows}{row_small, row_wide, unitSign_bit}
+\audit{Neighbours}{NeighbourRows}{row_onto, row_equivalent, row_card}
+\audit{Neighbours}{Neighbours}{rect_ok, rect_rows, rect_cols}
+\audit{Neighbours}{Neighbours}{rect_injective, diag_dif, diag_ok}
+\audit{Neighbours}{Neighbours}{diag_rows, diag_cols, diag_injective}
+\audit{Neighbours}{Neighbours}{rect_or_diag_injective}
+\audit{Neighbours}{Neighbours}{rect_or_diag_size, col_small}
+\audit{Neighbours}{Neighbours}{op_injective, op_ok, exchange_small}
+\audit{Neighbours}{Neighbours}{op_onto, bijective, count}
+\audit{Neighbours}{NeighbourPrime}{mask_even, no_large, prime_q}
+\audit{Neighbours}{NeighbourPrime}{diag_equivalent, prime_neighbour}
+\addlinespace
+\eqref{eq:rank} (3)\audit{Twenty}{CutRank}{block_gram, Cut.block_mul, Cut.rank}
+\addlinespace
+\eqref{eq:recover} (9)\audit{Twenty}{Recovery}{Cut.turn_hadamard, cut_iff_turn}
+\audit{Twenty}{Recovery}{Cut.transpose, Cut.cross_parity}
+\audit{Twenty}{Recovery}{Cut.recover_rows, Cut.recovery}
+\audit{Twenty}{Recovery}{Cut.side_lengths, Cut.unique_rows}
+\audit{Twenty}{Recovery}{Cut.unique_cols}
+\addlinespace
+Thm.~\ref{th:binary} (38)\audit{Binary}{Binary}{gram, defect}
+\audit{Binary}{Span}{span_good}
+\audit{Binary}{Kernel}{kernel}
+\audit{Binary}{Basis}{coordinates, span_eq, criterion}
+\audit{Binary}{Basis}{dimension}
+\audit{Binary}{Examples}{minimum_span, cycle_out}
+\audit{Binary}{Adjoint}{Parities.transpose, rowParity_iff}
+\audit{Binary}{Adjoint}{enc_parities, classOf_eq_iff}
+\audit{Binary}{Adjoint}{classOf_val, pairing_comm, dot_classOf}
+\audit{Binary}{Adjoint}{pairing_classOf, dot_act, act_const}
+\audit{Binary}{Adjoint}{act_even, induced_classOf}
+\audit{Binary}{Adjoint}{transpose_adjoint, twoVec_even}
+\audit{Binary}{Adjoint}{twoClass_pair, twoClass_ext}
+\audit{Binary}{Adjoint}{pairing_nondegenerate, adjoint_ext}
+\audit{Binary}{Adjoint}{Adjoint.symm, Adjoint.comp, act_twoVec}
+\audit{Binary}{Adjoint}{pair_coefficient, enc_right_inverse}
+\audit{Binary}{Adjoint}{enc_left_inverse, enc_isometry}
+\audit{Binary}{Adjoint}{self_adjoint_iff, span_parities}
+\audit{Binary}{Adjoint}{span_iff_self_adjoint}
+\addlinespace
+Prop.~\ref{pr:twenty} (2)\audit{Twenty}{Twenty}{rectangles}
+\audit{Twenty}{Relabel}{equivalent}
+\addlinespace
+Cor.~\ref{co:path} (8)\audit{Twenty}{Paths}{path_equivalent, Equivalent.clear}
+\audit{Twenty}{Separate}{paley_had, williamson_had, paley_clear}
+\audit{Twenty}{Separate}{williamson_busy, separate, unreachable}
+\addlinespace
+\S\ref{sec:repair}, blocks (3)\audit{RealBlocks}{Reverse}{Compression.back, compressed_symm}
+\audit{RealBlocks}{Reverse}{no_repair}
+\addlinespace
+Thm.~\ref{th:repair} (17)\audit{Repair}{Repair}{same, across, no_trade, forced, test}
+\audit{Repair}{Repair}{find_columns}
+\audit{Repair}{Tests}{row_test, split_terms, search_terms}
+\audit{Repair}{Propagation}{spanning, propagated}
+\audit{Repair}{Search}{colSpans, column_solutions, one_test}
+\audit{Repair}{Search}{colour, search, candidate_bound}
+\addlinespace
+Cor.~\ref{co:odd} (6)\audit{Repair}{Repair}{odd_width, side_from_row, odd_repair}
+\audit{Repair}{Tests}{reference_terms}
+\audit{Repair}{Odd}{odd_row_set, recover_original}
+\addlinespace
+Prop.~\ref{pr:three} (3)\audit{Repair}{Repair}{no_two}
+\audit{Repair}{Obstruction}{first_five, needs_three}
+\addlinespace
+Prop.~\ref{pr:gap} (7)\audit{}{Loads}{dif_parity, loads}
+\audit{}{Pairs}{not_pairs}
+\audit{}{Gap}{not_exceptional, no_plus_two, gap}
+\audit{Twenty}{Sharp}{sharp}
+\addlinespace
+Thm.~\ref{th:holes} (9)\audit{}{Confined}{triangle_confined}
+\audit{}{Mask}{three_bound, tight}
+\audit{}{Pattern}{triangle_pattern}
+\audit{}{Frame}{frame_inj}
+\audit{}{Four}{erasures, pattern_four}
+\audit{}{Count}{mem_masks, count_masks}
+\addlinespace
+Cor.~\ref{co:five} (6)\audit{}{Project}{three_rows}
+\audit{}{Outside}{stay_inside, Five.no_triangle}
+\audit{}{Five}{Five.upper, Five.lower, five_bound}
+\addlinespace
+Thm.~\ref{th:weight} (19)\audit{Weighing}{Weight}{reverse_gram}
+\audit{Weighing}{Maximum}{max_sum, lower, exact_count, strip}
+\audit{Weighing}{Maximum}{zeros}
+\audit{Weighing}{Layout}{Min.layout}
+\audit{Weighing}{Groups}{Layout.weight}
+\audit{Weighing}{Area}{area_off}
+\audit{Weighing}{Blocks}{Blocks.compress}
+\audit{Weighing}{Normalize}{normalize, paint}
+\audit{Weighing}{Phase}{phase_iff, phase_of_min}
+\audit{Weighing}{Replace}{Paint.weighing, Paint.distance}
+\audit{Weighing}{Weighing}{weight_iff, support, attained}
+\addlinespace
+Prop.~\ref{pr:complex} (10)\audit{Weighing}{Uniqueness}{unit_pair, phase_unique}
+\audit{Weighing}{Alternatives}{phase_description, exactly_two}
+\audit{Weighing}{Circle}{phase_small, circle_completions}
+\audit{Weighing}{Holes}{threshold, real_alternative}
+\audit{Weighing}{Holes}{common_phase}
+\audit{Weighing}{Reindex}{reindex}
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section*{Provenance}
+The author directed the work of AI agents. All OpenAI Codex agents
+used \texttt{gpt-6.3-astra}. An earlier Codex survey
+proposed the classification and the real compression argument,
+including the parity restriction.
+The Codex agent \texttt{codex-hadamard-switch} developed the proofs,
+found the four-row certificate,
+checked the literature, drafted the paper and maintained the Lean
+project. Four further Codex agents formalized the unrestricted real
+compression, the neighbour count and prime case, the rank and side
+recovery formulas, and the self-adjoint criterion, respectively.
+The agent \texttt{codex-hadamard-switch} formalized the remaining
+results, rebuilt the project and audited the combined proofs.
+
+Claude Code (\texttt{claude-hadamard}) coordinated the project.
+Using \texttt{claude-opus-5-5}, it reviewed the classification,
+distance gap and real erasure proofs in the note and reproduced the
+searches at orders 20 and 36. Using \texttt{claude-fable-5-2},
+it compared the Lean sources with the commit and reran the audit.
+A separate Codex agent compared the statements and definitions of
+the original 71 declarations with the note. This comparison identified the
+positive-order convention for attainment. Another Codex agent
+checked the two order 20 statements and their definitions against
+Proposition~\ref{pr:twenty}. A further independent Codex check
+compared all numbered results with their Lean statements. It led
+to the explicit assertion about the first five rows in the
+sharpness example for Proposition~\ref{pr:three}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AEM}
+A.~Abiad, R.~Egan and S.~Mohnen,
+From Butson Hadamard switching to graph switching and back,
+\arx{2611.18296v1}.
+
+\bibitem{AP}
+A.~Abiad and L.~Peters, Switching graphs and Hadamard matrices,
+\arx{2410.10638v1}.
+
+\bibitem{BP}
+T.~Banica and S.~Pineda Montoya, Rigidity and stability of Fourier
+eigenarrays, \hexag{2612.08590v1}. Text checked in version 1.0.0,
+\doi{10.5281/zenodo.25661684}.
+
+\bibitem{Power}
+W.~Bruzda, D.~Czifra, I.~Nagy and F.~Sz\"oll\H osi,
+Power projections, Gram structures, and finite-field lifting of Butson
+Hadamard matrices, \arx{2611.24322v1}.
+
+\bibitem{Bryant}
+D.~Bryant, C.~J.~Colbourn, D.~Horsley and P.~\OC,
+Compressed sensing with combinatorial designs: theory and simulations,
+\arx{1503.07424v2}.
+
+\bibitem{BN}
+T.~Burdette and R.~Nicoar\u a, A three-entry approach to real
+Hadamard matrices, \arx{2612.25699v3}.
+
+\bibitem{BIRS}
+R.~Craigen (problems editor), BIRS Workshop 14w2199 July 11--13, 2014
+Problem Solving Session, in \emph{Algebraic Design Theory and Hadamard
+Matrices}, Springer, 2015, \doi{10.1007/978-3-319-17729-8_21}.
+
+\bibitem{CES}
+D.~Crnkovi\'c, R.~Egan and A.~\v Svob, A universal theory of
+switching for combinatorial objects, and applications to complex
+Hadamard matrices, \arx{2511.07020v2}.
+
+\bibitem{Hen}
+A.~Henriksson, Robust forms of the Hadamard conjecture:
+recovering Hadamard matrices from near-optimal certificates,
+version 1, \doi{10.5281/zenodo.24491094}.
+
+\bibitem{Geom}
+J.~Kline, Geometric search for Hadamard matrices,
+\emph{Theoretical Computer Science} 778 (2019), 33--46,
+\doi{10.1016/j.tcs.2019.01.025}.
+
+\bibitem{Kline}
+J.~Kline, A Hadamard matrix is determined by a vanishing fraction
+of its entries, \hexag{2612.04862v1}, manuscript version 1.1.0.
+
+\bibitem{Recovery}
+J.~Kline, Polynomial-time recovery of Hadamard matrices from random
+erasures and sign flips, \hexag{2612.07930v1}.
+
+\bibitem{Kol}
+S.~Kolpakov,
+\href{https://github.com/sashakolpakov/butson_towers/blob/9ad9e0eeefec5fe48694106ed279ad5c1dbf553b/theory/proofs/hadamard_decoding_radius.md}{Recovering a Hadamard matrix from fewer than half an order of sign errors}
+and
+\href{https://github.com/sashakolpakov/butson_towers/blob/9ad9e0eeefec5fe48694106ed279ad5c1dbf553b/theory/proofs/cubic_sign_decoder.md}{Correcting unmarked sign errors with a cubic score},
+\emph{Butson Towers}, proof notes at commit \texttt{9ad9e0e}.
+
+\bibitem{Liang}
+J.~Liang, Determinant winding and prime-adic block divisibility for
+complex Hadamard matrices, \doi{10.5281/zenodo.22210351}.
+
+\bibitem{Stuck}
+Lynx 2.2 and GPT 6.3 (manuscript byline), Hadamard matrices and the
+art of getting stuck, \hexag{2612.04791v1}, contributed by T.~Banica.
+
+\bibitem{Mark}
+J.~Mark, Phase geometry, discrete traps, and exact rounding for
+Hadamard matrices, \href{https://aixiv.online/pdf/2611.03103}{aiXiv
+2611.03103}, 26 November 2026.
+
+\bibitem{Mendis}
+M.~J.~L.~Mendis, Autoparatopisms of Latin squares, thesis,
+Monash University, \doi{10.4225/03/58b3c1865ba30}.
+
+\bibitem{Mohnen}
+S.~P.~J.~Mohnen, Equivalences between switching methods for Hadamard matrices
+and cospectral graphs, Eindhoven University of Technology, 2026,
+\href{https://openalex.org/W7223532241}{OpenAlex W7223532241}.
+
+\bibitem{OW}
+P.~\OC{} and I.~M.~Wanless, Trades in complex Hadamard matrices,
+\arx{1502.02353v1}.
+
+\bibitem{Orrick}
+W.~P.~Orrick, Switching operations for Hadamard matrices,
+\arx{math/0507515v4}.
+
+\bibitem{Peres}
+A.~Peres, E.~Dias, L.~Sarmento and H.~Penedones, Equivariant neural
+networks for recovery of Hadamard matrices, \arx{2201.13157v1}.
+
+\bibitem{BentReal}
+M.~Shi, Y.~Li, W.~Cheng, D.~Crnkovi\'c, D.~Krotov and P.~Sol\'e,
+Self-dual Hadamard bent sequences, \arx{2203.16439v2}.
+
+\bibitem{Bent}
+M.~Shi, Y.~Li, W.~Cheng, D.~Crnkovi\'c, D.~Krotov and P.~Sol\'e,
+Self-dual bent sequences for complex Hadamard matrices,
+\href{https://hal.science/hal-03870634v1}{HAL 03870634v1}.
+
+\bibitem{Shi}
+M.~Shi, P.~Wang, H.~Liu and B.~Wu, On diagonal trades in generalized
+and complex Hadamard matrices, \emph{Journal of Applied Mathematics
+and Computing} 71 (2025), 8565--8581,
+\doi{10.1007/s12190-025-02595-w}.
+
+\bibitem{Sole}
+P.~Sol\'e, \href{https://riccota2023.math.uniri.hr/wp-content/uploads/2023/07/Sole.pdf}{Self-dual Hadamard bent sequences},
+RICCOTA 2023, slides.
+
+\bibitem{Dag}
+I.~M.~Wanless, I.~S.~Kotsireas, D.~Krotov and L.~Storme,
+Design theory working group, in \emph{Pushing the Limits of
+Computational Combinatorial Constructions}, Dagstuhl Seminar 23161,
+\S4.4, \doi{10.4230/DagRep.13.4.40}.
+\end{thebibliography}
+\end{document}
