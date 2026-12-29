@@ -21,7 +21,7 @@ def IsSign (X : Mat n) : Prop :=
 
 /-- Only the row identity is assumed. -/
 def IsHadamard (Y : Mat n) : Prop :=
-  And (IsSign Y) (Y * Y.transpose = SMul.smul (n : Int) (1 : Mat n))
+  And (IsSign Y) (Y * Y.transpose = HSMul.hSMul (n : Int) (1 : Mat n))
 
 def rowDot (X : Mat n) (i j : Fin n) : Int :=
   univ.sum fun c => X i c * X j c
@@ -43,7 +43,7 @@ def E (X : Mat n) : Int := offDiag fun i j => rowDot X i j ^ 2
 
 /-- Squared Frobenius norm of the full Gram error, including the diagonal. -/
 def gramError (X : Mat n) : Int :=
-  let G := X * X.transpose - SMul.smul (n : Int) (1 : Mat n)
+  let G := X * X.transpose - HSMul.hSMul (n : Int) (1 : Mat n)
   univ.sum fun i => univ.sum fun j => G i j ^ 2
 
 /-- All distances realized by comparison with a Hadamard matrix of order n. -/

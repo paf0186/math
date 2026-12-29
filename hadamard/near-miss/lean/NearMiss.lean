@@ -1,3 +1,3 @@
 module
 
-public import NearMiss.Defs
+public import NearMiss.Basic
