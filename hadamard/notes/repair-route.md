@@ -1,8 +1,10 @@
 # The repair route to Hadamard matrices: working notes
 
 Working notes from 29 December 2026. Each result says how it was
-checked. Nothing here has had independent review. The Lean proofs and
-computations cited below are not yet in this repository.
+checked. The Lean statements have had an independent statement check;
+the computations and the written arguments have not been reviewed.
+The Lean proofs and computations cited below are not yet in this
+repository.
 
 ## The idea
 
@@ -112,12 +114,12 @@ Hadamard matrices from near-optimal certificates", version 1, November
 
 | Result | How it was checked |
 |---|---|
-| For $n\ge 16$, every sign matrix with $0<E<16n$ has $E=8(n-1)$ at distance one or $E=16(n-2)$ at distance two from a unique nearest Hadamard matrix, and every sequence of strictly improving single-entry changes reaches it. Hence a Hadamard matrix of order $n\ge 16$ exists if and only if some sign matrix has $E<16n$. At $n=8$ the first statement fails: the computer search found a matrix with $E=120<16n$ at distance three. | Lean, on the standard axioms, proving the needed parts of Henriksson's and Mark's papers itself. We reran the build and all seven audit files (114 axiom lists) and checked that the sources match the commit. We checked the counting in the case of two exceptional rows by hand. No independent statement check yet. $n=12$ is open. |
+| For $n\ge 16$, every sign matrix with $0<E<16n$ has $E=8(n-1)$ at distance one or $E=16(n-2)$ at distance two from a unique nearest Hadamard matrix, and every sequence of strictly improving single-entry changes reaches it. Hence a Hadamard matrix of order $n\ge 16$ exists if and only if some sign matrix has $E<16n$. At $n=8$ the first statement fails: the computer search found a matrix with $E=120<16n$ at distance three. | Lean, on the standard axioms, proving the needed parts of Henriksson's and Mark's papers itself. We reran the build and all eight audit files (118 axiom lists) and checked that the sources match the commit. An independent check found the statements match the claims. $n=12$ is open. |
 | For distinct rows, $\lvert\langle X_i,X_j\rangle\rvert\le 2\lvert S_i\triangle S_j\rvert$, where $S_i$ is the set of entries changed in row $i$ relative to a Hadamard matrix. Hence $E\le 8(n-1)d^2$. $E$ and the distance are unchanged by permuting rows or columns. | Lean, 34 declarations on the standard axioms |
 | If $X$ is at distance $d$ from any Hadamard matrix, then $8d(n-d)\le E\le 8d(n+d-2)$. So for $n\ge 12$, a sign matrix with $E\le 16n$ is, for each Hadamard matrix, within two entries of it or at least $n-2$ from it. | Lean, 37 declarations on the standard axioms. We also checked the proof by hand. The consequence is our deduction: $d(n-d)\le 2n$ forces $d\le 2$ or $d\ge n-2$. |
 | An infinite family with $E=16n$, at distance exactly $n$ from the nearest Hadamard matrix (below). | Lean, 17 declarations on the standard axioms, merged. We checked the Gram identities and the witness by hand. |
 | If $XX^T-nI$ and $X^TX-nI$ are each four times a signed matching (each row of the error has at most one nonzero entry, equal to $\pm4$), then no rectangle reversal lowers $E$, for $n\ge 8$. This covers the family. | Lean, 4 declarations on the standard axioms, merged. A further Lean theorem applies it to the family. |
-| Mark's tensor traps $A\otimes B$, with $A$ his order-8 trap and $B$ a Hadamard matrix of order $m$ (order $8m$, $E=152m^3$), are at distance exactly $7m^2$ from the nearest Hadamard matrix. So the repair in his Theorem 7.3, which changes $7m^2$ entries and which he does not claim is minimal, is as short as possible. | Lean, 4 declarations on the standard axioms, as reported by the agent. We have not rerun this audit. |
+| Mark's tensor traps $A\otimes B$, with $A$ his order-8 trap and $B$ a Hadamard matrix of order $m$ (order $8m$, $E=152m^3$), are at distance exactly $7m^2$ from the nearest Hadamard matrix. So the repair in his Theorem 7.3, which changes $7m^2$ entries and which he does not claim is minimal, is as short as possible. | Lean, on the standard axioms; covered by the same audit rerun and statement check. The lower bound holds against every Hadamard matrix of order $8m$, not only those of tensor form. |
 | Under single-entry descent, the first nonzero stalls occur at $E=16n$ for $n=8$, $12$, $16$, and the examples have matching Gram errors as in the row above. | Computer search, as reported by the agent that ran it: complete at $n=8$, and up to $E=288$ at $n=12$ and $E=256$ at $n=16$. Not yet reviewed. |
 | A finite version of Kline's flip decoder repaired 41 of 51, 114 of 213 and 14 of 254 single-entry stalls at orders 8, 12 and 16, and none of 256 at each order from 20 to 32. On random flips at orders 16 to 32 it recovered the original in nearly all trials at 5 percent, about 60 percent at 10 percent, and about 2 percent at 14.257 percent. | Computation, as reported by the agents, 400 trials per order and rate. The finite version departs from the paper where the paper is asymptotic. Not yet reviewed. |
 
