@@ -1,0 +1,51 @@
+import Switch.NeighbourPrime
+
+#print axioms Switch.Neighbours.flip_signs
+#print axioms Switch.Neighbours.flip_dif
+#print axioms Switch.Neighbours.flip_of_dif
+#print axioms Switch.Neighbours.block_mask
+#print axioms Switch.Neighbours.mask_rows
+#print axioms Switch.Neighbours.line_rows
+#print axioms Switch.Neighbours.line_ok
+#print axioms Switch.Neighbours.pair_spec
+#print axioms Switch.Neighbours.unitSign_mem
+#print axioms Switch.Neighbours.factor_mem
+#print axioms Switch.Neighbours.swap_spec
+#print axioms Switch.Neighbours.swap_ok
+#print axioms Switch.Neighbours.exchange_rows
+#print axioms Switch.Neighbours.swap_rows
+#print axioms Switch.Neighbours.bit_unique
+#print axioms Switch.Neighbours.swap_injective
+#print axioms Switch.Neighbours.row_injective
+#print axioms Switch.Neighbours.row_ok
+#print axioms Switch.Neighbours.row_small
+#print axioms Switch.Neighbours.row_wide
+#print axioms Switch.Neighbours.unitSign_bit
+#print axioms Switch.Neighbours.row_onto
+#print axioms Switch.Neighbours.row_equivalent
+#print axioms Switch.Neighbours.row_card
+
+#print axioms Switch.Neighbours.rect_ok
+#print axioms Switch.Neighbours.rect_rows
+#print axioms Switch.Neighbours.rect_cols
+#print axioms Switch.Neighbours.rect_injective
+#print axioms Switch.Neighbours.diag_dif
+#print axioms Switch.Neighbours.diag_ok
+#print axioms Switch.Neighbours.diag_rows
+#print axioms Switch.Neighbours.diag_cols
+#print axioms Switch.Neighbours.diag_injective
+#print axioms Switch.Neighbours.rect_or_diag_injective
+#print axioms Switch.Neighbours.rect_or_diag_size
+#print axioms Switch.Neighbours.col_small
+#print axioms Switch.Neighbours.op_injective
+#print axioms Switch.Neighbours.op_ok
+#print axioms Switch.Neighbours.exchange_small
+#print axioms Switch.Neighbours.op_onto
+#print axioms Switch.Neighbours.bijective
+#print axioms Switch.Neighbours.count
+
+#print axioms Switch.Neighbours.mask_even
+#print axioms Switch.Neighbours.no_large
+#print axioms Switch.Neighbours.prime_q
+#print axioms Switch.Neighbours.diag_equivalent
+#print axioms Switch.Neighbours.prime_neighbour

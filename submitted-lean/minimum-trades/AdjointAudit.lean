@@ -1,0 +1,30 @@
+import Switch.Adjoint
+
+#print axioms Switch.Binary.Parities.transpose
+#print axioms Switch.Binary.rowParity_iff
+#print axioms Switch.Binary.enc_parities
+#print axioms Switch.Binary.classOf_eq_iff
+#print axioms Switch.Binary.classOf_val
+#print axioms Switch.Binary.pairing_comm
+#print axioms Switch.Binary.dot_classOf
+#print axioms Switch.Binary.pairing_classOf
+#print axioms Switch.Binary.dot_act
+#print axioms Switch.Binary.act_const
+#print axioms Switch.Binary.act_even
+#print axioms Switch.Binary.induced_classOf
+#print axioms Switch.Binary.transpose_adjoint
+#print axioms Switch.Binary.twoVec_even
+#print axioms Switch.Binary.twoClass_pair
+#print axioms Switch.Binary.twoClass_ext
+#print axioms Switch.Binary.pairing_nondegenerate
+#print axioms Switch.Binary.adjoint_ext
+#print axioms Switch.Binary.Adjoint.symm
+#print axioms Switch.Binary.Adjoint.comp
+#print axioms Switch.Binary.act_twoVec
+#print axioms Switch.Binary.pair_coefficient
+#print axioms Switch.Binary.enc_right_inverse
+#print axioms Switch.Binary.enc_left_inverse
+#print axioms Switch.Binary.enc_isometry
+#print axioms Switch.Binary.self_adjoint_iff
+#print axioms Switch.Binary.span_parities
+#print axioms Switch.Binary.span_iff_self_adjoint

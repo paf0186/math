@@ -5,5 +5,6 @@ Each directory is a standalone Lake project for one paper. The links in the pape
 | Paper | Project |
 |---|---|
 | Two pairs of reversal masks for Hadamard matrices of orders $20m$ and $28m$ | [two-pair-masks](two-pair-masks/) |
+| Minimum trades in Hadamard matrices | [minimum-trades](minimum-trades/) |
 
 Development continues separately in [hadamard/two-pair](../hadamard/two-pair/).
