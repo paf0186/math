@@ -1,0 +1,10 @@
+/census
+/check_traps
+/experiment
+/test
+/data/
+/raw/
+__pycache__/
+/refine
+/wider
+/polish
