@@ -75,7 +75,8 @@ bash audit.sh
 ```
 
 The final statements are in [CutoffAudit.lean](CutoffAudit.lean).
-The build script runs all seven audits. The 114 axiom printouts
+The tensor result has a separate [MarkAudit.lean](MarkAudit.lean).
+The build script runs all eight audits. The 118 axiom printouts
 include repeated checks in the final file. Only `propext`,
 `Classical.choice` and `Quot.sound` occur. These checks cover the
 mathematical results. The experimental and exhaustive tables are

@@ -173,3 +173,24 @@ those with no restriction on size or rank. This proves statement 3.
 In Henriksson's Remark 3.3 the doubled block example attains equality
 in the support product, with nonzero dots of magnitude n. Here the
 magnitude is four, so equality holds in the energy bound as well.
+
+## The tensor examples of Mark
+
+The repair in Mark, [aiXiv 2611.03103](https://aixiv.online/pdf/2611.03103),
+Theorem 7.3, is optimal for every Hadamard factor B of order m.
+Theorem 3.2 specifies the base matrix M by its negative-entry row
+masks 84, 44, 30, 230, 133, 73, 111, 51. Number columns from zero.
+The four disjoint pairs (0,2), (1,5), (3,7), (4,6) have absolute dot
+products 4, 4, 4, 2. In M tensor B use the same column of B in both
+members of each pair. The absolute dots are multiplied by m. Each
+edit in a pair changes that dot by at most two. Thus any repair
+requires at least (2+2+2+1)m changes for each of the m factor columns.
+All pairs are disjoint, so the lower bound is 7m^2. This uses the
+defect graph argument following Mark's Proposition 2.4. The witness
+in Theorem 7.3 changes exactly 7m^2 entries, proving equality.
+
+[Mark.lean](lean/NearMiss/Mark.lean) proves this lower bound and
+checks the tensor witness, including the base dots and base distance
+by `decide +kernel`. [MarkAudit.lean](lean/MarkAudit.lean) lists the
+statements. Theorem 3.3 of the paper concerns one-entry and two-entry
+moves. Optimality here concerns distance to an actual Hadamard matrix.
