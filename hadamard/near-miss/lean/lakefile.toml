@@ -8,3 +8,7 @@ rev = "3b556f815b813d7d43e156c4ffc2c07abb413ce0"
 
 [[lean_lib]]
 name = "NearMiss"
+
+[[lean_lib]]
+name = "Young"
+roots = ["Young.Widths"]

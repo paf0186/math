@@ -45,20 +45,38 @@ matrix of order n exists, by `minDist_spec`. The theorem
 When there is no such matrix the distance set is empty and no minimum
 is asserted.
 
+## Two-sided distance bounds and the repair cutoff
+
+[The proofs](../THEOREMS.md) give the stronger bounds and the precise
+hypotheses of the recovery and obstruction results. The parity, support,
+flip and separation lemmas are proved here. No theorem from a paper is
+assumed. The names `HomogeneousGap` and `MarkFlip` refer to propositions
+proved by `homogeneous_gap` and `mark_flip` in `NearMiss.Cutoff`.
+
 ## Build and audit
 
-The project pins Lean v4.38.0-rc2 and Mathlib 3b556f8. From this
-directory, fetch the cached imports and run the checks with
+Use Lean v4.38.0-rc2 and Mathlib 3b556f815b813d7d43e156c4ffc2c07abb413ce0.
+The real order corollary imports Young.Widths from the after-Young port
+at 3e2ab58ec9c84f863113c6bb20b3acd8a6d0b4fb. From this directory use
+these commands. The first script takes the path to a local git clone
+containing that commit if the object is absent. It extracts just that
+module from the commit and builds it here. The unchanged port emits
+module migration and deprecated import warnings.
 
 ```sh
+bash prepare-young.sh /path/to/clone/with/after-young
 lake exe cache get Mathlib.LinearAlgebra.Matrix.Trace \
   Mathlib.Algebra.Order.BigOperators.Group.Finset \
   Mathlib.Order.Int.ConditionallyCompleteOrder Mathlib.Data.Finset.SymmDiff \
   Mathlib.LinearAlgebra.Matrix.HadamardMatrix Mathlib.Algebra.Order.Ring.Int \
-  Mathlib.Algebra.Order.Ring.Abs Mathlib.Tactic.Ring
-lake build
-lake env lean Audit.lean
+  Mathlib.Algebra.Order.Ring.Abs Mathlib.Tactic.Ring Mathlib.Tactic.Linarith \
+  Mathlib.Data.Matrix.Block Mathlib.Tactic.Abel Mathlib.Data.Real.Star
+bash audit.sh
 ```
 
-The audit prints the definitions, then the statement and axioms of
-each public theorem.
+The final statements are in [CutoffAudit.lean](CutoffAudit.lean).
+The build script runs all seven audits. The 114 axiom printouts
+include repeated checks in the final file. Only `propext`,
+`Classical.choice` and `Quot.sound` occur. These checks cover the
+mathematical results. The experimental and exhaustive tables are
+separate reproducible computations.

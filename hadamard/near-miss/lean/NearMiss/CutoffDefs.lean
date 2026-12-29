@@ -33,9 +33,6 @@ def doubleCase (X : Mat n) : Prop :=
   And (Exists (pairSide X))
       (Or (homogeneous X.transpose) (Exists (pairSide X.transpose)))
 
-def strip (X : Mat n) : Prop :=
-  And (16 * ((n : Int) - 2) <= E X) (E X < 16 * (n : Int))
-
 /-- Mark, aiXiv 2611.03103, Lemma 3.1 (the diagonal term removed). -/
 def MarkFlip : Prop :=
   forall {m : Nat} (Z : Mat m), IsSign Z -> forall i j,
@@ -45,12 +42,6 @@ def MarkFlip : Prop :=
 def HomogeneousGap : Prop :=
   forall {m : Nat} (Z : Mat m), Dvd.dvd 4 m -> IsSign Z ->
     homogeneous Z -> homogeneous Z.transpose -> 0 < E Z -> 16 * (m : Int) <= E Z
-
-/-- Henriksson v1, Theorem 1.1, positive energy part without uniqueness. -/
-def OneRecovery : Prop :=
-  forall {m : Nat} (Z : Mat m), Dvd.dvd 4 m -> IsSign Z -> 0 < E Z ->
-    E Z < 16 * ((m : Int) - 2) ->
-    And (E Z = 8 * ((m : Int) - 1)) (Exists fun i => Exists fun j => IsHadamard (flip Z i j))
 
 theorem defect_eq (X : Mat n) (i j : Fin n) :
     defect X i j = rowDot X i j - (if i = j then (n : Int) else 0) := by

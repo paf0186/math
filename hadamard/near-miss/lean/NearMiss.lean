@@ -2,6 +2,8 @@ module
 
 public import NearMiss.Bounds
 public import NearMiss.Invariance
+public import NearMiss.Obstruction
+public import NearMiss.Cutoff
 
 /-! Apply both bounds to a nearest Hadamard matrix. -/
 
