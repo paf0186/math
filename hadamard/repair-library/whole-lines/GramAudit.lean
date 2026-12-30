@@ -1,3 +1,4 @@
+import WholeLines.Coupling
 import WholeLines.DoubleMass
 import WholeLines.Exceptional
 import WholeLines.Spectral
@@ -29,3 +30,6 @@ import WholeLines.Spectral
 #print axioms WholeLines.exceptional_extensions_card
 #print axioms WholeLines.exceptional_card_le
 #print axioms WholeLines.sampled_exceptional_count_mean_le
+#print axioms WholeLines.exceptional_meeting_card_le
+#print axioms WholeLines.sampled_exceptional_overlap_mean_le
+#print axioms WholeLines.sampled_coupling_mean_le
