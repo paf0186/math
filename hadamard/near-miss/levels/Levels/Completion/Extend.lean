@@ -16,21 +16,20 @@ def shuffle (s : Mask q) : Equiv.Perm (Both q) :=
     rintro (i|i) <;> cases hs : s i <;> simp [f,hs]
   Equiv.mk f f inv inv
 
-theorem Realizes.kept_iff (h : Realizes X r) :
-    Iff (Kept X H)
-      (Exists fun s : Mask q => forall i, H (r (shuffle s (.inl i))) =
-        X (r (shuffle s (.inl i)))) := by
+theorem Realizes.cover (h : Realizes X r) (P : Fin n -> Prop) :
+    Iff (forall i j, Ne i j -> Ne (rowDot X i j) 0 -> Or (P i) (P j))
+      (Exists fun s : Mask q => forall i, P (r (shuffle s (.inl i)))) := by
   classical
   constructor
   . intro hk
-    let s : Mask q := fun i => if H (r (.inl i)) = X (r (.inl i)) then false else true
+    let s : Mask q := fun i => if P (r (.inl i)) then false else true
     refine Exists.intro s ?_
     intro i
     have ne : Ne (r (.inl i)) (r (.inr i)) := r.injective.ne (by simp)
     have e := h (.inl i) (.inr i)
     rw [defect_eq,ite_eq_right ne,sub_zero,ite_eq_left (show mate (.inl i) = Sum.inr i from rfl)] at e
     have a := hk _ _ ne (by rw [e]; decide)
-    by_cases hi : H (r (.inl i)) = X (r (.inl i))
+    by_cases hi : P (r (.inl i))
     . simp [shuffle,s,hi]
     simpa [shuffle,s,hi] using a.resolve_left hi
   intro hsel
@@ -52,6 +51,12 @@ theorem Realizes.kept_iff (h : Realizes X r) :
     cases hk : s k
     . exact Or.inr (by simpa [shuffle,hk,mate] using hs k)
     exact Or.inl (by simpa [shuffle,hk] using hs k)
+
+theorem Realizes.kept_iff (h : Realizes X r) :
+    Iff (Kept X H)
+      (Exists fun s : Mask q => forall i, H (r (shuffle s (.inl i))) =
+        X (r (shuffle s (.inl i)))) := by
+  exact h.cover (fun i => H i = X i)
 
 theorem label_hadamard {f : Both q -> Word q} (r c : Labels q n)
     (hs : forall i, Signs (f i))
