@@ -208,8 +208,8 @@ From this folder, source the repository's tools/lean-env.sh, then run
     lake exe cache get
     lake build
     lake env lean Audit.lean
-    lake build RowProducts.Examples
     lake env lean ExamplesAudit.lean
+    lake env lean WorkAudit.lean
 
 The project imports the rational Hadamard definition from the
 repository's after-Young port at the shared Lean and Mathlib pins.
@@ -238,7 +238,35 @@ The decoder takes the observations, p, rho and s. It uses only the
 other columns to estimate and pack for a target column. The proof
 averages the bound for each cell over its accurate off-column
 observations, then adds the probability of any inaccurate estimate.
-The operation count and rational bit complexity remain on paper.
+
+
+[WorkAudit.lean](WorkAudit.lean) checks the integer implementation for
+p = a/b and rho = d/e. Each channel parameter is represented by positive
+integers. The block length uses integer ceiling division. The threshold
+test multiplies through by a common positive denominator. The same
+normalization cancels from the block signs. Theorem `integer_decode_eq`
+proves equality to the original decoder, and `integer_recovery_bound`
+gives the success guarantee directly for the integer version.
+
+The count in `estimate_table` is 9 n^5 arithmetic operations and
+index comparisons for the table once the common denominator is ready.
+It tabulates each four-entry product once, sums over all columns, then
+subtracts the omitted term. The integer version omits the division.
+The scan in `scan_correct` maintains the occupied rows and produces the
+same selection as the greedy definition. In this model
+`decoder_work_le` bounds the shared numerator work, threshold decisions,
+row tests and marks, score arithmetic, block additions and sign tests
+by 13 n^5 + 4 n^4. It counts each threshold comparison as one decision
+and takes indexed table reads as given.
+
+For ternary inputs, partial numerator sums have magnitude at most n,
+partial score sums at most n^2 and full or partial block sums at most
+n^4. The bound on complete blocks uses their existence, so the ceiling
+in the block length need not be small on arbitrary inputs. The operands
+of the threshold comparison are bounded by explicit products of n, s
+and fixed powers of the channel integers. Converting these bounds to
+bit running time with ordinary integer arithmetic and array indexing
+is the remaining implementation argument on paper.
 
 `ExamplesAudit.lean` checks the binary Walsh row product, its exact
 support and the tensor support bound. It also checks the passage from

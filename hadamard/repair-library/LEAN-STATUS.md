@@ -78,6 +78,9 @@ except for the shared Walsh identities in `Identification`.
 | Candidate count, greedy packing and the lower bound on the number of groups | Formal, `candidate_card`, `greedy_pack_properties`, `greedy_row_groups`, `selected_groups` | Audit.lean |
 | Conditional score moments, independence and block votes with ties | Formal, `score_moments`, `independent_scores`, `selected_score_bounds`, `bad_block_probability`, `bad_majority_probability`, `blockVote_of_lower_median`, `fixed_column_failure` | Audit.lean |
 | Conditioning, union bound and simultaneous labelled recovery | Formal, `column_indep_other`, `lift_column_bound`, `full_block_count`, `estimate_union`, `recovery_failure_bound`, `recovery_success_bound` | Audit.lean |
+| Reuse of four-row sums and finite operation counts | Formal, `numerator_table`, `estimate_table`, `scan_correct`, `selection_scan`, `decoder_work_le` | WorkAudit.lean |
+| Integer thresholds and block lengths for rational parameters, same vote and success bound | Formal, `Fractions.keep_iff`, `Fractions.width_eq`, `integer_decode_eq`, `integer_recovery_bound` | WorkAudit.lean |
+| Intermediate integer magnitudes | Formal, `terms_bound`, `numerator_bound`, `comparison_bound`, `score_sum_bound`, `block_sum_bound` | WorkAudit.lean |
 | Walsh, tensor and repeated triple examples | Formal, `walsh_triple`, `walsh_coeff`, `walsh_support`, `walsh_tensor_support`, `support_with_repeats` | ExamplesAudit.lean |
 | Reflection, disjoint switches and support after successive rounds | Formal, `reflect_closed_column`, `mixed_support_bound`, `Round.orthogonal`, `Round.hadamard`, `switched_support` | Audit.lean, ExamplesAudit.lean |
 
@@ -85,8 +88,11 @@ The success theorem gives failure at most `3/n^2` when
 `n p^4 rho^8 >= 65536 s^2 log n`. It applies to the finite product
 measure of the actual observations. A zero block sum counts against
 the correct sign in the error estimate. Building groups and voting
-use a fixed order of the labels. The cost of implementing these
-operations and rational bit complexity are still on paper.
+use a fixed order of the labels. The counted schedule assumes
+indexed table reads and charges one decision per threshold test.
+The final translation of these operation and operand bounds to bit
+complexity remains on paper. The audit does not simulate a binary
+machine or charge for allocation, lookup or the ordering of labels.
 
 ## Completion after loss of whole lines
 
