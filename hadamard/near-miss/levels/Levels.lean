@@ -5,3 +5,5 @@ import Levels.DistanceExamples
 import Levels.Exception
 import Levels.Twelve
 import Levels.Twenty
+import Levels.Census
+import Levels.ThreeCount

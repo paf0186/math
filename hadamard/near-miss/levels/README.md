@@ -70,6 +70,10 @@ on two minorities of size three. At order twenty all seven Hall
 classes have distance twenty-two. The distance follows for every such
 input from [Twenty](Twenty.md). The counts of classes and coverage
 of the census use the external C++ and Python programs.
+[CensusAudit.lean](CensusAudit.lean) checks each of the four distant
+examples, as well as the occurrences of distances two and eight on
+the order eight boundary. [HomogeneousAudit.lean](HomogeneousAudit.lean)
+includes the distance four example.
 
 Run the following from this directory with distinct scratch paths.
 The second calculation enumerates the Hall forms separately using
@@ -127,9 +131,9 @@ From this directory fetch the Mathlib cache before building.
     ./audit.sh
 
 [Levels.lean](Levels.lean) imports the final modules. The
-[script](audit.sh) saves the build log and eleven audit logs in
+[script](audit.sh) saves the build log and twelve audit logs in
 .lake/audits or a directory supplied as its argument. It checks
-all 75 axiom reports against propext, Classical.choice and
+all 86 axiom reports against propext, Classical.choice and
 Quot.sound. These files list the statements to compare with the
 proofs above.
 
@@ -139,3 +143,4 @@ proofs above.
 | Intermediate energies | [Spectrum](SpectrumAudit.lean), [Three](ThreeAudit.lean) |
 | Hall form and repair | [Hall](HallAudit.lean), [Distance](DistanceAudit.lean) |
 | Sharp lower bounds and small order | [Lower](LowerAudit.lean), [Exception](ExceptionAudit.lean), [Twelve](TwelveAudit.lean), [Twenty](TwentyAudit.lean) |
+| Census examples and supporting counts | [Census](CensusAudit.lean) |

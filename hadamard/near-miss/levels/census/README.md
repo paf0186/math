@@ -176,3 +176,14 @@ the same counts as the calculation starting with the published
 representatives in [Distance.md](../Distance.md). Independent Lean
 proofs give the distances at [twelve](../Twelve.md) and
 [twenty](../Twenty.md) for all matrices with the positive Hall cuts.
+
+## Certificates for individual classes
+
+[CensusAudit.lean](../CensusAudit.lean) checks all four distances in
+[far.csv](far.csv) with explicit upper witnesses and lower bounds
+against every Hadamard target. In the first example all single flips
+increase the energy. In the remaining examples one flip reaches a
+matching, so the matching lower bound and the triangle inequality
+apply. The audit also checks distances two and eight at the order
+eight boundary. These checks do not establish class counts or
+exhaustion of the census.
