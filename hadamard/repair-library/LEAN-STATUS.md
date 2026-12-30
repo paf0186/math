@@ -51,6 +51,8 @@ space without knowing a target.
 | Exact list at real radius with an exhaustive finite solver | Formal, `exhaustive_correct`, `exhaustive_list` | SearchAudit.lean |
 | Raw solver output including repetitions and visits to sample, verification and comparison loops | Formal, `output_length_le`, `solver_length`, `sample_tasks_card`, `proposals_le`, `search_work_le` | SearchAudit.lean |
 | One exponent for output and counted search work at every order for fixed C | Conditional only on `PrescribedErasureListing`, `Quasipolynomial.records`, `search_growth`, `listing_quasipolynomial` | SearchAudit.lean |
+| Common denominators, integer comparisons and operand sizes for every record | Formal, `FractionBound.compare`, `gram_operand`, `prediction_operand`, `draw_operand`, `quantile_operand`, `load_operand`, `load_product`, `load_sum`, `mask_product`, `size_operand` | ArithmeticAudit.lean |
+| Uniform bound for all supplied integer cutoffs up to Dn | Conditional only on `PrescribedErasureListing`, `listing_at_cutoff` | ArithmeticAudit.lean |
 | Walsh centre and distinct graph trades at distance n | Formal, `graphTrade_hadamard`, `graphTrade_distance`, `graphTrade_injective`, `walsh_list_lower` | WalshAudit.lean |
 
 The probability argument proves existence directly by a finite

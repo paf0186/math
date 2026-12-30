@@ -1,9 +1,10 @@
 # Listing Hadamard matrices near a sign square
 
-For every fixed real C >= 1, there is a deterministic algorithm that
-lists all labelled Hadamard matrices within floor(Cn) changes of any
-n by n sign matrix X. Its time and worst case output size are
-exp(O_C(log^2(2n))). Its output can be empty. For a nonempty output,
+For each fixed integer D >= 1, a deterministic algorithm takes an
+n by n sign matrix X and an integer cutoff k <= Dn. It lists all
+labelled Hadamard matrices within k changes of X. For a fixed real
+C >= 1, use D = ceil(C) and supply k = floor(Cn). The time and worst
+case output size are exp(O_C(log^2(2n))). Its output can be empty. For a nonempty output,
 taking the least distance gives the nearest distance to X.
 
 The proof locates a set of O_C(n) cells outside which a predicted sign
@@ -213,8 +214,8 @@ nonempty. `sampleRecord_card` counts every record and
 `repairList_card_bound` bounds the output using the published
 completion count. The prescribed erasure algorithm and completion
 bound from 2612.04791, Proposition 5.6 and Theorem 5.5, enter as
-explicit hypotheses. The bit cost of computing the rational tests
-and verifying the proposed matrices remains on paper. The script
+explicit hypotheses. The final translation from arithmetic and operand bounds to a bit
+cost remains on paper. The script
 checks the reduction at small orders.
 
 [SearchAudit.lean](SearchAudit.lean) checks the combined bound.
@@ -239,6 +240,19 @@ the finite program for one step. The search bound concerns the sizes
 of the indicated loops and the erasure machine, with the bit cost
 within a loop left to the implementation argument above.
 
+[ArithmeticAudit.lean](ArithmeticAudit.lean) checks the version with
+a supplied integer cutoff. Theorem `listing_at_cutoff` uses one solver
+and one exponent for all orders and cutoffs up to Dn. Theorem
+`FractionBound.compare` gives integer cross products, magnitude bounds
+and equivalence for strict and weak rational comparisons. The bounds
+apply to all guessed records. For example, the cubic prediction score
+after multiplication by the input sign has denominator 2m and
+numerator bounded by 4 n^2 m. The inferred row loads have denominator
+n and numerator at most `loadBound D n`, a cubic polynomial for
+fixed D. The audit covers the products, sums, draw estimates,
+quantiles and mask counts. Here a denominator means a choice of
+common denominator. The individual fractions can reduce further.
+
 From this project directory on Sookie, run:
 
 ```sh
@@ -247,6 +261,7 @@ lake exe cache get Mathlib.Tactic Mathlib.LinearAlgebra.Matrix.NonsingularInvers
 lake build
 lake env lean -j1 Audit.lean
 lake env lean -j1 SearchAudit.lean
+lake env lean -j1 ArithmeticAudit.lean
 lake build ListRepair.Walsh
 lake env lean -j1 WalshAudit.lean
 ```
