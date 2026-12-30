@@ -71,6 +71,16 @@ Writing, in everything meant for the repository:
   theorem number. Claim novelty only against sources you have read,
   and name them.
 
+Choosing a model, for whoever launches agents (Patrick, 2026-12-30):
+- Research runs on Codex `gpt-6.3-astra`: new ideas, choosing which
+  directions to pursue, assessing results for extensions and
+  connections, and the new mathematics a project sets out to find.
+  Brainstorms Patrick asks Fable for are the exception.
+- Labor runs on Codex `gpt-6.2-sol`, which costs much less: Lean
+  formalization of results already proved on paper, computations and
+  searches, write-ups, statement checks, builds and audits. A research
+  project's helpers are labor.
+
 Commits and deposits:
 - End each commit message with `Assisted-by: <tool>:<exact model id>`,
   for example `Assisted-by: Codex:gpt-6.3-astra` or
