@@ -22,6 +22,7 @@
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \newcommand{\leancommit}{f5d9634084ce767976500efdcf063629171c38c8}
 \newcommand{\projecturl}{https://github.com/paf0186/math/tree/\leancommit/hadamard/repair-library}
+\newcommand{\proofurl}{https://github.com/paf0186/math/blob/\leancommit/hadamard/repair-library}
 \urlstyle{tt}
 \title[Identifying Hadamard matrices]{Identifying Hadamard matrices\\
 from partial and damaged data}
@@ -31,21 +32,23 @@ from partial and damaged data}
 \begin{document}
 \begin{abstract}
 We give bounds for determining and recovering real Hadamard matrices
-from partial or damaged data. One fixed observation mask can hide
-$\Theta(n^2/\log^2 n)$ cells at powers of two. A sign square with a
-linear error budget has a quasipolynomial repair list, and fresh noisy
-observations resolve that list at a matching worst case scale. Sparse
-row product expansions permit polynomial recovery from a vanishing
-fraction of entries. After $O(n^{1/4})$ random whole-line deletions on
-each axis, the completion classes are usually indexed by independent
-sets in a graph on the lost closed quadruples. These results complement
+from partial or damaged data. At powers of two one mask hides
+$\Theta(n^2/\log^2 n)$ cells while separating all targets.
+A sign square with a linear error budget has a quasipolynomial
+repair list. Fresh observations resolve the list with failure probability
+at most $n^{-2}$ at a matching worst case scale when the flip probability
+is bounded away from zero. Bounded row product support permits polynomial
+recovery from a vanishing fraction of entries. Delete independent
+uniform sets of $r$ rows and $c$ columns with $r,c=O(n^{1/4})$.
+The completion classes modulo signed permutations of lost lines are
+usually indexed by independent sets in a graph on lost closed
+quadruples. These results complement
 Kline's determination theorem
 \cite[Theorem~1.1]{K} and his constant-rate decoders
 \cite[Theorems~1 and~2]{Kd}. Farrell's minimum
 trades control separation \cite[Section~3]{Ftr}. His near-miss
 threshold gives a repair guarantee under a Gram error bound
-\cite[Theorem~1.1]{N}. The appendix gives the Lean declarations for the
-formal results.
+\cite[Theorem~1.1]{N}. The appendix identifies the Lean declarations.
 \end{abstract}
 \maketitle
 
@@ -71,29 +74,34 @@ For a sign square $X$ and a fixed $C\ge1$, we list all Hadamard
 matrices at distance at most $Cn$ in quasipolynomial time. Suppose
 the target is in this list. Fresh observations with retention
 probability $p$ and conditional flip probability $(1-\rho)/2$
-identify it when $np\rho^2$ is at least a constant times $\log^2 n$.
+identify it with failure probability at most $n^{-2}$ when
+$np\rho^2$ is at least a constant times $\log^2 n$.
 This scale is necessary in the worst case along powers of two for
 $\rho$ bounded away from one. For clean observations we give a
 threshold for the ambiguity caused by a family of Walsh trades.
 
 With no damaged copy, a polynomial decoder learns the coefficients
-of products of three rows from the observed signs. If at most $s$
-coefficients per triple account for all but $1/16$ of the absolute
-mass, recovery succeeds with probability at least $1-3/n^2$ when
-$np^4\rho^8\ge65536s^2\log n$. For whole-line loss the data are a
-rectangle. At the fourth-root scale the completion classes correspond,
-with probability tending to one, to independent sets in the graph
-on lost closed quadruples. We give the graph law for Walsh matrices.
+of products of three rows from the observed signs. If each distinct
+triple has at most $s$ main coefficients and the sum of absolute
+values outside them is at most $1/16$, recovery succeeds with
+probability at least $1-3/n^2$ when $np^4\rho^8\ge65536s^2\log n$.
+For whole-line loss, delete independent uniform sets of $r$ rows
+and $c$ columns and keep their common surviving rectangle. At
+$r,c=O(n^{1/4})$, the completion classes correspond, with probability
+tending to one, to independent sets in the graph on lost closed
+quadruples. We give the graph law for Walsh matrices.
 
-Kline \cite[Theorem~1.1]{K} shows that $O(n^2/\log n)$ randomly chosen
-visible entries determine a target fixed before the draw. His
-Corollary~1.10 gets the same query count by choosing the cells
-adaptively. His Proposition~1.3 requires more than $n^2/4$ fixed
-visible cells to distinguish every target. At powers of two our
-bound for that last question requires $n^2-O(n^2/\log^2 n)$ visible
-cells. Kline \cite[Theorems~1 and~2]{Kd} gives polynomial decoding
-for arbitrary fixed targets with $57.5\%$ erasures or $14.257\%$
-sign flips, in separate models. Here the sparse row product
+Kline \cite[Theorem~1.1]{K} shows that $O(n^2/\log n)$ uniformly
+chosen visible entries determine a target fixed before the draw
+with high probability. His Corollary~1.10 gets the same query count
+by choosing the cells adaptively. At a Hadamard order $n\ge2$,
+his Proposition~1.3 requires more than $n^2/4$ fixed visible cells
+to distinguish every target. At powers of two our bound for that
+last question requires $n^2-O(n^2/\log^2 n)$ visible cells.
+Kline \cite[Theorems~1 and~2]{Kd} gives randomized polynomial-time
+algorithms for arbitrary fixed targets with $57.5\%$ erasures
+or $14.257\%$ sign flips in separate models. The probability
+of error tends to zero in both. Here the sparse row product
 condition allows both kinds of damage in a single observation law
 and can permit vanishing observation density.
 
@@ -103,11 +111,13 @@ gives $d(H,Y)\ge n$ for distinct $H,Y\in\Hn$. Farrell
 when $n\equiv4\pmod8$, and gives the block structure used below at
 all orders. His results on prescribed erasures count labelled
 completions of the same visible data \cite[Section~6]{Ftr}.
-For sign squares with Gram error strictly between zero and $16n$,
-at orders $4\mid n$ with $n\ge12$, the near-miss threshold gives a
-unique Hadamard matrix within two edits. The matching construction
-at error $16n$ has minimum distance $n$, attained by a specified
-repair \cite[Theorems~1.1 and~1.3]{N}. Our damaged-copy results use
+For sign squares with Gram error $\|XX\tr-nI\|_F^2$ strictly between
+zero and $16n$, at orders $4\mid n$ with $n\ge12$, the near-miss
+threshold gives a unique Hadamard matrix within two edits. At orders
+$n=4q$ with a skew Hadamard factor of order $q$, the matching
+construction at error $16n$ has minimum distance $n$, attained
+by a specified repair \cite[Theorems~1.1 and~1.3]{N}.
+Our damaged-copy results use
 a Hamming radius as input. They concern the recovery side of repair:
 the possible targets and how the given data constrain them.
 
@@ -154,7 +164,7 @@ of $D$ has no larger diagonal entries.
 Write $Q$ for a matrix whose $k$ columns form an orthonormal basis
 of that space. At $k=0$ use the empty basis. Otherwise give a
 $k$-set $J$ of row indices weight $\det(Q[J,*])^2$. The weights
-sum to one by Cauchy--Binet. Zeroing row $i$ of $Q$, originally
+sum to one by Cauchy-Binet. Zeroing row $i$ of $Q$, originally
 $q_i$, removes just the weights that contain $i$. The sum left
 is $\det(I-q_i\tr q_i)=1-\|q_i\|^2$ by the rank-one determinant
 identity. Thus the inclusion probability of $i$ is
@@ -190,7 +200,7 @@ A nonzero difference needs an occupied place in both lists.
 \end{proof}
 
 \begin{proposition}[Lean]\label{pr:halfsquare}
-For $n>0$ and $0\le r\le n$, if
+For integers $n>0$ and $0\le r\le n$, if
 $3r\log(2n^2+1)\le n\log 2$, some safe mask has at least $r^2/2$ cells.
 \end{proposition}
 
@@ -750,8 +760,8 @@ $0\le\rho<1$ and pairwise disjoint decision events $(D_Y)_{Y\in\mathcal F}$,
  \frac1N\sum_{Y\in\mathcal F}P_Y(D_Y)
  \le \sqrt{\frac{(1+4p\rho^2/(1-\rho^2))^n}{N}} .
 \]
-For any real $\rho_0<1$, along sequences with
-$0\le p\le1$, $0\le\rho\le\rho_0$ and
+For any real $\rho_0<1$, along sequences of real parameters with
+$p\ge0$, $0\le\rho\le\rho_0$ and
 \[
  np\rho^2\le \frac{1-\rho_0^2}{64\log2}\log^2 n
 \]
@@ -767,7 +777,7 @@ a second moment factor $1-p+v^2/u+u^2/v$.
 The other cells contribute one. Multiplying, and using the
 point mass directly when $p=0$, gives
 $\E_X L_Y^2=(1+4p\rho^2/(1-\rho^2))^n$.
-Cauchy--Schwarz on the disjoint events gives
+Cauchy-Schwarz on the disjoint events gives
 \[
  \frac1N\sum_Y\E_X[L_Y1_{D_Y}]
  \le \frac1N\sqrt{\Big(\sum_Y\E_X L_Y^2\Big)
@@ -1264,7 +1274,7 @@ largest magnitudes first. The pair and norm residual bounds
 give the pair and norm inequalities below. Pairing the largest
 coefficient with each outside label uses pairs in $\mathcal V$.
 This bounds the squared tail by $\eta\|b\|^2/M^2$, and
-Cauchy--Schwarz bounds the absolute tail by
+Cauchy-Schwarz bounds the absolute tail by
 $m/\sqrt{100000}\le1/8$, since the norm bound gives $m\le M\le2$.
 \[
  \begin{split}
@@ -1603,10 +1613,10 @@ Rows marked Paper proof give audited ingredients where applicable.
 
 \newcommand{\dec}[1]{\nolinkurl{#1}}
 \newcolumntype{Y}[1]{>{\raggedright\arraybackslash}p{#1}}
-\newcommand{\ma}[1]{\href{\projecturl/masks/#1}{\nolinkurl{#1}}}
-\newcommand{\laudit}[1]{\href{\projecturl/list-repair/#1}{\nolinkurl{#1}}}
-\newcommand{\raudit}[1]{\href{\projecturl/row-products/#1}{\nolinkurl{#1}}}
-\newcommand{\waudit}[1]{\href{\projecturl/whole-lines/#1}{\nolinkurl{#1}}}
+\newcommand{\ma}[1]{\href{\proofurl/masks/#1}{\nolinkurl{#1}}}
+\newcommand{\laudit}[1]{\href{\proofurl/list-repair/#1}{\nolinkurl{#1}}}
+\newcommand{\raudit}[1]{\href{\proofurl/row-products/#1}{\nolinkurl{#1}}}
+\newcommand{\waudit}[1]{\href{\proofurl/whole-lines/#1}{\nolinkurl{#1}}}
 
 \subsection{Fixed observation masks}
 The declarations are in namespace \dec{Masks}.
@@ -1629,7 +1639,7 @@ Result & Lean declaration or ingredient & Audit in \dec{masks}\\
  \ma{EmbedAudit.lean}, \ma{PackAudit.lean}\\
 \ref{th:mask4} & Paper proof. The trade classification is
  \dec{Switch.classify} in the deposited minimum trades project. &
- \href{https://github.com/paf0186/math/tree/\leancommit/submitted-lean/minimum-trades/Audit.lean}{\nolinkurl{minimum-trades/Audit.lean}}.\\
+ \href{https://github.com/paf0186/math/blob/\leancommit/submitted-lean/minimum-trades/Audit.lean}{\nolinkurl{minimum-trades/Audit.lean}}.\\
 \ref{pr:finitevis} & \dec{exists_finite_visible_mask} &
  \ma{DistanceAudit.lean}\\
 \ref{th:visible} & \dec{exists_visible_distance} &
