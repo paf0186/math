@@ -17,6 +17,7 @@ are in [Package](Package). The integration checks so far allow only
 | [Count](Package/Count.lean), `count` | Under (G), for each fixed threshold, successful divisors for almost every odd integer and for the odd parts of almost all odd prime predecessors. | [CountAudit](Package/CountAudit.lean) |
 | [Gap](Package/Gap.lean), `threeSquares_of_safe`, `eventually_quaternary_of_pass`, `of_hit` | The congruence gives a three-square gap. Above one threshold every odd integer with a hit gives $Q(4m)$. | [GapAudit](Package/GapAudit.lean) |
 | [Cells](Package/Transfers/Cells.lean), `cellsOfQuaternary`, `tiledOfQuaternary`, `realOfTiled` | $Q(q)$ gives a real matrix in rotation cells and $T(2q)$, which gives $H(2q)$. | [TransfersAudit](Package/TransfersAudit.lean) |
+| [Young](Package/Young.lean), `young_almost_odd`, `young_almost_odd_tiled`, `young_admissible_density` | The divisor estimate gives $Q(4m)$ and $T(8m)$ outside $o(x)$ exceptions in the admissible set. The relative density $11/12$ is proved without an assumption. | [YoungAudit](Package/YoungAudit.lean) |
 
 The signed construction retained from the [finite project](../signed-lemma/README.md)
 is the theorem `Young.Eight.Rows.Signed.quaternary`. Its three-square
@@ -37,11 +38,21 @@ The set of possible integers is the whole block in this estimate.
 Neither count requires restricting the sample to a chosen residue
 before sieving.
 
+## Young's input
+
+The deduction in [integers.md](integers.md) assumes
+`YoungDivisorEstimate`. This is the divisor conclusion of Young
+2612.10047, Section 9 opening paragraph and Section 11. For each
+common packet schedule with the growth bound of Section 2.1 it
+includes the size of the reciprocal sum and the bound on failures
+of the original Section 8 test. The proof of that estimate is on
+paper. The Lean proof chooses the enlarged packet order and proves
+the width, gap, high valuation tail, density and matrix deductions.
+It uses no (G) in this argument.
+
 ## Outstanding verification
 
-The joint assembly, determinant and scaled transfers and the deduction
-from Young's original divisor estimate are still being integrated.
-[The transfer calculation](transfers.md) and [the integer argument](integers.md)
-give their paper proofs. The estimate of Young 2612.10047, Section 9
-opening paragraph and Section 11, is used as a cited analytic input.
-The [notes for the writer](draft-notes.md) concern the earlier draft.
+The joint assembly and the determinant and scaled transfers are
+still being integrated. [The transfer calculation](transfers.md)
+gives the paper proof. The [notes for the writer](draft-notes.md)
+concern the earlier draft.
