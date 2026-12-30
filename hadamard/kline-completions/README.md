@@ -75,14 +75,21 @@ The paper's appendix maps the numbered results to the original declarations.
   Hadamard order or parameters with the required auxiliary orders.
   [KlineSource](Completions/KlineSource.lean) states the small power of two
   construction from Kline 2612.07897v1, Sections 3 to 5, as
-  `KlineSmallBranch`, including the whole admissible coset of second
-  widths. This is the remaining construction input. The same file
-  derives the common packet width and the large power of two branch.
+  `KlineSmallBranch`. It asks for a successful first prime in each
+  range, the prime congruence modulo 16K and the whole admissible
+  coset of second widths modulo 4tK. This is the remaining construction
+  input. [The residue equations](Completions/KlineSource.lean) in
+  `KlineResidues` imply both p = 3 modulo four and divisibility of
+  the second width by g. The first width bound follows from the
+  prime interval and spacing. The same file derives the common packet
+  width and the large power of two branch.
   [KlineParameters](Completions/KlineParameters.lean) derives
   `Parameters` for each supplied array, including both auxiliary
   orders, and proves `Kline` from `KlineSmallBranch`. It uses Kline's
   published Lean proofs of the finite maximality criterion and the
-  Bulutoglu and Kaziska tensor lemma.
+  Bulutoglu and Kaziska tensor lemma. The combined conclusions are
+  `unrestricted_proved` with no construction hypothesis and
+  `all_orders_from_source` with only `KlineSmallBranch`.
 * [CompletionDetails](Completions/CompletionDetails.lean) gives the
   separate row cost, the old-row multiplicities and the exact tail
   corner contribution. [RandomCompletion](Completions/RandomCompletion.lean)

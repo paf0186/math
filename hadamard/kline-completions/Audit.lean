@@ -122,6 +122,7 @@ open Completions.TailBounds
 
 #print KlineSmallBranch
 #print KlineWidths
+#print KlineResidues
 #print KlineArray
 #check kolpakov_corollary_two
 #print axioms kolpakov_corollary_two
@@ -209,3 +210,13 @@ open Completions.TailBounds
 #print axioms surplus_energy_chain
 #check kline_mixed_surplus_lower
 #print axioms kline_mixed_surplus_lower
+#check KlineResidues.prime_mod_four
+#print axioms KlineResidues.prime_mod_four
+#check KlineResidues.width_multiple
+#print axioms KlineResidues.width_multiple
+#check KlineWidths.firstWidth
+#print axioms KlineWidths.firstWidth
+#check unrestricted_proved
+#print axioms unrestricted_proved
+#check all_orders_from_source
+#print axioms all_orders_from_source

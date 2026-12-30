@@ -148,13 +148,13 @@ as an axiom.
 | Claim and source | Status and declarations |
 | --- | --- |
 | Truncation. Exact error nr(n-r)+E(C), row and column bounds, relative profiles and partner counts. | Formal. `corner_error`, `corner_pair`, `corner_profile`, `corner_row_bound`, `truncate`, `truncated_row_profile`, `corner_partner_bound`, `kolpakov_truncation_profiles`. |
-| Kolpakov, Hexagon 2612.00445v3, Corollary 2. A logarithmic gap with natural logarithms and the resulting all-order truncation estimate. | Formal. `kolpakov_corollary_two` and `kolpakov_proved` discharge the input of `unrestricted` using the after-Young port, including `Young.threeLogSmooth`. |
+| Kolpakov, Hexagon 2612.00445v3, Corollary 2. A logarithmic gap with natural logarithms and the resulting all-order truncation estimate. | Formal. `kolpakov_corollary_two` and `kolpakov_proved` discharge the input of `unrestricted` in `unrestricted_proved` using the after-Young port, including `Young.threeLogSmooth`. |
 | Expected error wd(2w-d-1) for independent uniform new rows. | Formal. `random_completion_expected_error`. |
 | The finite sign construction, separate old and new row costs, half counts, corner, repeated core multiplicities and pair contributions. | Formal. `old_new`, `cross_identity`, `cross_bound`, `row_dot`, `stack_energy`, `separated_row_cost`, `old_new_half_counts`, `truncated_tail_corner`, `repeated_pair_count`, `repeated_pair_contribution`, `mixed_core_halves`. |
 | Pattern selection, arbitrary permutations and distinct surplus choices, Parseval, all-ones example and energy bounds. | Formal. `patterns`, `scaled_cross`, `permuted_patterns_parseval`, `permuted_all_ones_dot`, `permuted_core_energy`, `permuted_completion_upper`. |
 | For supplied parameters the upper bound is 11F/4 and the lower bound for separated cores is F/7680, with F = n^(7/3) (log n)^eps. Arbitrary tails are allowed in the lower bound. The completion precedes tensoring. | Formal. `separated_lower`, `total_lower`, `total_upper`, `complete`, `lower`, `tensor_energy`, `Parameters.gap`, `any_tails`, `kline_completion`. |
 | Kline, Hexagon 2612.07897v1, Sections 3 to 5 and 7.1. Common packet widths, Walsh factor and the large power of two case. | Formal. `common_packets`, `hadamard_of_common_width`, `walsh_order`, `large_power_of_two_order`. This uses the full Hadamard order in the large branch. |
-| Small power of two case. Width choice, conversion of supplied arrays to parameters including the auxiliary orders, finite maximality and its tensor extension, and all sufficiently large eligible orders. | Formal conditional on the indicated data. `width_in_upper_half`, `width_estimates`, `KlineArray.isMaximal`, `parameters_of_kline_array`, `kline_from_source`, `maximal_tensor`, `all_orders`. The maximality and tensor criteria use [Kline's Lean](https://github.com/jeff-kline/partial-hadamard-two-thirds/tree/42d729495962e2d005167b3faf8e6cb9a8712eeb/lean). |
+| Small power of two case. Width choice, conversion of supplied arrays to parameters including the auxiliary orders, finite maximality and its tensor extension, and all sufficiently large eligible orders. | Formal conditional on the indicated data. `KlineResidues.prime_mod_four`, `KlineResidues.width_multiple`, `KlineWidths.firstWidth`, `width_in_upper_half`, `width_estimates`, `KlineArray.isMaximal`, `parameters_of_kline_array`, `kline_from_source`, `maximal_tensor`, `all_orders`, `all_orders_from_source`. The maximality and tensor criteria use [Kline's Lean](https://github.com/jeff-kline/partial-hadamard-two-thirds/tree/42d729495962e2d005167b3faf8e6cb9a8712eeb/lean). |
 | Tail projections, rounding, the width-four calculation, parity, residual energy and centered signs. | Formal. `projected_tail_distance`, `tailLift_norm_div`, `tail_rounding_upper`, `coordinate_rounding_width_four`, `tail_congruence_energy`, `mixed_mode_residual_energy`, `centered_sign_energy`. |
 | Mode target, width ratios, limits 7/4 and 7/8 when the normalized offset tends to one, and the upper half of the second width window. | Formal. `mode_target_norm`, `width_ratio_identity`, `width_ratio_normalized`, `mode_ratio_limits`, `relative_width_estimates`, `width_window_limits`, `surplus_window_scale`. |
 | Mixed cores with a prescribed first basis and sufficiently large surplus. The principal Gram defect gives a lower bound of order w^3/t^2 for all tails under the stated width conditions. | Formal. `gram_defect_swap`, `surplus_core_identity`, `surplus_defect_lower`, `surplus_gram_lower`, `mode_frame_orthonormal`, `kline_seed_in_modes`, `mixed_core_defect`, `surplus_energy_chain`, `kline_mixed_surplus_lower`, `surplus_window_scale`. |
@@ -162,7 +162,10 @@ as an axiom.
 **On paper.** The external input `KlineSmallBranch` records the
 small power of two construction used from Hexagon 2612.07897v1,
 Sections 3 to 5, with the finite block identities of Hexagon
-2612.07927v1, Section 2. The available library gives finite criteria.
+2612.07927v1, Section 2. The hypothesis requests a successful first
+prime in each range. The prime congruence modulo 16K and the second
+width coset modulo 4tK are stated in `KlineResidues`.
+The available library gives finite criteria.
 It does not construct the primes, the free coset of second widths
 or the corresponding arrays for every sufficiently large order.
 The all-order conclusion for this branch therefore remains conditional.

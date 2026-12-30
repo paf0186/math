@@ -98,6 +98,50 @@ structure KlineArray (w t s0 s1 K : Nat) where
       (1 : Matrix (Fin h) (Fin h) Int).kronecker
         ((s0 : Int) *s vecMulVec B.v B.v + (s1 : Int) *s vecMulVec B.v' B.v')
 
+/-- Kline 2612.07897v1, Sections 3 and 4. With t = 4 P, g the list
+power and K = g^2, the source writes rho0 = -(t-4)d-tB0 and
+rho1 = -tB1. Moving negative terms to the other side gives these
+natural number equations. The quotient is (p+1-rho0)/(16K). -/
+structure KlineResidues (w g P p residue : Nat) where
+  d : Nat
+  B0 : Nat
+  B1 : Nat
+  M : Nat
+  quotient : Nat
+  x0 : Nat
+  x1 : Nat
+  length : w = 4 * (32 * g^2 * M + d)
+  multiple : g divides B1
+  secondPrime : p + 1 + (4 * P - 4) * d + 4 * P * B0 = 16 * g^2 * quotient
+  firstCount : Nat.ModEq P (2 * x0) quotient
+  totalCount : Nat.ModEq P (x0 + x1) (4 * M)
+  coset : Nat.ModEq (4 * (4 * P) * g^2) (residue + 4 * P * B1) (32 * g^2 * x1)
+
+namespace KlineResidues
+variable {w g P p residue : Nat}
+
+theorem prime_mod_four (R : KlineResidues w g P p residue) : p % 4 = 3 := by
+  have e := R.secondPrime
+  rw [show 4 * P - 4 = 4 * (P - 1) by omega,
+    mul_assoc 4 (P - 1), mul_assoc 4 P, mul_assoc 16] at e
+  omega
+
+theorem width_multiple (R : KlineResidues w g P p residue) {s : Nat}
+    (hs : Nat.ModEq (4 * (4 * P) * g^2) s residue) : g divides s := by
+  have hd : g divides 4 * (4 * P) * g^2 := by
+    rw [sq]
+    exact dvd_mul_of_dvd_right (dvd_mul_right g g) _
+  have he := (hs.add_right (4 * P * R.B1)).trans R.coset
+  have hmod := he.of_dvd hd
+  have hsum : g divides s + 4 * P * R.B1 := by
+    have h : g divides 32 * g^2 * R.x1 := by
+      rw [sq]
+      exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_right (dvd_mul_right g g) _) _
+    exact Nat.dvd_iff_mod_eq_zero.mpr (Eq.trans hmod (Nat.dvd_iff_mod_eq_zero.mp h))
+  exact (Nat.dvd_add_iff_left (dvd_mul_of_dvd_right R.multiple (4 * P))).mpr hsum
+
+end KlineResidues
+
 /-- The first and second prime and the free second-width coset in Kline
 2612.07897v1, Sections 3 and 4, for the small power of two branch.
 The bound on the step uses the source's eventual 4 t K = o(Delta). -/
@@ -107,30 +151,47 @@ structure KlineWidths (n w W : Nat) (eps : Real) where
   primeP : P.Prime
   primep : p.Prime
   residueP : P % 4 = 1
-  residuep : p % 4 = 3
   firstRange :
     (firstPrimeScale n eps <= (P : Real) /\ (P : Real) <= (11 / 10) * firstPrimeScale n eps) \/
       ((19 / 10) * firstPrimeScale n eps <= (P : Real) /\ (P : Real) <= 2 * firstPrimeScale n eps)
   secondRange :
     centerWidth w (4 * P) < (p : Real) /\
       (p : Real) <= centerWidth w (4 * P) + widthWindow w (4 * P) / 8
-  firstWidth : (p : Real) + 1 <= centerWidth w (4 * P) + widthWindow w (4 * P) / 4
   residue : Nat
+  arithmetic : KlineResidues w (listPower W n) P p residue
   spacing : ((4 * (4 * P) * listPower W n ^ 2 : Nat) : Real) <= widthWindow w (4 * P) / 8
   arrays :
     forall s1 : Nat, centerWidth w (4 * P) <= (s1 : Real) ->
       (s1 : Real) <= centerWidth w (4 * P) + widthWindow w (4 * P) / 4 ->
       s1 % (4 * (4 * P) * listPower W n ^ 2) = residue % (4 * (4 * P) * listPower W n ^ 2) ->
-      listPower W n divides s1 /\ Nonempty (KlineArray w (4 * P) (p + 1) s1 (listPower W n ^ 2))
+      Nonempty (KlineArray w (4 * P) (p + 1) s1 (listPower W n ^ 2))
+
+namespace KlineWidths
+variable {n w W : Nat} {eps : Real}
+
+theorem firstWidth (F : KlineWidths n w W eps) :
+    (F.p : Real) + 1 <= centerWidth w (4 * F.P) + widthWindow w (4 * F.P) / 4 := by
+  have hp : 1 <= (4 * (4 * F.P) * listPower W n ^ 2 : Nat) := by
+    have := F.primeP.pos
+    unfold listPower
+    exact Nat.one_le_iff_ne_zero.mpr (by positivity)
+  have h : (1 : Real) <= ((4 * (4 * F.P) * listPower W n ^ 2 : Nat) : Real) :=
+    by exact_mod_cast hp
+  linarith [F.spacing, F.secondRange.2]
+
+end KlineWidths
 
 /-- The small power of two construction of Kline 2612.07897v1, Sections
 3 to 5, using Kolpakov's common packet width. This is the external input
-for the supplied arrays and their full coset of second widths. -/
+for the supplied arrays and their full coset of second widths.
+The final two quantifiers request a successful P in each range. -/
 def KlineSmallBranch : Prop :=
   forall C : Nat, (forall n a : Nat, 0 < a -> a <= n -> PacketAt (commonExponent C n) a) ->
     forall eps : Real, 0 < eps -> Filter.Eventually (fun n : Nat => forall v m : Nat,
       Odd m -> n = 2 ^ v * (4 * m) -> 2 ^ v < 8 * commonWidth C n ->
-        Nonempty (KlineWidths n (4 * m) (commonWidth C n) eps)) atTop
+        forall upper : Bool, Exists fun F : KlineWidths n (4 * m) (commonWidth C n) eps =>
+          if upper then (19 / 10) * firstPrimeScale n eps <= (F.P : Real)
+          else (F.P : Real) <= (11 / 10) * firstPrimeScale n eps) atTop
 
 /-- Kline 2612.07897v1, Section 7.1, in the case D >= 8 W. -/
 theorem large_power_of_two_order {C n v m : Nat}

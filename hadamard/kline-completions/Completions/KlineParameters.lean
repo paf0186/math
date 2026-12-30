@@ -391,8 +391,8 @@ theorem kline_from_source (hk : KlineSmallBranch) : Kline := by
     exact Or.inl (large_power_of_two_order (packets n) hm0 hmn hD)
   right
   have hsmall := Nat.lt_of_not_ge hD
-  cases harray v m hm hmn hsmall
-  rename_i F
+  cases harray v m hm hmn hsmall false
+  rename_i F _
   have hstep : 0 < 4 * (4 * F.P) * listPower (commonWidth C n) n ^ 2 := by
     have := F.primeP.pos
     unfold listPower
@@ -408,9 +408,8 @@ theorem kline_from_source (hk : KlineSmallBranch) : Kline := by
   cases rest
   rename_i hsu hr
   have hsl' : centerWidth (4 * m) (4 * F.P) <= (s1 : Real) := by linarith
+  have hdiv := F.arithmetic.width_multiple (s := s1) hr
   cases F.arrays s1 hsl' hsu hr
-  rename_i hdiv hA
-  cases hA
   rename_i A
   have hY : 0 <= firstPrimeScale n (eps / 2) := by unfold firstPrimeScale; positivity
   have h1 : firstPrimeScale n (eps / 2) <= (F.P : Real) := by
@@ -419,7 +418,7 @@ theorem kline_from_source (hk : KlineSmallBranch) : Kline := by
     rcases F.firstRange with h | h <;> linarith [h.2]
   have hs4 : 4 divides F.p + 1 := by
     rw [Nat.dvd_iff_mod_eq_zero]
-    have := F.residuep
+    have := F.arithmetic.prime_mod_four
     omega
   have hs0 : centerWidth (4 * m) (4 * F.P) <= ((F.p + 1 : Nat) : Real) := by
     push_cast
@@ -454,5 +453,23 @@ theorem maximal_tensor {n : Nat} {eps : Real} (p : Parameters n eps) (hD : 0 < p
   rw [Matrix.det_mul, hz, zero_mul, Matrix.det_smul, Matrix.det_one, mul_one,
     Fintype.card_fin] at he
   exact (pow_ne_zero _ (by exact_mod_cast hD.ne') he.symm)
+
+end Completions
+
+namespace Completions
+open Filter PartialHad
+
+/-- The truncation bound with the natural-log gap discharged. -/
+theorem unrestricted_proved (eps : Real) (he : 0 < eps) :
+    Filter.Eventually (fun n : Nat => Exists fun X : Matrix (Fin n) (Fin n) Int =>
+      IsSignMat X /\ (energy X : Real) <= (n:Real)^2 * Real.log n ^ eps) atTop :=
+  unrestricted kolpakov_proved eps he
+
+/-- The all-order completion bound with the construction input exposed. -/
+theorem all_orders_from_source (hk : KlineSmallBranch) (eps : Real) (he : 0 < eps) :
+    Filter.Eventually (fun n : Nat => Dvd.dvd 4 n ->
+      Exists fun X : Matrix (Fin n) (Fin n) Int =>
+        IsSignMat X /\ 4*(energy X : Real) <= 11*scale n eps) atTop :=
+  all_orders (kline_from_source hk) eps he
 
 end Completions
