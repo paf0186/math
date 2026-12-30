@@ -1,0 +1,2 @@
+# Git uses a space for empty context lines in a unified diff.
+*.patch whitespace=-blank-at-eol
