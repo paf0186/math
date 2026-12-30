@@ -68,7 +68,7 @@ noncomputable def standardRealification (M : Matrix I I Complex) : Matrix (Fin 2
     if i.1 = j.1 then (M i.2 j.2).re else
       if i.1 = 0 then -(M i.2 j.2).im else (M i.2 j.2).im
 
-private def realificationBasis : Matrix (Fin 2 >< I) (Fin 2 >< I) Real :=
+def realificationBasis : Matrix (Fin 2 >< I) (Fin 2 >< I) Real :=
   fun i j => if i.2 = j.2 then if i.1 = 1 /\ j.1 = 0 then -1 else 1 else 0
 
 /-- In Cohn and Turyn doubling, combine the block columns of the standard
