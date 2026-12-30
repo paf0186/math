@@ -20,7 +20,7 @@ bounds and limits use real numbers.
 
 The [paper appendix](masks/paper/main.tex) matches the numbered
 statements to declarations in namespace `Masks`. The existing proofs
-cover the claims of [the entry](masks/README.md).
+cover the original fixed-mask theorem in [the entry](masks/README.md).
 
 | Claim | Status and declarations | Audit |
 |---|---|---|
@@ -30,6 +30,14 @@ cover the claims of [the entry](masks/README.md).
 | Block trades and the obstruction to safety | Formal, `block_trade`, `packed_not_minSafe` | EmbedAudit.lean |
 | Distinct column samples, degree bands and disjoint packings | Formal, `exists_commonRows`, `bandChoices`, `Degree.packing_of_band_bound`, `bandSummation` | PackAudit.lean, DegreeAudit.lean, BandAudit.lean |
 | Universal lower bound and matching order of the upper bound at powers of two | Formal, `U_le_Umin`, `upper_of_packing`, `dyadic_packing_threshold`, `fixed_masks` | Audit.lean |
+
+The [orders note](masks/orders.md) uses the original common-row
+estimate, the tensor construction with one general Hadamard factor
+and the minimum trade classification. The two asymptotic arguments
+in that note are on paper. The [visible distance proof](masks/distance.md)
+uses the audited support count and the affected-row estimate of
+Farrell, Hexagon 2612.11583, Section 3. Its colouring and decoding
+bounds await their separate audit.
 
 ## Listing near a sign square
 
