@@ -4,6 +4,7 @@
 \hypersetup{hidelinks,pdfauthor={Patrick Farrell},
  pdftitle={Hadamard orders 8P for almost all primes congruent to 29 modulo 32}}
 \setlength{\emergencystretch}{1.5em}
+\raggedbottom
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -29,8 +30,8 @@ primes $P\equiv29\bmod32$, using Dirichlet nonvanishing to the right
 of the critical line. The construction gives a matrix of order
 $2(P-1)$ with fixed row and column pairs meeting in Hadamard blocks.
 Kline's theorem then gives the required order. To reach the prime
-sample, we estimate the exceptional set for a prime with a gap
-equal to a sum of two squares.
+sample, we count cofactors that cannot be written as a prime and
+two squares with a specified divisibility condition.
 \end{abstract}
 \maketitle
 
@@ -49,7 +50,7 @@ with the principal pole at $1$ excluded.
 \end{itemize}
 
 \begin{theorem}\label{main}
-Assume (D). For all but $o(x)$ integers $m\le x$ with
+Assume (D). For all but $o(x)$ positive integers $m\le x$ with
 $m\equiv7\bmod8$ we have $T(8m)$. For all but $o(x/\log x)$ primes
 $P\le x$ with $P\equiv29\bmod32$ we have both
 \[
@@ -60,7 +61,9 @@ $P\le x$ with $P\equiv29\bmod32$ we have both
 Farrell \cite[Theorem~1]{prime} gives $H(16P)$ in this prime class
 using just the dyadic moduli in (D). We halve the multiplier
 by retaining a tiling throughout the construction of the predecessor.
-The integers $m=(P-1)/4$ in question form a set of density zero.
+The prime class has size asymptotic to $x/(16\log x)$ by
+\cite[Theorem~3.4]{after}, so the prime conclusion gives relative
+density one. The integers $m=(P-1)/4$ form a set of density zero.
 An exceptional set of size $o(x)$ for the first assertion would
 therefore not suffice for the second.
 
@@ -73,7 +76,10 @@ It does not supply a tiling. We use two copies of the narrower
 matrix and a tiled fill. We show that the prime transfer in
 \cite[Section~8]{prime} preserves tilings at scale one for primes
 congruent to one modulo four. These are the two new finite steps
-relative to those papers.
+relative to those papers. Doubling by a tensor product is
+standard. The width addition in Lemma~\ref{join} is the argument
+of \cite[Section~2]{paired} with an ordinary dyadic width, since
+we do not need the initial row matching.
 
 Our last step is Kline's paired-block construction
 \cite[Theorem~1, Definition~3]{kline}, also described in
@@ -88,7 +94,11 @@ We vary the dyadic residues of the squares to keep the divisor
 in a single class. The odd denominators of the Fourier approximation
 require additional moduli in the short interval estimate of
 \cite[Proposition~2]{prime}. We give the extension from (D), with
-no priority claim for that estimate.
+no priority claim for that estimate. Lemma~\ref{model} is a
+summation bound. The new estimate in Lemma~\ref{gap} is uniform
+in the allowed residue and saves an arbitrary power of the logarithm.
+The prime divisor moments adapt \cite[Section~7]{prime} to the
+fixed residue modulo $32$.
 
 \section{Tiled matrices}
 
@@ -173,7 +183,7 @@ $\epsilon\eta C_{\tau i,j}$ otherwise. In particular all are signs.
 
 Pair $(i,d)$ with $(\tau i,1-d)$ in the rows and $(j,t)$ with
 $(\tau j,t)$ in the columns, keeping any ordinary side fixed.
-On different conference orbits the four signs have product $-1$,
+For cells drawn from different orbits of $C$ the product is $-1$,
 since exchanging the order of a pair or signing a row or column
 preserves this product. On the same ordinary orbit of one side,
 the two diagonal signs are opposite and the two off-diagonal
@@ -196,7 +206,7 @@ matrix $K$ of order $2a$ with pairs consecutive, and put
 \]
 For each cell $U$ of $K$, $UF/2$ is a signed permutation, so
 $FU\tr F/2$ is Hadamard. Also $E^2=2I$, so
-$K'K'\tr=2aI$ and $EK\tr+K'E=0$. Hence $VV\tr=2PI$.
+$K'(K')\tr=2aI$ and $EK\tr+K'E=0$. Hence $VV\tr=2PI$.
 
 Take a conference matrix $N$ of order $P+1$ as in
 \cite[Section~8]{prime}, and let $N'$ interchange its first two
@@ -219,7 +229,7 @@ quadrant contributes a sign.
 \section{Short intervals in progressions}
 Let $\lambda(n)=\log n$ for primes and zero otherwise. Write
 $\theta(I;q,a)=\sum_{n\in I,\ n\equiv a\bmod q}\lambda(n)$.
-We use (D) in the form stated by Alp\"oge and contributors
+We use (D) in the form proved by Alp\"oge and contributors
 \cite[\code{src/Main.lean}, \code{src/Statements.lean}]{grh}.
 The theorem there quantifies over all characters of every positive
 modulus. In particular it imposes no primitivity condition.
@@ -311,8 +321,9 @@ $1\le q\le N$, $0\le a<q$ and $(a,q)=1$. Write
 \]
 
 \begin{lemma}\label{model}
-Assume (SI). For sufficiently large integers $N$, $1\le h\le N/12$,
-real weights $w_s$ and real $c_{n,q,a}$ of modulus at most $U$,
+Assume (SI). For sufficiently large integers $N$, integers
+$1\le h\le N/12$, real weights $w_s$ and real $c_{n,q,a}$ with
+$|c_{n,q,a}|\le U$, $U\ge0$, we have
 \[
  \sum_{N/2\le n\le2N}
  \left|\sum_{(q,a)\in T}c_{n,q,a}\sum_{s=1}^h w_s E_{q,a}(s,n)\right|^2
@@ -331,7 +342,8 @@ most $U$ in norm, and summation over the classes costs $|T|$.
 \end{proof}
 \section{A prime with a two-square gap}
 Let $X$ be a large power of two. Use the common dyadic packet order $B\ge8$ through length $4X$
-of Young \cite[Section~2.1]{young}. With $\LL=\log X$ set
+of Young \cite[Section~2.1]{young}, so
+$\log B=O(11^{\log^* X})$. With $\LL=\log X$ set
 \[
  g=16^{6B},\qquad G=64g,\qquad D=2gG,\qquad
  M=Dg=128g^3=(\log\log X)^{o(1)} .
@@ -359,7 +371,7 @@ Then
 \]
 on the support. Write $\mathcal E$ for the primes in $(Y,2Y]$
 and $\rho=\sum_{\ell\in\mathcal E}1/\ell\asymp1/\log Y$
-by the prime number theorem. For $n\equiv b\bmod M$ put
+by \cite[Theorem~3.4]{after}. For $n\equiv b\bmod M$ put
 \[
  F_R(n)=\frac1{2\rho}\sum_j c(j)\lambda(n-j)
                    \sum_{\ell\in\mathcal E}\ind_{\ell\mid n+j-1},
@@ -367,7 +379,8 @@ by the prime number theorem. For $n\equiv b\bmod M$ put
 \]
 
 \begin{lemma}\label{gap}
-Assume (SI). For every fixed $A>0$, uniformly in $R,b$,
+Assume the conclusion of Lemma~\ref{model}. For every fixed $A>0$,
+uniformly in $R,b$,
 \[
  \#\{N/2\le n\le2N:n\equiv b\bmod M,\ F_R(n)=0\}
                       \ll_A N\LL^{-A}.
@@ -401,8 +414,15 @@ $O(\ell^{-u})$. At coincidences the fourth moment of the centered
 sum is bounded since the total variance is at most $\rho$ and
 each summand is bounded by one. Each prime tuple has period
 $O(Y^4)$ in $z/H$ since $\ell>H$, and there are $O(Y^4)$ tuples.
-Cauchy's inequality over the blocks gives the claimed bound,
-as the prime weight vector has squared norm $O(H\LL^2)$ per block.
+The fourth power of the operator norm is at most this trace and
+the prime weight vector has squared norm $O(H\LL^2)$ per block.
+Thus Cauchy's inequality over the blocks gives an upper bound
+\[
+ \ll N\LL^2\rho^{-2} H^{o(1)}
+             (H^{-1}+Y^{-2}+Y^8H/N)^{1/2}.
+\]
+This suffices since $Y\le X^{1/1000}$, $N\ge X^{9/10}$ and
+$H$ grows faster than any fixed power of $\LL$.
 
 Let $\omega$ be the density of the sum of the squares of two
 independent real variables with density $\psi$. It is smooth,
@@ -415,14 +435,44 @@ put $Z=\LL^C$ and
 \]
 For $C$ sufficiently large in terms of $B_1$, the Fourier transforms
 of $c$ and $c_*$ differ uniformly by $O_{B_1}(\LL^{-B_1})$.
-Here are the details of the residue change in
-\cite[Lemma~4]{paired}. The minor arc estimate there imposes each
-progression by additive characters. Their coefficients have unchanged
-absolute values, and each normalized square sum has the same bound
-regardless of the linear phase. For a reduced approximant of denominator
-$h_2 q\le Z$ with $h_2$ dyadic and $q$ odd, the smooth progression
-sums have mesh at most $MZ/\sqrt H$. The integral approximation
-in that proof thus retains error $\LL^{O_C(1)}/\sqrt H$.
+We give the argument of \cite[Lemma~4]{paired} for the changed
+residues. Write $e(t)=\exp(2\pi i t)$ and take the transform with
+kernel $e(\alpha j)$. By Dirichlet approximation write
+$\alpha=a/d+\beta$ with $(a,d)=1$, $d\le H/Z$ and
+$|\beta|\le\min(d^{-2},2Z/(dH))$. For $d>Z$ the quadratic
+sum on an interval of length at most $2\sqrt H$, with any linear
+phase, has squared modulus
+\[
+ \ll H/d+(\sqrt H+d)\log(2d).
+\]
+Indeed differencing gives the diagonal and a sum of
+$\min(2\sqrt H,1/(2\|2h\alpha\|))$ for $1\le h\le2\sqrt H$.
+In runs of $\lfloor d/8\rfloor$ terms these frequencies are
+separated by at least $1/(2d)$ modulo one. Apply partial summation
+for $\psi$ and impose each progression by additive characters,
+whose coefficients have absolute sum one. Dividing by the two
+normalizers gives $O(M^2\LL/Z)$ for the transform of $c$.
+
+For the model, expand the congruence and the Ramanujan sums.
+The harmonics $h/M+v/q$ with $0\le h<M$, $(v,q)=1$ are distinct
+modulo one by coprimality. Their coefficients have modulus $1/q$
+and absolute sum at most $MZ$. Summation by parts bounds the
+normalized smooth sum at frequency $\gamma$ by
+$O_J((1+H\|\gamma\|)^{-J})$ for any fixed $J$. At most one
+harmonic is within $1/(3(MZ)^2)$ of $-\alpha$.
+When $d>Z$, a harmonic of denominator $l\le\sqrt Z$ is at
+distance at least $1/(2dl)\ge\sqrt Z/(2H)$ from $-\alpha$.
+If $l>\sqrt Z$ its coefficient is at most $M/\sqrt Z$.
+This settles $d>Z$ for both transforms.
+
+For $d\le Z$ split $a/d$ modulo one into reduced fractions
+$a_2/h_2+a_o/q$ with $h_2$ dyadic and $q$ odd.
+Average over residues modulo $\operatorname{lcm}(M,d)$ subject
+to the two progressions. Each mesh is at most $MZ/\sqrt H$ in
+the scaled variables and the smooth integrands have first derivatives
+$O(1+H|\beta|)$. Thus the transform of $c$ is the complete
+conditional mean of $e(a(x^2+y^2)/d)$ times
+$\int\omega(t)e(\beta Ht)\,dt$, up to $\LL^{O_C(1)}/\sqrt H$.
 The odd part of the complete mean is the square of the normalized
 quadratic Gauss sum, $\chi_4(q)/q$. For either odd residue $v$ use
 \[
@@ -430,12 +480,13 @@ quadratic Gauss sum, $\chi_4(q)/q$. For either odd residue $v$ use
 \]
 The polynomial in parentheses permutes every dyadic residue ring:
 a difference of values is the input difference times an odd number.
-The dyadic mean therefore vanishes unless $h_2\mid M$, when the
-phase is that of $1-b$ at the dyadic frequency. These are precisely
-the coefficients of the displayed model. The spacing and decay bounds
-for all other harmonics in \cite[Lemma~4]{paired} use only their
-frequencies and absolute coefficients. This proves the stated uniform
-comparison. Consequently, with $f_R^*$ given by replacing $c$ by $c_*$
+The dyadic mean therefore vanishes unless $h_2\mid M$, when it
+equals $e(a_2(1-b)/h_2)$. This gives exactly the coefficient of
+the model at $-a/d$, interpreted as zero for a missing harmonic.
+Its smooth sum differs from the same integral by $O((1+Z)/H)$.
+Every other harmonic is at distance $\gg(MZ)^{-2}$ from
+$-\alpha$, so the decay bound finishes the comparison.
+Consequently, with $f_R^*$ given by replacing $c$ by $c_*$
 in $f_R$, Parseval applied to $\lambda$ on $[N/3,3N]$ gives
 \[
        \sum_n |f_R(n)-f_R^*(n)|^2\ll_{B_1} N\LL^{-B_1}
@@ -542,7 +593,8 @@ at length $(r-1)/(2B)$ and fill its width $B/2$ by a Sylvester
 matrix. Lemma~\ref{join} now gives $T(8m)$.
 
 \begin{proof}[Proof of Theorem~\ref{main}]
-We give both divisor counts to specify the effect of the fixed
+Proposition~\ref{si} and Lemma~\ref{model} supply the hypothesis of
+Lemma~\ref{gap}. We give both divisor counts to specify the effect of the fixed
 class. Write $W(m)=\sum_{r\in\mathcal P}\ind_{r\mid m}$,
 $\mu_1=\sum_{r\in\mathcal P}1/r$ and $S=\sum_{r\in\mathcal P}1/(r-1)$.
 By Siegel and Walfisz \cite[Theorem~3.4]{after} and partial
@@ -593,13 +645,13 @@ twice. Hence the mean is $S+O((1+S)/\LL^4)$ and the variance
 is at most $S+o(1)$. Chebyshev's inequality leaves $O(\Pi/S)$
 primes with no eligible divisor.
 
-For both samples together, Lemma~\ref{gap} bounds the number
-of pairs $(m,r)$ with $F_R(m/r)=0$ by
+For both samples together, let $E$ count pairs $(m,r)$ with
+$r\in\mathcal P_R$, $r\mid m$ and $F_R(m/r)=0$. By Lemma~\ref{gap},
 \[
- \ll_A M\LL^{-A}\sum_R|\mathcal P_R|X/R
+ E\ll_A M\LL^{-A}\sum_R|\mathcal P_R|X/R
  \le 2M\LL^{-A}X\mu_1
 \]
-up to the implied constant. Here we summed over all possible
+where we summed over all possible
 $b$ and used $r\le2R$. This is $o(X/\log X)$ at $A=4$.
 Every remaining $m$ having an eligible divisor gives $T(8m)$.
 In the prime sample $8m=2(P-1)$, so Proposition~\ref{lift}
@@ -608,3 +660,117 @@ discard $m\le\sqrt x$, enlarge the last block if necessary and
 use $\log X\asymp\log x$ in the remaining blocks, whose lengths
 sum to $O(x)$. This proves both assertions.
 \end{proof}
+
+\clearpage
+\appendix
+\section{Lean verification}
+The sources are in \code{hadamard/primes-8p} at \leanrepo.
+The files below are in \code{Primes8p/}, with namespace
+\code{Young.Primes8p}. The table distinguishes a formal implication
+from the proof of its assumptions.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{0.73\linewidth}@{}}
+\hline
+Result & Lean statement and scope\\
+\hline
+Theorem~\ref{main} & \code{orders} and \code{primeOfTiling} in
+\code{Orders.lean}, with \code{ofWidth} in \code{Assembly.lean}.
+The reduction to the three inputs below is machine checked.\\
+Lemma~\ref{fill} & \code{double} and \code{duplicate} in \code{Fill.lean}.\\
+Lemma~\ref{transfer} & \code{transfer} in \code{Transfer.lean}.\\
+Proposition~\ref{lift} & \code{lift} in \code{Lift.lean}.\\
+Proposition~\ref{si} & \code{AllSI} in \code{Analysis.lean} states (SI).
+The proof from (D) is on paper only.\\
+Lemma~\ref{model} & \code{model} in \code{Analysis.lean}, using
+\code{prefixes} and \code{smooth} in the same file.\\
+Lemma~\ref{gap} & Paper only. Used in the proof of \code{Counting}
+as defined in \code{Orders.lean}.\\
+Lemma~\ref{join} & \code{join} in \code{Assembly.lean}.\\
+\hline
+\end{tabular}
+\end{center}
+
+The finite results and Lemma~\ref{model} are machine checked
+with their stated hypotheses. In \code{Basic.lean}, \code{Tiled k}
+means $T(2k)$. Both indices have type \code{Fin k} times
+\code{Bool}. Fixing the first coordinate specifies a pair, and
+each cell has product $-1$. The imported \code{Young.R} records
+the position and sign at each label in each row, with orthogonality
+of distinct rows. The imported \code{Young.H} uses Mathlib's
+\code{Matrix.IsHadamard} over the reals.
+
+Theorem~\ref{main} is proved on paper from (D). The Lean theorem
+\code{orders} takes \code{AllSI}, \code{ShortWidth} and
+\code{Counting} as explicit hypotheses. The second is the part of
+\cite[Lemma~2]{paired} giving the width and its cost. The third
+deduces the two exceptional set bounds for arithmetic certificates
+from the weighted estimate \code{ModelSI} of Lemma~\ref{model}.
+It includes the Fourier approximation and divisor counts.
+A certificate \code{Cert start C m} specifies a scale, the
+factorization $m=rn$ and the parameters of the width construction,
+with $u$ above the threshold \code{start} and
+$CB^2L^{12}2^k\le r$. The common packet order $B=2^{k+1}$
+is chosen before $r$. The bounds hold for every fixed threshold
+and cost constant, since $u$ tends to infinity and
+$B^2L^{12}2^k/r$ tends to zero uniformly. The Lean counts use
+natural cutoffs, equivalent to real cutoffs by taking floors.
+
+The build uses \code{submitted-lean/prime-orders} with
+Lean~4.38.0-rc2 and Mathlib \code{3b556f8}. From the directory
+\code{hadamard/primes-8p} run the first command to build and audit,
+and the second to repeat the audit.
+\begin{verbatim}
+./build.sh
+./build.sh Audit
+\end{verbatim}
+The file \code{Audit.lean} prints the statements, their axioms and
+the relevant definitions. All eleven axiom lists contain exactly
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+
+\section*{Provenance}
+Under the author's direction, OpenAI Codex
+(\code{gpt-6.3-astra}) proposed the tiled predecessor construction
+and the use of the two-square gap. A second Codex agent with the
+same model developed the proofs, checked the tiling numerically,
+wrote the draft and formalized the transfers, the weighted estimate
+and the assembly. A Codex agent running \code{gpt-6.2-sol}
+formalized the lift. Claude Code (\code{claude-opus-5-5})
+coordinated the proposal and the work on this draft. The imported
+proofs are described in \cite[Lean verification and Provenance]{prime}.
+
+\begin{thebibliography}{9}
+\bibitem{grh} L. Alp\"oge and Lean community contributors,
+\emph{riemann-hypothesis: a Lean proof of the Riemann hypothesis and
+of GRH for Dirichlet $L$-functions},
+\href{https://github.com/leanprover-community/riemann-hypothesis/tree/cd181234705059a5719c24808d66945e79a23cab}{revision cd18123}, 2026.
+Theorem \code{LFunction_ne_zero_of_half_lt_re} in \code{src/Main.lean},
+statement in \code{src/Statements.lean}.
+\bibitem{bn} T. Burdette and R. Nicoar\u{a},
+\emph{A three-entry approach to real Hadamard matrices},
+\href{https://arxiv.org/abs/2612.25699v3}{arXiv:2612.25699v3}.
+\bibitem{eklo} R. Egan, I. S. Kotsireas, S. London and P. \'O Cath\'ain,
+\emph{Recent progress in the construction of Hadamard matrices},
+\href{https://arxiv.org/abs/2610.27175v3}{arXiv:2610.27175v3}.
+\bibitem{after} P. Farrell, \emph{Hadamard orders after Young: almost all
+multiples of 64, prime targets, explicit bounds, and a formal
+verification of Young's theorem},
+\href{https://hexagonmath.org/pdf/2612.09452v1}{Hexagon 2612.09452v1}.
+\bibitem{paired} P. Farrell, \emph{Paired widths at orders four times
+an odd integer},
+\href{https://hexagonmath.org/pdf/2612.10590v1}{Hexagon 2612.10590v1}.
+\bibitem{prime} P. Farrell, \emph{Hadamard orders $4P$ for almost all
+primes $P\equiv1\bmod8$ via Young's construction},
+\href{https://hexagonmath.org/pdf/2612.11821v1}{Hexagon 2612.11821v1}.
+\bibitem{kline} J. Kline, \emph{A Hadamard matrix of order 4792},
+\href{https://doi.org/10.5281/zenodo.24597897}{Zenodo 24597897},
+v0.1.0, 27 November 2026.
+\bibitem{density} C. Young, \emph{A positive lower density of real
+Hadamard orders},
+\href{https://hexagonmath.org/pdf/2612.08633v1}{Hexagon 2612.08633v1}.
+\bibitem{young} C. Young, \emph{Almost all multiples of eight are
+Hadamard orders},
+\href{https://hexagonmath.org/pdf/2612.10047v1}{Hexagon 2612.10047v1}.
+\end{thebibliography}
+\end{document}
