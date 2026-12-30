@@ -62,6 +62,12 @@ theorem obstruction (hq : q % 2 = 1) (hr : Not (Dvd.dvd 3 r)) :
     linarith
   linarith
 
+theorem no_twenty (X : Mat 20) (hx : IsSign X) (hr : Perfect X)
+    (hc : Perfect X.transpose) : False := by
+  cases normalize hx hr hc (q := 5) rfl (by decide)
+  rename_i z
+  exact obstruction (q := 5) (M := z.p.V) (r := 2) (by decide) (by decide) z.p.high
+
 theorem no_twenty_eight (X : Mat 28) (hx : IsSign X) (hr : Perfect X)
     (hc : Perfect X.transpose) : False := by
   cases normalize hx hr hc (q := 7) rfl (by decide)

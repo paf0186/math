@@ -2,8 +2,9 @@
 
 Suppose q is odd and an integer matrix M of order 2q satisfies
 MM^T = kI with k positive. If three divides k, then nine divides k.
-In particular, a matching square of order twenty-eight cannot exist.
-Its smaller weighing matrix would have order fourteen and weight six.
+In particular, a matching square of order twenty or twenty-eight
+cannot exist. The former would give V of order ten and weight six.
+The latter would give U of order fourteen and weight six.
 
 Here is a direct proof of this special case of the obstruction from
 quadratic forms. The Lean proof uses only integer sums and arithmetic
@@ -32,4 +33,4 @@ sum vanishes by summing over a coordinate where Ax is nonzero.
 For fixed x in the kernel each term is two. This is a contradiction.
 
 [TernaryAudit.lean](../TernaryAudit.lean) checks the quadratic sum,
-the necessary weight condition and its application to order twenty-eight.
+the necessary weight condition and both applications.
