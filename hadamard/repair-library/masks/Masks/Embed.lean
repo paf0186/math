@@ -142,11 +142,12 @@ private theorem mem_cells_delta {n : Nat} (H Y : Mat n) (r c : Fin n) :
     Membership.mem (cells (delta H Y)) (r, c) <-> Ne (H r c) (Y r c) := by
   simp [cells, delta, div_eq_zero_iff, sub_eq_zero]
 
-/-- For powers of two `l`, `a` and `b` with `l * a * b = n`, any `l`
-matched, disjoint `a` by `b` blocks are exactly the changed cells of two
-labelled Hadamard matrices. Exponent zero is allowed in every factor. -/
-theorem block_trade {n : Nat} (L A B : Nat) (hn : n = 2 ^ L * 2 ^ A * 2 ^ B)
-    (f : Prod (Fin (2 ^ L)) (Fin (2 ^ A)) -> Fin n)
+/-- Any Hadamard matrix of order `a` with a specified all-positive column
+gives a trade on the prescribed `2 ^ L` disjoint blocks of size `a` by `2 ^ B`. -/
+theorem block_trade_of_hadamard {n : Nat} (L a B : Nat) (ha : 0 < a)
+    (hn : n = 2 ^ L * a * 2 ^ B) (U : Switch.Mat a) (hU : U.IsHadamard)
+    (j0 : Fin a) (hcol : forall x, U x j0 = 1)
+    (f : Prod (Fin (2 ^ L)) (Fin a) -> Fin n)
     (g : Prod (Fin (2 ^ L)) (Fin (2 ^ B)) -> Fin n)
     (hf : Function.Injective f) (hg : Function.Injective g) :
     exists H Y : Mat n, H.IsHadamard /\ Y.IsHadamard /\ (cells (delta H Y)).card = n /\
@@ -156,19 +157,17 @@ theorem block_trade {n : Nat} (L A B : Nat) (hn : n = 2 ^ L * 2 ^ A * 2 ^ B)
   have hpos : 0 < n := by rw [hn]; positivity
   let K := (NearMiss.exists_skew_pow L).choose
   have hK := (NearMiss.exists_skew_pow L).choose_spec
-  let U := (normalized_walsh A).choose
-  have hU := (normalized_walsh A).choose_spec
   let V := (normalized_walsh B).choose
   have hV := (normalized_walsh B).choose_spec
-  let rowSlice (p : Prod (Fin (2 ^ L)) (Fin (2 ^ A))) := (p, zeroIndex B)
-  let colSlice (p : Prod (Fin (2 ^ L)) (Fin (2 ^ B))) := ((p.1, zeroIndex A), p.2)
+  let rowSlice (p : Prod (Fin (2 ^ L)) (Fin a)) := (p, zeroIndex B)
+  let colSlice (p : Prod (Fin (2 ^ L)) (Fin (2 ^ B))) := ((p.1, j0), p.2)
   have hr : Function.Injective rowSlice := fun _ _ h => congrArg Prod.fst h
   have hc : Function.Injective colSlice := by
     intro p q h
     have hfst := congrArg (fun r => r.1.1) h
     have hsnd := congrArg Prod.snd h
     exact Prod.ext hfst hsnd
-  have hcard : Fintype.card (Prod (Prod (Fin (2 ^ L)) (Fin (2 ^ A))) (Fin (2 ^ B))) = n := by
+  have hcard : Fintype.card (Prod (Prod (Fin (2 ^ L)) (Fin a)) (Fin (2 ^ B))) = n := by
     simpa using hn.symm
   have rowLabels := extend_labels rowSlice hr f hf hpos hcard
   have colLabels := extend_labels colSlice hc g hg hpos hcard
@@ -176,8 +175,8 @@ theorem block_trade {n : Nat} (L A B : Nat) (hn : n = 2 ^ L * 2 ^ A * 2 ^ B)
   let ec := colLabels.choose
   let H : Switch.Mat n := Matrix.reindex er ec (kronecker (kronecker K U) V)
   have hK' := skew_hadamard hK
-  have hH : H.IsHadamard := ((hK'.kronecker hU.1).kronecker hV.1).reindex er ec
-  let R := groups f hf (by positivity)
+  have hH : H.IsHadamard := ((hK'.kronecker hU).kronecker hV.1).reindex er ec
+  let R := groups f hf ha
   let C := groups g hg (by positivity)
   have compressed : Switch.RealBlocks.Compression H R C (fun _ => 1) (fun _ => 1) K := by
     refine Switch.RealBlocks.Compression.mk
@@ -197,10 +196,9 @@ theorem block_trade {n : Nat} (L A B : Nat) (hn : n = 2 ^ L * 2 ^ A * 2 ^ B)
         U (er.symm (f (i, x))).1.2 (ec.symm (g (j, y))).1.2 *
         V (er.symm (f (i, x))).2 (ec.symm (g (j, y))).2 = 1 * 1 * K i j
       rw [hf', hg']
-      change K i j * U x (zeroIndex A) * V (zeroIndex B) y = 1 * 1 * K i j
-      have hu : U x (zeroIndex A) = 1 := hU.2.1 x
+      change K i j * U x j0 * V (zeroIndex B) y = 1 * 1 * K i j
       have hv : V (zeroIndex B) y = 1 := hV.2.2 y
-      simp only [hu, hv, mul_one, one_mul]
+      simp only [hcol x, hv, mul_one, one_mul]
     . simpa [two_smul] using hK.2
   let Y := Switch.RealBlocks.negate H R C
   have hY : Y.IsHadamard := (compressed.converse hpos hH).1
@@ -216,7 +214,7 @@ theorem block_trade {n : Nat} (L A B : Nat) (hn : n = 2 ^ L * 2 ^ A * 2 ^ B)
   refine Exists.intro (realMatrix H) (Exists.intro (realMatrix Y)
     (And.intro (realMatrix_hadamard hpos hH) (And.intro (realMatrix_hadamard hpos hY)
       (And.intro ?_ support))))
-  let label (p : Prod (Fin (2 ^ L)) (Prod (Fin (2 ^ A)) (Fin (2 ^ B)))) : Cell n :=
+  let label (p : Prod (Fin (2 ^ L)) (Prod (Fin a) (Fin (2 ^ B)))) : Cell n :=
     (f (p.1, p.2.1), g (p.1, p.2.2))
   have hinj : Function.Injective label := by
     intro u v h
@@ -243,6 +241,21 @@ theorem block_trade {n : Nat} (L A B : Nat) (hn : n = 2 ^ L * 2 ^ A * 2 ^ B)
         (And.intro (congrArg Prod.fst h.choose_spec.2) (congrArg Prod.snd h.choose_spec.2))))
   rw [hmask, card_image_of_injective _ hinj]
   simpa [Nat.mul_assoc] using hn.symm
+
+/-- For powers of two `l`, `a` and `b` with `l * a * b = n`, any `l`
+matched, disjoint `a` by `b` blocks are exactly the changed cells of two
+labelled Hadamard matrices. Exponent zero is allowed in every factor. -/
+theorem block_trade {n : Nat} (L A B : Nat) (hn : n = 2 ^ L * 2 ^ A * 2 ^ B)
+    (f : Prod (Fin (2 ^ L)) (Fin (2 ^ A)) -> Fin n)
+    (g : Prod (Fin (2 ^ L)) (Fin (2 ^ B)) -> Fin n)
+    (hf : Function.Injective f) (hg : Function.Injective g) :
+    exists H Y : Mat n, H.IsHadamard /\ Y.IsHadamard /\ (cells (delta H Y)).card = n /\
+      forall r c, Membership.mem (cells (delta H Y)) (r, c) <->
+        exists i x y, f (i, x) = r /\ g (i, y) = c := by
+  cases normalized_walsh A with
+  | intro U hU =>
+    exact block_trade_of_hadamard L (2 ^ A) B (by positivity) hn U hU.1
+      (zeroIndex A) hU.2.1 f g hf hg
 
 /-- A mask containing a prescribed block packing admits a trade of size `n`. -/
 theorem packed_not_minSafe {n : Nat} {M : Mask n} (h : Packed M) : Not (MinSafe M) := by
