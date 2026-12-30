@@ -42,10 +42,16 @@ absolute value two across. In the order R,T write
 The two block columns have disjoint row supports, so the rank is
 twice the rank of P. The sign matrix P thus has rank one. Every
 row is a signed copy of its first row, so signing the rows of X
-in the two parts makes P all positive. Conversely the prescribed
-positive cut has rank two and these parity classes. Signing and
-transposition preserve the set of distances to Hadamard matrices,
-by applying the same operation to the target.
+in the two parts makes P all positive.
+
+Conversely the positive cut has rank two, since its columns are
+twice the indicators of the two nonempty complementary parts,
+with both types present. Compare every row with a fixed row in R.
+The dots within R are zero modulo four, including the self dot,
+and those with T are two modulo four. Hence R is exactly the
+parity class of the fixed row. Signing and transposition preserve
+the set of distances to Hadamard matrices by applying the same
+operation to the target.
 
 ## The column defect
 
@@ -137,6 +143,7 @@ preserves each rectangle of edits and completes the proof.
 reduction and the repair alternatives. The rank is taken over
 the rationals. The statement `of_minority_four` allows the class
 on either axis. Apply `classify_signed` to X or its transpose
-according to that reduction. The predicate `atDistance` includes
+according to that reduction. The converse for a positive row cut
+is `Cut.rank_and_parity`. The predicate `atDistance` includes
 attainment of the minimum. Run [extensions-audit.sh](extensions-audit.sh)
 from the levels project to build and check the statements.

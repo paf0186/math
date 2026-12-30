@@ -142,5 +142,7 @@ paths, the edit counts on one axis, the error at each stage and
 the two attainments. In `stage_energy`, `remaining` counts both
 columns of each untouched pair, so its cardinality is 2p. The
 bounds in `path_lower` and `shortest_path` give equality for the
-least peak. Run [extensions-audit.sh](extensions-audit.sh) from
-the levels project to build and check the statements.
+least peak. The statement `shortest_path_exact` gives the same
+path bound together with the distance and exact error at step n-2.
+Run [extensions-audit.sh](extensions-audit.sh) from the levels
+project to build and check the statements.
