@@ -38,7 +38,7 @@ directions when the first cores form a basis and the surplus is large.
 
 Use Lean `v4.38.0-rc2` and Mathlib `3b556f8`. The Lake manifest pins
 [Kline's library](https://github.com/jeff-kline/partial-hadamard-two-thirds/tree/42d729495962e2d005167b3faf8e6cb9a8712eeb/lean).
-The project also imports [Young.Widths](../../submitted-lean/hadamard-orders-after-young-v2/after-young/Young/Widths.lean)
+The project imports the pinned [after-Young port](../../submitted-lean/hadamard-orders-after-young-v2/after-young)
 from this repository. From this directory run
 
 ```sh
@@ -50,15 +50,17 @@ lake env lean -j2 Audit.lean
 
 [Audit.lean](Audit.lean) prints the definitions, statements and axioms.
 The only axioms reported are `propext`, `Classical.choice` and `Quot.sound`.
-The paper's appendix maps the numbered results to the declarations.
-The key distinction is between the finite statements and the supply
-of inputs.
+The paper's appendix maps the numbered results to the original declarations.
 
 * [Truncation](Completions/Truncation.lean) and
   [Profile](Completions/Profile.lean) prove the identity and the
   row bounds from the Hadamard block equations.
   [Kolpakov](Completions/Kolpakov.lean) proves `unrestricted` from the
   logarithmic consequence of Corollary 2, stated as `Kolpakov`.
+  [GapSource](Completions/GapSource.lean) proves `Kolpakov`
+  unconditionally. It imports `Young.threeLogSmooth` for the smooth
+  summands, and the packet and logarithm arguments of the after-Young
+  port for Kolpakov 2612.00445v3, Corollary 2.
 * [Rows](Completions/Rows.lean), [Patterns](Completions/Patterns.lean),
   [Energy](Completions/Energy.lean) and [Bounds](Completions/Bounds.lean)
   give the finite calculations. [Completion](Completions/Completion.lean)
@@ -68,7 +70,16 @@ of inputs.
   `any_tails` for each supplied set of parameters and tensor factor.
   The theorem `all_orders` assumes `Kline`, the alternative of a full
   Hadamard order or parameters with the required auxiliary orders.
-  The prime estimates and production of those inputs are on paper.
+  [KlineSource](Completions/KlineSource.lean) states the small power of two
+  construction from Kline 2612.07897v1, Sections 3 to 5, as
+  `KlineSmallBranch`, including the whole admissible coset of second
+  widths. This is the remaining construction input. The same file
+  derives the common packet width and the large power of two branch.
+  [KlineParameters](Completions/KlineParameters.lean) derives
+  `Parameters` for each supplied array, including both auxiliary
+  orders, and proves `Kline` from `KlineSmallBranch`. It uses Kline's
+  published Lean proofs of the finite maximality criterion and the
+  Bulutoglu and Kaziska tensor lemma.
 * [TailBounds](Completions/TailBounds.lean) checks the projection and
   surplus calculations and the parity estimates described in
   [TAILS.md](TAILS.md). The geometric identification of the Gram blocks
