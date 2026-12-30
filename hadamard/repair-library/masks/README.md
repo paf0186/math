@@ -45,7 +45,7 @@ Here $0<\epsilon<1$ is fixed and the constant depends on it.
 The [orders note](orders.md) extends the upper bound to $n=hm$
 when $h$ is a Hadamard order and $m$ is a power of two at least
 two, with $\log m$ in the denominator in place of $\log n$.
-In contrast, at Hadamard orders congruent to four modulo eight,
+At Hadamard orders congruent to four modulo eight,
 $U_{\min}(n)/n^2$ tends to $1/\sqrt2$. This leaves room for
 larger trades to impose additional constraints.
 
@@ -131,12 +131,20 @@ are proved. The audits report only `propext`, `Classical.choice`
 and `Quot.sound`. The paper appendix maps each numbered result to
 its declaration.
 
+[DistanceAudit.lean](DistanceAudit.lean) checks the number of
+affected rows and columns, the support count and the finite
+colouring argument. Theorem `Masks.exists_visible_distance`
+gives the asymptotic hidden area and minimum visible distance.
+Theorem `Masks.unique_of_visible_distance` applies the distance
+bound to simultaneous errors and erasures.
+
 ## Open questions
 
 Can $U(n)$ have positive density along Hadamard orders congruent
 to four modulo eight, even just along orders $4p$ for odd primes
-$p$? The minimum trade obstruction allows this. In the packing argument the two block sizes must be
-chosen independently over a range of scales. For example, at order
+$p$? The minimum trade obstruction allows this. In the packing
+argument the two block sizes must be chosen independently over a
+range of scales. For example, at order
 $4p$ with $p$ an odd prime the available factors cannot follow the
 choices in the proof. The asymptotic constants at powers of two and
 an efficient way to produce the safe masks also remain open here.

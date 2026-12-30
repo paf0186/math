@@ -29,6 +29,8 @@ cover the original fixed-mask theorem in [the entry](masks/README.md).
 | Reconstruction, signed difference counts, complementary masks and lower bound | Formal, `reconstruct`, `difference_count`, `complementary_safe`, `fixed_square`, `U_lower` | CountAudit.lean, Audit.lean |
 | Block trades and the obstruction to safety | Formal, `block_trade`, `packed_not_minSafe` | EmbedAudit.lean |
 | Distinct column samples, degree bands and disjoint packings | Formal, `exists_commonRows`, `bandChoices`, `Degree.packing_of_band_bound`, `bandSummation` | PackAudit.lean, DegreeAudit.lean, BandAudit.lean |
+| Affected rows and columns, support count and finite colouring | Formal, `distance_card_ge_order`, `visible_confinement`, `smallSupports_le_pow`, `exists_finite_visible_mask` | DistanceAudit.lean |
+| Nearly full minimum distance and unique recovery with errors and erasures | Formal, `exists_visible_distance`, `unique_of_visible_distance` | DistanceAudit.lean |
 | Universal lower bound and matching order of the upper bound at powers of two | Formal, `U_le_Umin`, `upper_of_packing`, `dyadic_packing_threshold`, `fixed_masks` | Audit.lean |
 
 The [orders note](masks/orders.md) uses the original common-row
@@ -36,8 +38,10 @@ estimate, the tensor construction with one general Hadamard factor
 and the minimum trade classification. The two asymptotic arguments
 in that note are on paper. The [visible distance proof](masks/distance.md)
 uses the audited support count and the affected-row estimate of
-Farrell, Hexagon 2612.11583, Section 3. Its colouring and decoding
-bounds await their separate audit.
+Farrell, Hexagon 2612.11583, Section 3. The visible distance is the
+number of changed cells outside the mask. The decoding assertion is
+uniqueness whenever twice the error count plus the erasure count is
+less than the lower bound on that distance.
 
 ## Listing near a sign square
 

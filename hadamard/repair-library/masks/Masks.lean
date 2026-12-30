@@ -2,6 +2,7 @@ import Masks.Upper
 import Masks.Combine
 import Masks.Pack
 import Masks.BandChoice
+import Masks.Distance
 
 /-! Fixed observation masks for labelled real Hadamard matrices. -/
 
