@@ -499,6 +499,10 @@ The proof of the fixed-size law uses the following calculations.
   bounds the tail. [EventsAudit.lean](EventsAudit.lean) handles overlap
   and the probability of deleting every minority witness for some
   sampled nonclosed exceptional set.
+* [SignLinesAudit.lean](SignLinesAudit.lean) allows closed quadruples
+  in the lost set. It gives both directions of the classification
+  into coordinate lines and signed halves. It also bounds the
+  probability that the classification or disjointness fails.
 * [RateAudit.lean](RateAudit.lean) combines the Gram means with the
   exceptional count. [AvoidAudit.lean](AvoidAudit.lean) proves the
   fixed-size avoidance estimate directly by conditioning independent
