@@ -96,7 +96,7 @@ private structure OptimalPath (X H : Mat n) (P : Nat -> Mat n) : Prop where
   finish : P n = H
   peak : forall t, t <= n -> E (P t) <= 2*(n:Int)^2+32
   near_dist : d X (P (n-2)) = (n:Int)-2
-  near_energy : E (P (n-2)) < 16*(n:Int)
+  near_energy : E (P (n-2)) = 16*((n:Int)-2)
 
 private theorem OptimalPath.transpose {P : Nat -> Mat n} (hp : OptimalPath X H P)
     (hx : IsSign X) :
@@ -149,10 +149,10 @@ private theorem optimal_columns (hx : IsSign X) (hh : IsHadamard H)
   . change d X (stage X H (S (n-2))) = _
     rw [stage_distance _ hone, hcard (n-2) (by omega)]
     omega
-  . change E (stage X H (S (n-2))) < _
+  . change E (stage X H (S (n-2))) = _
     rw [stage_energy hx hh hp hone, hcard (n-2) (by omega), hlast (n-2) (by omega),
       card_empty, Nat.cast_zero, mul_zero, add_zero, show ((n-2:Nat):Int) = (n:Int)-2 by omega]
-    nlinarith only
+    ring
 
 private theorem optimal_path (hx : IsSign X) (hn : 12 <= n) (h4 : Dvd.dvd 4 n)
     (hr : Perfect X) (hc : Perfect X.transpose) (hh : IsHadamard H)
@@ -178,6 +178,19 @@ theorem shortest_path (hx : IsSign X) (hn : 12 <= n) (h4 : Dvd.dvd 4 n)
   cases optimal_path hx hn h4 hr hc hh hd with | intro P hp
   exact Exists.intro P (And.intro hp.path (And.intro hp.start (And.intro hp.finish hp.peak)))
 
+/-- There is a shortest path attaining the peak bound whose stage n-2
+has distance n-2 from the start and error 16(n-2). -/
+theorem shortest_path_exact (hx : IsSign X) (hn : 12 <= n) (h4 : Dvd.dvd 4 n)
+    (hr : Perfect X) (hc : Perfect X.transpose) (hh : IsHadamard H)
+    (hd : d X H = (n:Int)) :
+    Exists fun P : Nat -> Mat n =>
+      And (SingleFlipPath P n) (And (P 0 = X) (And (P n = H)
+        (And (forall t, t <= n -> E (P t) <= 2*(n:Int)^2+32)
+          (And (d X (P (n-2)) = (n:Int)-2) (E (P (n-2)) = 16*((n:Int)-2)))))) := by
+  cases optimal_path hx hn h4 hr hc hh hd with | intro P hp
+  exact Exists.intro P (And.intro hp.path (And.intro hp.start (And.intro hp.finish
+    (And.intro hp.peak (And.intro hp.near_dist hp.near_energy)))))
+
 /-- The nearest sign square of error strictly below the matching level is
 at distance n-2 when a target exists at distance n. -/
 theorem nearest_improvement (hx : IsSign X) (hn : 12 <= n) (h4 : Dvd.dvd 4 n)
@@ -188,8 +201,9 @@ theorem nearest_improvement (hx : IsSign X) (hn : 12 <= n) (h4 : Dvd.dvd 4 n)
       (forall Y : Mat n, IsSign Y -> E Y < 16*(n:Int) -> (n:Int)-2 <= d X Y) := by
   cases optimal_path hx hn h4 hr hc hh hd with | intro P hp
   have hs : IsSign (P 0) := by rw [hp.start]; exact hx
+  have he : E (P (n-2)) < 16*(n:Int) := by rw [hp.near_energy]; omega
   refine And.intro (Exists.intro (P (n-2)) (And.intro (hp.path.sign hs _ (by omega))
-    (And.intro hp.near_energy hp.near_dist))) ?_
+    (And.intro he hp.near_dist))) ?_
   intro Y
   exact improvement_lower hn h4 hx hr
 

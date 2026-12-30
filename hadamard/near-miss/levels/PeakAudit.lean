@@ -10,6 +10,7 @@ open NearMiss NearMiss.Levels NearMiss.Levels.Peak
 #check stage_energy
 #check improvement_lower
 #check shortest_path
+#check shortest_path_exact
 #check nearest_improvement
 #print axioms distance_lower
 #print axioms path_lower
@@ -17,4 +18,5 @@ open NearMiss NearMiss.Levels NearMiss.Levels.Peak
 #print axioms stage_energy
 #print axioms improvement_lower
 #print axioms shortest_path
+#print axioms shortest_path_exact
 #print axioms nearest_improvement
