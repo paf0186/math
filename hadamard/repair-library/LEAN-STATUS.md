@@ -107,10 +107,13 @@ are in `WholeLines`. The normalized counts in `Draw.uniform` and
 | Spectral and kernel estimates, finite failure bounds | Formal, `sampled_spectral_isolation`, `sampled_kernel_residual`, `sampled_gram_failure_le`, `sampled_exceptional_intersection_failure_le` | GramAudit.lean |
 | Squared sign relation, erased coordinates, large partner and small pair bounds | Formal, `square_error_zero`, `kernel_bound`, `large_residual`, `small_residual`, `residual_estimate` | ResidualAudit.lean |
 | Uniform finite error estimates for the sampled Gram statistics | Formal, `defect_mean_rate`, `exception_mean_rate`, `control_rate`, `event_rate` | RateAudit.lean |
+| Overlap probability, existence of a minority column and probability of losing it | Formal, `uniform_not_separated_le`, `exists_minority_column`, `both_not_witnesses_le` | EventsAudit.lean |
+| Largest pair, tail estimate and exclusion of extra sign lines | Formal, `isolated_coefficients`, `only_original_sign_lines_of_small_residuals` | LargestAudit.lean |
 | Minority parity obstruction with explicit tolerances | Formal, `pair_residual_bounds`, `largest_pair_balances`, `minority_residual_obstruction` | Audit.lean |
 | A deleted closed quadruple gives an inequivalent switch | Formal, `switch_dot_bound`, `mismatch_bound`, `closed_ambiguous` | CompletionAudit.lean |
 | Triple packing, count, avoidance at the falling-factorial mean | Formal, `closed_packing`, `packing_count`, `Draw.exact_avoidance`, `Draw.err_le`, `Draw.err_tendsto` | AvoidAudit.lean |
 | Independent axes and comparison of uniqueness and avoidance | Formal, `both_independent`, `discrepancy_le`, `unique_add_discrepancy`, `finite_law` | LawAudit.lean |
+| General uniform law, equivalence of events and limit without closed sets | Formal, `only_original_of_control`, `extra_line_rate`, `finite_completion_law`, `span_limit`, `completion_law`, `no_closed_completion_limit` | CriticalAudit.lean |
 | Walsh count, absence of extra lines and explicit limit | Formal, `walsh_closed_count`, `walsh_prediction_limit`, `lines_of_triples`, `walsh_span`, `walsh_completion_limit` | AvoidAudit.lean, LawAudit.lean, FrameAudit.lean |
 
 The avoidance proof samples labels with replacement and controls
@@ -121,10 +124,14 @@ The stronger total variation assertion for independent Bernoulli
 deletions in the alternative proof remains a citation to Arratia,
 Goldstein and Gordon, Theorem 1, as identified in the entry.
 
-The general critical limit in `critical_law` (LawAudit.lean) currently
-uses `SpanLimit` on each axis. It remains to connect the uniform
-residual estimates to the exclusion of additional sign lines and
-bound the probability of losing the minority columns.
+The intermediate `critical_law` in LawAudit.lean assumes `SpanLimit`
+on each axis. Theorem `span_limit` in CriticalAudit.lean proves that
+input, and `completion_law` has no geometric assumptions beyond the
+Hadamard equations. For fixed K, write n = x^4 with x at least 12
+and K+1. If r and c are at most Kx, `finite_completion_law` bounds
+the discrepancy probability by `2 * spanConstant K / sqrt x`.
+The error in the exponential approximation has the additional term
+`2 * Draw.rateConst K / x`. Neither bound depends on the choice of H.
 
 ## Computational checks
 

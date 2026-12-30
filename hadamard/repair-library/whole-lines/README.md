@@ -398,8 +398,10 @@ From this folder, source the repository's tools/lean-env.sh, then run
 
     lake exe cache get
     lake build
-    lake env lean Audit.lean
-    lake env lean GramAudit.lean
+    for audit in *Audit.lean
+    do
+        lake env lean -j2 "$audit" || exit 1
+    done
 
 The project uses the rational Hadamard definition from the pinned
 after-Young port. The audit covers the border and corner calculations,
@@ -409,8 +411,8 @@ overlaps, finite norm estimates, the quantitative minority-column
 obstruction, and telescoping of avoidance errors. In particular
 the statement of the minority obstruction includes explicit
 bounds on the pair residual, tail energy, total norm and tail
-contribution. The proof above shows how those bounds arise
-with high probability.
+contribution. The remaining audits derive these bounds for the
+actual missing lines.
 
 [GramAudit.lean](GramAudit.lean) covers the uniform row sample and its
 Gram estimates. The sample space consists of all subsets of size r and
@@ -439,6 +441,44 @@ norm are bounded by d squared and f squared, respectively, and
 (4k+10e) times the length of the pair coefficients, with k a bound on
 the Frobenius norm of the coupling and e a bound on the norm of the
 erasure perturbation.
+
+[CriticalAudit.lean](CriticalAudit.lean) checks the general result.
+The statement `completion_law` concerns arbitrary sequences of finite
+label types, orders n = x^4 tending to infinity and deletion counts
+bounded by Kx. It proves convergence to zero of both the probability
+of disagreement between ambiguity and a lost closed quadruple, and
+the difference between the uniqueness probability and the displayed
+exponential. The theorem `finite_completion_law` gives explicit
+bounds for x at least 12 and K+1. With S = `spanConstant K` and
+A = `Draw.rateConst K`, those bounds are respectively 2S/sqrt(x)
+and 2S/sqrt(x) + 2A/x. The fact that the bounds are independent
+of the input matrix gives uniformity.
+
+The proof uses the following intermediate calculations.
+
+* [CompletionAudit.lean](CompletionAudit.lean) checks rank, the corner
+  after simultaneous alignment, and inequivalence of the actual switch.
+* [FrameAudit.lean](FrameAudit.lean) checks subcritical uniqueness and
+  the Walsh limit directly. In the Walsh case the pair Gram error is
+  zero whenever the missing set contains no closed quadruple.
+* [ResidualAudit.lean](ResidualAudit.lean) squares a sign combination
+  and bounds its residuals using D_R, the off-diagonal mass and the
+  erased coordinates. A row with an entry of magnitude above one half
+  contributes at least one quarter of the squared mass of its remaining
+  entries to D_R. This gives the coupling bound used by this proof.
+* [LargestAudit.lean](LargestAudit.lean) locates the largest pair and
+  bounds the tail. [EventsAudit.lean](EventsAudit.lean) handles overlap
+  and the probability of deleting every minority witness for some
+  sampled nonclosed exceptional set.
+* [RateAudit.lean](RateAudit.lean) combines the Gram means with the
+  exceptional count. [AvoidAudit.lean](AvoidAudit.lean) proves the
+  fixed-size avoidance estimate directly by conditioning independent
+  draws on distinct labels. The proof does not use the Bernoulli total
+  variation estimate.
+* [LawAudit.lean](LawAudit.lean) reduces the two-axis result to a
+  one-axis limit called `SpanLimit`. Theorem `span_limit` in
+  [CriticalAudit.lean](CriticalAudit.lean) proves this for either axis.
+  The same audit checks `no_closed_completion_limit`.
 
 The completion calculation is a finite oracle. An efficient algorithm
 at the critical scale is open in this entry.
