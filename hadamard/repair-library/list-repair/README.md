@@ -4,8 +4,9 @@ For each fixed integer D >= 1, a deterministic algorithm takes an
 n by n sign matrix X and an integer cutoff k <= Dn. It lists all
 labelled Hadamard matrices within k changes of X. For a fixed real
 C >= 1, use D = ceil(C) and supply k = floor(Cn). The time and worst
-case output size are exp(O_C(log^2(2n))). Its output can be empty. For a nonempty output,
-taking the least distance gives the nearest distance to X.
+case output size are exp(O_C(log^2(2n))). The list can be empty.
+For a nonempty list, taking the least distance gives the nearest
+distance to X.
 
 The proof locates a set of O_C(n) cells outside which a predicted sign
 square agrees with each possible target, using a different sample
@@ -186,7 +187,21 @@ construction, coverage and size of the final erasure mask. The
 simultaneous sampling lemma uses an exponential potential and yields
 the same logarithmic sample length with its own constants.
 
-The Walsh lower bound is proved in `ListRepair/Walsh.lean`.
+[TailAudit.lean](TailAudit.lean) checks the individual Hoeffding
+bound with exponent -m/(128 C^2) and the union bound over all cells.
+The probability in `cubic_tail` and `cubic_union` is a finite average
+over ordered tuples of edits with replacement. The same audit checks
+the Euclidean energy bound `real_energy` for every real vector.
+For small products of loads, `cubicList_iff` gives the exact list
+directly from the cubic samples. The enumeration bound
+`cubic_record_growth` uses no erasure solver.
+
+[WalshAudit.lean](WalshAudit.lean) checks the Walsh lower bound.
+Theorem `subspace_hadamard` in `ListRepair/Subspace.lean` covers
+every binary subspace U. Theorems `annihilates_iff`, `subspace_diff`,
+`subspace_distance` and `subspace_injective` give the exact rectangle
+U times its annihilator, distance n and distinct targets.
+In `ListRepair/Walsh.lean`,
 `walsh_list_lower` constructs one centre and a finite set of distinct
 targets for every exponent k, with the exact cardinality and distance
 above. The shear of row and column labels fixes the centre and moves
@@ -214,9 +229,9 @@ nonempty. `sampleRecord_card` counts every record and
 `repairList_card_bound` bounds the output using the published
 completion count. The prescribed erasure algorithm and completion
 bound from 2612.04791, Proposition 5.6 and Theorem 5.5, enter as
-explicit hypotheses. The final translation from arithmetic and operand bounds to a bit
-cost remains on paper. The script
-checks the reduction at small orders.
+explicit hypotheses. The final translation from arithmetic and
+operand bounds to a bit cost remains on paper. The script checks the
+reduction at small orders.
 
 [SearchAudit.lean](SearchAudit.lean) checks the combined bound.
 Theorem `exhaustive_list` gives exact output for every real radius
@@ -257,11 +272,11 @@ From this project directory on Sookie, run:
 
 ```sh
 . ../../../tools/lean-env.sh
-lake exe cache get Mathlib.Tactic Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.LinearAlgebra.Matrix.Kronecker Mathlib.Algebra.Star.Rat Mathlib.Analysis.Complex.Exponential Mathlib.Computability.TuringMachine.Computable Mathlib.Analysis.SpecialFunctions.Pow.Real
+lake exe cache get
 lake build
 lake env lean -j1 Audit.lean
 lake env lean -j1 SearchAudit.lean
 lake env lean -j1 ArithmeticAudit.lean
-lake build ListRepair.Walsh
+lake env lean -j1 TailAudit.lean
 lake env lean -j1 WalshAudit.lean
 ```

@@ -1,4 +1,4 @@
-import ListRepair.Walsh
+import ListRepair.Subspace
 
 #print Identification.walsh
 #print ListRepair.graphTrade
@@ -15,3 +15,16 @@ import ListRepair.Walsh
 #print axioms ListRepair.graphTrade_distance
 #print axioms ListRepair.graphTrade_injective
 #print axioms ListRepair.walsh_list_lower
+
+#print ListRepair.subspaceTrade
+#check ListRepair.annihilates_iff
+#check ListRepair.subspace_hadamard
+#check ListRepair.subspace_distance
+#check ListRepair.subspace_injective
+#print axioms ListRepair.annihilates_iff
+#print axioms ListRepair.subspace_diff
+#print axioms ListRepair.subspace_sum
+#print axioms ListRepair.subspace_dot
+#print axioms ListRepair.subspace_hadamard
+#print axioms ListRepair.subspace_distance
+#print axioms ListRepair.subspace_injective

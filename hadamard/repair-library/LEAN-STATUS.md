@@ -41,6 +41,8 @@ space without knowing a target.
 |---|---|---|
 | Cubic decomposition, remainder and rounding for small row and column loads | Formal, `cubicIdentity`, `remainingTerm_le`, `cubicRounding`, `localCoverage` | Audit.lean |
 | Edited-cell sampling and simultaneous approximation | Formal, `estimateSum`, `exists_sample_twoSided`, `exists_cubic_record` | Audit.lean |
+| Exact Hoeffding bound, union bound and real Euclidean energy estimate | Formal, `single_mgf`, `tuple_mgf`, `uniform_tail`, `cubic_tail`, `cubic_union`, `real_energy` | TailAudit.lean |
+| Complete list for small products of loads with no erasure step | Formal, `cubicList_iff`, `cubicList_card`, `cubic_record_growth` | TailAudit.lean |
 | Gram energy, witness signal and mass, size-biased row draws | Formal, `gramEnergy`, `scoreEnergy_rows`, `witnessSignal`, `witnessMass`, `row_witness_probability` | Audit.lean |
 | Uniform inner draws, passing fractions, quantiles and total load | Formal, `inner_record_tail`, `exists_passing_row_draws`, `quantileLoad_sum`, `exists_row_record` | Audit.lean |
 | Both axes, predicted mask size and linear erasure budget | Formal, `predicted_size`, `finalMask_size`, `exists_preserving_record`, `acceptedRecord_budget` | Audit.lean |
@@ -50,25 +52,30 @@ space without knowing a target.
 | List size for a correct solver | Conditional on `PrescribedErasureListBound`, `repairList_card_bound` | Audit.lean |
 | Exact list at real radius with an exhaustive finite solver | Formal, `exhaustive_correct`, `exhaustive_list` | SearchAudit.lean |
 | Raw solver output including repetitions and visits to sample, verification and comparison loops | Formal, `output_length_le`, `solver_length`, `sample_tasks_card`, `proposals_le`, `search_work_le` | SearchAudit.lean |
-| One exponent for output and counted search work at every order for fixed C | Conditional only on `PrescribedErasureListing`, `Quasipolynomial.records`, `search_growth`, `listing_quasipolynomial` | SearchAudit.lean |
+| One exponent for output and counted search work for n >= 2 at fixed C | Conditional only on `PrescribedErasureListing`, `Quasipolynomial.records`, `search_growth`, `listing_quasipolynomial` | SearchAudit.lean |
 | Common denominators, integer comparisons and operand sizes for every record | Formal, `FractionBound.compare`, `gram_operand`, `prediction_operand`, `draw_operand`, `quantile_operand`, `load_operand`, `load_product`, `load_sum`, `mask_product`, `size_operand` | ArithmeticAudit.lean |
 | Uniform bound for all supplied integer cutoffs up to Dn | Conditional only on `PrescribedErasureListing`, `listing_at_cutoff` | ArithmeticAudit.lean |
+| Rectangular trades for every binary subspace | Formal, `annihilates_iff`, `subspace_diff`, `subspace_hadamard`, `subspace_distance`, `subspace_injective` | WalshAudit.lean |
 | Walsh centre and distinct graph trades at distance n | Formal, `graphTrade_hadamard`, `graphTrade_distance`, `graphTrade_injective`, `walsh_list_lower` | WalshAudit.lean |
 
 The probability argument proves existence directly by a finite
-exponential potential and a second moment estimate. The numerical
-Hoeffding constants in the exposition are not needed for the record
-lengths. The inner search quantifies over the finite samples, including
-repeated labels. The witness estimates use quadratic forms directly.
+exponential potential and a second moment estimate. A separate proof
+gives the precise Hoeffding exponent in the exposition for a single entry and the
+resulting simultaneous error bound. The inner search quantifies
+over finite samples with repeated labels. The witness estimates
+use quadratic forms directly.
 
 The prescribed erasure machine and count are external inputs from
 Hexagon 2612.04791, Section 5, Proposition 5.6 and Theorem 5.5,
 respectively. Their definitions in `ListRepair/ErasureListing.lean`
-specify the input and output encoding, step limit and count. The
-algorithm's own bit cost for constructing and verifying individual
-records and removing repetitions remains on paper. The Lean functions
-specify finite sets and rational tests. The machine step limit covers
-the erasure calls.
+specify the input and output encoding, step limit and count.
+The algorithm takes the integer cutoff as input, so it need not
+compute the floor of a multiple of an arbitrary real number.
+Lean bounds the loop counts and operands in the rational tests.
+The machine step limit covers the erasure calls. Converting the
+remaining operations, including enumeration and duplicate removal,
+to bit complexity is on paper. A machine proof would require
+implementing those loops and their data structures.
 
 ## Recovery from products of rows
 
@@ -104,12 +111,14 @@ machine or charge for allocation, lookup or the ordering of labels.
 The [entry](whole-lines/README.md) samples the missing sets uniformly
 at fixed sizes, independently on the two axes. The declarations below
 are in `WholeLines`. The normalized counts in `Draw.uniform` and
-`both` give the probabilities for this experiment.
+`both` give the probabilities for this experiment. The pivot search
+uses the namespace `WholeLines.Oracle`. The independent deletion
+calculation uses `WholeLines.Bernoulli`.
 
 | Claim | Status and declarations | Audit |
 |---|---|---|
 | The rectangle determines both row spaces and forces the corner | Formal, `border_gram_from_rectangle`, `equal_border_spaces`, `corner_forced` | Audit.lean |
-| Exhaustive full-rank completion search, pivot signs, basis changes and normalization | Formal, `Oracle.gram_iff_hadamard`, `basis_iff`, `pivots_exist`, `recover_basis`, `search_iff`, `change_iff`, `positive_pivot`, `normalized_iff` | OracleAudit.lean |
+| Exhaustive full-rank completion search, pivot signs, basis changes and normalization | Formal, `gram_iff_hadamard`, `basis_iff`, `pivots_exist`, `recover_basis`, `search_iff`, `change_iff`, `positive_pivot`, `normalized_iff` | OracleAudit.lean |
 | Full rank for rc less than n and simultaneous signed alignment | Formal, `border_independent`, `align_border`, `align_corner`, `unique_of_borders` | CompletionAudit.lean |
 | Star resolution, frame square, centred row and star masses | Formal, `star_resolution`, `full_pair_frame`, `centered_pair_gram_square`, `centered_row_mass`, `centered_star_mass_le` | Audit.lean, GramAudit.lean |
 | Fixed-size inclusion, Frobenius mean and removal of arbitrary columns | Formal, `subset_mean_inclusion`, `sampled_frobenius_mean`, `frame_energy`, `frame_injective`, `schur_of_mass` | GramAudit.lean, FrameAudit.lean |
@@ -124,7 +133,7 @@ are in `WholeLines`. The normalized counts in `Draw.uniform` and
 | Minority parity obstruction with explicit tolerances | Formal, `pair_residual_bounds`, `largest_pair_balances`, `minority_residual_obstruction` | Audit.lean |
 | A deleted closed quadruple gives an inequivalent switch | Formal, `switch_dot_bound`, `mismatch_bound`, `closed_ambiguous` | CompletionAudit.lean |
 | Triple packing, count, avoidance at the falling-factorial mean | Formal, `closed_packing`, `packing_count`, `Draw.exact_avoidance`, `Draw.err_le`, `Draw.err_tendsto` | AvoidAudit.lean |
-| Independent deletion, count recurrence and comparison with Poisson on every event | Formal, `Bernoulli.hit_mass`, `joint_indep`, `joint_error`, `poisson_distance`, `spill_le`, `closed_poisson`, `closed_poisson_rate`, `poisson_rate_tendsto` | PoissonAudit.lean |
+| Independent deletion, count recurrence and comparison with Poisson on every event | Formal, `hit_mass`, `joint_indep`, `joint_error`, `poisson_distance`, `spill_le`, `closed_poisson`, `closed_poisson_rate`, `poisson_rate_tendsto` | PoissonAudit.lean |
 | Independent axes and comparison of uniqueness and avoidance | Formal, `both_independent`, `discrepancy_le`, `unique_add_discrepancy`, `finite_law` | LawAudit.lean |
 | General uniform law, equivalence of events and limit without closed sets | Formal, `only_original_of_control`, `extra_line_rate`, `finite_completion_law`, `span_limit`, `completion_law`, `no_closed_completion_limit` | CriticalAudit.lean |
 | Walsh count, absence of extra lines and explicit limit | Formal, `walsh_closed_count`, `walsh_prediction_limit`, `lines_of_triples`, `walsh_span`, `walsh_completion_limit` | AvoidAudit.lean, LawAudit.lean, FrameAudit.lean |
@@ -151,6 +160,8 @@ The error in the exponential approximation has the additional term
 
 The tables of small examples, seeded simulations, integer checks and
 finite completion searches in the READMEs report script output.
-The audits do not certify the Python programs, their enumeration
-order or individual experimental outputs. The mathematical claims
-about all orders are listed separately above.
+They remain empirical checks. Certifying these outputs would
+require the catalogue inputs, random draws and enumeration order
+as well as verification of the programs. In particular, the specific
+Hall examples and their completion counts are unaudited. The
+full-rank criterion behind that search is in OracleAudit.lean.
