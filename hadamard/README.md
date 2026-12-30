@@ -15,6 +15,7 @@ papers on Hexagon, and a survey of the literature.
 | [minimum-trades](minimum-trades/paper/README.md) | The minimum trades paper as deposited |
 | [prime-orders](prime-orders/paper/README.md) | The primes paper as deposited |
 | [young-eight](young-eight/paper/README.md) | The note on the Lean proof of Young's theorem on multiples of eight, as deposited |
+| [near-miss-threshold](near-miss-threshold/paper/README.md) | The note on sign matrices with Gram error below $16n$, as deposited |
 | [verma](verma/) | Lean project for the note on Verma's construction |
 | [pairing](pairing/) | Lean project for the note on balanced counts and row pairs |
 | [notes](notes/README.md) | Shorter write-ups that are not papers |
@@ -31,6 +32,7 @@ papers on Hexagon, and a survey of the literature.
 | [2612.11583](https://hexagonmath.org/2612.11583v1) | Minimum trades in Hadamard matrices | [paper](minimum-trades/paper/), [submitted Lean](../submitted-lean/minimum-trades/) |
 | [2612.11821](https://hexagonmath.org/2612.11821v1) | Hadamard orders 4P for almost all primes P congruent to 1 modulo 8 via Young's construction | [paper](prime-orders/paper/), [submitted Lean](../submitted-lean/prime-orders/) |
 | [2612.11823](https://hexagonmath.org/2612.11823v1) | A Lean proof of Young's theorem that almost all multiples of eight are Hadamard orders | [paper](young-eight/paper/), [submitted Lean](../submitted-lean/young-eight/) |
+| [2612.11970](https://hexagonmath.org/2612.11970v1) | Sign matrices with Gram error below 16n are within two entries of a Hadamard matrix | [paper](near-miss-threshold/paper/), [submitted Lean](../submitted-lean/near-miss-threshold/) |
 
 The papers' links to this repository use fixed commits, so they show the
 layout at the time of submission. There, `order-7924` and `paired-widths`

@@ -1,0 +1,751 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,longtable,upquote,microtype}
+\hypersetup{hidelinks,pdftitle={Sign matrices with Gram error below 16n are within two entries of a Hadamard matrix},
+ pdfauthor={Patrick Farrell}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dH}{d_{\mathrm H}}
+\newcommand{\leanrepo}{\href{https://github.com/paf0186/math/tree/b2a4a7fba6166440d81215a1f6e7c37fc1a3e674/submitted-lean/near-miss-threshold}{\nolinkurl{github.com/paf0186/math}, commit \texttt{b2a4a7f}}}
+\newcommand{\OC}{\'O Cath\'ain}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hexag}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\title{Sign matrices with Gram error below $16n$ are within two entries of a Hadamard matrix}
+\author{Patrick Farrell}
+\email{patrick@mulberrytree.us}
+\date{}
+\begin{document}
+\begin{abstract}
+Let $n$ be a multiple of four and let $X$ be an $n\times n$ sign
+matrix with Gram error $E(X)=\|XX\tr-nI\|_F^2$. Henriksson proved that
+$0<E(X)<16(n-2)$ forces $E(X)=8(n-1)$ and that negating one entry of
+$X$ then gives a Hadamard matrix. We show that for $n\ge12$ the
+condition $0<E(X)<16n$ forces $E(X)=8(n-1)$ or $E(X)=16(n-2)$, that a
+unique Hadamard matrix lies within two entries of $X$, at distance one
+or two respectively, and that every sequence of strictly improving
+single-entry changes reaches it. Hence a Hadamard matrix of order $n$
+exists if and only if some sign matrix of order $n$ has $0<E<16n$.
+At $n=8$ some sign matrix with $E=120<16n$ differs from every
+Hadamard matrix in at least three entries. The bound $16n$ cannot be raised
+at the orders $4q$ for which a skew Hadamard matrix of order $q\ge4$
+exists: we construct a sign matrix with $E=16n$ that differs from every
+Hadamard matrix in at least $n$ entries and that no rectangle reversal
+improves. This answers Henriksson's Question~10.2 at these orders,
+which include every power of two from $16$. We also prove
+$8d(n-d)\le E\le 8d(n+d-2)$ for the distance $d$ to any Hadamard
+matrix, and show that Mark's repair of his tensor traps changes the
+least possible number of entries. The results give no Hadamard matrix
+at an order where none is known. All numbered results are proved in
+Lean.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A sign matrix has entries $\pm1$. A Hadamard matrix of order $n$ is a
+sign matrix $H$ of order $n$ with $HH\tr=nI$; then $n\in\{1,2\}$ or
+$4\mid n$. For a sign matrix $X$ of order $n$ with rows
+$X_1,\dots,X_n$ put
+\[
+E(X)=\|XX\tr-nI\|_F^2=\sum_{i\ne j}\ip{X_i}{X_j}^2 ,
+\]
+the Gram error. It vanishes exactly when $X$ is a Hadamard matrix. The
+distance $d(X,Y)$ between two matrices is the number of positions in
+which they differ; labels and signs are fixed. When a Hadamard matrix
+of order $n$ exists, $\dH(X)$ is the least distance from $X$ to one.
+
+Henriksson \cite[Theorem 1.1]{Hen} proved that if $4\mid n$ and
+$0<E(X)<16(n-2)$, then $E(X)=8(n-1)$ and negating one entry of $X$
+gives a Hadamard matrix. The bound $16(n-2)$ is the value of $E$ after
+negating two entries in one row of a Hadamard matrix
+\cite[Proposition 4.1]{Hen}. He deduced \cite[Corollary 1.5]{Hen} that
+a Hadamard matrix of order $n$ exists if and only if some sign matrix
+of order $n$ has $0<E<16(n-2)$, and asked \cite[Question 10.2]{Hen}
+for which bounds $f(n)$ every sign matrix with $E<f(n)$ is obtained
+from a Hadamard matrix by changing a bounded number of entries.
+
+\begin{theorem}\label{th:main}
+Let $4\mid n$, $n\ge12$, and let $X$ be a sign matrix of order $n$
+with $0<E(X)<16n$.
+\begin{enumerate}
+\item Either $E(X)=8(n-1)$ and $\dH(X)=1$, or $E(X)=16(n-2)$ and
+$\dH(X)=2$.
+\item Exactly one Hadamard matrix $H$ satisfies $d(X,H)\le2$.
+\item Some single-entry change lowers $E$. If single entries are
+changed one at a time, each change lowering $E$, then the process
+stops after one or two changes, and it stops at $H$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{co:exist}
+Let $n>0$ and $4\mid n$. A Hadamard matrix of order $n$ exists if and
+only if some sign matrix $X$ of order $n$ has $0<E(X)<16n$.
+\end{corollary}
+
+At $n=8$ part (1) fails: Proposition~\ref{pr:eight} gives a sign
+matrix with $E=120<128$ and $\dH=3$. The next result shows that $16n$
+cannot be replaced by a larger bound at the orders it covers.
+
+\begin{theorem}\label{th:family}
+Let $K$ be a skew Hadamard matrix of order $q$, so $KK\tr=qI$ and
+$K+K\tr=2I$, and let $n=4q$. The sign matrix $X=X(K)$ of
+\eqref{eq:family} satisfies
+\[
+XX\tr=X\tr X=nI+4P,
+\]
+where $P$ is the permutation matrix of the involution $\sigma$ that
+exchanges $i$ and $i+n/2$ for $i\le n/2$. Hence $E(X)=16n$. Every
+Hadamard matrix of order $n$ differs from $X$ in at least $n$
+entries, and the Hadamard matrix $Y(K)$ of \eqref{eq:family} differs
+from $X$ in exactly $n$ entries. If $q\ge2$, then no reversal of the
+signs on a set $R\times C$ of positions lowers $E(X)$.
+\end{theorem}
+
+Doubling gives skew Hadamard matrices of every order $2^t$
+(Section~\ref{sec:family}), and Paley's construction gives one of order
+$p+1$ for every prime power $p\equiv3\pmod 4$ \cite{Paley}.
+
+\begin{corollary}\label{co:sharp}
+Let $q\ge4$ and suppose a skew Hadamard matrix of order $q$ exists.
+Put $n=4q$. Every sign matrix of order $n$ with $0<E<16n$ is within two
+entries of a Hadamard matrix, and some sign matrix of order $n$ with
+$E=16n$ differs from every Hadamard matrix in at least $n$ entries.
+This holds at $n=2^t$ for every $t\ge4$.
+\end{corollary}
+
+So at these orders the answer to \cite[Question 10.2]{Hen} is
+$f(n)=16n$: a bound exceeding $16n$ at infinitely many of these orders
+allows sign matrices whose distance to the nearest Hadamard matrix is
+unbounded. Corollary~\ref{co:exist} strengthens \cite[Corollary
+1.5(b)]{Hen} from $16(n-2)$ to $16n$. It does not decide existence at any
+order where no Hadamard matrix is known: no construction of a sign
+matrix with $0<E<16n$ is known at such an order, and the family of
+Theorem~\ref{th:family} lives at orders where Hadamard matrices exist.
+
+Section~\ref{sec:distance} proves the bounds
+$8d(n-d)\le E(X)\le8d(n+d-2)$ for the distance $d$ from $X$ to any
+Hadamard matrix (Theorem~\ref{th:bounds}). Section~\ref{sec:mark} shows
+that the tensor traps of Mark \cite[Theorem 3.3]{Mark} are at distance
+exactly $7m^2$ from the nearest Hadamard matrix, so the repair of
+\cite[Theorem 7.3]{Mark} is as short as possible.
+
+\section{Relation to earlier work}\label{sec:prior}
+Theorem~\ref{th:main} extends \cite[Theorem 1.1]{Hen} from
+$E<16(n-2)$ to $E<16n$ for $n\ge12$. It adds the level $16(n-2)$ at
+distance two, uniqueness, and the statement about single-entry
+descent. The proof follows Henriksson's method: the parity classes of
+rows and columns \cite[Lemmas 2.1 and 2.3]{Hen}, his support inequality
+\cite[Lemma 3.1]{Hen} and its consequence \cite[Corollary 3.2]{Hen},
+and the singleton argument of \cite[Section 4]{Hen}, which we use in a
+form without normalization. The case of two exceptional rows and the
+stall lemma (Lemma~\ref{le:stall}), including its parity argument at
+$n=12$, do not appear in \cite{Hen}. Henriksson's enumeration \cite[Section 9, item
+(1)]{Hen} found the values $0,56,96,120,128$ below $152$ at $n=8$ and
+$0,88,160$ below $192$ at $n=12$; this agrees with
+Theorem~\ref{th:main} and Proposition~\ref{pr:eight}.
+
+The family of Theorem~\ref{th:family} shows that \cite[Corollary
+3.2]{Hen} is sharp: both its Gram errors are divisible by four and
+$E=16n$. Henriksson's equality example for the support inequality
+\cite[Remark 3.3]{Hen} has $E=n^3$. We did not find the family, or any
+sign matrices with $E=16n$ at distance $n$ from every Hadamard matrix,
+in the sources listed below.
+
+The lower bound of Theorem~\ref{th:bounds} at $E=0$ is the theorem of
+\OC{} and Wanless \cite[Theorem 4]{OW} that distinct Hadamard matrices
+differ in at least $n$ entries; Kline \cite[Lemma 5.1]{Kline} gives
+another proof. The weaker form $|\ip{X_i}{X_j}|\le2(k_i+k_j)$ of
+Proposition~\ref{pr:row} is used by Mark in the proof of
+\cite[Proposition 2.4]{Mark}. The flip formula, Lemma~\ref{le:flip},
+is \cite[Lemma 3.1]{Mark}, and Mark's \cite[Theorem 2.2]{Mark} proves
+that $E=8(n-1)$ forces a unique one-entry repair. Mark states that the
+count $7m^2$ in \cite[Theorem 7.3]{Mark} is not asserted to be minimal;
+Proposition~\ref{pr:mark} proves that it is. Theorem~\ref{th:rect}
+complements the test of \cite[Section 5]{Trades} for repair by one
+rectangle reversal.
+
+The survey \cite{Stuck}, contributed by Banica, builds common strict
+local optima for the determinant and two Gram errors \cite[Theorem 7.2]{Stuck}; with $b$
+bad groups their Gram error is $80bm^2$ at order $N=5m$, which is of
+order $N^2$. In the proof of \cite[Proposition 9.3]{Stuck} the Gram error of
+a Goethals-Seidel array of order $N$ is $16N$ times an integer, so
+$16N$ is the least positive value in that family; the survey does not
+discuss the distance of such arrays from Hadamard matrices. Kline's
+papers \cite{Kline,Recovery} bound the number of Hadamard matrices near
+a given sign matrix and recover a given Hadamard matrix from random
+erasures and sign flips; they do not discuss the values of $E$.
+
+We read \cite{Hen}, Sections 1 to 3 and 7 of \cite{Mark}, Sections 7,
+9 and 11 of \cite{Stuck}, Section 5 of \cite{Trades}, the statements of
+\cite{Kline} and \cite{Recovery}, and the abstracts and the statements
+about Gram error of Mark's other papers on aiXiv
+\cite{MarkFrames,MarkDesigns}. Version 1 is the only version of
+\cite{Hen} on Zenodo, and Henriksson's only other record on Hadamard
+matrices there \cite{HenPrime} concerns base sequences; none of the
+titles of his Hexagon works mentions Hadamard matrices. We screened the titles and
+abstracts of the 173 Hexagon works matching ``Hadamard'' on 29
+December 2026, and searched Hexagon, Zenodo, aiXiv and the arXiv for
+sign matrices near Hadamard matrices, Gram error, stability, repair,
+and Gram matrices of the form $nI+4P$ built from skew Hadamard or
+weighing matrices. None of these sources states the threshold $16n$ or
+the family.
+
+\section{Preliminaries}\label{sec:prelim}
+Let $X$ be a sign matrix of order $n$ and put $A=XX\tr-nI$,
+$B=X\tr X-nI$. Both are symmetric with zero diagonal, $AX=XB$, and
+$\|A\|_F=\|B\|_F$ because $\operatorname{tr}(XX\tr XX\tr)=
+\operatorname{tr}(X\tr XX\tr X)$; so $E(X)=\|A\|_F^2=\|B\|_F^2$ and
+$E(X\tr)=E(X)$. For even $n$ all entries of $A$ and $B$ are even. We
+call $A$ homogeneous if all its entries are divisible by $4$.
+
+For a sign vector $x$ let $\nu(x)$ be the number of entries $-1$. If
+$4\mid n$ then $\ip xy\equiv2(\nu(x)+\nu(y))\pmod4$
+\cite[Lemma 2.1]{Hen}, since $\ip xy=n-2m$ where $m=\nu(x)+\nu(y)-2
+|\{c:x_c=y_c=-1\}|$ counts the positions where $x$ and $y$ differ. So
+$A_{ij}\equiv0\pmod 4$ when $\nu(X_i)\equiv\nu(X_j)\pmod2$, and
+$A_{ij}\equiv2\pmod4$ otherwise. The rows split into two parity
+classes; let $p\le n/2$ be the size of the smaller one. The $p(n-p)$
+pairs across give $E\ge8p(n-p)$. The same holds for columns with $p'$,
+and $p\equiv p'\pmod2$, since both are congruent to the total number
+of entries $-1$.
+
+\begin{lemma}[{\cite[Lemma 3.1]{Mark}, with $G=A+nI$}]\label{le:flip}
+Let $X'$ be $X$ with the entry $X_{ij}$ negated and put
+$z_{ij}=X_{ij}(AX)_{ij}$. Then $E(X')=E(X)+8(n-1-z_{ij})$.
+\end{lemma}
+
+\begin{proof}
+Only inner products with row $i$ change, and
+$\ip{X'_i}{X'_k}=A_{ik}-2X_{ij}X_{kj}$ for $k\ne i$. The square
+increases by $4-4X_{ij}A_{ik}X_{kj}$. Summing over $k\ne i$ and using
+$A_{ii}=0$ gives $4(n-1)-4z_{ij}$, and $E$ counts each pair twice.
+\end{proof}
+
+\begin{lemma}[{\cite[Lemma 3.1]{Hen}}]\label{le:support}
+Let $b$ be the number of nonzero columns of $B$. Every nonzero row of
+$A$ has at least $n/b$ nonzero entries.
+\end{lemma}
+
+\begin{proof}
+Let $L$ consist of the $n-b$ columns $j$ of $X$ with $Be_j=0$. These
+columns are orthogonal to all other columns of $X$, so $L\tr L=nI$, and
+$AL=0$ because $AX=XB$ and the corresponding columns of $B$ vanish. Put
+$W=nI-LL\tr$. Then $W$ is symmetric, $W^2=nW$, every diagonal entry of
+$W$ is $n-(n-b)=b$, and $AW=nA$. As $W^2=nW$, $W$ is positive
+semidefinite, so $|W_{kj}|\le b$. Hence
+$n|A_{ij}|=|\sum_kA_{ik}W_{kj}|\le b\sum_k|A_{ik}|$ for all $j$.
+Summing over the $s$ positions $j$ with $A_{ij}\ne0$ gives
+$n\le sb$ when row $i$ is nonzero.
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 3.2]{Hen}}]\label{co:gap}
+If $4\mid n$, $A$ and $B$ are homogeneous and $E(X)>0$, then
+$E(X)\ge16n$.
+\end{corollary}
+
+\begin{proof}
+Let $a$ and $b$ be the numbers of nonzero rows of $A$ and of $B$. By
+Lemma~\ref{le:support} each nonzero row of $A$ has at least $n/b$
+nonzero entries, each of square at least $16$, so $E\ge16na/b$.
+Applied to $X\tr$ this gives $E\ge16nb/a$. Multiply.
+\end{proof}
+
+\section{Distance to a Hadamard matrix}\label{sec:distance}
+Let $H$ be a Hadamard matrix of order $n$, let $S_i$ be the set of
+columns in which row $i$ of $X$ differs from row $i$ of $H$, put
+$k_i=|S_i|$ and $d=\sum_ik_i=d(X,H)$.
+
+\begin{proposition}\label{pr:row}
+For $i\ne j$, $|\ip{X_i}{X_j}|\le2|S_i\mathbin{\triangle}S_j|$ and
+$|\ip{X_i}{X_j}|\le2(k_i+k_j)$.
+\end{proposition}
+
+\begin{proof}
+$\ip{H_i}{H_j}=0$, and $X_{ic}X_{jc}=H_{ic}H_{jc}$ unless $c$ lies in
+exactly one of $S_i,S_j$, where the two products differ by $2$ in
+absolute value. Also $|S_i\mathbin{\triangle}S_j|\le k_i+k_j$.
+\end{proof}
+
+\begin{theorem}\label{th:bounds}
+$8d(n-d)\le E(X)\le8\bigl(nd+d^2-2\sum_ik_i^2\bigr)$, and
+$E(X)\le8d(n+d-2)$.
+\end{theorem}
+
+\begin{proof}
+Write $X=H+2D$, where $D$ agrees with $X$ on the positions in the sets
+$S_i$ and vanishes elsewhere, and put $U=DH\tr$, $T=DD\tr$ and
+$V=DX\tr=U+2T$. From $XX\tr=nI+2(U+U\tr)+4T$ we get, for $i\ne j$,
+$\ip{X_i}{X_j}=2(U_{ij}+U_{ji}+2T_{ij})$, and expanding,
+\[
+\ip{X_i}{X_j}^2=4(U_{ij}^2+U_{ji}^2)+8(V_{ij}V_{ji}-2T_{ij}^2).
+\]
+The product $V_{ij}V_{ji}=\sum_{p\in S_i,\,q\in S_j}X_{ip}X_{jp}X_{jq}
+X_{iq}$ has $k_ik_j$ terms $\pm1$, and $T_{ij}^2$ is the sum of those
+with $p,q\in S_i\cap S_j$. So $V_{ij}V_{ji}-2T_{ij}^2$ is a sum of
+$k_ik_j$ terms $\pm1$. Since $H\tr H=nI$, $\sum_jU_{ij}^2=n\|D_i\|^2=
+nk_i$, and $U_{ii}=-k_i$. Summing over $i\ne j$,
+\[
+E(X)=8\Bigl(nd-\sum_ik_i^2\Bigr)+8\sum_{i\ne j}(V_{ij}V_{ji}-2T_{ij}^2),
+\]
+and the last sum has absolute value at most $\sum_{i\ne j}k_ik_j=
+d^2-\sum_ik_i^2$. This gives the first two inequalities, and the last follows from $k_i^2\ge k_i$.
+\end{proof}
+
+\begin{corollary}[{\cite[Theorem 4]{OW}}]\label{co:sep}
+Distinct Hadamard matrices of order $n$ differ in at least $n$
+entries.
+\end{corollary}
+
+\begin{proof}
+Take $X$ Hadamard in Theorem~\ref{th:bounds}: $0\ge8d(n-d)$ with $d>0$.
+\end{proof}
+
+When a Hadamard matrix of order $n$ exists, Theorem~\ref{th:bounds}
+holds with $d=\dH(X)$. For $d=1$ it gives $E=8(n-1)$, and for $d=2$
+it gives $16(n-2)\le E\le16n$.
+
+\section{Proof of Theorem~\ref{th:main}}\label{sec:proof}
+
+\begin{lemma}\label{le:stall}
+Let $4\mid n$, $n\ge12$, let $A$ and $B$ be homogeneous and
+$E(X)\le16n$. Then no single-entry change lowers $E(X)$.
+\end{lemma}
+
+\begin{proof}
+Suppose negating $X_{ij}$ lowers $E$. By Lemma~\ref{le:flip}, $z_{ij}
+\ge n$. As $4\mid A_{ik}$ we have $4|A_{ik}|\le A_{ik}^2$, so the
+contribution $c_i=\sum_kA_{ik}^2$ of row $i$ satisfies $c_i\ge4\sum_k
+|A_{ik}|\ge4z_{ij}\ge4n$. So $E>0$, and $E=16n$ by
+Corollary~\ref{co:gap}. Let $a$ and $b$ be as in its proof. From
+$16n\ge16na/b$ and $16n\ge16nb/a$ we get $a=b$, and since every
+nonzero row contributes at least $16n/a$ and these contributions add up
+to $16n$, every nonzero row contributes exactly $16n/a$. From $4n\le
+c_i=16n/a$ we get $a\le4$. The nonzero entries of row $i$ lie in
+nonzero rows other than $i$, so row $i$ has $s\le a-1$ of them, and
+$s\ge n/a$ by Lemma~\ref{le:support}. Hence $n\le a(a-1)\le12$. So
+$n=12$, $a=b=4$, $s=3$ and $c_i=48$, and the three nonzero entries of
+row $i$ are $\pm4$. For every column $c$, $(AX)_{ic}$ is a sum of three
+terms $\pm4$, so it is $4$ modulo $8$ and not zero. But $(AX)_{ic}=
+(XB)_{ic}$ vanishes if column $c$ of $B$ is zero. So all $12$ columns
+of $B$ are nonzero, contradicting $b=4$.
+\end{proof}
+
+\begin{lemma}\label{le:single}
+Let $4\mid n$, $n\ge12$ and $E(X)<16n$. Suppose there are a row $r$
+and a column $c$ such that $A_{ij}$ is divisible by $4$ exactly when
+$i$ and $j$ are both equal to $r$ or both different from $r$, and
+$B_{ij}$ is divisible by $4$ exactly when $i$ and $j$ are both equal
+to $c$ or both different from $c$. Then $E(X)=8(n-1)$, and negating
+$X_{rc}$ gives a Hadamard matrix.
+\end{lemma}
+
+\begin{proof}
+Let $Y$ be $X$ with $X_{rc}$ negated, with defects $A',B'$. For
+$k\ne r$, $A'_{rk}=A_{rk}-2X_{rc}X_{kc}$, a sum of two numbers that are
+$2$ modulo $4$; the other entries of $A'$ agree with those of $A$. So
+$A'$ is homogeneous, and so is $B'$. Let $z=Y_{rc}(A'Y)_{rc}$, so
+$E(X)=E(Y)+8(n-1-z)$ by Lemma~\ref{le:flip}. We show $E(Y)\ge16z$.
+Let $R=\sum_kA'^2_{rk}$ and $C=\sum_lB'^2_{lc}$. Since $A'Y=YB'$,
+$z=\sum_kY_{rc}A'_{rk}Y_{kc}=\sum_lY_{rc}Y_{rl}B'_{lc}$, so $4z\le R$
+and $4z\le C$. The entry $(r,r)$ of $YB'Y\tr=A'^2+nA'$ is $R$, and it
+equals $\sum_{l,m}Y_{rl}B'_{lm}Y_{rm}$. The terms with $l=c$ or $m=c$
+add up to $2z$. Every other term $u$ satisfies $4u\le B'^2_{lm}$, and
+these $B'^2_{lm}$ add up to $E(Y)-2C$. So $4(R-2z)\le E(Y)-2C$, and
+$E(Y)\ge2C+4R-8z\ge16z$.
+
+Hence $E(X)\ge E(Y)/2+8(n-1)$, and $E(Y)<16n+16$. All entries of $A'$
+are divisible by $4$, so $16\mid E(Y)$ and $E(Y)\le16n$. By
+Lemma~\ref{le:stall} negating $Y_{rc}$ does not lower $E(Y)$, so
+$E(X)\ge E(Y)$. If $E(Y)>0$ then $E(X)\ge16n$ by
+Corollary~\ref{co:gap}, which is false. So $E(Y)=0$, $Y$ is Hadamard,
+$z=0$ and $E(X)=8(n-1)$.
+\end{proof}
+
+\begin{lemma}\label{le:pair}
+Let $n\ge12$. Suppose that for some two rows $r,s$, $|A_{ij}|=2$ when
+exactly one of $i,j$ lies in $\{r,s\}$ and $A_{ij}=0$ otherwise.
+Suppose also that $B$ is homogeneous or has the same form for some two
+columns. Then $E(X)=16(n-2)$ and some single-entry change lowers $E$.
+\end{lemma}
+
+\begin{proof}
+Rows $r$ and $s$ each have $n-2$ entries $\pm2$ and the other rows two,
+so $E=16(n-2)$. Put $z_j=X_{rj}(AX)_{rj}$. Then $\sum_jz_j=
+(AXX\tr)_{rr}=(A^2+nA)_{rr}=4(n-2)$ and $\sum_jz_j^2=
+(AXX\tr A)_{rr}=(A^3+nA^2)_{rr}=4n(n-2)$, since $(A^3)_{rr}=0$: the
+nonzero entries of $A$ join $\{r,s\}$ to its complement, and this
+graph has no closed walk of length three. By Lemma~\ref{le:flip} it
+suffices to find $j$ with $z_j\ge n$.
+
+If $B$ is homogeneous, $|z_j|=|(XB)_{rj}|\le\sum_l|B_{lj}|$, so
+$\sum_j|z_j|\le\sum_{l,j}|B_{lj}|\le E/4=\sum_jz_j$. So every $z_j\ge0$,
+and if all $z_j\le n-1$ then $\sum_jz_j^2\le(n-1)\sum_jz_j<4n(n-2)$.
+If $B$ has the form above for columns $c,c'$, then $|z_j|\le4$ for
+$j\ne c,c'$, so $z_c+z_{c'}\ge0$. If both were at most $n-1$, both would
+lie in $[-(n-1),n-1]$, and $\sum_jz_j^2\le2(n-1)^2+16(n-2)$, which is
+less than $4n(n-2)$ since $2n^2-20n+30>0$ for $n\ge9$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Let $p,p'\le n/2$ be the sizes of the smaller parity classes of rows
+and of columns. If $3\le p\le n/2$ then $E\ge8p(n-p)\ge24(n-3)>16n$.
+So $p,p'\le2$, and $p\equiv p'\pmod2$. If $p=p'=0$ then $A,B$ are
+homogeneous and $E\ge16n$ by Corollary~\ref{co:gap}. If $p=p'=1$,
+Lemma~\ref{le:single} applies. If $p=2$, every entry $A_{ij}$ with
+exactly one of $i,j$ in the small class has $|A_{ij}|\ge2$, which
+already gives $E\ge16(n-2)$. Any entry larger in absolute value than
+this minimum (or than $0$ for the other entries) is larger by at least
+$4$, which adds at least $32$ to $E$ together with its symmetric entry.
+As $E<16(n-2)+32$, $A$ has the form of Lemma~\ref{le:pair}. The same
+holds for $B$ if $p'=2$, and $B$ is homogeneous if $p'=0$; so
+Lemma~\ref{le:pair} applies. If $p=0$ and $p'=2$ apply it to $X\tr$.
+
+So $E\in\{8(n-1),16(n-2)\}$, and whenever $0<E<16n$ some single change
+lowers $E$. Since $8(n-1)<16(n-2)$, a sequence of lowering changes
+reaches $E=0$, a Hadamard matrix, after one or two steps, and cannot
+continue. This Hadamard matrix is within distance two of $X$. Two
+Hadamard matrices within distance two of $X$ are within distance four
+of each other, so they are equal by Corollary~\ref{co:sep}. Finally
+$\dH(X)\in\{1,2\}$, and by the remark after Corollary~\ref{co:sep},
+$\dH(X)=1$ exactly when $E=8(n-1)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{co:exist}]
+Negating one entry of a Hadamard matrix gives $E=8(n-1)$ by
+Lemma~\ref{le:flip}. Conversely, for $n\ge12$ use
+Theorem~\ref{th:main}; Hadamard matrices of orders $4$ and $8$ exist.
+\end{proof}
+
+\begin{proposition}\label{pr:eight}
+Let $H$ be the Sylvester matrix of order $8$ with rows and columns
+indexed by $0,\dots,7$ and $H_{ij}=-1$ exactly when the binary
+expansions of $i$ and $j$ share an odd number of ones. Let $X$ be $H$
+with the entries $(0,0)$, $(1,1)$ and $(2,3)$ negated. Then
+$E(X)=120<16\cdot8$ and $\dH(X)=3$.
+\end{proposition}
+
+\begin{proof}
+For $a\in\{0,1,2\}$ and $t\ge3$, $\ip{X_a}{X_t}=\pm2$. For the three
+pairs $a<b$ in $\{0,1,2\}$ the $2\times2$ submatrix of $H$ on rows
+$a,b$ and the two changed columns has product $-1$, so
+$\ip{X_a}{X_b}=0$. All other pairs are orthogonal. So $E=2\cdot15\cdot
+4=120$. If a Hadamard matrix $K$ had $d(X,K)\le2$, at most two rows of
+$X$ would differ from $K$, and the others would be pairwise orthogonal
+by Proposition~\ref{pr:row}. But removing any two rows leaves some
+$a\le2$ and some $t\ge3$. As $d(X,H)=3$, $\dH(X)=3$.
+\end{proof}
+
+\section{The family}\label{sec:family}
+Let $K$ be a skew Hadamard matrix of order $q$ and let $I$ have order
+$q$. Then $K_{ii}=1$ and $K_{ji}=-K_{ij}$ for $i\ne j$. Put $C=K-I$,
+$U=\operatorname{diag}(C,C)$ and $V=\left(\begin{smallmatrix}I&K\\K\tr&-I
+\end{smallmatrix}\right)$. The supports of $U$ and $V$ are complementary,
+so
+\begin{equation}\label{eq:family}
+X=\begin{pmatrix}V+U&V-U\\V-U&V+U\end{pmatrix},\qquad
+Y=\begin{pmatrix}V+U&W\\W&V+U\end{pmatrix},\qquad
+W=\begin{pmatrix}-K&K\\K\tr&K\tr\end{pmatrix}
+\end{equation}
+are sign matrices of order $n=4q$, with $V+U=\left(\begin{smallmatrix}
+K&K\\K\tr&-K\tr\end{smallmatrix}\right)$ and $V-U=\left(
+\begin{smallmatrix}K\tr&K\\K\tr&-K\end{smallmatrix}\right)$.
+
+\begin{proof}[Proof of Theorem~\ref{th:family}]
+We have $UU\tr=U\tr U=(q-1)I$ because $CC\tr=KK\tr-K-K\tr+I$, and
+$V$ is symmetric with $V^2=(q+1)I$. The diagonal blocks of $XX\tr$
+are $(V+U)(V+U)\tr+(V-U)(V-U)\tr=2(VV\tr+UU\tr)=nI$ and the off-diagonal
+blocks are $2(VV\tr-UU\tr)=4I$. The same computation with $U\tr U$ and
+$V\tr V$ gives $X\tr X$. So $E(X)=16n$. With $U_1=\operatorname{diag}
+(K,-K\tr)$ and $V_1=\left(\begin{smallmatrix}0&K\\K\tr&0
+\end{smallmatrix}\right)$ we have $V+U=V_1+U_1$ and $W=V_1-U_1$, and
+$U_1U_1\tr=V_1V_1\tr=qI$, so $Y$ is a Hadamard matrix. The blocks $V-U$
+and $W$ differ exactly on the diagonals of their diagonal blocks, so
+$X$ and $Y$ differ in one entry of each row, in column $\sigma(i)$
+for row $i$; that is $n$ entries. If $H$ is any Hadamard matrix,
+$\ip{X_i}{X_{\sigma(i)}}=4$ and Proposition~\ref{pr:row} give
+$k_i+k_{\sigma(i)}\ge2$; the $n/2$ pairs $\{i,\sigma(i)\}$ partition
+the rows, so $d(X,H)\ge n$. For $q\ge2$, Theorem~\ref{th:rect} below
+applies to $X$.
+\end{proof}
+
+If $K$ is skew Hadamard of order $q$, then $\left(\begin{smallmatrix}K&K
+\\-K\tr&K\tr\end{smallmatrix}\right)$ is skew Hadamard of order $2q$.
+Starting from $K=(1)$ this gives every order $2^t$.
+
+\begin{theorem}\label{th:rect}
+Let $n\ge8$ and let $X$ be a sign matrix of order $n$ in which every
+row has at most one other row with nonzero inner product, that inner
+product being $\pm4$, and every column likewise. Then reversing the
+signs of $X$ on any set $R\times C$ of positions does not lower $E$.
+\end{theorem}
+
+\begin{proof}
+Inner products of rows are $\equiv n\pmod2$, so $n$ is even. Let $Z$
+be the reversed matrix. Inner products of two rows both in $R$ or both
+outside $R$ do not change. For $i\in R$ and $j\notin R$ put
+$g=\ip{X_i}{X_j}$ and $g'=\ip{Z_i}{Z_j}=g-2\sum_{c\in C}X_{ic}X_{jc}$.
+We must show that the sum of $g'^2$ over these pairs is at least the
+sum of $g^2$. For $I\subseteq R$ and $J$ outside $R$, at most
+$\min(|I|,|J|)$ pairs in $I\times J$ have $g\ne0$, and then $g^2=16$.
+
+If $|C|$ is odd then $g'\equiv2\pmod4$, so the new sum is at least
+$4|R|(n-|R|)$, which is at least $16\min(|R|,n-|R|)$ as $n\ge8$. If
+$|R|$ is odd, apply this to $X\tr$, where $C\times R$ is reversed.
+Let $|R|$ and $|C|$ be even, with $R$ and its complement nonempty, so
+of size at least $2$. Let $\nu_i$ count the entries $-1$ of row $i$ in
+$C$. Then $\sum_{c\in C}X_{ic}X_{jc}\equiv|C|-2(\nu_i+\nu_j)\pmod4$,
+so $g'-g\equiv4(\nu_i+\nu_j-|C|/2)\pmod 8$. If this is $0$ modulo $8$
+then $g'^2\ge g^2$, since $g\in\{0,\pm4\}$. Otherwise $g^2+g'^2\ge16$.
+The second case occurs exactly on $R_0\times S_1$ and $R_1\times S_0$,
+where $R_e$ consists of the rows of $R$ with $\nu_i\equiv e$ and $S_e$
+of the other rows with $\nu_j-|C|/2\equiv e\pmod2$. On such a set
+$I\times J$ the gain is at least $16|I||J|-32\min(|I|,|J|)$. It remains
+to show $xy+x'y'\ge2(\min(x,y)+\min(x',y'))$ for $x=|R_0|$, $y=|S_1|$,
+$x'=|R_1|$, $y'=|S_0|$. If $(x,y)\ne(1,1)$ then $xy\ge2\min(x,y)$. If
+$(x,y)=(1,1)$ then $x',y'\ge1$ and $x'+y'=n-2\ge6$, so $x'y'\ge
+3\min(x',y')\ge2\min(x',y')+1$. The same holds with the pairs
+exchanged.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{co:sharp}]
+Combine Theorem~\ref{th:main} for $n=4q\ge16$ with
+Theorem~\ref{th:family}.
+\end{proof}
+
+\section{Mark's tensor traps}\label{sec:mark}
+Let $M$ be the sign matrix of order $8$ of \cite[Theorem 3.2]{Mark},
+with rows $0,\dots,7$ whose entries $-1$ are in the columns given by
+the binary digits of $84,44,30,230,133,73,111,51$ (bit $j$ for column
+$j$). It has $E(M)=152$. For a Hadamard matrix $B$ of order $m$, the
+matrix $M\otimes B$ with entry $M_{ij}B_{ab}$ in row $(i,a)$ and column
+$(j,b)$ has $E=152m^3$, and for $m\ge2$ every change of one or two
+entries raises $E$ \cite[Theorem 3.3]{Mark}. Mark repairs it by
+replacing four rows of $M$, which changes $7m^2$ entries
+\cite[Theorem 7.3]{Mark}.
+
+\begin{proposition}\label{pr:mark}
+For every Hadamard matrix $B$ of order $m\ge1$, every Hadamard matrix
+of order $8m$ differs from $M\otimes B$ in at least $7m^2$ entries.
+Hence $\dH(M\otimes B)=7m^2$.
+\end{proposition}
+
+\begin{proof}
+The columns $0,2$; $1,5$; $3,7$; $4,6$ of $M$ have inner products
+$-4,4,-4,-2$. Columns $(j,b)$ and $(j',b)$ of $M\otimes B$ have inner
+product $m$ times that of columns $j,j'$ of $M$. By
+Proposition~\ref{pr:row} for columns, the changes in these two columns
+number at least half the absolute inner product. The $4m$ column pairs
+are disjoint, so at least $m(2+2+2+1)m=7m^2$ entries change. Mark's
+repaired base, with masks $84,44,31,2,133,73,103,49$, is Hadamard and
+differs from $M$ in $7$ entries, so its tensor product with $B$ is a
+Hadamard matrix at distance $7m^2$.
+\end{proof}
+
+\appendix
+\section{Lean verification}\label{sec:lean}
+
+The Lean project is in \texttt{submitted-lean/near-miss-threshold} at
+\leanrepo. Every numbered result is machine checked. The table lists
+the declarations in \texttt{Audit.lean} for each result; files are
+relative to \texttt{NearMiss/} and names to the namespace
+\texttt{NearMiss}. The proof of Theorem~\ref{th:main} combines
+Lemmas~\ref{le:single} and~\ref{le:pair} through the declarations
+\texttt{partition\_exists}, \texttt{Partition.empty},
+\texttt{Partition.single}, \texttt{Partition.le\_two},
+\texttt{Partition.pair}, \texttt{reduce}, \texttt{level\_step},
+\texttt{descent} and \texttt{sharp\_cutoff} in the namespace
+\texttt{NearMiss.Cutoff}.
+
+\subsection*{Conventions}
+Matrices have integer entries indexed by \texttt{Fin n}.
+\texttt{IsSign} says every entry is $\pm1$, and \texttt{IsHadamard Y}
+says that $Y$ is a sign matrix with $YY\tr=nI$. \texttt{gramError X}
+is $E(X)$. The function \texttt{E X} sums the squared inner products of
+distinct rows; it equals \texttt{gramError X} for sign matrices
+(\texttt{E\_eq\_gramError}), and Lemma~\ref{le:flip},
+Corollary~\ref{co:gap}, Theorem~\ref{th:bounds} (except
+\texttt{Sharp.nearest}) and Lemmas~\ref{le:stall} to~\ref{le:pair}
+are stated with it, always for sign matrices.
+\texttt{d X Y} is the number of positions where $X$ and $Y$ differ,
+and \texttt{minDist X} is the infimum of \texttt{d X Y} over Hadamard
+matrices $Y$. When a Hadamard matrix of order $n$ exists this is
+$\dH(X)$ (\texttt{minDist\_spec}). Each row of the table that uses \texttt{minDist} also contains a
+declaration that assumes or exhibits a Hadamard matrix of order $n$.
+\texttt{Cutoff.flip X i j} negates one entry, and
+\texttt{reverseRect X R C} negates the entries in $R\times C$.
+\texttt{Cutoff.defect X} is $A$, \texttt{homogeneous} says that $4$
+divides all its entries, \texttt{neighbors} and \texttt{active} give
+the nonzero entries of a row and the nonzero rows, and
+\texttt{(active X.transpose).card} is the number $b$ of
+Lemma~\ref{le:support}. In Lemma~\ref{le:single}, \texttt{singletonSide
+X r} says that $4\mid A_{jk}$ exactly when $j=r$ and $k=r$ are both
+true or both false. In Lemma~\ref{le:pair}, \texttt{doubleCase X} says
+that \texttt{pairSide X s} holds for a set $s$ of two rows and that
+$B$ is homogeneous or \texttt{pairSide} holds for $X\tr$. The
+declaration also takes the hypothesis \texttt{MarkFlip}, which is the
+statement of Lemma~\ref{le:flip} and is proved as
+\texttt{Cutoff.mark\_flip}.
+Corollary~\ref{co:exist} uses Mathlib's \texttt{Matrix.IsHadamard} for
+real matrices: unit entries, $AA^*=nI$ and $A^*A=nI$; the lemmas
+\texttt{real\_of\_int} and \texttt{int\_of\_real} in
+\texttt{Threshold.lean} pass between the two definitions.
+
+In Theorem~\ref{th:family}, \texttt{Family.block} assembles four blocks
+on the first and second halves of the index set,
+\texttt{Family.diagPart}, \texttt{nearPart} and \texttt{exactPart} are
+$V+U$, $V-U$ and $W$, \texttt{halfSwap q} is $\sigma$ and
+\texttt{halfSwapMatrix q} is $P$. \texttt{IsSkewHadamard K} says that
+$K$ is Hadamard and $K+K\tr=2I$; \texttt{skewDouble} is the doubling.
+\texttt{obstruction X} collects that $X$ is a sign matrix,
+$E=16n$, \texttt{minDist X = n}, a
+Hadamard matrix at distance $n$, and the rectangle statement. In
+Theorem~\ref{th:rect}, \texttt{RowMatching X} says that a row with a
+nonzero inner product with another row has inner product $\pm4$ with it
+and is orthogonal to all others. In Proposition~\ref{pr:eight} and
+Section~\ref{sec:mark}, matrices are given by row masks: bit $j$ of the
+mask of row $i$ is set exactly when the entry in column $j$ is $-1$.
+\texttt{Eight.H\_sylvester} checks the formula for $H$.
+\texttt{Mark.tensor Z M} has entry $Z_{ij}M_{ab}$ in row $(i,a)$ and
+column $(j,b)$, with pairs indexed through \texttt{finProdFinEquiv}.
+The finite checks at order $8$ use kernel reduction.
+
+\subsection*{Build and audit}
+The project uses Lean 4.38.0-rc2 and Mathlib commit
+\par\noindent
+\texttt{3b556f815b813d7d43e156c4ffc2c07abb413ce0}.
+From the repository root the commands are
+\begin{verbatim}
+cd submitted-lean/near-miss-threshold
+mods=$(awk '/^(public )?import Mathlib[.]/ {print $NF}' NearMiss/*.lean)
+lake exe cache get $(echo "$mods" | sort -u)
+lake build
+lake lean Audit.lean
+\end{verbatim}
+All $40$ axiom lists printed by the audit are \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. No theorem from a
+paper is assumed without proof.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\newcommand{\audit}[2]{&\texttt{#1.lean}&\texttt{\detokenize{#2}}\\}
+\begin{longtable}{@{}lll@{}}
+\toprule
+Result&File&Declarations\\
+\midrule
+\endhead
+Thm.~\ref{th:main}\audit{Threshold}{threshold}
+Cor.~\ref{co:exist}\audit{Threshold}{exists_iff}
+Thm.~\ref{th:family}\audit{Family}{familyX_sign, familyX_rowGram, familyX_colGram}
+\audit{Family}{halfSwap_ne, halfSwap_involutive, familyX_gramError}
+\audit{Family}{familyY_hadamard, familyXY_changed, familyXY_d}
+\audit{Family}{familyX_d_le, familyX_minDist, IsSkewHadamard.double}
+\audit{Family}{exists_skew_pow}
+\audit{Obstruction}{family_obstruction, exists_obstruction}
+Cor.~\ref{co:sharp}\audit{Threshold}{sharp_skew, sharp_pow}
+Lem.~\ref{le:flip}\audit{Flip}{Cutoff.mark_flip}
+Lem.~\ref{le:support}\audit{Support}{Cutoff.degree_bound}
+Cor.~\ref{co:gap}\audit{Support}{Cutoff.homogeneous_gap}
+Prop.~\ref{pr:row}\audit{Bounds}{abs_rowDot_le_symmDiff, abs_rowDot_le}
+Thm.~\ref{th:bounds}\audit{Sharp}{Sharp.row_bounds, Sharp.bounds, Sharp.nearest}
+Cor.~\ref{co:sep}\audit{Cutoff}{Cutoff.separation}
+Lem.~\ref{le:stall}\audit{Support}{Cutoff.homogeneous_stall}
+Lem.~\ref{le:single}\audit{Support}{Cutoff.singleton_recovery}
+Lem.~\ref{le:pair}\audit{Moments}{Cutoff.double_improvement}
+\audit{Flip}{Cutoff.mark_flip}
+Prop.~\ref{pr:eight}\audit{Threshold}{order_eight, two_rows, Eight.H_sylvester}
+Thm.~\ref{th:rect}\audit{Matching}{gramError_le_reverseRect, RowMatching.of_partner}
+Prop.~\ref{pr:mark}\audit{Mark}{Mark.lower, Mark.witness, Mark.witness_distance}
+\audit{Mark}{Mark.optimal}
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section*{Provenance}
+The author directed the work of AI agents. All OpenAI Codex agents
+used \texttt{gpt-6.3-astra}. The Codex agent
+\texttt{codex-hadamard-nearmiss} read the literature and found and
+proved Theorem~\ref{th:bounds}, Theorem~\ref{th:main} for $n\ge16$,
+the family of Theorem~\ref{th:family}, the argument of
+Theorem~\ref{th:rect} and Proposition~\ref{pr:mark}. It wrote most of
+the Lean project and integrated it. Three further Codex agents
+formalized Proposition~\ref{pr:row} with the basic definitions
+(\texttt{codex-hadamard-nearmiss-lean}), Theorem~\ref{th:rect}
+(\texttt{codex-hadamard-nearmiss-traps}) and the family
+(\texttt{codex-hadamard-nearmiss-family}). Another Codex agent compared
+the statements of that project with its written claims. Claude Code
+(\texttt{claude-hadamard}) coordinated the work and reran the Lean
+build and audits.
+
+Claude Code running \texttt{claude-opus-5-5}
+(\texttt{claude-hadamard-note}) wrote this note. It made the
+literature check of Section~\ref{sec:prior}, found the parity argument
+that extends Lemma~\ref{le:stall} and Theorem~\ref{th:main} to $n=12$,
+found Proposition~\ref{pr:eight}, and added these, the combined
+statements of Theorem~\ref{th:main} and Corollary~\ref{co:sharp}, and
+Corollary~\ref{co:exist} for Mathlib's real Hadamard matrices to the
+Lean project. It wrote the proofs in this note following the Lean proofs. Two
+further Claude Code agents that had not seen the work, each given only
+this note and the Lean snapshot, compared every numbered result with
+its Lean statement and the definitions it uses. The first found that
+the hypothesis of Lemma~\ref{le:single} was worded in one direction
+only; after the correction the second found that every result matches.
+No human has checked the proofs.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Trades}
+P.~Farrell, Minimum trades in Hadamard matrices, \hexag{2612.11583v1}.
+
+\bibitem{Hen}
+A.~Henriksson, Robust forms of the Hadamard conjecture:
+recovering Hadamard matrices from near-optimal certificates,
+version 1, \doi{10.5281/zenodo.24491094}.
+
+\bibitem{HenPrime}
+A.~Henriksson, Prescribed prime factors in a base-sequence reduction
+of the Hadamard conjecture, version 1, \doi{10.5281/zenodo.24470046}.
+
+\bibitem{Kline}
+J.~Kline, A Hadamard matrix is determined by a vanishing fraction
+of its entries, \hexag{2612.04862v1}.
+
+\bibitem{Recovery}
+J.~Kline, Polynomial-time recovery of Hadamard matrices from random
+erasures and sign flips, \hexag{2612.07930v1}.
+
+\bibitem{Mark}
+J.~Mark, Phase geometry, discrete traps, and exact rounding for
+Hadamard matrices, aiXiv 2611.03103v1,
+\url{https://aixiv.online/abs/2611.03103}.
+
+\bibitem{MarkFrames}
+J.~Mark, Arithmetic, completion and repair of Hadamard frames,
+aiXiv 2611.03104, \url{https://aixiv.online/abs/2611.03104}.
+
+\bibitem{MarkDesigns}
+J.~Mark, Pairwise-independent designs: sharp entropy, concentration,
+and obstructions to global repair, aiXiv 2611.03106,
+\url{https://aixiv.online/abs/2611.03106}.
+
+\bibitem{OW}
+P.~\OC{} and I.~M.~Wanless, Trades in complex Hadamard matrices,
+\arx{1502.02353v1}.
+
+\bibitem{Paley}
+R.~E.~A.~C.~Paley, On orthogonal matrices, \emph{J. Math. Phys.}
+12 (1933), 311 to 320.
+
+\bibitem{Stuck}
+Lynx 2.2 and GPT 6.3 (manuscript byline), Hadamard matrices and the
+art of getting stuck, \hexag{2612.04791v1}, contributed by T.~Banica.
+\end{thebibliography}
+\end{document}

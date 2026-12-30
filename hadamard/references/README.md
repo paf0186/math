@@ -29,8 +29,8 @@ on 29 December 2026.
 |---|---|---|---|
 | [2612.07897](2612.07897/) | Partial Hadamard matrices with deficit near $n^{2/3}$ | Deficit at most $n^{2/3}(\log n)^\varepsilon$, and $2/3$ is the limit of Young's two block construction | Farrell 10590; Kline 07927 |
 | [2612.07927](2612.07927/) | Prescribing the size of maximal partial Hadamard matrices | Every deficit $d$ with $n^{2/3}(\log n)^\varepsilon\le d\le cn$ occurs for a maximal partial Hadamard matrix | |
-| [2612.04862](2612.04862/) | A Hadamard matrix is determined by a vanishing fraction of its entries | $O(n^2/\log n)$ random entries determine a Hadamard matrix; a Hamming ball of radius $d$ holds at most $\exp(O(d/\log n))$ of them | Farrell 11583; Kline 07930 |
-| [2612.07930](2612.07930/) | Polynomial-time recovery of Hadamard matrices from random erasures and sign flips | Exact recovery from 57.5% random erasures or 14.257% random sign flips | Farrell 11583 |
+| [2612.04862](2612.04862/) | A Hadamard matrix is determined by a vanishing fraction of its entries | $O(n^2/\log n)$ random entries determine a Hadamard matrix; a Hamming ball of radius $d$ holds at most $\exp(O(d/\log n))$ of them | Farrell 11583, 11970; Kline 07930 |
+| [2612.07930](2612.07930/) | Polynomial-time recovery of Hadamard matrices from random erasures and sign flips | Exact recovery from 57.5% random erasures or 14.257% random sign flips | Farrell 11583, 11970 |
 
 Kline's
 [2612.09216](https://hexagonmath.org/2612.09216v1), on recovering a
@@ -65,9 +65,10 @@ but not about Hadamard matrices, so it is not copied here.
 | 2612.09468 | Real Hadamard matrices at almost all multiples of sixteen | [sixteen](../sixteen/paper/) | Farrell 09452, 10590, 11821, 11823; Young 10047 |
 | 2612.10589 | A Hadamard matrix of order 7924 | [order-7924](../order-7924/paper/) | Farrell 10590 |
 | 2612.10590 | Paired widths at orders four times an odd integer | [paired-widths](../paired-widths/paper/) | |
-| 2612.11583 | Minimum trades in Hadamard matrices | [minimum-trades](../minimum-trades/paper/) | |
+| 2612.11583 | Minimum trades in Hadamard matrices | [minimum-trades](../minimum-trades/paper/) | Farrell 11970 |
 | 2612.11821 | Hadamard orders $4P$ for almost all primes $P\equiv1\pmod8$ | [prime-orders](../prime-orders/paper/) | Farrell 09452, 11823 |
 | 2612.11823 | A Lean proof of Young's theorem on multiples of eight | [young-eight](../young-eight/paper/) | |
+| 2612.11970 | Sign matrices with Gram error below $16n$ are within two entries of a Hadamard matrix | [near-miss-threshold](../near-miss-threshold/paper/) | |
 
 ## Cited from outside this set
 
@@ -82,9 +83,9 @@ papers above, and those the repair papers rely on.
 | Verma, [Skew and symmetric Hadamard matrices with a prescribed odd part](https://arxiv.org/abs/2612.27940), arXiv:2612.27940 | Farrell 11823; Young 06253, 10047 |
 | Mark, [Sparse multi-base representations and asymptotic existence of Hadamard matrices](https://aixiv.online/abs/2611.00465), aiXiv 2611.00465 | Kline 00583; Young 00752 |
 | Ter&auml;v&auml;inen, [Quantitative Gowers uniformity of the primes in intervals of length $X^{5/8+\varepsilon}$](https://arxiv.org/abs/2610.03707v2), arXiv:2610.03707 | Farrell 09452, 09468 |
-| O Cathain and Wanless, [Trades in complex Hadamard matrices](https://arxiv.org/abs/1502.02353), arXiv:1502.02353 | Farrell 11583; Kline 04862, 07930 |
+| O Cathain and Wanless, [Trades in complex Hadamard matrices](https://arxiv.org/abs/1502.02353), arXiv:1502.02353 | Farrell 11583, 11970; Kline 04862, 07930 |
 | Kline, [Geometric search for Hadamard matrices](https://doi.org/10.1016/j.tcs.2019.01.025), Theoret. Comput. Sci. 778 (2019) | Farrell 11583; Kline 04862, 07930 |
-| Henriksson, [Robust forms of the Hadamard conjecture: recovering Hadamard matrices from near-optimal certificates](https://doi.org/10.5281/zenodo.24491094), Zenodo | Farrell 11583 |
-| Banica, [Hadamard matrices and the art of getting stuck](https://hexagonmath.org/2612.04791v1), Hexagon 2612.04791 | Farrell 11583; Kline 07930 |
-| Mark, [Phase geometry, discrete traps, and exact rounding for Hadamard matrices](https://aixiv.online/abs/2611.03103), aiXiv 2611.03103 | Farrell 11583 |
+| Henriksson, [Robust forms of the Hadamard conjecture: recovering Hadamard matrices from near-optimal certificates](https://doi.org/10.5281/zenodo.24491094), Zenodo | Farrell 11583, 11970 |
+| Banica, [Hadamard matrices and the art of getting stuck](https://hexagonmath.org/2612.04791v1), Hexagon 2612.04791 | Farrell 11583, 11970; Kline 07930 |
+| Mark, [Phase geometry, discrete traps, and exact rounding for Hadamard matrices](https://aixiv.online/abs/2611.03103), aiXiv 2611.03103 | Farrell 11583, 11970 |
 | Kolpakov, [Recovering a Hadamard matrix from fewer than half an order of sign errors](https://github.com/sashakolpakov/butson_towers/blob/9ad9e0eeefec5fe48694106ed279ad5c1dbf553b/theory/proofs/hadamard_decoding_radius.md), Butson Towers repository | Farrell 11583; Kline 07930 |

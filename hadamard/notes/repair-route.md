@@ -3,8 +3,13 @@
 Working notes from 29 December 2026. Each result says how it was
 checked. The Lean statements have had an independent statement check;
 the computations and the written arguments have not been reviewed.
-The Lean proofs and computations cited below are not yet in this
-repository.
+The Lean proofs of the first six results in the table below are in
+[submitted-lean/near-miss-threshold](../../submitted-lean/near-miss-threshold/),
+the snapshot for the note
+[Sign matrices with Gram error below 16n are within two entries of a Hadamard matrix](../near-miss-threshold/paper/README.md)
+([Hexagon 2612.11970](https://hexagonmath.org/2612.11970v1)), which
+extends the first result to $n=12$. The computations cited below are
+not in this repository.
 
 ## The idea
 
@@ -20,7 +25,7 @@ distance: the number of entries in which two matrices differ.
 ## Where it stands
 
 Plain stability ("small $E$ means close to a Hadamard matrix") is now
-settled at infinitely many orders. For $n\ge 16$, every sign matrix
+settled at infinitely many orders. For $n\ge 12$, every sign matrix
 with $E<16n$ is within two entries of a Hadamard matrix; this is
 proved in Lean (first table row below). At $E=16n$ there are matrices at distance $n$ from
 every Hadamard matrix, at infinitely many orders. So the answer to
@@ -114,7 +119,7 @@ Hadamard matrices from near-optimal certificates", version 1, November
 
 | Result | How it was checked |
 |---|---|
-| For $n\ge 16$, every sign matrix with $0<E<16n$ has $E=8(n-1)$ at distance one or $E=16(n-2)$ at distance two from a unique nearest Hadamard matrix, and every sequence of strictly improving single-entry changes reaches it. Hence a Hadamard matrix of order $n\ge 16$ exists if and only if some sign matrix has $E<16n$. At $n=8$ the first statement fails: the computer search found a matrix with $E=120<16n$ at distance three. | Lean, on the standard axioms, proving the needed parts of Henriksson's and Mark's papers itself. We reran the build and all eight audit files (118 axiom lists) and checked that the sources match the commit. An independent check found the statements match the claims. $n=12$ is open. |
+| For $n\ge 16$, every sign matrix with $0<E<16n$ has $E=8(n-1)$ at distance one or $E=16(n-2)$ at distance two from a unique nearest Hadamard matrix, and every sequence of strictly improving single-entry changes reaches it. Hence a Hadamard matrix of order $n\ge 16$ exists if and only if some sign matrix has $E<16n$. At $n=8$ the first statement fails: the computer search found a matrix with $E=120<16n$ at distance three. | Lean, on the standard axioms, proving the needed parts of Henriksson's and Mark's papers itself. We reran the build and all eight audit files (118 axiom lists) and checked that the sources match the commit. An independent check found the statements match the claims. The note (Hexagon 2612.11970) extends the statement to $n=12$, with a Lean proof. |
 | For distinct rows, $\lvert\langle X_i,X_j\rangle\rvert\le 2\lvert S_i\triangle S_j\rvert$, where $S_i$ is the set of entries changed in row $i$ relative to a Hadamard matrix. Hence $E\le 8(n-1)d^2$. $E$ and the distance are unchanged by permuting rows or columns. | Lean, 34 declarations on the standard axioms |
 | If $X$ is at distance $d$ from any Hadamard matrix, then $8d(n-d)\le E\le 8d(n+d-2)$. So for $n\ge 12$, a sign matrix with $E\le 16n$ is, for each Hadamard matrix, within two entries of it or at least $n-2$ from it. | Lean, 37 declarations on the standard axioms. We also checked the proof by hand. The consequence is our deduction: $d(n-d)\le 2n$ forces $d\le 2$ or $d\ge n-2$. |
 | An infinite family with $E=16n$, at distance exactly $n$ from the nearest Hadamard matrix (below). | Lean, 17 declarations on the standard axioms, merged. We checked the Gram identities and the witness by hand. |
@@ -150,8 +155,9 @@ or the getting-stuck paper. We have not searched further.
    $4q$ with a skew Hadamard matrix of order $q\ge 4$. That answers
    Henriksson's Question 10.2 at those orders.
 2. The threshold theorem also gives a slightly stronger form of
-   Henriksson's Corollary 1.5: for $n\ge 16$, a Hadamard matrix of
-   order $n$ exists if and only if some sign matrix has $0<E<16n$.
+   Henriksson's Corollary 1.5: for every positive multiple of four
+   $n$, a Hadamard matrix of order $n$ exists if and only if some sign
+   matrix has $0<E<16n$ (Corollary 1.2 of the note).
 3. Above $16n$, any proof that a near miss forces a Hadamard matrix
    to exist has to find it at distance at least $n-2$, or argue
    without locating it. The second is Henriksson's Question 10.3.
@@ -167,7 +173,7 @@ or the getting-stuck paper. We have not searched further.
 
 ## Open questions
 
-1. Settle $n=12$. The Lean proof covers $n\ge 16$, and the statement is false at $n=8$.
+1. Settled: the note (Hexagon 2612.11970) proves the statement for $n\ge 12$ in Lean, and it is false at $n=8$.
 2. Describe the energy levels just above $16n$: which values occur,
    and what the matrices at each level look like.
 3. Which moves escape the stalls? Candidates are the minimum trade
