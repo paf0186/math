@@ -193,15 +193,35 @@ one rectangular trade to the graph of each binary matrix and its
 annihilator. The proof uses the character square in
 `../Identification/Walsh.lean` and does not assume a trade theorem.
 
-The assembly of the row records, the running-time count and the
-published prescribed erasure subroutine remain on paper. The script is a small check of the reduction, rather than an
-implementation of the large record search.
+The audit also covers the cubic record, the size-biased law of the
+row draws, the simultaneous pass counts, the quantile estimate of
+the observed loads, and the existence of a record that preserves
+each positive-distance target off a linear mask. The inner draw
+uses the finite second-moment bound. Its length depends only on C.
+The two outer lengths are explicit multiples of
+`Nat.log2 (2 * n) + 1`.
+
+`mem_repairList_iff` proves the verified, deduplicated output agrees
+with the radius cutoff. It includes the zero-edit and order-one
+cases. `repairList_real_radius` uses an integer upper bound for the
+record search with the original real radius in the final filter.
+`repairList_empty_iff` characterizes an empty result, and
+`repairList_nearest` gives the nearest distance when the output is
+nonempty. `sampleRecord_card` counts every record and
+`repairRecord_card_bound` bounds the number of erasure calls.
+`repairList_erasure_work` sums the step limits of those calls.
+`repairList_card_bound` bounds the output using the published
+completion count. The prescribed erasure algorithm and completion
+bound from 2612.04791, Proposition 5.6 and Theorem 5.5, enter as
+explicit hypotheses. The bit cost of computing the rational tests
+and verifying the proposed matrices remains on paper. The script
+checks the reduction at small orders.
 
 From this project directory on Sookie, run:
 
 ```sh
 . ../../../tools/lean-env.sh
-lake exe cache get Mathlib.Tactic Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.LinearAlgebra.Matrix.Kronecker Mathlib.Algebra.Star.Rat Mathlib.Analysis.Complex.Exponential
+lake exe cache get Mathlib.Tactic Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.LinearAlgebra.Matrix.Kronecker Mathlib.Algebra.Star.Rat Mathlib.Analysis.Complex.Exponential Mathlib.Computability.TuringMachine.Computable Mathlib.Analysis.SpecialFunctions.Pow.Real
 lake build
 lake env lean -j1 Audit.lean
 lake build ListRepair.Walsh
