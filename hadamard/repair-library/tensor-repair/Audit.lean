@@ -126,3 +126,54 @@ import TensorRepair
 #print axioms TensorRepair.J8_row_gap
 #print axioms TensorRepair.J8_inequalityTile_probability
 #print axioms TensorRepair.J8_mixed_equalityTile
+
+#print TensorRepair.BilinearSignCharacter
+#print TensorRepair.binaryDot
+#print TensorRepair.binaryCharacter
+#check @TensorRepair.bilinear_translated_lift
+#check @TensorRepair.bilinear_paired_translation
+#check @TensorRepair.binaryCharacter_bilinear
+#check @TensorRepair.binaryCharacter_paired_translation
+#check @TensorRepair.J8_dyadic_no_attainment
+#print axioms TensorRepair.bilinear_translated_lift
+#print axioms TensorRepair.bilinear_paired_translation
+#print axioms TensorRepair.binaryCharacter_bilinear
+#print axioms TensorRepair.binaryCharacter_paired_translation
+#print axioms TensorRepair.J8_dyadic_no_attainment
+
+#print TensorRepair.walshEight
+#print TensorRepair.designWords
+#print TensorRepair.quaternaryFromTiles
+#print TensorRepair.standardRealification
+#print TensorRepair.realificationBasis
+#check @TensorRepair.J8_circulant_profiles
+#check @TensorRepair.J8_circulant_line_sums
+#check @TensorRepair.J8_repair_walsh
+#check @TensorRepair.J8_repair_line_sums
+#check @TensorRepair.J8_design_color_counts
+#check @TensorRepair.designWords_correlation
+#check @TensorRepair.two_tile_realification
+#print axioms TensorRepair.J8_circulant_profiles
+#print axioms TensorRepair.J8_circulant_line_sums
+#print axioms TensorRepair.J8_repair_walsh
+#print axioms TensorRepair.J8_repair_line_sums
+#print axioms TensorRepair.J8_design_color_counts
+#print axioms TensorRepair.designWords_correlation
+#print axioms TensorRepair.two_tile_realification
+
+#print TensorRepair.J8_permutedTiles
+#print TensorRepair.J8_permutedWeights
+#print TensorRepair.J8_fourTiles
+#print TensorRepair.J8_fourMixed
+#check @TensorRepair.J8_mixed_tile
+#check @TensorRepair.J8_tensor_repair_savings
+#check @TensorRepair.J8_permuted_regular_law
+#check @TensorRepair.J8_four_law
+#check @TensorRepair.J8_four_translation_obstruction
+#check @TensorRepair.J8_four_translation_entry
+#print axioms TensorRepair.J8_mixed_tile
+#print axioms TensorRepair.J8_tensor_repair_savings
+#print axioms TensorRepair.J8_permuted_regular_law
+#print axioms TensorRepair.J8_four_law
+#print axioms TensorRepair.J8_four_translation_obstruction
+#print axioms TensorRepair.J8_four_translation_entry
