@@ -1,0 +1,9 @@
+name = "listRepair"
+defaultTargets = ["ListRepair"]
+
+[[require]]
+name = "young"
+path = "../../../submitted-lean/hadamard-orders-after-young-v2/after-young"
+
+[[lean_lib]]
+name = "ListRepair"

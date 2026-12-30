@@ -1,0 +1,200 @@
+# Listing Hadamard matrices near a sign square
+
+For every fixed real C >= 1, there is a deterministic algorithm that
+lists all labelled Hadamard matrices within floor(Cn) changes of any
+n by n sign matrix X. Its time and worst case output size are
+exp(O_C(log^2(2n))). Its output can be empty. For a nonempty output,
+taking the least distance gives the nearest distance to X.
+
+The proof locates a set of O_C(n) cells outside which a predicted sign
+square agrees with each possible target, using a different sample
+record for each target. It enumerates all records and uses the published
+algorithm for prescribed erasures on each resulting partial square.
+All arithmetic in the record search can be rational. One can use an
+integer upper bound for C throughout the localization and keep the
+specified integer distance cutoff for final verification.
+
+## Cubic prediction
+
+Fix a target H, write X = H + 2D, and let t, r_i, c_j count the changed
+cells, the changes in row i and the changes in column j. Thus D is
+zero outside the edits and D_ij = X_ij on each edit. Put
+A = XX^T - nI and R = D H^T D. Expanding and using H^T H = nI gives
+
+    AX = 2nD + 2 X D^T X + 4R,       |R_ij| <= r_i c_j.
+
+A uniform edited cell (a,b) gives the sign X_ib X_ab X_aj with
+expectation (X D^T X)_ij/t. For t > 0 use m independent samples with
+replacement. Hoeffding bounds the chance that any one unscaled entry
+estimate E_ij has error more than n/8 by
+2 exp(-m/(128 C^2)). With m = O_C(log(2n)), the union bound over n^2
+entries is less than one. The record contains t and the sampled
+coordinates, so E is computable from X. Handle t = 0 by checking X.
+
+Round ((AX)_ij/2 - E_ij)/n to the nearer of 0 and X_ij, with ties
+going to zero. If r_i c_j < n/8, the distance to the true D_ij is
+less than 1/8 + 2/8, so the prediction is correct. This also proves
+the result when the target's maximum row load times its maximum
+column load is less than n/8, with no erasure step.
+
+## Locating large products
+
+Write L = 4C, b = 32L, eta = 1/(64b^2) and K = 2 + 8C. The squared
+operator norm of X is at most K n since X = H + 2D, H has operator
+norm sqrt(n), and the squared Frobenius norm of D is t. The observable
+row bound g_i = sum_k A_ik^2/(eta n) has total O_C(n). In fact
+A = 2D H^T + 2X D^T, so its squared Frobenius norm is at most
+8(1+K)nt.
+
+Here is the witness estimate for a pair with |R_ij| >= n/8 and
+r_i c_j <= Ln. Write r = r_i and S_ik = (D H^T)_ik. If g_i >= r,
+use g_i directly. Otherwise extract summands from
+R_ij = sum_k S_ik D_kj. Drop those with r_k > 16Cr, whose total
+absolute contribution is at most n/16 since sum_k r_k <= Cn
+and |S_ik| <= r. Drop those with |S_ik| < r/b, at cost at most
+r c_j/b <= n/32. At least n/(32r) indices remain. At most
+n/(64r) indices have |A_ik| >= r/b, since sum_k A_ik^2 < eta nr.
+At the remaining indices,
+
+    r/(2b) <= |(X D^T)_ik| <= r_k <= 16Cr.
+
+The first inequality follows from A_ik/2 = S_ik + (X D^T)_ik.
+A draw of k with probability r_k/t therefore finds one such
+index with probability at least p0 = 1/(128bC). Its normalized
+score satisfies |(X D^T)_ik/r_k| >= alpha = 1/(32Cb).
+
+Draw k with that distribution, record its load r_k, and record a
+constant number of independent uniform edits in that row. Their
+mean sign X_ib X_kb estimates the normalized score simultaneously
+for every i. Choose the number of edits so that at any fixed i,k
+the probability of error at least alpha/4 is at most p0/16.
+Hoeffding permits a number depending only on C. A draw passes
+for i if the estimated score has magnitude at least alpha/2.
+Call a passing draw false if the true magnitude is smaller than
+alpha/4.
+
+Now repeat the whole draw O_C(log(2n)) times independently. For
+each uncharged row needing a witness, the probability of a passing
+witness is at least p0(1-p0/16). For each row the probability of a
+false pass is at most p0/16. Hoeffding and a union bound guarantee
+a record with at least a p0/2 fraction of passing witnesses in
+every row needing one, and at most a p0/4 fraction of false
+passes in every row. The witness set here can be chosen once per
+row, from any one of its pairs satisfying the two conditions.
+Its load floor r_i/(2b) is independent of that choice.
+
+Define h_i as the largest observed load for which at least a
+p0/2 fraction of the draws pass at that load or above. If no such
+load exists set h_i = 0. Take u_i = max(g_i, 2b h_i). The record
+just proved to exist has u_i >= r_i at every row of interest.
+For the total mass, if h_i > 0 at least a p0/4 fraction of the
+draws have true magnitude at least alpha/4 and load at least h_i.
+For any sampled k,
+
+    sum_i ((X D^T)_ik)^2 <= K n r_k.
+
+The number of rows with true magnitude at least alpha/4 is thus
+at most 16 K n/(alpha^2 r_k). Charge h_i to the genuine passes in
+the preceding fraction of draws, using h_i <= r_k on each one.
+Summing gives sum_i h_i <= 64 K n/(p0 alpha^2). The bound applies
+to the whole load range at once. The transposed construction
+gives v_j >= c_j where needed and sum_j v_j = O_C(n).
+
+## Prescribed erasures and the algorithm
+
+Let P be the set predicted as edits. Mark cells where
+u_i v_j >= n/8. This first mark has size at most
+8 sum_i u_i sum_j v_j / n. All wrong predictions with true load
+product from n/8 through Ln are marked, because a wrong prediction
+requires |R_ij| >= n/8. The size of P is at most (C + 8C^2)n,
+since even its false positives must have true load product >= n/8.
+
+Let U be the union of P and the first mark. An edit in row i missed
+by U must have r_i c_j > Ln. There are at most r_i/4 such columns
+since sum_j c_j <= Cn and L = 4C. The same applies to column j.
+So the row and column counts of U, doubled, dominate the true
+loads. Apply the product test at n/8 using these doubled counts
+and call the result G. Now every wrong prediction is in G. Its
+size is at most 32 |U|^2/n = O_C(n).
+
+Enumerate t and every coordinate and load record of the lengths
+above, including repeats. For each record compute P, u, v, U and G.
+Discard records exceeding the proved mass and mask bounds. Erase G
+from the square obtained by changing P in X. List all completions
+using Hexagon 2612.04791, Proposition 5.6, then keep only actual
+Hadamard matrices within the input distance cutoff and deduplicate.
+The subroutine runs in 2^(20 B^2) n^O(1) for at most Bn holes,
+including when the partial matrix is inconsistent. The good record
+for any target passes every size check and preserves all of its
+entries outside G. Verification makes arbitrary bad records harmless.
+There are n^O_C(log(2n)) records, and the cost per record is polynomial
+in n for fixed C. For n = 1, check both signs directly.
+
+## Sources and lower bound
+
+Kline 2612.04862, Section 5, Proposition 5.2, bounds the logarithm
+of the list at radius Cn by O_C(sqrt(n) log^2(2n)). The same section
+uses sampled rows with their changes for that bound. Kline 2612.07930,
+Corollary 2 and Part V, treats random sign flips. The deterministic
+result for fewer than n/2 arbitrary flips and the basic cubic score
+are in Kolpakov, Butson Towers 9ad9e0e, hadamard_decoding_radius.md,
+"Recognizing and recovering individual rows", and
+cubic_sign_decoder.md, "What the score measures". The use of the score
+here estimates and subtracts the term X D^T X, then locates the
+remaining uncertain cells. The completion algorithm and its separate
+list bound are Hexagon 2612.04791, Section 5, Proposition 5.6 and
+Theorem 5.5.
+
+The quasipolynomial scale is necessary on powers of two. For order
+2^k, the Walsh matrix has a distinct size-n rectangular trade on
+U times U^perp for each floor(k/2)-dimensional binary subspace U,
+as in Hexagon 2612.04791, Theorem 11.5 and its proof. In particular
+take the graphs of every linear map from a fixed floor(k/2)-space
+to a complementary space. There are 2^(floor(k/2) ceil(k/2)) such
+graphs, all distinct, giving that many different targets at distance
+n. For context on minimum trades at arbitrary orders, see Farrell
+2612.11583, Section 3.
+
+## Small checks
+
+Run `python3 check_small.py` with NumPy. It checks lists at radius four
+for 12 order-four centres against all 768 labelled order-four Hadamard
+matrices. To test the mask construction, it generates a record from each
+target and uses exhaustive completion at order four. At orders 8, 16
+and 32 the cubic estimates use fixed-seed edited-cell samples, with
+exact estimates on the separate Walsh-trade examples. The load
+estimator in these checks uses each row with its exact edit frequency
+and the full edited-row mean. These cases produced 901 wrong cubic
+predictions, all inside the final masks. This script checks the
+individual stages at small orders. It does not enumerate the sample
+records or time the prescribed erasure algorithm.
+
+The graph trade check verifies 4, 16 and 64 distinct labelled trades
+at orders 8, 16 and 32, respectively.
+
+## Lean and remaining work
+
+The Lean project imports the rational sign and Hadamard predicates
+from the deposited after-Young v2 port. The rational formulation
+suffices for the real sign matrices in question because every entry,
+Gram and count is rational. `Audit.lean` prints the statements and
+axioms. It covers the two Grams, the cubic decomposition, the edit
+sample mean identity, rounding, the Gram and score energy bounds, the
+weighted witness bound, simultaneous finite sampling, and the
+construction, coverage and size of the final erasure mask. The
+simultaneous sampling lemma uses an exponential potential and yields
+the same logarithmic sample length with its own constants.
+
+The assembly of the row records, the running-time count, the published
+prescribed erasure subroutine and the Walsh lower bound remain on
+paper. The script is a small check of the reduction, rather than an
+implementation of the large record search.
+
+From this project directory on Sookie, run:
+
+```sh
+. ../../../tools/lean-env.sh
+lake exe cache get Mathlib.Tactic Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.LinearAlgebra.Matrix.Kronecker Mathlib.Algebra.Star.Rat Mathlib.Analysis.Complex.Exponential
+lake build
+lake env lean -j1 Audit.lean
+```
