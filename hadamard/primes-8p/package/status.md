@@ -27,6 +27,7 @@ individual audits below also check the supporting lemmas. They allow only
 | [Mass](Package/Mass.lean), `rateMass` | Under (G), every fixed filter has the reciprocal sum needed for the exponent $3/16$. | [MassAudit](Package/MassAudit.lean) |
 | [IntegerRate](Package/IntegerRate.lean), `integerRate` | With (G) and the preceding estimate, the signed test misses $O(xf(x))$ odd integers. | [IntegerRateAudit](Package/IntegerRateAudit.lean) |
 | [PrimeRate](Package/PrimeRate.lean), `primeRate` | With the same inputs, the signed test at the odd part misses $O((x/\log x)f(x))$ primes. | [PrimeRateAudit](Package/PrimeRateAudit.lean) |
+| [RateOrders](Package/RateOrders.lean), `signedRateOrders` | Under (G) alone, both quantitative bounds for the full conclusions of `signedOrders`, including the joint prime table. | [RateOrdersAudit](Package/RateOrdersAudit.lean) |
 
 The signed construction retained from the [finite project](../signed-lemma/README.md)
 is the theorem `Young.Eight.Rows.Signed.quaternary`. Its three-square

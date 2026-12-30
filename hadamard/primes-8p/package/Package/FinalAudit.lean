@@ -1,6 +1,6 @@
 import Package.Orders
 import Package.Young
-import Package.Rates
+import Package.RateOrders
 
 /- Endpoints and the meanings of the matrix orders, samples, and
    analytic inputs. The subsidiary audits list the imported results. -/
@@ -68,3 +68,5 @@ open Young Young.SignedOrders
 #print factorRate
 #print RateOdd
 #print RatePrime
+#check signedRateOrders
+#print axioms signedRateOrders
