@@ -1,8 +1,10 @@
 # Prime orders from the signed construction
 
-The signed construction gives a quaternary matrix at the odd part of
-the predecessor. One exceptional set then suffices for the prime
-orders. The following files separate the arguments and the inputs.
+Under the dyadic nonvanishing hypothesis (G), the signed construction
+gives a quaternary matrix of order four times the odd part of the
+predecessor for almost every prime. One exceptional set suffices for
+the prime orders. In particular the real multiplier is $32$ for the
+full sample and $8$ for primes congruent to one modulo four.
 
 * [Lean coverage](status.md) lists the audited results and the remaining inputs.
 * [Counting](counting.md) gives the odd integer and prime counts
@@ -11,6 +13,8 @@ orders. The following files separate the arguments and the inputs.
   scaled transfer and table by valuation.
 * [Integer count](integers.md) uses Young 2612.10047, Sections 8 to 11,
   without (G). The divisor estimate in that proof is an analytic input.
+* [Quantitative bounds](quantitative.md) gives the exponent $3/16$
+  for both exceptional sets under (G).
 * [Notes for the writer](draft-notes.md) record the checks on the
   earlier two-square draft. Its text and Lean files are unchanged.
 * [The signed lemma](../signed-lemma/README.md) gives the finite
@@ -50,6 +54,15 @@ audit. Each audit runs again with Lean after the build. Its full
 output stays in `.lake/audits/`. The checker requires one report for
 each axiom command and allows only `propext`, `Classical.choice` and
 `Quot.sound`.
+
+## Small checks
+
+[The example script](check_package.py) checks the residue choices,
+the determinant signs for primes $5,13,17$ and the labelled transfer
+at both scales for primes $3,5,7,13,17$. Run it with
+`OPENBLAS_NUM_THREADS=1 python3 check_package.py` and NumPy installed.
+These checks use independently permuted and phased quaternary inputs.
+The Lean proofs do not use the examples.
 
 ## Interface
 

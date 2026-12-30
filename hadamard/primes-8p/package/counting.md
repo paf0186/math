@@ -154,8 +154,8 @@ $$
 $$
 Here the inner sum can include all positive integers. A miss with
 a divisor in the required set contributes at least one such pair.
-This proves the two block estimates. Equivalently for the prime
-upper bound one can apply Section 9.2, equation (10), to each set
+This proves the two block estimates. For the prime upper bound
+one can also apply Section 9.2, equation (10), to each set
 and use the same bad pairs. This latter route uses the upper sieve
 already formalized in `PrimeOrders/Primes/Upper.lean`.
 
