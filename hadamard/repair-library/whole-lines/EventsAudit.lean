@@ -1,0 +1,13 @@
+import WholeLines.BadEvents
+
+#check WholeLines.uniform_not_separated_le_by_size
+#check WholeLines.uniform_not_separated_le
+#check WholeLines.exists_minority_column
+#check WholeLines.both_not_witnesses_le_mean
+#check WholeLines.both_not_witnesses_le
+
+#print axioms WholeLines.uniform_not_separated_le_by_size
+#print axioms WholeLines.uniform_not_separated_le
+#print axioms WholeLines.exists_minority_column
+#print axioms WholeLines.both_not_witnesses_le_mean
+#print axioms WholeLines.both_not_witnesses_le
