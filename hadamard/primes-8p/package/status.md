@@ -84,15 +84,25 @@ $16 f(x)/\log x$ for $X\le x$ and sufficiently large $x$.
 
 ## Young's input
 
-The deduction in [integers.md](integers.md) assumes
-`YoungDivisorEstimate`. This is the divisor conclusion of Young
-2612.10047, Section 9 opening paragraph and Section 11. For each
-common packet schedule with the growth bound of Section 2.1 it
-includes the size of the reciprocal sum and the bound on failures
-of the original Section 8 test. The proof of that estimate is on
-paper. The Lean proof chooses the enlarged packet order and proves
-the width, gap, high valuation tail, density and matrix deductions.
-It uses no (G) in this argument.
+The only analytic hypothesis of `young_almost_odd_tiled` is
+`YoungDivisorEstimate`. It quantifies over every schedule having
+dyadic packet order $B(X)\ge8$ at all positive lengths through $4X$
+for every natural $X$, with $\log B(X)=O(11^{\log^* X})$. For each
+such schedule it requires the exponent form
+$\mu(X)=(\log\log X)^{1-\epsilon(X)}$, where $\epsilon(X)\to0$,
+and $O(X/\mu(X))$ odd integers in $[X,2X]$ with no successful divisor
+in the test of Young 2612.10047, Section 8. Both estimates hold for
+all sufficiently large natural $X$. Their constants, thresholds and
+error sequence may depend on the schedule.
+
+Young 2612.10047, Section 11, gives a sharper mass formula implying
+the exponent form. The Lean premise keeps only the exponent form
+and the failure bound stated at the start of Section 9. In Sections 8 to 11
+the packet order enters the divisor count only through the common
+dyadic modulus and its size bound from Section 2.1. [The schedule check](integers.md#dependence-on-the-packet-order)
+and the proof of the analytic input are on paper. Lean chooses the
+enlarged packet order and proves the width, gap, high valuation tail,
+density and matrix deductions without (G).
 
 ## Reading the statements
 
