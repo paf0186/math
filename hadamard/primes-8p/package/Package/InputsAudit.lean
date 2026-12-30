@@ -7,6 +7,7 @@ import PrimeOrders.Primes.Quantitative
 open Young Young.PrimeOrders Young.PrimeOrders.Primes Young.SignedOrders
 
 #print G
+#print PrimeOrders.Dyadic
 #print Young.Eight.Rows.Signed.ThreeSquares
 #print Young.Eight.Rows.Signed.Quaternary
 #print Young.Primes8p.Tiled
@@ -21,18 +22,24 @@ open Young Young.PrimeOrders Young.PrimeOrders.Primes Young.SignedOrders
 #print PrimeOrders.Primes.hits
 #print eligibleFills
 #print originalTest
-#print succeeds
+#print PrimeOrders.Primes.succeeds
 #print standard
 #print stage
+#print PrimeOrders.Primes.modulus
+#print packetIndex
+#print InScale
+#print onGridFills
+#print PrimeOrders.Primes.fills
 #print Grid
 #print cutoff
-#print pass
+#print PrimeOrders.pass
 #print window
 #print base
 #print cls
 #print extras
 #print countAll
 #print oddPrimes
+#print Young.Results.primes
 #check ThreeSquares.sum_three_sq_iff
 #print axioms ThreeSquares.sum_three_sq_iff
 #check Young.Eight.Rows.Signed.quaternary
