@@ -6,6 +6,7 @@ import RowProducts.Estimates
 import RowProducts.Scores
 import RowProducts.Blocks
 import RowProducts.Decoder
+import RowProducts.Recovery
 
 #check RowProducts.coeff_repeated
 #check RowProducts.triple_expansion
@@ -84,3 +85,15 @@ import RowProducts.Decoder
 #print axioms RowProducts.blockVote_of_lower_median
 #print axioms RowProducts.vote_failure_implies_bad_majority
 #print axioms RowProducts.fixed_column_failure
+
+#check RowProducts.rate_order
+#check RowProducts.full_block_count
+#check RowProducts.estimate_union
+#check RowProducts.recovery_failure_bound
+#check RowProducts.recovery_success_bound
+
+#print axioms RowProducts.rate_order
+#print axioms RowProducts.full_block_count
+#print axioms RowProducts.estimate_union
+#print axioms RowProducts.recovery_failure_bound
+#print axioms RowProducts.recovery_success_bound
