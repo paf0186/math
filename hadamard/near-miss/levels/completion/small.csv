@@ -1,0 +1,8 @@
+n,lines,maximum,completions,transversals
+8,4,4,1,16
+# n=8 first_mask=0 witness=000f33553c5a6669
+12,6,6,1,64
+# n=12 first_mask=0 witness=00003f1c72d936a4ec3b457159a6566a370d
+16,8,8,1,256
+# n=16 first_mask=0 witness=000000ff0f0f17712bb2359c3ac54de43c6a53ca5a3c5c93665666a969597127
+# classes 8=1 12=1 16=1 20=0
