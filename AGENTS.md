@@ -107,6 +107,17 @@ build with the same inputs restores them.
   2026). For dependencies another project already uses, copy that
   project's revisions from its `lake-manifest.json` rather than
   taking newer ones.
+- The cache works: on 30 December 2026 a second fresh build of the
+  after-Young snapshot compiled nothing and took 20 seconds, against
+  91 minutes the first time. That first build, with the README's
+  `LEAN_NUM_THREADS=4`, ran only four Lean processes at a time, so
+  most of the cores it was given sat idle. For a build nobody is
+  waiting on, set `LEAN_NUM_THREADS` to the number of cores you were
+  given.
+- The after-Young snapshot's `prepare.sh` still downloads Tau Ceti and
+  GRH into the work tree on every run (about 11 of its 14 minutes),
+  because its GRH scripts set their own cache directory. This is a
+  property of the frozen snapshot; do not change it there.
 
 ## Where to build on Sookie
 
