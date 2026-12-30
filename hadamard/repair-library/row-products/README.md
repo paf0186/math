@@ -24,7 +24,8 @@ There is an absolute constant K such that, for n >= 4 and
 a polynomial time decoder recovers all n^2 labelled signs with
 probability at least 1 - O(n^(-2)). The bounds are uniform over the
 targets with the stated coefficient condition. The algorithm below
-uses p, rho and s. For rational parameters it has polynomial bit
+uses p, rho and s and takes polynomially many real arithmetic
+operations and comparisons. For rational parameters it has polynomial bit
 complexity in the input size, including the parameter lengths.
 
 ### Estimate the expansions
@@ -210,13 +211,22 @@ From this folder, source the repository's tools/lean-env.sh, then run
 
 The project imports the rational Hadamard definition from the
 repository's after-Young port at the shared Lean and Mathlib pins.
-The audit prints the statements and axioms for the row expansion,
-its norm, the structural coefficient bounds, the switch on a
-column, thresholding, the sign margin, disjoint group packing and
-the concentration and second moment lemmas. The independent bad-block bound is also audited. The
-probability theorem's assembly, including the conditional product
-law, is given in this README. That assembly and the algorithm's
-runtime are still to be formalized.
+Sign entries and their exact coefficients are rational. The audit
+casts them to real numbers for thresholding, the sign margin and
+group selection, where the decoder's estimates may be real. The
+packing bound applies to every selection meeting all groups. A
+separate audited theorem proves that the greedy scan is pairwise
+disjoint, meets all groups and achieves that bound for any order
+of the candidate pairs.
+
+The audit also prints the row expansion, its norm, the structural
+coefficient bounds, the switch on a column, concentration for the
+centered estimates, the independent bad-block bound and the
+strict numerical second-moment bound. The probability theorem's
+assembly, including the conditional product law and moment
+calculations for the actual scores, is given in this README.
+That assembly and the algorithm's runtime are still to be
+formalized.
 
 The proposal is Section 4 of the repair brainstorm dated December
 29, 2026, written by a Codex agent running gpt-6.3-astra.

@@ -1,6 +1,6 @@
 import ButsonTowers.ScalarFrame
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Finset.Powerset
+import Mathlib.Data.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic
 
@@ -112,38 +112,40 @@ theorem coeff_square_sum (h : ButsonTowers.IsHadamard H) (i a b : I) :
           _ = 1 := by simp [sign_sq h]
       simp [hs, hn]
 
-def retained (e : I → ℚ) (s : ℕ) : Finset I :=
-  univ.filter (fun k => 1 / (8 * (s : ℚ)) ≤ |e k|)
+noncomputable section
 
-def truncate (e : I → ℚ) (s : ℕ) (k : I) : ℚ :=
+def retained (e : I → ℝ) (s : ℕ) : Finset I :=
+  univ.filter (fun k => 1 / (8 * (s : ℝ)) ≤ |e k|)
+
+def truncate (e : I → ℝ) (s : ℕ) (k : I) : ℝ :=
   if k ∈ retained e s then e k else 0
 
-def SmallTail (t : I → ℚ) (s : ℕ) : Prop :=
+def SmallTail (t : I → ℝ) (s : ℕ) : Prop :=
   ∃ S : Finset I, S.card ≤ s ∧ ∑ k ∈ univ \ S, |t k| ≤ 1 / 16
 
-private theorem abs_le_abs_add_error (x y : ℚ) :
+private theorem abs_le_abs_add_error (x y : ℝ) :
     |x| ≤ |y| + |x - y| := by
   calc
     |x| = |y + (x - y)| := by ring_nf
     _ ≤ _ := abs_add_le ..
 
-theorem threshold_bounds {t e : I → ℚ} {s : ℕ} (hs : 0 < s)
-    (ht : SmallTail t s) (he : ∀ k, |e k - t k| ≤ 1 / (16 * (s : ℚ))) :
+theorem threshold_bounds {t e : I → ℝ} {s : ℕ} (hs : 0 < s)
+    (ht : SmallTail t s) (he : ∀ k, |e k - t k| ≤ 1 / (16 * (s : ℝ))) :
     (retained e s).card ≤ 2 * s ∧ ∑ k, |truncate e s k - t k| ≤ 5 / 16 := by
   obtain ⟨S, hS, htail⟩ := ht
   let U := retained e s
-  have hsQ : (0 : ℚ) < s := by exact_mod_cast hs
-  let δ : ℚ := 1 / (16 * (s : ℚ))
+  have hsReal : (0 : ℝ) < s := by exact_mod_cast hs
+  let δ : ℝ := 1 / (16 * (s : ℝ))
   have hδ : 0 < δ := by dsimp [δ]; positivity
-  have hn : (s : ℚ) ≠ 0 := ne_of_gt hsQ
-  have hmul : (s : ℚ) * δ = 1 / 16 := by dsimp [δ]; field_simp
-  have hth : 1 / (8 * (s : ℚ)) = 2 * δ := by dsimp [δ]; ring
+  have hn : (s : ℝ) ≠ 0 := ne_of_gt hsReal
+  have hmul : (s : ℝ) * δ = 1 / 16 := by dsimp [δ]; field_simp
+  have hth : 1 / (8 * (s : ℝ)) = 2 * δ := by dsimp [δ]; ring
   have hlarge : ∀ k ∈ U, δ ≤ |t k| := by
     intro k hk
     have hk' : 2 * δ ≤ |e k| := by simpa [U, retained, hth] using hk
     linarith [abs_le_abs_add_error (e k) (t k), he k]
   have htailcard : (U \ S).card ≤ s := by
-    have hb : ((U \ S).card : ℚ) * δ ≤ 1 / 16 := by
+    have hb : ((U \ S).card : ℝ) * δ ≤ 1 / 16 := by
       calc
         _ = ∑ _k ∈ U \ S, δ := by simp
         _ ≤ ∑ k ∈ U \ S, |t k| :=
@@ -156,8 +158,8 @@ theorem threshold_bounds {t e : I → ℚ} {s : ℕ} (hs : 0 < s)
         _ ≤ _ := htail
     rw [← hmul] at hb
     exact_mod_cast (le_of_mul_le_mul_right hb hδ)
-  have hScard : (S.card : ℚ) ≤ s := by exact_mod_cast hS
-  have hUScard : ((U \ S).card : ℚ) ≤ s := by exact_mod_cast htailcard
+  have hScard : (S.card : ℝ) ≤ s := by exact_mod_cast hS
+  have hUScard : ((U \ S).card : ℝ) ≤ s := by exact_mod_cast htailcard
   constructor
   · change U.card ≤ _
     have hinter := card_le_card (inter_subset_right (s₁ := U) (s₂ := S))
@@ -185,12 +187,12 @@ theorem threshold_bounds {t e : I → ℚ} {s : ℕ} (hs : 0 < s)
     have hi : ∑ k ∈ S, |truncate e s k - t k| ≤ 3 / 16 := by
       calc
         _ ≤ ∑ _k ∈ S, 3 * δ := sum_le_sum hinside
-        _ = (S.card : ℚ) * (3 * δ) := by simp
-        _ ≤ (s : ℚ) * (3 * δ) := by gcongr
+        _ = (S.card : ℝ) * (3 * δ) := by simp
+        _ ≤ (s : ℝ) * (3 * δ) := by gcongr
         _ = _ := by linear_combination 3 * hmul
     have ho : ∑ k ∈ univ \ S, |truncate e s k - t k| ≤ 2 / 16 := by
       have hf : ∑ k ∈ univ \ S, (if k ∈ U \ S then δ else 0) =
-          ((U \ S).card : ℚ) * δ := by
+          ((U \ S).card : ℝ) * δ := by
         rw [← sum_filter]
         have hfilter : ((univ \ S).filter fun k => k ∈ U \ S) = U \ S := by
           ext k
@@ -208,40 +210,54 @@ theorem threshold_bounds {t e : I → ℚ} {s : ℕ} (hs : 0 < s)
     rw [← sum_sdiff (subset_univ S)]
     linarith
 
-theorem sign_margin (h : ButsonTowers.IsHadamard H) (i a b j : I) (w : I → ℚ)
-    (hw : ∑ k, |w k - coeff H i a b k| ≤ 5 / 16) :
-    11 / 16 ≤ H i j * (H a j * H b j * ∑ k, w k * H k j) := by
-  let z := ∑ k, w k * H k j
-  let x := H i j * H a j * H b j
+abbrev realEntry (H : Matrix I I ℚ) (i j : I) : ℝ := H i j
+
+abbrev realCoeff (H : Matrix I I ℚ) (i a b k : I) : ℝ := coeff H i a b k
+
+theorem real_triple_expansion (h : ButsonTowers.IsHadamard H) (i a b j : I) :
+    ∑ k, realCoeff H i a b k * realEntry H k j =
+      realEntry H i j * realEntry H a j * realEntry H b j := by
+  exact_mod_cast triple_expansion h i a b j
+
+theorem sign_margin (h : ButsonTowers.IsHadamard H) (i a b j : I) (w : I → ℝ)
+    (hw : ∑ k, |w k - realCoeff H i a b k| ≤ 5 / 16) :
+    11 / 16 ≤ realEntry H i j *
+      (realEntry H a j * realEntry H b j * ∑ k, w k * realEntry H k j) := by
+  let z := ∑ k, w k * realEntry H k j
+  let x := realEntry H i j * realEntry H a j * realEntry H b j
+  have hsign (k : I) : realEntry H k j = 1 ∨ realEntry H k j = -1 := by
+    rcases h.2.1 k j with he | he
+    · left
+      change ((H k j : ℚ) : ℝ) = 1
+      exact_mod_cast he
+    · right
+      change ((H k j : ℚ) : ℝ) = -1
+      exact_mod_cast he
+  have hsq (k : I) : realEntry H k j * realEntry H k j = 1 := by
+    exact_mod_cast sign_sq h k j
   have hx : x * x = 1 := by
     calc
-      _ = (H i j * H i j) * (H a j * H a j) * (H b j * H b j) := by dsimp [x]; ring
-      _ = _ := by simp [sign_sq h]
-  have hs : |x| = 1 := by
-    dsimp [x]
-    simp only [abs_mul]
-    rcases h.2.1 i j with hi | hi <;> rcases h.2.1 a j with ha | ha <;>
-      rcases h.2.1 b j with hb | hb <;> simp [hi, ha, hb]
+      _ = (realEntry H i j * realEntry H i j) * (realEntry H a j * realEntry H a j) *
+          (realEntry H b j * realEntry H b j) := by dsimp [x]; ring
+      _ = _ := by simp [hsq]
+  have hsignAbs (k : I) : |realEntry H k j| = 1 := by
+    rcases hsign k with hk | hk <;> simp [hk]
+  have hs : |x| = 1 := by simp [x, abs_mul, hsignAbs]
   have hd : |z - x| ≤ 5 / 16 := by
     calc
-      _ = |∑ k, (w k - coeff H i a b k) * H k j| := by
-        simp [z, x, sub_mul, sum_sub_distrib, triple_expansion h]
-      _ ≤ ∑ k, |(w k - coeff H i a b k) * H k j| := abs_sum_le_sum_abs ..
-      _ = ∑ k, |w k - coeff H i a b k| := by
-        apply sum_congr rfl
-        intro k _
-        rw [abs_mul]
-        rcases h.2.1 k j with hk | hk <;> simp [hk]
+      _ = |∑ k, (w k - realCoeff H i a b k) * realEntry H k j| := by
+        simp [z, x, sub_mul, sum_sub_distrib, real_triple_expansion h]
+      _ ≤ ∑ k, |(w k - realCoeff H i a b k) * realEntry H k j| := abs_sum_le_sum_abs ..
+      _ = ∑ k, |w k - realCoeff H i a b k| := by simp [abs_mul, hsignAbs]
       _ ≤ _ := hw
   have he : |x * z - 1| ≤ 5 / 16 := by
     rw [← hx, ← mul_sub, abs_mul, hs, one_mul]
     exact hd
   have hm := (abs_le.mp he).1
-  change 11 / 16 ≤ H i j * (H a j * H b j * z)
+  change 11 / 16 ≤ realEntry H i j * (realEntry H a j * realEntry H b j * z)
   rw [← mul_assoc, ← mul_assoc]
   change 11 / 16 ≤ x * z
   linarith
-
 
 section Packing
 
@@ -250,69 +266,91 @@ variable {V E : Type*} [DecidableEq V] [DecidableEq E]
 def vertexDegree (F : Finset E) (group : E → Finset V) (v : V) : ℕ :=
   (F.filter fun e => v ∈ group e).card
 
-theorem disjoint_groups (F : Finset E) (group : E → Finset V) (b d : ℕ)
-    (hne : ∀ e ∈ F, (group e).Nonempty)
+theorem maximal_pack_card (F G : Finset E) (group : E → Finset V) (b d : ℕ)
+    (hsub : G ⊆ F)
+    (hmax : ∀ e ∈ F, ∃ f ∈ G, ∃ v ∈ group e, v ∈ group f)
     (hb : ∀ e ∈ F, (group e).card ≤ b)
     (hd : ∀ v, vertexDegree F group v ≤ d) :
-    ∃ G ⊆ F, (↑G : Set E).Pairwise (fun e f => Disjoint (group e) (group f)) ∧
-      F.card ≤ G.card * b * d := by
-  classical
-  let candidates := F.powerset.filter fun G : Finset E =>
-    (↑G : Set E).Pairwise fun e f => Disjoint (group e) (group f)
-  have hex : candidates.Nonempty := ⟨∅, by simp [candidates]⟩
-  obtain ⟨G, hG, hmax⟩ := exists_max_image candidates Finset.card hex
-  have hsub : G ⊆ F := mem_powerset.mp (mem_filter.mp hG).1
-  have hdis : (↑G : Set E).Pairwise (fun e f => Disjoint (group e) (group f)) :=
-    (mem_filter.mp hG).2
+    F.card ≤ G.card * b * d := by
   let cover := G.biUnion group
   have hcover : F ⊆ cover.biUnion (fun v => F.filter (fun e => v ∈ group e)) := by
     intro e he
-    have hint : ∃ v ∈ cover, v ∈ group e := by
-      by_cases hm : e ∈ G
-      · obtain ⟨v, hv⟩ := hne e he
-        exact ⟨v, mem_biUnion.mpr ⟨e, hm, hv⟩, hv⟩
-      · by_contra! hnone
-        have hin : insert e G ∈ candidates := by
-          refine mem_filter.mpr ⟨mem_powerset.mpr (insert_subset he hsub), ?_⟩
-          simp only [coe_insert]
-          intro a ha c hc hac
-          rcases (Set.mem_insert_iff.mp ha) with hae | ha
-          · subst a
-            refine disjoint_left.mpr fun v hve hvc => ?_
-            rcases (Set.mem_insert_iff.mp hc) with hce | hc
-            · exact hac hce.symm
-            · exact hnone v (mem_biUnion.mpr ⟨c, hc, hvc⟩) hve
-          · rcases (Set.mem_insert_iff.mp hc) with hce | hc
-            · subst c
-              exact disjoint_left.mpr fun v hva hve =>
-                hnone v (mem_biUnion.mpr ⟨a, ha, hva⟩) hve
-            · exact hdis ha hc hac
-        have h := hmax (insert e G) hin
-        rw [card_insert_of_notMem hm] at h
-        omega
-    obtain ⟨v, hv, hve⟩ := hint
-    exact mem_biUnion.mpr ⟨v, hv, mem_filter.mpr ⟨he, hve⟩⟩
-  refine ⟨G, hsub, hdis, ?_⟩
+    obtain ⟨f, hf, v, hvg, hvf⟩ := hmax e he
+    exact mem_biUnion.mpr ⟨v, mem_biUnion.mpr ⟨f,hf,hvf⟩, mem_filter.mpr ⟨he,hvg⟩⟩
   calc
     F.card ≤ (cover.biUnion fun v => F.filter (fun e => v ∈ group e)).card :=
       card_le_card hcover
     _ ≤ cover.card * d := card_biUnion_le_card_mul _ _ _ (fun v _ => hd v)
-    _ ≤ G.card * b * d := Nat.mul_le_mul_right _ (card_biUnion_le_card_mul _ _ _ (fun e he => hb e (hsub he)))
+    _ ≤ G.card * b * d :=
+      Nat.mul_le_mul_right _ (card_biUnion_le_card_mul _ _ _ (fun e he => hb e (hsub he)))
+
+def greedyPack (group : E → Finset V) : List E → Finset E
+  | [] => ∅
+  | e :: rest =>
+    let G := greedyPack group rest
+    if Disjoint (group e) (G.biUnion group) then insert e G else G
+
+theorem greedy_pack_properties (group : E → Finset V) (L : List E)
+    (hne : ∀ e ∈ L, (group e).Nonempty) :
+    let G := greedyPack group L
+    G ⊆ L.toFinset ∧
+      (↑G : Set E).Pairwise (fun e f => Disjoint (group e) (group f)) ∧
+      ∀ e ∈ L.toFinset, ∃ f ∈ G, ∃ v ∈ group e, v ∈ group f := by
+  induction L with
+  | nil => simp [greedyPack]
+  | cons e rest ih =>
+    let G := greedyPack group rest
+    obtain ⟨hsub,hdis,hcov⟩ := ih (fun f hf => hne f (List.mem_cons_of_mem e hf))
+    have hkeep : G ⊆ insert e rest.toFinset :=
+      fun _ hf => mem_insert_of_mem (hsub hf)
+    dsimp only [greedyPack]
+    simp only [List.toFinset_cons]
+    by_cases hd : Disjoint (group e) ((greedyPack group rest).biUnion group)
+    · rw [ite_eq_left hd]
+      refine ⟨insert_subset (mem_insert_self _ _) hkeep, ?_, ?_⟩
+      · simp only [coe_insert]
+        intro a ha b hb hab
+        rcases Set.mem_insert_iff.mp ha with ha | ha
+        · subst a
+          have hb' : b ∈ G := (Set.mem_insert_iff.mp hb).resolve_left hab.symm
+          exact Finset.disjoint_left.mpr fun v hv hwb =>
+            Finset.disjoint_left.mp hd hv (mem_biUnion.mpr ⟨b,hb',hwb⟩)
+        · rcases Set.mem_insert_iff.mp hb with hb | hb
+          · subst b
+            exact (Finset.disjoint_left.mpr fun v hv hva =>
+              Finset.disjoint_left.mp hd hv (mem_biUnion.mpr ⟨a,ha,hva⟩)).symm
+          · exact hdis ha hb hab
+      · intro f hf
+        rcases mem_insert.mp hf with hf | hf
+        · subst f
+          obtain ⟨v,hv⟩ := hne e (List.mem_cons_self)
+          exact ⟨e, mem_insert_self _ _, v, hv, hv⟩
+        · obtain ⟨a,ha,v,hv,hva⟩ := hcov f hf
+          exact ⟨a, mem_insert_of_mem ha, v, hv, hva⟩
+    · rw [ite_eq_right hd]
+      refine ⟨hkeep, hdis, ?_⟩
+      intro f hf
+      rcases mem_insert.mp hf with hf | hf
+      · subst f
+        obtain ⟨v,hv,hmem⟩ := Finset.not_disjoint_iff.mp hd
+        obtain ⟨a,ha,hva⟩ := mem_biUnion.mp hmem
+        exact ⟨a,ha,v,hv,hva⟩
+      · exact hcov f hf
 
 end Packing
 
 
-theorem large_coeff_card {t : I → ℚ} {s : ℕ} (hs : 0 < s) (ht : SmallTail t s) :
-    (univ.filter fun k => 1 / (16 * (s : ℚ)) ≤ |t k|).card ≤ 2 * s := by
+theorem large_coeff_card {t : I → ℝ} {s : ℕ} (hs : 0 < s) (ht : SmallTail t s) :
+    (univ.filter fun k => 1 / (16 * (s : ℝ)) ≤ |t k|).card ≤ 2 * s := by
   obtain ⟨S, hS, htail⟩ := ht
-  let U : Finset I := univ.filter fun k => 1 / (16 * (s : ℚ)) ≤ |t k|
-  let δ : ℚ := 1 / (16 * (s : ℚ))
-  have hsQ : (0 : ℚ) < s := by exact_mod_cast hs
+  let U : Finset I := univ.filter fun k => 1 / (16 * (s : ℝ)) ≤ |t k|
+  let δ : ℝ := 1 / (16 * (s : ℝ))
+  have hsReal : (0 : ℝ) < s := by exact_mod_cast hs
   have hd : 0 < δ := by dsimp [δ]; positivity
-  have hsδ : (s : ℚ) * δ = 1 / 16 := by
+  have hsδ : (s : ℝ) * δ = 1 / 16 := by
     dsimp [δ]
     field_simp
-  have hc : ((U \ S).card : ℚ) * δ ≤ (s : ℚ) * δ := by
+  have hc : ((U \ S).card : ℝ) * δ ≤ (s : ℝ) * δ := by
     rw [hsδ]
     calc
       _ = ∑ _k ∈ U \ S, δ := by simp
@@ -329,21 +367,23 @@ theorem large_coeff_card {t : I → ℚ} {s : ℕ} (hs : 0 < s) (ht : SmallTail 
   change U.card ≤ _
   omega
 
-def group (estimate : I → I → I → ℚ) (s : ℕ) (a b : I) : Finset I :=
+def group (estimate : I → I → I → ℝ) (s : ℕ) (a b : I) : Finset I :=
   insert a (insert b (retained (estimate a b) s))
 
 set_option linter.unusedSectionVars false in
 theorem packed_row_groups [LinearOrder I] {H : Matrix I I ℚ}
     (hH : ButsonTowers.IsHadamard H) (i : I)
-    (s : ℕ) (hs : 0 < s) (estimate : I → I → I → ℚ)
-    (ht : ∀ a b, i ≠ a → i ≠ b → a ≠ b → SmallTail (coeff H i a b) s)
-    (he : ∀ a b k, |estimate a b k - coeff H i a b k| ≤ 1 / (16 * (s : ℚ))) :
+    (s : ℕ) (hs : 0 < s) (estimate : I → I → I → ℝ)
+    (ht : ∀ a b, i ≠ a → i ≠ b → a ≠ b → SmallTail (realCoeff H i a b) s)
+    (he : ∀ a b, i ≠ a → i ≠ b → a ≠ b →
+      ∀ k, |estimate a b k - realCoeff H i a b k| ≤ 1 / (16 * (s : ℝ))) :
     let F : Finset (I × I) := univ.filter fun e => i ≠ e.1 ∧ i ≠ e.2 ∧ e.1 < e.2
-    ∃ G ⊆ F, (↑G : Set (I × I)).Pairwise
-      (fun a b => Disjoint (group estimate s a.1 a.2) (group estimate s b.1 b.2)) ∧
+    let g (e : I × I) := group estimate s e.1 e.2
+    ∀ G ⊆ F, (∀ e ∈ F, ∃ f ∈ G, ∃ v ∈ g e, v ∈ g f) →
       F.card ≤ G.card * (4 * s) * (3 * Fintype.card I * s) := by
   classical
   dsimp only
+  intro G hsub hmax
   let F : Finset (I × I) := univ.filter fun e => i ≠ e.1 ∧ i ≠ e.2 ∧ e.1 < e.2
   let g (e : I × I) := group estimate s e.1 e.2
   have hF (e : I × I) (h : e ∈ F) :
@@ -352,7 +392,7 @@ theorem packed_row_groups [LinearOrder I] {H : Matrix I I ℚ}
     exact ⟨h1,h2,ne_of_lt h3⟩
   have hsizei (e : I × I) (heF : e ∈ F) : (g e).card ≤ 4*s := by
     obtain ⟨h1,h2,h3⟩ := hF e heF
-    have hr := (threshold_bounds hs (ht e.1 e.2 h1 h2 h3) (he e.1 e.2)).1
+    have hr := (threshold_bounds hs (ht e.1 e.2 h1 h2 h3) (he e.1 e.2 h1 h2 h3)).1
     have hcard := card_insert_le (s := insert e.2 (retained (estimate e.1 e.2) s)) e.1
     have hcard' := card_insert_le (s := retained (estimate e.1 e.2) s) e.2
     change (insert e.1 (insert e.2 (retained (estimate e.1 e.2) s))).card ≤ _
@@ -360,7 +400,7 @@ theorem packed_row_groups [LinearOrder I] {H : Matrix I I ℚ}
   have hd (k : I) : vertexDegree F g k ≤ 3 * Fintype.card I * s := by
     let U := (univ : Finset I).image (fun a => if a < k then (a,k) else (k,a))
     let D (a : I) := if i = a ∨ i = k ∨ a = k then ∅ else
-      (univ.filter fun b => 1 / (16 * (s : ℚ)) ≤ |coeff H i a k b|).image
+      (univ.filter fun b => 1 / (16 * (s : ℝ)) ≤ |realCoeff H i a k b|).image
         (fun b => (a,b))
     have hcov : F.filter (fun e => k ∈ g e) ⊆ U ∪ univ.biUnion D := by
       intro e mem
@@ -384,22 +424,22 @@ theorem packed_row_groups [LinearOrder I] {H : Matrix I I ℚ}
         · subst k
           have hswap : coeff H i e.1 e.2 i = coeff H i i e.1 e.2 := by
             rw [coeff_swap_middle H i e.1 e.2 i, coeff_swap_second H i e.1 i e.2]
-          have hrep := he e.1 e.2 i
-          rw [hswap, coeff_repeated hH, ite_eq_right h3, sub_zero] at hrep
+          have hrep := he e.1 e.2 h1 h2 h3 i
+          simp only [realCoeff, hswap, coeff_repeated hH, ite_eq_right h3, Rat.cast_zero, sub_zero] at hrep
           have hc := (mem_filter.mp hh).2
-          have hhpos : 0 < (1 : ℚ) / (16 * (s : ℚ)) := by positivity
-          have hdouble : (1 : ℚ) / (8 * (s : ℚ)) = 2 * (1 / (16 * (s : ℚ))) := by ring
+          have hhpos : 0 < (1 : ℝ) / (16 * (s : ℝ)) := by positivity
+          have hdouble : (1 : ℝ) / (8 * (s : ℝ)) = 2 * (1 / (16 * (s : ℝ))) := by ring
           linarith
         · by_cases hak : e.1 = k
           · exact mem_union_left _ (hleft hak.symm)
           · have hc := (mem_filter.mp hh).2
-            have htrue := abs_le_abs_add_error (estimate e.1 e.2 k) (coeff H i e.1 e.2 k)
-            have hdouble : (1 : ℚ) / (8 * (s : ℚ)) = 2 * (1 / (16 * (s : ℚ))) := by ring
+            have htrue := abs_le_abs_add_error (estimate e.1 e.2 k) (realCoeff H i e.1 e.2 k)
+            have hdouble : (1 : ℝ) / (8 * (s : ℝ)) = 2 * (1 / (16 * (s : ℝ))) := by ring
             refine mem_union_right _ (mem_biUnion.mpr ⟨e.1,mem_univ _,?_⟩)
             simp only [D,h1,hki,hak,or_self,ite_false]
             refine mem_image.mpr ⟨e.2,mem_filter.mpr ⟨mem_univ _,?_⟩,Prod.eta e⟩
-            rw [← coeff_swap_middle]
-            linarith [he e.1 e.2 k]
+            simp only [realCoeff, ← coeff_swap_middle H i e.1 e.2 k]
+            linarith [he e.1 e.2 h1 h2 h3 k]
     have hdD (a : I) : (D a).card ≤ 2 * s := by
       by_cases h : i = a ∨ i = k ∨ a = k
       · simp [D,h]
@@ -419,7 +459,28 @@ theorem packed_row_groups [LinearOrder I] {H : Matrix I I ℚ}
           simpa using Nat.mul_le_mul_left (Fintype.card I) hs
         omega
       _ = _ := by ring
-  exact disjoint_groups F g (4*s) (3 * Fintype.card I * s)
-    (fun e _ => ⟨e.1, mem_insert_self _ _⟩) hsizei hd
+  exact maximal_pack_card F G g (4*s) (3 * Fintype.card I * s) hsub hmax hsizei hd
+
+set_option linter.unusedSectionVars false in
+theorem greedy_row_groups [LinearOrder I] {H : Matrix I I ℚ}
+    (hH : ButsonTowers.IsHadamard H) (i : I)
+    (s : ℕ) (hs : 0 < s) (estimate : I → I → I → ℝ)
+    (ht : ∀ a b, i ≠ a → i ≠ b → a ≠ b → SmallTail (realCoeff H i a b) s)
+    (he : ∀ a b, i ≠ a → i ≠ b → a ≠ b →
+      ∀ k, |estimate a b k - realCoeff H i a b k| ≤ 1 / (16 * (s : ℝ))) :
+    let F : Finset (I × I) := univ.filter fun e => i ≠ e.1 ∧ i ≠ e.2 ∧ e.1 < e.2
+    let g (e : I × I) := group estimate s e.1 e.2
+    ∀ L : List (I × I), L.toFinset = F →
+      (↑(greedyPack g L) : Set (I × I)).Pairwise (fun a b => Disjoint (g a) (g b)) ∧
+      F.card ≤ (greedyPack g L).card * (4 * s) * (3 * Fintype.card I * s) := by
+  dsimp only
+  intro L hL
+  let g (e : I × I) := group estimate s e.1 e.2
+  have hne : ∀ e ∈ L, (g e).Nonempty := fun e _ => ⟨e.1, mem_insert_self _ _⟩
+  obtain ⟨hsub,hdis,hcov⟩ := greedy_pack_properties g L hne
+  rw [hL] at hsub hcov
+  exact ⟨hdis, packed_row_groups hH i s hs estimate ht he _ hsub hcov⟩
+
+end
 
 end RowProducts

@@ -165,8 +165,8 @@ theorem channel_linear_second_moment (p m : ℝ) (w x : I → ℝ) :
 theorem decoder_second_moment_bound {p ρ q x : ℝ}
     (hp : 0 < p) (hp' : p ≤ 1) (hr : 0 < ρ) (hr' : ρ ≤ 1)
     (hq : q ≤ (21/16)^2) (hx : x^2 ≤ (21/16)^2) :
-    ((1-p*ρ^2)*q + p*ρ^2*x^2) / (p^3*ρ^6) ≤ 2 / (p^3*ρ^6) := by
-  apply div_le_div_of_nonneg_right _ (by positivity)
+    ((1-p*ρ^2)*q + p*ρ^2*x^2) / (p^3*ρ^6) < 2 / (p^3*ρ^6) := by
+  apply div_lt_div_of_pos_right _ (by positivity)
   have h : p * ρ^2 ≤ 1 := by
     calc
       _ ≤ (1 : ℝ) * (1 : ℝ)^2 := by gcongr
