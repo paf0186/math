@@ -27,7 +27,7 @@ cover the original fixed-mask theorem in [the entry](masks/README.md).
 | Safety is determination by visible entries | Formal, `signed_gram_iff`, `safe_iff_visible` | Audit.lean |
 | Volume weights and light row and column bases | Formal, `sum_volumeWeight_containing`, `exists_light_volume_basis`, `sparseRows`, `fixed_bases` | BasisAudit.lean, CountAudit.lean |
 | Reconstruction, signed difference counts, complementary masks and lower bound | Formal, `reconstruct`, `difference_count`, `complementary_safe`, `fixed_square`, `U_lower` | CountAudit.lean, Audit.lean |
-| Block trades and the obstruction to safety | Formal, `block_trade`, `packed_not_minSafe` | EmbedAudit.lean |
+| Block trades and the obstruction to safety | Formal, `block_trade_of_hadamard`, `block_trade`, `packed_not_minSafe` | EmbedAudit.lean |
 | Distinct column samples, degree bands and disjoint packings | Formal, `exists_commonRows`, `bandChoices`, `Degree.packing_of_band_bound`, `bandSummation` | PackAudit.lean, DegreeAudit.lean, BandAudit.lean |
 | Affected rows and columns, support count and finite colouring | Formal, `distance_card_ge_order`, `visible_confinement`, `smallSupports_le_pow`, `exists_finite_visible_mask` | DistanceAudit.lean |
 | Nearly full minimum distance and unique recovery with errors and erasures | Formal, `exists_visible_distance`, `unique_of_visible_distance` | DistanceAudit.lean |
@@ -35,8 +35,11 @@ cover the original fixed-mask theorem in [the entry](masks/README.md).
 
 The [orders note](masks/orders.md) uses the original common-row
 estimate, the tensor construction with one general Hadamard factor
-and the minimum trade classification. The two asymptotic arguments
-in that note are on paper. The [visible distance proof](masks/distance.md)
+and the minimum trade classification. The audited construction
+assumes a Hadamard factor with a specified positive column. The
+normalization, the packing estimate with the new scale and the
+density calculation for orders congruent to four modulo eight
+are on paper. The [visible distance proof](masks/distance.md)
 uses the audited support count and the affected-row estimate of
 Farrell, Hexagon 2612.11583, Section 3. The visible distance is the
 number of changed cells outside the mask. The decoding assertion is

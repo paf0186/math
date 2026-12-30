@@ -131,6 +131,13 @@ are proved. The audits report only `propext`, `Classical.choice`
 and `Quot.sound`. The paper appendix maps each numbered result to
 its declaration.
 
+[EmbedAudit.lean](EmbedAudit.lean) also checks the extension used
+in the [orders note](orders.md). Theorem
+`Masks.block_trade_of_hadamard` takes an arbitrary Hadamard
+factor with one positive column on the long side. The short side
+and the number of matched blocks remain powers of two.
+The two asymptotic arguments in the note are on paper.
+
 [DistanceAudit.lean](DistanceAudit.lean) checks the number of
 affected rows and columns, the support count and the finite
 colouring argument. Theorem `Masks.exists_visible_distance`
