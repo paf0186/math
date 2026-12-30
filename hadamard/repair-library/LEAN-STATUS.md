@@ -42,7 +42,9 @@ density calculation for orders congruent to four modulo eight
 are on paper. The [visible distance proof](masks/distance.md)
 uses the audited support count and the affected-row estimate of
 Farrell, Hexagon 2612.11583, Section 3. The visible distance is the
-number of changed cells outside the mask. The decoding assertion is
+number of changed cells outside the mask. The finite theorem
+exports the area and separation guarantees. The paper also locates
+the witness in the chosen square. The decoding assertion is
 uniqueness whenever twice the error count plus the erasure count is
 less than the lower bound on that distance.
 

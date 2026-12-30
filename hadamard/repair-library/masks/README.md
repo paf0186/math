@@ -140,7 +140,10 @@ The two asymptotic arguments in the note are on paper.
 
 [DistanceAudit.lean](DistanceAudit.lean) checks the number of
 affected rows and columns, the support count and the finite
-colouring argument. Theorem `Masks.exists_visible_distance`
+colouring argument. The finite statement gives the area and
+distance bounds. Its proof uses a square of prescribed size, with
+the location of the mask inside that square described on paper.
+Theorem `Masks.exists_visible_distance`
 gives the asymptotic hidden area and minimum visible distance.
 Theorem `Masks.unique_of_visible_distance` applies the distance
 bound to simultaneous errors and erasures.
