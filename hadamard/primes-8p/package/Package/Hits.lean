@@ -9,12 +9,12 @@ namespace Young.SignedOrders
 open PrimeOrders PrimeOrders.Primes
 
 def Safe (n : Nat) : Prop :=
-  n % 4 = 3 \/ (n % 8 = 5 /\ n % 32 <> 5) \/
+  n % 4 = 3 \/ (n % 8 = 5 /\ Ne (n % 32) 5) \/
   n % 16 = 9 \/ n % 64 = 33 \/ n % 64 = 49
 
 def Hit (b m : Nat) : Prop :=
   Exists fun X : Nat => Dyadic X /\ b <= X /\ X <= m /\ m < 2*X /\
-    hits .extended X m ((eligibleFills b .extended X).filter fun r => Safe (m/r))
+    PrimeOrders.Primes.hits Mode.extended X m ((eligibleFills b Mode.extended X).filter fun r => Safe (m/r))
 
 def AtOddPart (F : Nat -> Prop) (P : Nat) : Prop :=
   Exists fun j : Nat => Exists fun m : Nat =>
