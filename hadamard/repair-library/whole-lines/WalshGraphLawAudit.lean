@@ -1,0 +1,26 @@
+import WholeLines.WalshGraphLaw
+
+#print WholeLines.walshOrderedIncidenceCount
+#print WholeLines.walshOrderedIncidenceMass
+#print WholeLines.removalFamily
+#print WholeLines.lostWalsh
+#print WholeLines.GraphEdge
+#print WholeLines.walshMarkMass
+#print WholeLines.walshInsertionFactor
+
+#check WholeLines.walsh_ordered_incidence_limit
+#check WholeLines.walsh_graph_overlap_limit
+#check WholeLines.walsh_insertion_factor_limit
+#check WholeLines.walsh_insertion_factor_eq_choose
+#check WholeLines.walsh_insertion_factor_eq_zero
+#check WholeLines.walsh_remainder_avoidance_limit
+#check WholeLines.walsh_remainder_error_limit
+
+#print axioms WholeLines.walshOrderedIncidenceMass
+#print axioms WholeLines.walsh_ordered_incidence_limit
+#print axioms WholeLines.walsh_graph_overlap_limit
+#print axioms WholeLines.walsh_insertion_factor_limit
+#print axioms WholeLines.walsh_insertion_factor_eq_choose
+#print axioms WholeLines.walsh_insertion_factor_eq_zero
+#print axioms WholeLines.walsh_remainder_avoidance_limit
+#print axioms WholeLines.walsh_remainder_error_limit
