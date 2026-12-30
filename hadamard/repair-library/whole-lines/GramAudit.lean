@@ -1,4 +1,4 @@
-import WholeLines.CycleMass
+import WholeLines.CycleSampling
 import WholeLines.Isolation
 import WholeLines.DoubleMass
 import WholeLines.Exceptional
@@ -50,3 +50,13 @@ import WholeLines.Spectral
 #print axioms WholeLines.sampled_isolated_eigenvalue_lower_bound
 #print axioms WholeLines.sampled_kernel_residual
 #print axioms WholeLines.sampled_max_pair_mem_exceptional
+#print axioms WholeLines.mem_isolated_pairs_iff_small
+
+#print axioms WholeLines.cross_cycle_abs_le
+#print axioms WholeLines.cycle_class_shared_shared_le
+#print axioms WholeLines.cycle_class_shared_disjoint_le
+#print axioms WholeLines.cycle_repeat_mass_le
+#print axioms WholeLines.cycle_class_disjoint_disjoint_le
+#print axioms WholeLines.sampled_cycle_class_mean
+#print axioms WholeLines.sampled_offdiag_cycle_decomp
+#print axioms WholeLines.sampled_offdiag_mean_le
