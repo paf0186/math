@@ -4,3 +4,4 @@ import Levels.ThreeRepair
 import Levels.DistanceExamples
 import Levels.Exception
 import Levels.Twelve
+import Levels.Twenty

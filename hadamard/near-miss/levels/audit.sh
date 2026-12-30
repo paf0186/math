@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 out=${1:-.lake/audits}
 mkdir -p "$out"
 lake build Levels >"$out/build.log" 2>&1
-for audit in Homogeneous Mixed Boundary Spectrum Three Hall Distance Lower Exception Twelve; do
+for audit in Homogeneous Mixed Boundary Spectrum Three Hall Distance Lower Exception Twelve Twenty; do
     file=${audit}Audit.lean
     log=$out/$audit.log
     lake env lean -j1 -DElab.async=false "$file" >"$log" 2>&1

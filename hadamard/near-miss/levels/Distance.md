@@ -4,9 +4,8 @@ Let X be an n by n sign matrix, with n at least 12 and n congruent to
 4 modulo 8. Suppose each Gram defect is +2 across a cut with parts
 of size 4 and n - 4, and zero within each part. The nearest Hadamard
 distance is at least n - 4 and at most n + 2. It is 10 at order 12
-and 22 at order 20. The general bounds are proved below. The exact
-order 20 result uses an exhaustive calculation and the classification
-of Hadamard matrices at that order.
+and 22 at order 20. The general bounds are proved below. The [order 20 proof](Twenty.md) uses only the row sums and edits,
+independently of the class enumeration below.
 
 ## Lower bound
 
@@ -152,8 +151,9 @@ The [Lean audit](DistanceAudit.lean) checks the general bounds
 and repair, the two concrete defect and witness pairs, and the
 order 12 lower bound under the stated column counts. Those
 counts and the exact distance of the displayed order 12
-representative are also checked in Lean. The orbit census and
-the exact order 20 lower bound are computational checks in C++.
+representative are also checked in Lean. The orbit census is a computational check in C++.
+[TwentyAudit.lean](TwentyAudit.lean) proves the order 20 distance
+for all inputs satisfying the cuts.
 
 To reproduce from this directory, supply the order 20 file whose
 SHA256 is listed in [the near-miss checksums](../checksums).

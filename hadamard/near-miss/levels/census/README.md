@@ -173,4 +173,6 @@ in the compressed results. From this directory run
 It recovers one class at order twelve and seven at order twenty,
 of minimum distances ten and twenty-two respectively. This gives
 the same counts as the calculation starting with the published
-representatives in [Distance.md](../Distance.md).
+representatives in [Distance.md](../Distance.md). Independent Lean
+proofs give the distances at [twelve](../Twelve.md) and
+[twenty](../Twenty.md) for all matrices with the positive Hall cuts.

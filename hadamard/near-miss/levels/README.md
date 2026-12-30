@@ -40,11 +40,12 @@ Assume n >= 12. Each of the following results has a Lean proof.
   against n-4 and zero elsewhere. This is equivalent to the block
   replacement in [Hall](Hall.md) on a Hadamard matrix in Orrick's
   displayed Hall form. The energy is 32(n-4). The distance is ten
-  at order twelve and either n or n+2 for larger orders. See
+  at order twelve, 22 at order twenty and either n or n+2 above twenty. See
   [Distance](Distance.md) for the repair and first bounds,
   [Lower](Lower.md) for the exclusion of n-4,
   [Exception](Exception.md) for the exclusion of n-2 above order
-  twelve and [Twelve](Twelve.md) for the ten entry construction.
+  twelve and [Twelve](Twelve.md) for the ten entry construction. See
+  [Twenty](Twenty.md) for the exclusion of distance twenty.
 
 The full spectrum between the endpoints remains open in general.
 An additional energy would have to occur far from every target.
@@ -66,8 +67,9 @@ In the open interval no additional energies occur through order
 twenty. Four classes there have distance greater than three,
 including a counterexample at order twelve to extending the result
 on two minorities of size three. At order twenty all seven Hall
-classes have distance twenty-two. These exhaustive statements are
-computations in C++ and Python, separate from the Lean proofs.
+classes have distance twenty-two. The distance follows for every such
+input from [Twenty](Twenty.md). The counts of classes and coverage
+of the census use the external C++ and Python programs.
 
 Run the following from this directory with distinct scratch paths.
 The second calculation enumerates the Hall forms separately using
@@ -125,9 +127,9 @@ From this directory fetch the Mathlib cache before building.
     ./audit.sh
 
 [Levels.lean](Levels.lean) imports the final modules. The
-[script](audit.sh) saves the build log and ten audit logs in
+[script](audit.sh) saves the build log and eleven audit logs in
 .lake/audits or a directory supplied as its argument. It checks
-all 64 axiom reports against propext, Classical.choice and
+all 75 axiom reports against propext, Classical.choice and
 Quot.sound. These files list the statements to compare with the
 proofs above.
 
@@ -136,4 +138,4 @@ proofs above.
 | Matching and mixed cases, recognition | [Homogeneous](HomogeneousAudit.lean), [Mixed](MixedAudit.lean), [Boundary](BoundaryAudit.lean) |
 | Intermediate energies | [Spectrum](SpectrumAudit.lean), [Three](ThreeAudit.lean) |
 | Hall form and repair | [Hall](HallAudit.lean), [Distance](DistanceAudit.lean) |
-| Sharp lower bounds and small order | [Lower](LowerAudit.lean), [Exception](ExceptionAudit.lean), [Twelve](TwelveAudit.lean) |
+| Sharp lower bounds and small order | [Lower](LowerAudit.lean), [Exception](ExceptionAudit.lean), [Twelve](TwelveAudit.lean), [Twenty](TwentyAudit.lean) |
