@@ -1,6 +1,6 @@
 # Quaternary Hadamard orders $4m$ for almost all odd $m$
 
-[Paper](main.pdf) | [pdfLaTeX source](main.tex) | [Lean proofs](../package/) | [Signed construction](../signed-lemma/)
+[Paper](main.pdf) | [pdfLaTeX source](main.tex) | [Lean proofs](../package/) | [Signed construction](../signed-lemma/) | [Hexagon 2612.12647](https://hexagonmath.org/2612.12647v1)
 
 A signed symmetry in Young's construction gives fourth-root Hadamard
 matrices of order $4m$ and tiled real matrices of order $8m$ for
@@ -22,3 +22,14 @@ have relative density $11/12$ among odds.
 Appendix A maps the numbered statements to their Lean declarations
 and audits at the cited revisions. Build the PDF by running
 `pdflatex main.tex` twice in this directory.
+
+## Submitted version
+
+Submitted to Hexagon on 30 December 2026 by Patrick Farrell under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) as
+[2612.12647v1](https://hexagonmath.org/2612.12647v1). The [source](main.tex) is
+the exact file deposited, from commit 21ce4ae. The [PDF](main.pdf) was
+compiled locally by running `pdflatex main.tex` twice.
+
+The Lean proofs are at commit da4a5a6 of this repository, in `hadamard/primes-8p/package` and `hadamard/primes-8p/signed-lemma`. `Package/Closed.lean` states the main theorems with the GRH theorem applied. The [Lean at that commit](https://github.com/paf0186/math/tree/da4a5a65c2271205ebeb6f59d888e97b6b073339/hadamard/primes-8p) stays fixed; later work
+in this repository does not change it.
