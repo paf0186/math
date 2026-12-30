@@ -100,6 +100,20 @@ noncomputable def sampledCouplingSq (H : Matrix I I ℚ) (R : Finset I) : ℚ :=
   exact ∑ Q ∈ sampledExceptional H R, ∑ A ∈ sampledPairs Q,
     ∑ B ∈ (sampledPairs R).filter (fun B => ¬ pairLabels B ⊆ Q), centeredGram H A B ^ 2
 
+theorem sampled_group_row_coupling_le (H : Matrix I I ℚ) (R Q : Finset I)
+    (hQ : Q ∈ sampledExceptional H R) (A : PairIndex I) (hA : A ∈ sampledPairs Q) :
+    (∑ B ∈ (sampledPairs R).filter (fun B => ¬ pairLabels B ⊆ Q), centeredGram H A B ^ 2) ≤
+      sampledCouplingSq H R := by
+  classical
+  let mass (Q : Finset I) (A : PairIndex I) :=
+    ∑ B ∈ (sampledPairs R).filter (fun B => ¬ pairLabels B ⊆ Q), centeredGram H A B ^ 2
+  have hnonneg (Q : Finset I) (A : PairIndex I) : 0 ≤ mass Q A :=
+    sum_nonneg (fun _ _ => sq_nonneg _)
+  have hrow : mass Q A ≤ ∑ A' ∈ sampledPairs Q, mass Q A' :=
+    single_le_sum (fun A' _ => hnonneg Q A') hA
+  exact hrow.trans (single_le_sum (f := fun Q => ∑ A' ∈ sampledPairs Q, mass Q A')
+    (fun Q _ => sum_nonneg (fun A' _ => hnonneg Q A')) hQ)
+
 private theorem union_with_pair_card {Q : Finset I} {B : PairIndex I} (hQ : Q.card = 4)
     (hB : ¬ pairLabels B ⊆ Q) :
     (Q ∪ pairLabels B).card = if Disjoint Q (pairLabels B) then 6 else 5 := by

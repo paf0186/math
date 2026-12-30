@@ -1,4 +1,5 @@
-import WholeLines.Coupling
+import WholeLines.CycleMass
+import WholeLines.Isolation
 import WholeLines.DoubleMass
 import WholeLines.Exceptional
 import WholeLines.Spectral
@@ -33,3 +34,19 @@ import WholeLines.Spectral
 #print axioms WholeLines.exceptional_meeting_card_le
 #print axioms WholeLines.sampled_exceptional_overlap_mean_le
 #print axioms WholeLines.sampled_coupling_mean_le
+#print axioms WholeLines.sampled_group_row_coupling_le
+
+#print axioms WholeLines.cycle_labels_card
+#print axioms WholeLines.cycle_shared_band_zero
+#print axioms WholeLines.cycle_class_shared_repeat
+#print axioms WholeLines.full_cycle_sum_le
+
+#print axioms WholeLines.sampled_offdiag_frobenius
+#print axioms WholeLines.exceptional_pairs_card_le
+#print axioms WholeLines.sampled_coupling_block_le
+#print axioms WholeLines.isolated_row_entry_le_half
+#print axioms WholeLines.isolated_square_diagonal_le
+#print axioms WholeLines.sampled_spectral_isolation
+#print axioms WholeLines.sampled_isolated_eigenvalue_lower_bound
+#print axioms WholeLines.sampled_kernel_residual
+#print axioms WholeLines.sampled_max_pair_mem_exceptional
