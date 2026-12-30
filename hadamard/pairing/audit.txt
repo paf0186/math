@@ -1,0 +1,197 @@
+Young.Pattern.reindex {I J L : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] [DecidableEq L] {w : Nat}
+  {f : I -> L -> Prop} (h : Pattern w f) (e : J ~= I) {g : J -> L -> Prop} (eq : forall (j : J) (l : L), f (e j) l <-> g j l) :
+  Pattern w g
+'Young.Pattern.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Pattern.finish {I L : Type} [Fintype I] [DecidableEq I] [Fintype L] [DecidableEq L] {N b : Nat}
+  {seen : I x Bool -> L -> Prop} (pos : 0 < N) (rows : Fintype.card I = N * b) (labs : Fintype.card L = 2 * N)
+  (pat : Pattern N seen) (comp : forall (i : I) (l : L), seen (i, true) l <-> not seen (i, false) l) : R (2 * N) b
+'Young.Pattern.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.BalancedCounts.assemble {J L : Type} [Fintype L] [DecidableEq L] {S : J -> Finset L} {z : L}
+  (m : BalancedCounts.Choices S z) : BalancedCounts.Index S z x Bool ~= J
+'Young.BalancedCounts.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.BalancedCounts.first {J L : Type} [Fintype L] [DecidableEq L] {S : J -> Finset L} {z : L}
+  (m : BalancedCounts.Choices S z) (i : BalancedCounts.Index S z) : (BalancedCounts.assemble m) (i, false) = coe i.snd
+'Young.BalancedCounts.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.BalancedCounts.second {J L : Type} [Fintype L] [DecidableEq L] {S : J -> Finset L} {z : L}
+  (m : BalancedCounts.Choices S z) (i : BalancedCounts.Index S z) :
+  (BalancedCounts.assemble m) (i, true) = coe ((m i.fst) i.snd)
+'Young.BalancedCounts.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.BalancedCounts.complementary {J L : Type} [Fintype L] [DecidableEq L] {S : J -> Finset L} {z : L}
+  (m : BalancedCounts.Choices S z) (i : BalancedCounts.Index S z) :
+  S ((BalancedCounts.assemble m) (i, true)) = (S ((BalancedCounts.assemble m) (i, false)))^c
+'Young.BalancedCounts.complementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.BalancedCounts.choose {J L : Type} [Fintype L] [DecidableEq L] {S : J -> Finset L} [Fintype J]
+  (h : BalancedCounts S) (z : L) : BalancedCounts.Choices S z
+'Young.BalancedCounts.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.BalancedCounts.exists_pairs {J L : Type} [Fintype L] [DecidableEq L] {S : J -> Finset L} [Fintype J]
+  (h : BalancedCounts S) (z : L) {k : Nat} (rows : Fintype.card J = 2 * k) :
+  exists e, forall (i : Fin k), z in S (e (i, false)) /\ S (e (i, true)) = (S (e (i, false)))^c
+'Young.BalancedCounts.exists_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Pattern.finish_of_balanced {J L : Type} [Fintype J] [DecidableEq J] [Fintype L] [DecidableEq L] {N b : Nat}
+  {S : J -> Finset L} (pos : 0 < N) (rows : Fintype.card J = 2 * N * b) (labs : Fintype.card L = 2 * N)
+  (pat : Pattern N fun j l => l in S j) (h : BalancedCounts S) : R (2 * N) b
+'Young.Pattern.finish_of_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Pattern.empty_finish {N : Nat} (pos : 0 < N) : R (2 * N) 0
+'Young.Pattern.empty_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Matching.fixedPointFree {J L : Type} [Fintype L] [DecidableEq L] {S : J -> Finset L} (p : Matching S) (z : L)
+  (j : J) : not coe p j = j
+'Young.Matching.fixedPointFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Matching.ofPairs {J L I : Type} [Fintype L] [DecidableEq L] {S : J -> Finset L} (e : I x Bool ~= J)
+  (c : forall (i : I), S (e (i, true)) = (S (e (i, false)))^c) : Matching S
+'Young.Matching.ofPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Matching.flip {J L I : Type} [Fintype L] [DecidableEq L] {S : J -> Finset L} (e : I x Bool ~= J)
+  (c : forall (i : I), S (e (i, true)) = (S (e (i, false)))^c) (i : I) (b : Bool) :
+  coe (Matching.ofPairs e c) (e (i, b)) = e (i, !b)
+'Young.Matching.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Matching.restrict {J L : Type} [Fintype L] [DecidableEq L] {S : J -> Finset L} (p : Matching S) (T : Finset L) :
+  PatternFiber S T ~= PatternFiber S T^c
+'Young.Matching.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Matching.balanced {J L : Type} [Fintype L] [DecidableEq L] {S : J -> Finset L} [Fintype J] (p : Matching S) :
+  BalancedCounts S
+'Young.Matching.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Matching.classify {J L : Type} [Fintype L] [DecidableEq L] (S : J -> Finset L) (z : L) :
+  BalancedCounts.Choices S z ~= Matching S
+'Young.Matching.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Matching.iff_balanced {J L : Type} [Fintype L] [DecidableEq L] {S : J -> Finset L} [Fintype J] (z : L) :
+  Nonempty (Matching S) <-> BalancedCounts S
+'Young.Matching.iff_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Matching.count {J L : Type} [Fintype L] [DecidableEq L] {S : J -> Finset L} [Fintype J] (h : BalancedCounts S)
+  (z : L) : Nat.card (Matching S) = prod T, (Fintype.card (PatternFiber S coe T)).factorial
+'Young.Matching.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Matching.orient {J L : Type} [Fintype L] [DecidableEq L] {S : J -> Finset L} (p : Matching S) (z : L) :
+  (BalancedCounts.Index S z -> Bool) ~= p.Orientation
+'Young.Matching.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Matching.orientation_count {J L : Type} [Fintype L] [DecidableEq L] {S : J -> Finset L} [Fintype J]
+  (p : Matching S) (z : L) {k : Nat} (rows : Fintype.card J = 2 * k) : Nat.card p.Orientation = 2 ^ k
+'Young.Matching.orientation_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Matching.sign_unit {J L : Type} [Fintype L] [DecidableEq L] {S : J -> Finset L} {p : Matching S}
+  (u : p.Orientation) (j : J) : Matching.sign u j in unitary Real
+'Young.Matching.sign_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Matching.sign_flip {J L : Type} [Fintype L] [DecidableEq L] {S : J -> Finset L} {p : Matching S}
+  (u : p.Orientation) (j : J) : Matching.sign u (coe p j) = -Matching.sign u j
+'Young.Matching.sign_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Matching.act {J L : Type} [Fintype L] [DecidableEq L] {S : J -> Finset L} {p : Matching S} [DecidableEq J]
+  [Fintype J] (u : p.Orientation) (A : Matrix J J Real) (i j : J) :
+  (Matching.signed u * A) i j = Matching.sign u i * A (coe p i) j
+'Young.Matching.act' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Matching.skew {J L : Type} [Fintype L] [DecidableEq L] {S : J -> Finset L} {p : Matching S} [DecidableEq J]
+  (u : p.Orientation) : (Matching.signed u).transpose = -Matching.signed u
+'Young.Matching.skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Matching.square {J L : Type} [Fintype L] [DecidableEq L] {S : J -> Finset L} {p : Matching S} [DecidableEq J]
+  [Fintype J] (u : p.Orientation) : Matching.signed u * Matching.signed u = -1
+'Young.Matching.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Matching.orthogonal {J L : Type} [Fintype L] [DecidableEq L] {S : J -> Finset L} {p : Matching S} [DecidableEq J]
+  [Fintype J] (u : p.Orientation) : (Matching.signed u).transpose * Matching.signed u = 1
+'Young.Matching.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Matching.reverse_sign {J L : Type} [Fintype L] [DecidableEq L] {S : J -> Finset L} {p : Matching S}
+  (u : p.Orientation) (i : J) : Matching.sign (Matching.reverse u) i = -Matching.sign u i
+'Young.Matching.reverse_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Matching.reverse_signed {J L : Type} [Fintype L] [DecidableEq L] {S : J -> Finset L} {p : Matching S}
+  (u : p.Orientation) [DecidableEq J] : Matching.signed (Matching.reverse u) = -Matching.signed u
+'Young.Matching.reverse_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Witness.iff_pattern {J L : Type} [Fintype J] [DecidableEq J] [DecidableEq L] {N : Nat} {S : J -> Finset L} :
+  Nonempty (Witness N S) <-> Pattern N fun i l => l in S i
+'Young.Witness.iff_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Witness.absent {J L : Type} [Fintype J] [DecidableEq J] [DecidableEq L] {N : Nat} {S : J -> Finset L}
+  (w : Witness N S) {i j : J} (h : w.lab j notin S i) : w.W i j = 0
+'Young.Witness.absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Witness.columns {J L : Type} [Fintype J] [DecidableEq J] [DecidableEq L] {N : Nat} {S : J -> Finset L}
+  (w : Witness N S) (pos : 0 < N) : w.W.transpose * w.W = coe N smul 1
+'Young.Witness.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Witness.width {J L : Type} [Fintype J] [DecidableEq J] [DecidableEq L] {N b : Nat} {S : J -> Finset L}
+  (w : Witness N S) [Fintype L] (pos : 0 < N) (rows : Fintype.card J = 2 * N * b) (h : BalancedCounts S) (l : L) :
+  Fintype.card { j // w.lab j = l } = b
+'Young.Witness.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Witness.pattern_card {J L : Type} [Fintype J] [DecidableEq J] [Fintype L] [DecidableEq L] {N : Nat}
+  {S : J -> Finset L} (w : Witness N S) (i : J) : (S i).card = N
+'Young.Witness.pattern_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Witness.mask_card {J L : Type} [Fintype J] [DecidableEq J] [Fintype L] [DecidableEq L] {N b : Nat}
+  {S : J -> Finset L} (w : Witness N S) (pos : 0 < N) (rows : Fintype.card J = 2 * N * b) (h : BalancedCounts S)
+  (i : J) : (w.mask i).card = N * b
+'Young.Witness.mask_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Witness.K_skew {J L : Type} [Fintype J] [DecidableEq J] [DecidableEq L] {N : Nat} {S : J -> Finset L}
+  (w : Witness N S) [Fintype L] {p : Matching S} (u : p.Orientation) : (w.K u).transpose = -w.K u
+'Young.Witness.K_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Witness.K_gram {J L : Type} [Fintype J] [DecidableEq J] [DecidableEq L] {N : Nat} {S : J -> Finset L}
+  (w : Witness N S) [Fintype L] {p : Matching S} (u : p.Orientation) (pos : 0 < N) :
+  (w.K u).transpose * w.K u = coe N ^ 2 smul 1
+'Young.Witness.K_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Witness.K_zero {J L : Type} [Fintype J] [DecidableEq J] [DecidableEq L] {N : Nat} {S : J -> Finset L}
+  (w : Witness N S) [Fintype L] {p : Matching S} (u : p.Orientation) {a b : J} (h : w.lab a = w.lab b) : w.K u a b = 0
+'Young.Witness.K_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Witness.block_miss {J L : Type} [Fintype J] [DecidableEq J] [DecidableEq L] {N : Nat} {S : J -> Finset L}
+  {w : Witness N S} {U : Matrix J J Real} (a : w.Blocks U) {i j : J} (h : w.lab j notin S i) : (w.W * U) i j = 0
+'Young.Witness.block_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Witness.fill_sign {J L : Type} [Fintype J] [DecidableEq J] [DecidableEq L] {N : Nat} {S : J -> Finset L}
+  {w : Witness N S} {U V : Matrix J J Real} [Fintype L] {p : Matching S} (u : p.Orientation) (a : w.Blocks U)
+  (d : w.Blocks V) (i j : J) : w.fill u U V i j in unitary Real
+'Young.Witness.fill_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Witness.fill_gram {J L : Type} [Fintype J] [DecidableEq J] [DecidableEq L] {N : Nat} {S : J -> Finset L} [Fintype L]
+  {p : Matching S} (u : p.Orientation) (w : Witness N S) (pos : 0 < N) (U V : Matrix J J Real) :
+  (w.fill u U V).transpose * w.fill u U V =
+    coe N smul (U.transpose * U + V.transpose * V) + (U.transpose * (w.K u * V) - V.transpose * (w.K u * U))
+'Young.Witness.fill_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Witness.hadamard_columns {J : Type} [Fintype J] [DecidableEq J] {A : Matrix J J Real}
+  (s : forall (i j : J), A i j in unitary Real) : A.IsHadamard <-> A.transpose * A = coe (Fintype.card J) smul 1
+'Young.Witness.hadamard_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Witness.fill_iff {J L : Type} [Fintype J] [DecidableEq J] [DecidableEq L] {N b : Nat} {S : J -> Finset L}
+  {w : Witness N S} {U V : Matrix J J Real} [Fintype L] {p : Matching S} (u : p.Orientation) (pos : 0 < N)
+  (rows : Fintype.card J = 2 * N * b) (a : w.Blocks U) (d : w.Blocks V) :
+  (w.fill u U V).IsHadamard <->
+    U.transpose * U + V.transpose * V = (2 * coe b) smul 1 /\ U.transpose * (w.K u * V) = V.transpose * (w.K u * U)
+'Young.Witness.fill_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Witness.reverse_iff {J L : Type} [Fintype J] [DecidableEq J] [Fintype L] [DecidableEq L] {N b : Nat}
+  {S : J -> Finset L} {w : Witness N S} {U V : Matrix J J Real} {p : Matching S} (u : p.Orientation) (pos : 0 < N)
+  (rows : Fintype.card J = 2 * N * b) (a : w.Blocks U) (d : w.Blocks V) :
+  (w.fill (Matching.reverse u) U V).IsHadamard <-> (w.fill u U V).IsHadamard
+'Young.Witness.reverse_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Witness.edge_iff {J L : Type} [Fintype J] [DecidableEq J] [Fintype L] [DecidableEq L] {N b : Nat} {S : J -> Finset L}
+  {w : Witness N S} {U V : Matrix J J Real} {p : Matching S} (u : p.Orientation) (pos : 0 < N)
+  (rows : Fintype.card J = 2 * N * b) (a : w.Blocks U) (d : w.Blocks V) :
+  (w.fill u U V).IsHadamard <-> forall (i j : J), w.edge p U V i j (Matching.sign u i * Matching.sign u j)
+'Young.Witness.edge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Witness.relative_iff {J L : Type} [Fintype J] [DecidableEq J] [Fintype L] [DecidableEq L] {N b : Nat}
+  {S : J -> Finset L} {w : Witness N S} {U V : Matrix J J Real} {p : Matching S} {u : p.Orientation} (pos : 0 < N)
+  (rows : Fintype.card J = 2 * N * b) (a : w.Blocks U) (d : w.Blocks V) (ok : (w.fill u U V).IsHadamard)
+  (v : p.Orientation) : (w.fill v U V).IsHadamard <-> forall (i j : J), w.link p U V i j -> (coe u i ^^ coe v i) = (coe u j ^^ coe v j)
+'Young.Witness.relative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Witness.componentEquiv {J L : Type} [Fintype J] [DecidableEq J] [Fintype L] [DecidableEq L] {N b : Nat}
+  {S : J -> Finset L} {w : Witness N S} {U V : Matrix J J Real} {p : Matching S} {u : p.Orientation} (pos : 0 < N)
+  (rows : Fintype.card J = 2 * N * b) (a : w.Blocks U) (d : w.Blocks V) (ok : (w.fill u U V).IsHadamard) :
+  w.Solutions p U V ~= (w.Component p U V -> Bool)
+'Young.Witness.componentEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Witness.solution_count {J L : Type} [Fintype J] [DecidableEq J] [Fintype L] [DecidableEq L] {N b : Nat}
+  {S : J -> Finset L} {w : Witness N S} {U V : Matrix J J Real} {p : Matching S} {u : p.Orientation} (pos : 0 < N)
+  (rows : Fintype.card J = 2 * N * b) (a : w.Blocks U) (d : w.Blocks V) (ok : (w.fill u U V).IsHadamard) :
+  Nat.card (w.Solutions p U V) = 2 ^ Nat.card (w.Component p U V)
+'Young.Witness.solution_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Witness.odd_product {J : Type} (s : Finset J) (f : J -> Real) (unit : forall (i : J), f i in unitary Real) {k : Nat}
+  (size : s.card = 2 * (2 * k + 1)) (zero : s.sum f = 0) : s.prod f = -1
+'Young.Witness.odd_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Witness.card_le_of_products {C L : Type} [Finite C] [Fintype L] [DecidableEq L] (z : L) (v : C -> L -> Real)
+  (test : C -> Finset L) (unit : forall (i : C) (l : L), v i l in unitary Real) (omitZ : forall (i : C), z notin test i)
+  (dual : forall (i j : C), not i = j -> (test i).prod (v i) * (test i).prod (v j) = -1) : Nat.card C <= Fintype.card L
+'Young.Witness.card_le_of_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Witness.cross_sum {J L : Type} [Fintype J] [DecidableEq J] [Fintype L] [DecidableEq L] {N : Nat} {S : J -> Finset L}
+  {w : Witness N S} {U V : Matrix J J Real} {p : Matching S} (u : p.Orientation) (a : w.Blocks U) (d : w.Blocks V)
+  (i j : J) (diff : not Quot.mk (w.link p U V) i = Quot.mk (w.link p U V) j) :
+  sum k in w.mask i, w.fill u U V i k * w.fill u U V j k = 0
+'Young.Witness.cross_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Witness.component_bound {J L : Type} [Fintype J] [DecidableEq J] [Fintype L] [DecidableEq L] {N b : Nat}
+  {S : J -> Finset L} {w : Witness N S} {U V : Matrix J J Real} (pos : 0 < N) (rows : Fintype.card J = 2 * N * b) {k : Nat}
+  (odd : N * b = 2 * (2 * k + 1)) (z : L) (a : w.Blocks U) (d : w.Blocks V) (p : Matching S) :
+  Nat.card (w.Component p U V) <= Fintype.card L
+'Young.Witness.component_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Witness.solution_bound {J L : Type} [Fintype J] [DecidableEq J] [Fintype L] [DecidableEq L] {N b : Nat}
+  {S : J -> Finset L} {w : Witness N S} {U V : Matrix J J Real} (pos : 0 < N) (rows : Fintype.card J = 2 * N * b) {k : Nat}
+  (odd : N * b = 2 * (2 * k + 1)) (labs : Fintype.card L = 2 * N) (a : w.Blocks U) (d : w.Blocks V) (p : Matching S) :
+  Nat.card (w.Solutions p U V) <= 2 ^ (2 * N)
+'Young.Witness.solution_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Repeated.balance : BalancedCounts Repeated.S
+'Young.Repeated.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Repeated.two_matchings : Nat.card (Matching Repeated.S) = 2
+'Young.Repeated.two_matchings' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Repeated.blocks : Repeated.w.Blocks Repeated.U
+'Young.Repeated.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Young.Repeated.sharp (p : Matching Repeated.S) : Nat.card (Repeated.w.Solutions p Repeated.U Repeated.U) = 2 ^ (2 * 1)
+'Young.Repeated.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -13,6 +13,7 @@ papers on Hexagon, and a survey of the literature.
 | [prime-orders](prime-orders/paper/README.md) | The primes paper as deposited |
 | [young-eight](young-eight/paper/README.md) | The note on the Lean proof of Young's theorem on multiples of eight, as deposited |
 | [verma](verma/) | Lean project for the note on Verma's construction |
+| [pairing](pairing/) | Lean project for the note on balanced counts and row pairs |
 | [notes](notes/README.md) | Shorter write-ups that are not papers |
 
 ## Papers
