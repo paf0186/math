@@ -34,11 +34,11 @@ among the unobserved cells.
 \section{Introduction}
 A real Hadamard matrix of order $n$ is a sign matrix $H$ with
 $HH\tr=nI$. The row and column labels and all signs matter.
-A mask $M\subseteq [n]\times[n]$ specifies the hidden cells.
+A mask $M\subseteq [n]\times[n]$ specifies the hidden cells in advance.
 Call it safe if the entries outside $M$ distinguish every pair
 of such matrices. Thus $M$ is safe if it contains no trade,
 where a trade is the set of differences between two distinct
-Hadamard matrices. The least size of a trade is $n$
+Hadamard matrices. At a Hadamard order the least size of a trade is $n$
 \cite[Section~3]{F}.
 
 Let $U(n)$ be the maximum size of a safe mask, and $\umin(n)$ the
@@ -81,7 +81,7 @@ placements and the packing argument forcing one of those placements.
 We make no claim of priority beyond this comparison.
 
 \section{Counting signed differences}
-Let $H,Y$ be Hadamard matrices of order $n$, put $D=(H-Y)/2$
+Let $H,Y$ be Hadamard matrices of positive order $n$, put $D=(H-Y)/2$
 and let $d$ be the number of nonzero entries of $D$.
 A basis of rows means a selection of actual rows forming a basis
 of the row space, and similarly for columns.
@@ -102,9 +102,9 @@ diagonal entries at most as large, by projecting each coordinate
 vector onto the two nested spaces.
 
 Write $Q$ for a matrix whose $k$ columns are an orthonormal basis
-of the column space of $D$. For $k=0$ take empty bases.
+of the column space of $D$. For $k=0$ take empty bases and stop.
 Give a $k$-set $I$ of row indices weight $\det(Q[I,*])^2$.
-By the Cauchy and Binet formula the sum is $\det(Q\tr Q)=1$.
+The Cauchy-Binet formula gives total weight $\det(Q\tr Q)=1$.
 Zeroing row $i$ of $Q$, originally $q_i$, removes just the terms
 containing $i$ and leaves total weight
 $\det(I_k-q_i\tr q_i)=1-\|q_i\|^2$. Indeed the rank-one term acts
@@ -162,7 +162,7 @@ at least once. Take the larger member of such a pair.
 Put $z=n/(24\log n)$. Since $2n^2+1\le n^4$ and $\log 2\ge1/2$,
 $r=\lfloor z\rfloor$ meets the logarithmic inequality.
 If $z\ge2$, then $z/2\le r\le n$ and the result follows.
-If $z<2$, one hidden cell suffices for the bound. It is safe by
+If $z<2$, one hidden cell suffices since $z^2/8<1$. It is safe by
 Proposition~\ref{count} with $r=d=1$.
 \end{proof}
 
@@ -196,18 +196,19 @@ labels give the prescribed placements.
 \end{proof}
 
 \section{Packing rectangles}
-View a mask as a bipartite graph. In this section a packing consists
-of the rectangles of Lemma~\ref{embed}. Write $T=n/\log n$.
+View a mask as a bipartite graph, with rows and columns as vertices.
+A packing consists of the rectangles of Lemma~\ref{embed}.
+Write $T=n/\log n$. The band radius $R$ is a positive integer.
 
 \begin{lemma}\label{common}
 Suppose a bipartite graph on at most $R$ vertices on each side
 has at least $pR^2/2$ edges, with $0<p\le1$.
-If $1\le b\le pR/4$, some $b$ columns have at least $R(p/4)^b$
+For every integer $1\le b\le pR/4$, some $b$ columns have at least $R(p/4)^b$
 common rows.
 \end{lemma}
 \begin{proof}
 Pad with isolated vertices. For a uniformly chosen $b$-set of
-columns, the probability of including a row of degree $s$ in the
+columns, the probability that a row of degree $s$ belongs to the
 common neighbourhood is
 \[
  \binom{s}{b}/\binom{R}{b}\ge
@@ -254,8 +255,9 @@ the edges, since $\ell$ rectangles would give a packing. Thus
  =\frac{4ne}{bR}+\frac{2n^2}a .
 \]
 Here the column cost uses only the full order $n$.
-Rounding each power of two loses a factor of at most two, giving
-the stated bound.
+Rounding down gives $a>n^{1/4}/2$ and
+$b>\log n/(16\log(4/p))$. Consequently $4n/(bR)$ is at most
+$64\log(4/p)/x\le192\log(4x)/x$, as required.
 \end{proof}
 
 \begin{proposition}\label{packing}
@@ -264,19 +266,20 @@ $CT^2$ at a power of two $n\ge2$ contains a packing.
 \end{proposition}
 \begin{proof}
 Consider a mask with $e$ edges and no packing.
-Order each side by decreasing degree, starting at rank one.
 Put $K=2^{20}$ and $r=\lceil KT\rceil$.
 For sufficiently large $n$, $KT\le r\le 2KT$ and $r\le n$.
 Let $J$ be least with $2^Jr\ge n$, so $2^Jr\le2n$.
 
-At most $r^2$ edges have both ranks at most $r$.
-Group all remaining edges by the larger endpoint rank,
-in intervals $(R/2,R]$ for $R=2^{j+1}r$, $0\le j<J$.
-In each interval assign ties to rows. For an edge assigned to
-the rows, its row has degree at most $2e/R$ because at least
-$R/2$ rows have at least that degree. Both endpoints are among
-the first $R$ ranks on their sides. Lemma~\ref{band} applies, and
-applies again after transposing the edges assigned to columns.
+Order each side by decreasing degree, with ties broken arbitrarily.
+For $s\ge1$ let $E_s$ consist of the edges within the first $s$
+ranks on both sides, starting at rank one. Then $|E_r|\le r^2$ and
+$E_{2^Jr}$ contains all $e$ edges. At a step $R=2^{j+1}r$,
+$0\le j<J$, every edge of $E_R\setminus E_{R/2}$ has an endpoint
+of rank greater than $R/2$. Such a vertex has degree at most $2e/R$,
+since at least $R/2$ vertices have at least its degree. Apply
+Lemma~\ref{band} to the edges with such a row and, after transposing,
+to those with such a column. Double counting an edge here only
+increases the bound.
 
 For $x_j=2^{j+1}r/T$, we have $x_j\ge K2^{j+1}$ and
 $\log(4x_j)\le (j+24)\log 2\le j+24$. The total coefficient
@@ -286,11 +289,19 @@ of $e$ in the band bounds is at most
  =\frac{384\cdot25}K<\frac12 .
 \]
 The terms $T^2/x_j$ contribute at most $2T^2/K$.
-Since $J\le2^J\le2\log n$, the remaining band costs sum to
-at most $16n^{7/4}\log n=o(T^2)$. Together with $r^2\le4K^2T^2$
+We have $J\le2^J\le2\log n$, so the remaining band costs sum to
+at most $16n^{7/4}\log n=o(T^2)$ by $(\log n)^3=o(n^{1/4})$. Together with $r^2\le4K^2T^2$
 this gives $e\le e/2+O(T^2)$. Increasing $C$ covers the finitely
 many smaller orders.
 \end{proof}
+
+One can also define the sets $E_s$ without ordering vertices.
+For $s<n$ keep the vertices of degree greater than $e/s$ on
+each side, and for $s\ge n$ keep everyone. Summing degrees shows
+that at most $s$ vertices are kept on each side. Take $E_s$ to be
+the edges with both endpoints kept. Again every edge added at
+step $R$ has an endpoint of degree at most $2e/R$, which gives
+the same bound.
 
 \begin{proof}[Proof of Theorem~\ref{main}]
 Proposition~\ref{lower} gives the lower bound. Every safe mask
@@ -307,8 +318,47 @@ available factors of $n$ can remove this choice.
 
 \appendix
 \section{Lean verification}
-The verification is in progress. The project at \leanrepo{} uses
-Lean 4.38.0-rc2 with Mathlib at \texttt{3b556f8}.
+The project at \leanrepo{} uses Lean 4.38.0-rc2 with Mathlib at
+\texttt{3b556f8}. Work in \texttt{hadamard/repair-library/masks}
+in the full repository. The project imports the frozen copies of
+\texttt{Young.Widths}, \texttt{NearMiss.Family} and
+\texttt{Switch.RealBlocks}. Run \texttt{bash scripts/verify.sh}
+to fetch the Mathlib cache, build with \texttt{lake build Masks}
+and run \texttt{lake env lean} on each audit file.
+The main statements are in \texttt{Audit.lean}.
+
+The declarations below are in the namespace \texttt{Masks}.
+File names are relative to \texttt{Masks/}. The verification of
+the graph estimates is in progress.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & File & Lean declaration \\
+\midrule
+Lemma~\ref{basis} & \texttt{Universal.lean} & \texttt{fixed\_bases} \\
+Proposition~\ref{count} & \texttt{Universal.lean} & \texttt{difference\_count} \\
+Proposition~\ref{lower} & \texttt{Universal.lean} &
+ \texttt{fixed\_square}, \texttt{U\_lower} \\
+Lemma~\ref{embed} & \texttt{Embed.lean} & \texttt{block\_trade} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The file \texttt{Basic.lean} defines a mask as a finite set of
+hidden cells. The theorem \texttt{safe\_iff\_visible} identifies
+the support condition with agreement on the visible cells.
+The theorem \texttt{difference\_count} proves finiteness as well as
+the cardinality bound. The two size bounds for the bases use the
+integer inequalities obtained by multiplying through by $n$.
+The audits so far report only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The independent integer check in
+\texttt{scripts/check\_block\_embedding.py} tests the two Gram
+identities and the exact changed set for each ordered factor triple.
+It uses one relabelling per triple, giving 15 checks at order 16 and
+21 at order 32.
 
 \section*{Provenance}
 OpenAI Codex agents working under the author's direction developed
