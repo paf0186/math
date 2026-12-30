@@ -4,6 +4,7 @@ The signed construction gives a quaternary matrix at the odd part of
 the predecessor. One exceptional set then suffices for the prime
 orders. The following files separate the arguments and the inputs.
 
+* [Lean coverage](status.md) lists the audited results and the remaining inputs.
 * [Counting](counting.md) gives the odd integer and prime counts
   under (G) of Farrell 2612.11821, Section 1.
 * [Transfers](transfers.md) gives the real cells, determinant signs,
