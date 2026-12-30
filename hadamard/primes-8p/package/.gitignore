@@ -1,0 +1,16 @@
+.lake/
+*.olean*
+*.ilean
+*.trace
+*.ir
+/Young
+/ButsonTowers
+/Eight
+/OddPart
+/BV
+/PrimeOrders
+/Signed
+/Signed.lean
+/Primes8p
+/ThreeSquaresLib
+/lake-manifest.json
