@@ -1,10 +1,12 @@
 # Listing Hadamard matrices near a sign square
 
-For every fixed real C >= 1, there is a deterministic algorithm that
-lists all labelled Hadamard matrices within floor(Cn) changes of any
-n by n sign matrix X. Its time and worst case output size are
-exp(O_C(log^2(2n))). Its output can be empty. For a nonempty output,
-taking the least distance gives the nearest distance to X.
+For each fixed integer D >= 1, a deterministic algorithm takes an
+n by n sign matrix X and an integer cutoff k <= Dn. It lists all
+labelled Hadamard matrices within k changes of X. For a fixed real
+C >= 1, use D = ceil(C) and supply k = floor(Cn). The time and worst
+case output size are exp(O_C(log^2(2n))). The list can be empty.
+For a nonempty list, taking the least distance gives the nearest
+distance to X.
 
 The proof locates a set of O_C(n) cells outside which a predicted sign
 square agrees with each possible target, using a different sample
@@ -185,16 +187,96 @@ construction, coverage and size of the final erasure mask. The
 simultaneous sampling lemma uses an exponential potential and yields
 the same logarithmic sample length with its own constants.
 
-The assembly of the row records, the running-time count, the published
-prescribed erasure subroutine and the Walsh lower bound remain on
-paper. The script is a small check of the reduction, rather than an
-implementation of the large record search.
+[TailAudit.lean](TailAudit.lean) checks the individual Hoeffding
+bound with exponent -m/(128 C^2) and the union bound over all cells.
+The probability in `cubic_tail` and `cubic_union` is a finite average
+over ordered tuples of edits with replacement. The same audit checks
+the Euclidean energy bound `real_energy` for every real vector.
+For small products of loads, `cubicList_iff` gives the exact list
+directly from the cubic samples. The enumeration bound
+`cubic_record_growth` uses no erasure solver.
+
+[WalshAudit.lean](WalshAudit.lean) checks the Walsh lower bound.
+Theorem `subspace_hadamard` in `ListRepair/Subspace.lean` covers
+every binary subspace U. Theorems `annihilates_iff`, `subspace_diff`,
+`subspace_distance` and `subspace_injective` give the exact rectangle
+U times its annihilator, distance n and distinct targets.
+In `ListRepair/Walsh.lean`,
+`walsh_list_lower` constructs one centre and a finite set of distinct
+targets for every exponent k, with the exact cardinality and distance
+above. The shear of row and column labels fixes the centre and moves
+one rectangular trade to the graph of each binary matrix and its
+annihilator. The proof uses the character square in
+`../Identification/Walsh.lean` and does not assume a trade theorem.
+
+The audit also covers the cubic record, the size-biased law of the
+row draws, the simultaneous pass counts, the quantile estimate of
+the observed loads, and the existence of a record that preserves
+each positive-distance target off a linear mask. The inner draw
+uses the finite second-moment bound. Its length depends only on C.
+The two outer lengths are explicit multiples of
+`Nat.log2 (2 * n) + 1`.
+
+`mem_repairList_iff` proves the verified, deduplicated output agrees
+with the radius cutoff. It includes the zero-edit and order-one
+cases. `repairList_real_radius` uses an integer upper bound for the
+record search with the original real radius in the final filter.
+`repairList_empty_iff` characterizes an empty result, and
+`repairList_nearest` gives the nearest distance when the output is
+nonempty. `sampleRecord_card` counts every record and
+`repairRecord_card_bound` bounds the number of erasure calls.
+`repairList_erasure_work` sums the step limits of those calls.
+`repairList_card_bound` bounds the output using the published
+completion count. The prescribed erasure algorithm and completion
+bound from 2612.04791, Proposition 5.6 and Theorem 5.5, enter as
+explicit hypotheses. The final translation from arithmetic and
+operand bounds to a bit cost remains on paper. The script checks the
+reduction at small orders.
+
+[SearchAudit.lean](SearchAudit.lean) checks the combined bound.
+Theorem `exhaustive_list` gives exact output for every real radius
+constant at least one using a finite exhaustive solver. Its correctness
+does not need a published result. The speed guarantee uses the
+published solver. Theorem `listing_quasipolynomial` selects one
+solver and one exponent for all orders and inputs at a fixed radius
+constant. It assumes only `PrescribedErasureListing`. It bounds the
+output cardinality plus `searchWork` by 2^(A L^2) for n at least two,
+where L is `Nat.log2 (2*n) + 1`. This argument needs no separate
+bound on the number of completions.
+
+The work measure counts the sample terms and quantile comparisons
+on both axes, square and cubic loops per record, solver step limits,
+verification of the proposals, and entry comparisons for all ordered
+pairs of proposals. A solver can return repetitions. Theorem
+`output_length_le` bounds the raw length of even such a list in its
+output encoding by the input length plus the step limit times a
+constant of the machine. It counts the maximum number of pushes in
+the finite program for one step. The search bound concerns the sizes
+of the indicated loops and the erasure machine, with the bit cost
+within a loop left to the implementation argument above.
+
+[ArithmeticAudit.lean](ArithmeticAudit.lean) checks the version with
+a supplied integer cutoff. Theorem `listing_at_cutoff` uses one solver
+and one exponent for all orders and cutoffs up to Dn. Theorem
+`FractionBound.compare` gives integer cross products, magnitude bounds
+and equivalence for strict and weak rational comparisons. The bounds
+apply to all guessed records. For example, the cubic prediction score
+after multiplication by the input sign has denominator 2m and
+numerator bounded by 4 n^2 m. The inferred row loads have denominator
+n and numerator at most `loadBound D n`, a cubic polynomial for
+fixed D. The audit covers the products, sums, draw estimates,
+quantiles and mask counts. Here a denominator means a choice of
+common denominator. The individual fractions can reduce further.
 
 From this project directory on Sookie, run:
 
 ```sh
 . ../../../tools/lean-env.sh
-lake exe cache get Mathlib.Tactic Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.LinearAlgebra.Matrix.Kronecker Mathlib.Algebra.Star.Rat Mathlib.Analysis.Complex.Exponential
+lake exe cache get
 lake build
 lake env lean -j1 Audit.lean
+lake env lean -j1 SearchAudit.lean
+lake env lean -j1 ArithmeticAudit.lean
+lake env lean -j1 TailAudit.lean
+lake env lean -j1 WalshAudit.lean
 ```

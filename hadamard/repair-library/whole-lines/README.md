@@ -398,7 +398,10 @@ From this folder, source the repository's tools/lean-env.sh, then run
 
     lake exe cache get
     lake build
-    lake env lean Audit.lean
+    for audit in *Audit.lean
+    do
+        lake env lean -j2 "$audit" || exit 1
+    done
 
 The project uses the rational Hadamard definition from the pinned
 after-Young port. The audit covers the border and corner calculations,
@@ -408,11 +411,104 @@ overlaps, finite norm estimates, the quantitative minority-column
 obstruction, and telescoping of avoidance errors. In particular
 the statement of the minority obstruction includes explicit
 bounds on the pair residual, tail energy, total norm and tail
-contribution. The proof above shows how those bounds arise
-with high probability.
+contribution. The remaining audits derive these bounds for the
+actual missing lines.
 
-The finite sampling estimates, spectral isolation and their
-asymptotic probability assembly are proved here in writing and
-remain to be formalized. The completion calculation is a finite
-oracle, and an efficient algorithm at the critical scale is open
-in this entry.
+[GramAudit.lean](GramAudit.lean) covers the uniform row sample and its
+Gram estimates. The sample space consists of all subsets of size r and
+`subsetMean` is their arithmetic mean. The exact inclusion probability
+is `inclusion n r v` for a set of size v. The following declarations
+give the finite statements used at the fourth-root scale.
+
+| Estimate | Lean declaration |
+|---|---|
+| Exact expected squared Frobenius norm of W_R | `sampled_frobenius_mean` |
+| Expected D_R and the square of the largest row remainder | `sampled_double_mass_mean_le`, `sampled_remainder_sq_le` |
+| Signed cycle classes and expected squared norm off the diagonal of W_R squared | `cycle_class_shared_shared_le`, `cycle_class_shared_disjoint_le`, `cycle_class_disjoint_disjoint_le`, `sampled_offdiag_mean_le` |
+| Expected exceptional count, overlap count and squared coupling | `sampled_exceptional_count_mean_le`, `sampled_exceptional_overlap_mean_le`, `sampled_coupling_mean_le` |
+| Lower bound for the real Gram quadratic form and eigenvalues on V | `sampled_spectral_isolation`, `sampled_isolated_eigenvalue_lower_bound` |
+| Kernel residual and the location of largest pair coefficients | `sampled_kernel_residual`, `sampled_max_pair_mem_exceptional` |
+| Finite failure probabilities for the Gram thresholds and for exceptional intersections | `sampled_gram_failure_le`, `sampled_exceptional_intersection_failure_le` |
+
+The equality `isolated_pairs_eq_small_pairs` identifies V with the
+sampled pairs whose centered Gram entries against all sampled pairs
+have magnitude at most one half. The eigenvalue bound uses the equation
+on V for a nonzero real vector extended by zero on its complement.
+Take nonnegative d, f and t with D_R <= d^2 and the sum of squares
+of the off-diagonal entries of W_R^2 at most f^2. Here D_R is the
+sum of ordered cross terms over all sampled pairs.
+If 1/4+d+f <= t^2, the eigenvalue is at least 1-t.
+
+At t = 3/4 the kernel bound is (4k+10e) times the length of the
+pair coefficients. Here k bounds the Frobenius norm of the coupling
+and e bounds the operator norm of the erasure perturbation.
+The kernel estimate requires 0 <= e <= 1/2.
+
+[CriticalAudit.lean](CriticalAudit.lean) checks the general result.
+The statement `completion_law` concerns arbitrary sequences of finite
+label types, orders n = x^4 tending to infinity and deletion counts
+bounded by Kx. It proves convergence to zero of both the probability
+of disagreement between ambiguity and a lost closed quadruple, and
+the difference between the uniqueness probability and the displayed
+exponential. The theorem `finite_completion_law` gives explicit
+bounds for x at least 12 and K+1. With S = `spanConstant K` and
+A = `Draw.rateConst K`, those bounds are respectively 2S/sqrt(x)
+and 2S/sqrt(x) + 2A/x. The fact that the bounds are independent
+of the input matrix gives uniformity.
+
+[PoissonAudit.lean](PoissonAudit.lean) checks the separate independent
+deletion statement. In namespace `WholeLines.Bernoulli`, `mass` sums
+the product weights of the deleted subsets. Theorem `closed_poisson`
+bounds the error for every set of counts against Mathlib's
+`poissonMeasure` with mean Q_r p^4. The bound is
+
+    Q_r (32 n^2 p^7 + 48 n p^6 + 32 n^2 p^8 + p^8).
+
+For n = x^4, x >= 1 and p <= K/x^3, `closed_poisson_rate` bounds this
+error by (32 K^7 + 48 K^6 + 33 K^8)/x. This proof removes intersecting
+quadruples before each step of the count recurrence. It compares one
+step with a Poisson increment using its masses at zero and one.
+It needs no lower bound on the mean.
+
+The proof of the fixed-size law uses the following calculations.
+
+* [CompletionAudit.lean](CompletionAudit.lean) checks rank, the corner
+  after simultaneous alignment, and inequivalence of the actual switch.
+* [FrameAudit.lean](FrameAudit.lean) checks subcritical uniqueness and
+  the Walsh limit directly. In the Walsh case the pair Gram error is
+  zero whenever the missing set contains no closed quadruple.
+* [ResidualAudit.lean](ResidualAudit.lean) squares a sign combination
+  and bounds its residuals using D_R, the off-diagonal mass and the
+  erased coordinates. A row with an entry of magnitude above one half
+  contributes at least one quarter of the squared mass of its remaining
+  entries to D_R. This gives the coupling bound used by this proof.
+* [LargestAudit.lean](LargestAudit.lean) locates the largest pair and
+  bounds the tail. [EventsAudit.lean](EventsAudit.lean) handles overlap
+  and the probability of deleting every minority witness for some
+  sampled nonclosed exceptional set.
+* [RateAudit.lean](RateAudit.lean) combines the Gram means with the
+  exceptional count. [AvoidAudit.lean](AvoidAudit.lean) proves the
+  fixed-size avoidance estimate directly by conditioning independent
+  draws on distinct labels. The proof does not use the Bernoulli total
+  variation estimate.
+* [LawAudit.lean](LawAudit.lean) reduces the two-axis result to a
+  one-axis limit called `SpanLimit`. Theorem `span_limit` in
+  [CriticalAudit.lean](CriticalAudit.lean) proves this for either axis.
+  The same audit checks `no_closed_completion_limit`.
+
+[OracleAudit.lean](OracleAudit.lean) checks exhaustiveness of the
+small-order search under the full rank tests on the two borders.
+Theorem `Oracle.gram_iff_hadamard` identifies the two block Gram
+equations and sign tests with the Hadamard predicate after relabelling.
+In `Oracle.search_iff`, the two finite sign arrays give all completions
+and force the corner. Theorems `pivots_exist` and `recover_basis` give
+existence of pivot coordinates and unique recovery of the change of
+basis from its signs there. Theorem `change_iff` identifies the action
+on the three missing blocks with a change of the two bases.
+Theorems `positive_pivot` and `normalized_iff` justify fixing the
+first pivot sign and then ignoring the order of the basis rows.
+This checks the algebra of the search. The Python implementation,
+the catalogue inputs and the reported trial counts are unaudited.
+
+The completion calculation is a finite oracle. An efficient algorithm
+at the critical scale is open in this entry.

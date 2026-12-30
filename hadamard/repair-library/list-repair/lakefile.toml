@@ -2,8 +2,18 @@ name = "listRepair"
 defaultTargets = ["ListRepair"]
 
 [[require]]
-name = "young"
-path = "../../../submitted-lean/hadamard-orders-after-young-v2/after-young"
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "3b556f815b813d7d43e156c4ffc2c07abb413ce0"
+
+[[lean_lib]]
+name = "ButsonTowers"
+srcDir = "../../../submitted-lean/hadamard-orders-after-young-v2/after-young"
 
 [[lean_lib]]
 name = "ListRepair"
+
+[[lean_lib]]
+name = "Identification"
+srcDir = ".."
+roots = ["Identification.Walsh"]

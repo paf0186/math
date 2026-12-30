@@ -4,7 +4,10 @@ A labelled Hadamard matrix can be recovered from independent erasures
 and sign errors when the product of three rows has a sparse expansion
 in the row basis. The same decoder works if a small absolute mass lies
 outside the main terms. It learns the expansion from the observations
-and does not need a tensor factorization, a row order or a switch history.
+without a tensor factorization or a switch history. It uses an arbitrary
+fixed order of the row labels to form groups and voting blocks. The
+order can come from the array indices and carries no information about
+how H was constructed.
 
 ## Recovery theorem
 
@@ -208,6 +211,8 @@ From this folder, source the repository's tools/lean-env.sh, then run
     lake exe cache get
     lake build
     lake env lean Audit.lean
+    lake env lean ExamplesAudit.lean
+    lake env lean WorkAudit.lean
 
 The project imports the rational Hadamard definition from the
 repository's after-Young port at the shared Lean and Mathlib pins.
@@ -220,13 +225,60 @@ and greedy_row_groups for the size bound attained by the greedy
 scan in any order of the candidate pairs.
 
 The audit also prints the row expansion, its norm, the structural
-coefficient bounds, the switch on a column, concentration for the
-centered estimates, the independent bad-block bound and the
-strict numerical second-moment bound. The probability theorem's
-assembly, including the conditional product law and moment
-calculations for the actual scores, is given in this README.
-That assembly and the algorithm's runtime are still to be
-formalized.
+coefficient bounds and the switch on a column. The observation law is
+a finite product over columns and rows, with erased, kept and flipped
+outcomes at each cell. The audit checks the bias and concentration
+of each estimate, and the exact moments and independence of scores
+from disjoint groups. The selected group count is at least
+n/(64 s^2). The vote uses the sign of the lower median, assigning -1
+to a zero median. The probability bound counts ties as possible
+errors.
+
+The recovery_success_bound theorem gives probability at least
+1 - 3/n^2 of recovering every labelled sign when
+n p^4 rho^8 >= 65536 s^2 log n, with natural logarithms.
+The decoder takes the observations, p, rho, s and a fixed order of
+the row labels. The bound holds for every such order. For a target
+column, estimation and packing use only the other columns. The proof
+averages the bound for each cell over its accurate off-column
+observations, then adds the probability of any inaccurate estimate.
+
+
+[WorkAudit.lean](WorkAudit.lean) checks the integer implementation for
+p = a/b and rho = d/e. Each channel parameter is represented by positive
+integers. The block length uses integer ceiling division. The threshold
+test multiplies through by a common positive denominator. The same
+normalization cancels from the block signs. Theorem `integer_decode_eq`
+proves equality to the original decoder, and `integer_recovery_bound`
+gives the success guarantee directly for the integer version.
+
+The count in `estimate_table` is 9 n^5 arithmetic operations and
+index comparisons for the table once the common denominator is ready.
+It tabulates each four-entry product once, sums over all columns, then
+subtracts the omitted term. The integer version omits the division.
+The scan in `scan_correct` maintains the occupied rows and produces the
+same selection as the greedy definition. In this model
+`decoder_work_le` bounds the shared numerator work, threshold decisions,
+row tests and marks, score arithmetic, block additions and sign tests
+by 13 n^5 + 4 n^4. It counts each threshold comparison as one decision
+and takes indexed table reads as given.
+
+For ternary inputs, partial numerator sums have magnitude at most n,
+partial score sums at most n^2 and full or partial block sums at most
+n^4. The bound on complete blocks uses their existence, so the ceiling
+in the block length need not be small on arbitrary inputs. The operands
+of the threshold comparison are bounded by explicit products of n, s
+and fixed powers of the channel integers. Converting these bounds to
+bit running time with ordinary integer arithmetic and array indexing
+is the remaining implementation argument on paper.
+
+`ExamplesAudit.lean` checks the binary Walsh row product, its exact
+support and the tensor support bound. It also checks the passage from
+distinct to arbitrary triples. `Round` assigns the same four rows and
+field column to every member of a switched block. Empty blocks leave
+the row unchanged. The mixing matrix is orthogonal and has at most
+four nonzero entries in every row and column. `switched_support`
+proves the bound after d rounds for exact support.
 
 The proposal is Section 4 of the repair brainstorm dated December
 29, 2026, written by a Codex agent running gpt-6.3-astra.
