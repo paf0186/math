@@ -34,7 +34,7 @@ whose row supports see each of $t$ column labels once, as in Young
 2612.10047, Section 2. In particular, given $H(4r)$ and $d'B\le r$,
 we obtain a real Hadamard matrix of order $8nr$ with cells
 $\left(\begin{smallmatrix}a&b\\-b&a\end{smallmatrix}\right)$
-in fixed row and column pairs. Equivalently this gives a quaternary
+in fixed row and column pairs. This gives a quaternary
 Hadamard matrix of order $4nr$.
 
 ## Initial matrices and labels
@@ -335,9 +335,13 @@ $i d'\equiv r\pmod{B/4}$ with $0\le i<B/4$ using oddness of
 $d'$. If $d'B\le r$, then $4d'i\le r$, so
 $4r=4d'i+Bj$ with $j\ge0$. Direct sums give signed width $4r$.
 The sufficient inequality uses $B$ in place of the unsigned
-$B/2$ in Farrell 2612.11821, Section 6. On either grid of that
-paper, Sections 3, 6 and 9.1 give $L\le 2D R^{1/100}$ and
-$B,D=R^{o(1)}$, so $d'B\ll R^{14/100+o(1)}<r$ for large $R$.
+$B/2$ in Farrell 2612.11821, Section 6. On the original grid and its extension
+under (G), Sections 3, 6 and 9.1 give $L\le 2D R^{1/100}$ and
+$B,D=R^{o(1)}$, so $d'B\ll R^{14/100+o(1)}<R<r$ for large $R$.
+The separate grid under (NE) in Section 11.1 takes $Y'=R^\beta$
+with $\max(\alpha,1/100)<\beta<1/14$. There $L\le 2D R^\beta$
+and $d'B\ll R^{14\beta+o(1)}=o(R)$. Section 11.3 chooses the
+filling prime separately.
 The covering and counting arguments are outside this lemma.
 
 Each label has $4r$ columns by column weights. Order each first
