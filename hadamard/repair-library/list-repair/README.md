@@ -10,11 +10,23 @@ distance to X.
 
 The proof locates a set of O_C(n) cells outside which a predicted sign
 square agrees with each possible target, using a different sample
-record for each target. It enumerates all records and uses the published
-algorithm for prescribed erasures on each resulting partial square.
+record for each target. It enumerates all records and uses a
+[direct completion search](nested.md) on the nested sets of holes
+in the resulting partial squares.
 All arithmetic in the record search can be rational. One can use an
 integer upper bound for C throughout the localization and keep the
 specified integer distance cutoff for final verification.
+
+## Fresh observations
+
+Given a target in the list, a [fresh sample](fresh.md) identifies
+it with error at most n^(-2) when n p rho^2 >= A_C log^2 n. Each
+entry is retained independently with probability p and each
+retained sign flipped independently with probability (1-rho)/2.
+Minimize disagreements over the list. At powers of two, for
+0 < rho <= rho_0 < 1, a smaller constant times the same scale
+forces worst case success to tend to zero. With no flips, the
+lower bound concerns unique consistency with the sample.
 
 ## Cubic prediction
 
@@ -122,11 +134,12 @@ size is at most 32 |U|^2/n = O_C(n).
 Enumerate t and every coordinate and load record of the lengths
 above, including repeats. For each record compute P, u, v, U and G.
 Discard records exceeding the proved mass and mask bounds. Erase G
-from the square obtained by changing P in X. List all completions
-using Hexagon 2612.04791, Proposition 5.6, then keep only actual
-Hadamard matrices within the input distance cutoff and deduplicate.
-The subroutine runs in 2^(20 B^2) n^O(1) for at most Bn holes,
-including when the partial matrix is inconsistent. The good record
+from the square obtained by changing P in X. Order columns by
+decreasing count in U. Each row of G is a prefix in this order,
+so the [nested search](nested.md) lists all completions in
+2^O(B^2) n^O(1) for at most Bn holes, even on inconsistent records.
+Keep only actual Hadamard matrices within the input distance cutoff
+and deduplicate. The good record
 for any target passes every size check and preserves all of its
 entries outside G. Verification makes arbitrary bad records harmless.
 There are n^O_C(log(2n)) records, and the cost per record is polynomial
@@ -143,9 +156,9 @@ are in Kolpakov, Butson Towers 9ad9e0e, hadamard_decoding_radius.md,
 "Recognizing and recovering individual rows", and
 cubic_sign_decoder.md, "What the score measures". The use of the score
 here estimates and subtracts the term X D^T X, then locates the
-remaining uncertain cells. The completion algorithm and its separate
-list bound are Hexagon 2612.04791, Section 5, Proposition 5.6 and
-Theorem 5.5.
+remaining uncertain cells. For arbitrary prescribed holes see
+Hexagon 2612.04791, Section 5, Proposition 5.6 and Theorem 5.5.
+The nested case uses the dimension estimate of Lemma 5.1 there.
 
 The quasipolynomial scale is necessary on powers of two. For order
 2^k, the Walsh matrix has a distinct size-n rectangular trade on
@@ -177,15 +190,17 @@ at orders 8, 16 and 32, respectively.
 ## Lean and remaining work
 
 The Lean project imports the rational sign and Hadamard predicates
-from the deposited after-Young v2 port. The rational formulation
-suffices for the real sign matrices in question because every entry,
-Gram and count is rational. `Audit.lean` prints the statements and
-axioms. It covers the two Grams, the cubic decomposition, the edit
-sample mean identity, rounding, the Gram and score energy bounds, the
-weighted witness bound, simultaneous finite sampling, and the
-construction, coverage and size of the final erasure mask. The
-simultaneous sampling lemma uses an exponential potential and yields
-the same logarithmic sample length with its own constants.
+from the deposited after-Young v2 port. The fresh observation proof
+also imports `Switch.Bound` from the frozen minimum trade project.
+The rational formulation suffices for real sign matrices because
+every entry, Gram and count is rational. `Audit.lean` prints the
+statements and axioms. It covers the two Grams, the cubic
+decomposition, the edit sample mean identity, rounding, the Gram and
+score energy bounds, the weighted witness bound, simultaneous finite
+sampling, and the construction, coverage and size of the final
+erasure mask. The simultaneous sampling lemma uses an exponential
+potential and yields the same logarithmic sample length with its own
+constants.
 
 [TailAudit.lean](TailAudit.lean) checks the individual Hoeffding
 bound with exponent -m/(128 C^2) and the union bound over all cells.
@@ -233,16 +248,42 @@ explicit hypotheses. The final translation from arithmetic and
 operand bounds to a bit cost remains on paper. The script checks the
 reduction at small orders.
 
+[FreshUpperAudit.lean](FreshUpperAudit.lean) checks the product law
+with erasures and sign flips, including ties in the failure event.
+Theorem `Fresh.exhaustive_fresh_failure_le_inv_sq` applies the
+bound to the exact list at real radius Cn.
+[FreshLowerAudit.lean](FreshLowerAudit.lean) gives a set of
+$2^{ab}$ Walsh neighbours at distance $n$ on which the average
+success bound holds for any disjoint decision events. The bound
+tends to zero at the stated noise levels. The paper proof in
+[fresh.md](fresh.md) uses the graph trades as explicit witnesses.
+[CleanAudit.lean](CleanAudit.lean) checks the graph trade intersection
+size, moments and both limits for missing a whole trade without
+sign flips. The latter limits concern the indicated family of
+trades, which suffices for the lower bound on unique consistency.
+
+[NestedAudit.lean](NestedAudit.lean) checks the pivot coordinates,
+trial count, dimension drop and bound on partial extensions in each
+group of rows. Theorem `erasedProblem_nested` applies to every
+record. Theorem `repairList_nested_card_bound` needs only solver
+correctness and gives the bound 1 + N 2^(16 B^2), where N counts
+all records and B is the erasure budget. With the finite exhaustive
+solver, `exhaustive_repairList_growth` gives both exact membership
+and a quasipolynomial bound on the list size without either published
+hypothesis. The bit cost of the direct search is proved in
+[nested.md](nested.md).
+
 [SearchAudit.lean](SearchAudit.lean) checks the combined bound.
 Theorem `exhaustive_list` gives exact output for every real radius
-constant at least one using a finite exhaustive solver. Its correctness
-does not need a published result. The speed guarantee uses the
-published solver. Theorem `listing_quasipolynomial` selects one
-solver and one exponent for all orders and inputs at a fixed radius
-constant. It assumes only `PrescribedErasureListing`. It bounds the
-output cardinality plus `searchWork` by 2^(A L^2) for n at least two,
-where L is `Nat.log2 (2*n) + 1`. This argument needs no separate
-bound on the number of completions.
+constant at least one using a finite exhaustive solver. Its
+correctness does not need a published result. The machine time
+guarantee in this audit uses the general solver. Theorem
+`listing_quasipolynomial` selects one solver and one exponent for
+all orders and inputs at a fixed radius constant. It assumes only
+`PrescribedErasureListing`. It bounds the output cardinality plus
+`searchWork` by 2^(A L^2) for n at least two, where L is `Nat.log2
+(2*n) + 1`. This argument needs no separate bound on the number of
+completions.
 
 The work measure counts the sample terms and quantile comparisons
 on both axes, square and cubic loops per record, solver step limits,
@@ -276,7 +317,11 @@ lake exe cache get
 lake build
 lake env lean -j1 Audit.lean
 lake env lean -j1 SearchAudit.lean
+lake env lean -j1 NestedAudit.lean
 lake env lean -j1 ArithmeticAudit.lean
 lake env lean -j1 TailAudit.lean
 lake env lean -j1 WalshAudit.lean
+lake env lean -j1 FreshUpperAudit.lean
+lake env lean -j1 FreshLowerAudit.lean
+lake env lean -j1 CleanAudit.lean
 ```

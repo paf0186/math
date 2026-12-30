@@ -30,6 +30,19 @@ Thus Q_r = Q_c = n(n-1)(n-2)/24. If r/n^(1/4) tends to u and
 c/n^(1/4) tends to v, the limit is exp(-(u^4+v^4)/24). If neither
 axis has closed quadruples, the probability tends to one.
 
+## All completion classes
+
+The [complete list](graph.md) has a graph description with
+probability tending to one in the same range. Take one vertex
+for each lost closed quadruple on either axis. Join a row vertex
+to a column vertex if the four by four corner on those labels
+is Hadamard. Each independent set specifies one completion class
+by switching exactly those vertices. For Walsh the limiting
+side sizes are independent Poisson variables of means u^4/24 and
+v^4/24. Given the sizes, the edges are independent with probability
+3/8. In particular, the uniqueness limit above is the probability
+that both sides are empty.
+
 ## From a rectangle to its borders
 
 Partition H into blocks A, X, B, D, with A the known rectangle,
@@ -486,6 +499,45 @@ The proof of the fixed-size law uses the following calculations.
   bounds the tail. [EventsAudit.lean](EventsAudit.lean) handles overlap
   and the probability of deleting every minority witness for some
   sampled nonclosed exceptional set.
+* [SignLinesAudit.lean](SignLinesAudit.lean) allows closed quadruples
+  in the lost set. It gives both directions of the classification
+  into coordinate lines and signed halves. It also bounds the
+  probability that the classification or disjointness fails.
+* [GraphBasisAudit.lean](GraphBasisAudit.lean) checks the canonical
+  reflections. For a Hadamard matrix assume $rc<n$, pairwise
+  disjointness of the lost closed quadruples on the row side
+  (`LostClosedDisjoint`) and the classification of sign lines
+  on the surviving border (`SignLineClassification`). Then an
+  orthogonal change of row basis over the rationals gives a sign
+  border if and only if it is a signed permutation of the canonical
+  reflections on a unique selection of lost closed quadruples.
+* [GraphCornerAudit.lean](GraphCornerAudit.lean) checks that a pair
+  of signed halves gives a sign exactly when its corner is not
+  Hadamard. It applies this test simultaneously to any bases
+  described by their coordinate lines and selected quadruples.
+  [GraphBasisCornerAudit.lean](GraphBasisCornerAudit.lean) applies
+  this test to the canonical reflections.
+* [GraphListAudit.lean](GraphListAudit.lean) checks the class
+  bijection for $rc<n$ under the disjointness and sign-line
+  classification hypotheses on both axes. Every independent
+  choice gives a completion. Each completion is equivalent to
+  the representative of a unique choice, for every fixed pair
+  of reference lines. The audit also checks the finite failure
+  bound and its limit.
+* [WalshMarksAudit.lean](WalshMarksAudit.lean) identifies a Walsh
+  edge by a binary determinant. For any fixed incidence matrix
+  it bounds the error in the product law when the plane parameters
+  are sampled independently.
+* [WalshRemovalAudit.lean](WalshRemovalAudit.lean) counts the
+  encodings of each ordered family of disjoint lost planes, with
+  arbitrary weights on the family and the lost set. It bounds
+  the probability of a collision or an additional closed set
+  meeting an inserted plane for each fixed remainder.
+* [WalshGraphLawAudit.lean](WalshGraphLawAudit.lean) checks the
+  limiting mass for every ordered incidence matrix, including
+  empty sides. The count uses complete families of disjoint lost
+  planes. The same audit shows that an overlap on either side has
+  probability tending to zero.
 * [RateAudit.lean](RateAudit.lean) combines the Gram means with the
   exceptional count. [AvoidAudit.lean](AvoidAudit.lean) proves the
   fixed-size avoidance estimate directly by conditioning independent
@@ -510,5 +562,7 @@ first pivot sign and then ignoring the order of the basis rows.
 This checks the algebra of the search. The Python implementation,
 the catalogue inputs and the reported trial counts are unaudited.
 
-The completion calculation is a finite oracle. An efficient algorithm
-at the critical scale is open in this entry.
+The completion calculation is a finite oracle. Can one list all
+classes from the visible rectangle alone in polynomial bit time,
+allowing a declared failure with probability tending to zero at
+the critical scale? The graph description uses the unknown target.

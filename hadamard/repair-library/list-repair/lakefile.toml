@@ -17,3 +17,8 @@ name = "ListRepair"
 name = "Identification"
 srcDir = ".."
 roots = ["Identification.Walsh"]
+
+[[lean_lib]]
+name = "Switch"
+srcDir = "../../../submitted-lean/minimum-trades"
+roots = ["Switch.Basic", "Switch.Bound"]

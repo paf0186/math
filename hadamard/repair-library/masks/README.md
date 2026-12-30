@@ -35,6 +35,20 @@ target. At powers of two the proportion that a fixed observation
 set must reveal tends to one. Adaptive identification is a separate
 question, treated in his Corollary 1.10.
 
+## Further bounds
+
+A [mask retaining distance](distance.md) can hide the same order
+of area as in the lower bound while leaving at least
+$(1-\epsilon)n$ disagreements visible for every distinct pair.
+Here $0<\epsilon<1$ is fixed and the constant depends on it.
+
+The [orders note](orders.md) extends the upper bound to $n=hm$
+when $h$ is a Hadamard order and $m$ is a power of two at least
+two, with $\log m$ in the denominator in place of $\log n$.
+At Hadamard orders congruent to four modulo eight,
+$U_{\min}(n)/n^2$ tends to $1/\sqrt2$. This leaves room for
+larger trades to impose additional constraints.
+
 ## Proof and checks
 
 We count signed differences for the lower bound and force a trade
@@ -117,11 +131,30 @@ are proved. The audits report only `propext`, `Classical.choice`
 and `Quot.sound`. The paper appendix maps each numbered result to
 its declaration.
 
+[EmbedAudit.lean](EmbedAudit.lean) also checks the extension used
+in the [orders note](orders.md). Theorem
+`Masks.block_trade_of_hadamard` takes an arbitrary Hadamard
+factor with one positive column on the long side. The short side
+and the number of matched blocks remain powers of two.
+The two asymptotic arguments in the note are on paper.
+
+[DistanceAudit.lean](DistanceAudit.lean) checks the number of
+affected rows and columns, the support count and the finite
+colouring argument. The finite statement gives the area and
+distance bounds. Its proof uses a square of prescribed size, with
+the location of the mask inside that square described on paper.
+Theorem `Masks.exists_visible_distance`
+gives the asymptotic hidden area and minimum visible distance.
+Theorem `Masks.unique_of_visible_distance` applies the distance
+bound to simultaneous errors and erasures.
+
 ## Open questions
 
-The proof does not give the order of either maximum at general
-Hadamard orders. In the packing argument the two block sizes must be
-chosen independently over a range of scales. For example, at order
+Can $U(n)$ have positive density along Hadamard orders congruent
+to four modulo eight, even just along orders $4p$ for odd primes
+$p$? The minimum trade obstruction allows this. In the packing
+argument the two block sizes must be chosen independently over a
+range of scales. For example, at order
 $4p$ with $p$ an odd prime the available factors cannot follow the
 choices in the proof. The asymptotic constants at powers of two and
 an efficient way to produce the safe masks also remain open here.
