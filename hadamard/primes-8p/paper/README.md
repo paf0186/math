@@ -22,4 +22,4 @@ $f(x)=(\log\log x/\log x)^{3/16}$.
 
 Appendix A maps the numbered statements to their Lean declarations
 and audits at commit ac78e390c7c2e45bfda0fa94bb4d613d35b9fe67.
-Build the PDF by running pdflatex main.tex twice in this directory.
+Build the PDF by running `pdflatex main.tex` twice in this directory.
