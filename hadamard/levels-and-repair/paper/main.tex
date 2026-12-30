@@ -1,0 +1,1957 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,longtable,array,upquote,microtype}
+\hypersetup{hidelinks,pdftitle={Sign matrices near Hadamard matrices: levels, stalls and repair},
+ pdfauthor={Patrick Farrell}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dH}{d_{\mathrm H}}
+\newcommand{\dst}{D_{\mathrm{st}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\hexag}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\repobase}{https://github.com/paf0186/math/blob/4639c1c1ab370a61d6800783bf4d81f86a7eaec1}
+\newcommand{\levelsfile}[2]{\href{\repobase/hadamard/near-miss/levels/#1}{#2}}
+\newcommand{\tensorfile}[2]{\href{\repobase/hadamard/repair-library/tensor-repair/#1}{#2}}
+\newcommand{\klinefile}[2]{\href{\repobase/hadamard/kline-completions/#1}{#2}}
+\title[Sign matrices near Hadamard matrices]{Sign matrices near Hadamard matrices: levels, stalls and repair}
+\author{Patrick Farrell}
+\email{patrick@mulberrytree.us}
+\date{}
+
+\begin{document}
+\begin{abstract}
+One approach to the Hadamard conjecture is to construct a nearly
+orthogonal sign square or a partial Hadamard matrix at each multiple
+of four, then repair the square or complete the array. Young and
+Kline construct partial matrices with few rows missing. We measure
+the gap to a Hadamard matrix in Gram error and repair cost.
+For multiples \(n\ge12\) of four, at Gram error \(16n\) either
+two edits suffice or the nonorthogonal pairs form perfect matchings
+on both axes.
+Matchings require at least \(n\) edits and a peak error of at least
+\(2n^2+32\) along any repair by single flips. We give a three-edit
+test above \(16n\). Among multiples of four \(n\ge8\), \(32\)
+is the first order with a matching square for which no choice of
+one row per pair extends. Tensoring with a Hadamard matrix preserves
+this failure for a repeated choice but can reduce normalized edit
+cost. Our Hadamard truncations have error \(n^{2+o(1)}\).
+At the prescribed widths our separated sign completions of
+Kline's arrays have error \(n^{7/3+o(1)}\).
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For every positive multiple \(n\) of four, the Hadamard conjecture
+asks for \(n\) mutually orthogonal sign rows of length \(n\)
+\cite[Section 1]{Young}. One approach is to construct a square
+of signs \(\pm1\) whose rows are nearly orthogonal, then repair
+it by changing entries. One can also start with a partial Hadamard
+matrix of \(n-d\) orthogonal rows and try to add the missing \(d\).
+
+Young \cite[Theorem 1]{Young} constructs partial Hadamard matrices
+with deficit \(d=O(n^{3/4})\). Kline \cite[Theorem 1]{Kline}
+reduces the deficit to at most \(n^{2/3}(\log n)^\eps\) for each
+fixed \(\eps>0\) and all sufficiently large multiples of four.
+A deficit of this size need not allow completion. Kline's two-block
+arrays are maximal, meaning that no sign row is orthogonal to all
+their rows \cite[Section 5]{Kline}. Under the same conditions on
+\(\eps\) and \(n\), he also constructs maximal arrays of every
+prescribed deficit between \(n^{2/3}(\log n)^\eps\) and \(cn\)
+for an absolute \(c>0\) \cite[Theorem 1]{KlineSizes}.
+
+For a sign square \(X\) of order \(n\), we measure the failure of
+orthogonality by the Gram error \(E(X)\). Write
+\[
+ A=XX\tr-nI,\qquad B=X\tr X-nI,\qquad
+ E(X)=\norm{A}_F^2=\norm{B}_F^2
+     =\sum_{i\ne j}\ip{X_i}{X_j}^2 .
+\]
+The sum counts ordered pairs. The equality of the two norms follows
+by expanding the traces.
+
+In his study of robust forms of the conjecture, Henriksson
+\cite[Question 10.2]{Hen} asks how small \(E\) must be to guarantee
+repair by a bounded number of entry changes. For \(4\mid n\) and
+\(n\ge12\), it suffices to construct a sign square with \(E<16n\).
+There is then a unique Hadamard matrix within two entries, and
+strictly improving single flips reach it \cite[Theorem 1.1]{Farrell}.
+
+Kline studies recovery of a fixed Hadamard matrix. By counting
+Hadamard matrices within distance \(d\) of a sign square for
+\(n\le d\le n^2\), he shows that \(O(n^2/\log n)\) uniformly
+sampled entries determine the matrix with high probability
+\cite[Theorems 1.1 and 1.2]{Local}. He gives polynomial-time
+algorithms for recovery from random erasures or sign flips
+\cite[Theorems 1 and 2]{Recovery}. The Gram error test requires
+no prior assumption that a Hadamard matrix exists.
+
+For \(4\mid n\) and \(n\ge12\), Section~\ref{sec:threshold}
+determines when single flips stall at \(E=16n\). Either there
+is a unique two-entry repair or the nonorthogonal pairs form
+perfect matchings on both axes. In this matching case no
+rectangle reversal lowers the error. Every repair costs at least
+\(n\) edits, and every path of single flips to a Hadamard matrix
+reaches error at least \(2n^2+32\). This peak is attainable
+whenever \(n\) edits suffice. Above \(16n\), Section~\ref{sec:levels}
+tests for a three-entry repair, determines its possible error
+levels and classifies repairs for a positive cut of four rows
+at \(32(n-4)\).
+
+Keeping one row of each matched pair gives a partial Hadamard
+matrix. Among multiples of four \(n\ge8\), \(32\) is
+the first order at which every such choice can fail to extend
+(Section~\ref{sec:transversal}). Tensoring a fixed choice with a
+Hadamard matrix of order \(t\) multiplies both the maximum number
+of addable rows and the shortfall by \(t\).
+If all entries may change, Section~\ref{sec:tensor} gives a
+fractional lower bound on the edit cost divided by \(t^2\).
+For the all-ones square of order eight, a factor of order twelve
+reduces the cost per block from \(22\) to \(64/3\).
+
+Section~\ref{sec:explicit} compares explicit constructions with
+the threshold. Truncating a Hadamard matrix of a slightly larger
+order as in Theorem~\ref{th:trunc} gives error \(n^{2+o(1)}\).
+For Kline's two-block arrays we append sign rows without requiring
+orthogonality. With the parameters of Theorem~\ref{th:supplied}
+and fixed \(\eps>0\), the least error among separated completions
+followed by the prescribed tensor is \(n^{7/3+o(1)}\).
+This is a factor of \(n^{4/3+o(1)}\) above \(16n\). The truncations
+are about a factor of \(n\) above the threshold. At the threshold
+itself, the peak bound rules out repair of a matching square by
+single flips that never increase the error. In the order \(32\)
+example, every repair must change both rows of at least one
+matched pair.
+
+\subsection*{Notation and estimates}
+We use \(AX=XB\). Write \(d(X,Y)\)
+for the number of entries in which the two matrices differ, with
+labels and signs fixed. Write \(D(X)=\dH(X)\) for the least
+distance when a Hadamard target exists. Equivalence of matrices
+allows independent signed permutations of rows and columns.
+Transposition is an additional operation. A flip negates one
+entry. A rectangle reversal negates the entries on \(R\times C\)
+for sets of rows \(R\) and columns \(C\).
+
+A signed perfect matching is a symmetric matrix supported on the
+ordered pairs of a partition into disjoint pairs, with one sign on
+each pair. We call \(X\) a matching square when both defects are
+four times signed perfect matchings. Its error is \(16n\). A parity
+class on either axis consists of lines with the same parity of the
+number of negative entries. A minority is a class of smaller size,
+where an absent class has size zero. We say an axis has mixed
+parity when both classes are present.
+
+We use the flip formula and the two bounds for distance to any
+Hadamard target \(H\) from
+\cite[Lemma 3.1 and Theorem 4.2]{Farrell}. For a flip at \((i,c)\)
+and \(d=d(X,H)\) these are
+\begin{align}
+ \Delta E&=8\bigl(n-1-X_{ic}(AX)_{ic}\bigr), \label{eq:flip}\\
+ 8d(n-d)&\le E(X)\le 8d(n+d-2). \label{eq:edit}
+\end{align}
+We also use Henriksson's support bound
+\cite[Lemma 3.1 and Corollary 3.2]{Hen}.
+
+\section{The threshold and single flips}\label{sec:threshold}
+
+\begin{theorem}[Formal]\label{th:boundary}
+Let \(4\mid n\), \(n\ge12\), and let \(X\) be a sign matrix of order
+\(n\) with \(E(X)=16n\). Exactly one of the following holds.
+\begin{enumerate}
+\item Some row or column pair has dot product \(2\bmod 4\).
+There is a unique Hadamard matrix within two entries of \(X\), and
+it is at distance two.
+\item Both defects are four times signed perfect matchings.
+Every Hadamard matrix of order \(n\) differs from \(X\) in at least
+\(n\) entries. Every rectangle reversal has error at least \(E(X)\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Two lines on the same axis have dot product \(2\bmod 4\) exactly
+when their parities differ. If one of the classes has size \(k\),
+the ordered cross pairs give
+\begin{equation}
+ E(X)\ge8k(n-k),\qquad E(X)\equiv8k(n-k)\pmod {32}.
+ \label{eq:budget}
+\end{equation}
+Indeed the squares of the cross dots are \(4\bmod 16\), and the
+squares of the within-class dots are \(0\bmod 16\). At \(E=16n\)
+the smaller \(k\) must be even, and \(k\ge4\) would cost at least
+\(32(n-4)>16n\). Thus each minority has size zero or two.
+
+For the mixed case, transpose if needed so the rows have a minority
+\(\{i,k\}\). Each cross dot has magnitude two, and there is one
+within-class unordered pair of magnitude four, since the excess
+over \(16(n-2)\) is 32. For row \(i\), put \(w=A_{ik}\) and
+\(y_c=X_{ic}(AX)_{ic}/4\). These are integers. The diagonal entries
+of \(A(XX\tr)\) and \(A(XX\tr)A\) give
+\[
+ \sum_c y_c=n-2+w^2/4,\qquad
+ \sum_c y_c^2\ \ge\
+ \begin{cases}
+ n(n-2)/4-2 & w=0,\\
+ n(n-2)/4+n-2(n-2) & |w|=4.
+ \end{cases}
+\]
+The cubic terms come from triangles containing \(i\). For \(w=0\)
+there is at most one such triangle, with contribution at least
+\(-32\) in \(A^3\). For \(|w|=4\), equality in the lower bound
+requires \(A_{k\ell}=-(w/4)A_{i\ell}\) for every majority row \(\ell\).
+
+Suppose all scores \(y_c\) in the minority rows are at most
+\(M=n/4-1\). If \(B\) has all entries divisible by four, \(AX=XB\)
+and \(4|b|\le b^2\) for such entries give
+\(\sum_c|y_c|\le n\). The first moment forces \(w=0\) and total
+negative magnitude at most one. Then \(\sum_c y_c^2\le Mn\),
+contrary to the second moment. If the columns are mixed, let
+\(T\) be their minority and \(F\) the endpoints of their extra
+edge when it is in the majority. Outside \(T\) the absolute scores
+are at most one, or two on \(F\). Modulo two, outside \(T\) the
+score is odd precisely when \(X_{ic}X_{kc}\) has a fixed sign.
+On \(T\) the condition reverses. This follows by reducing
+\((AX)_{ic}\) modulo eight, using \(2s X_{\ell c}\equiv
+2s-4[ X_{\ell c}=-1]\pmod 8\) for \(s=\pm1\).
+If \(a\) scores on \(T\) are odd, at most \(n/2+|w|/2-2+a\)
+outside it are odd. If there are \(b\) such odd scores, the sum
+and sum of squares outside \(T\) are at most \(b+2|F|\) and
+\(b+4|F|\). The first moment gives a nonnegative sum on \(T\),
+so both scores there have magnitude at most \(M\).
+The resulting upper bounds for the total second moment are
+\(2M^2+n/2+8\) if \(w=0\) and \(2M^2+n/2+10\) if \(|w|=4\).
+The lower bounds exceed them by \(n^2/8-12\) and \(n^2/8-n-8\),
+respectively, positive in the required orders except at
+\(n=12,\ |w|=4\).
+
+In that case the sum on \(T\) is at most \(4-a\) and the sum
+outside is at most \(6+a+2|F|\). The first moment is 14, forcing
+equality and \(|F|=2\). The second moment is at least 22 and at
+most \(22-2a\). Thus \(a=0\), and the scores on \(T\cup F\) are
+two on both minority rows. All other scores are nonnegative by
+the equality in the sum bound. In each of the eight columns
+where \(X_{ic}X_{kc}=w/4\), the equality in the cubic bound
+makes the sum of the two scores equal to two. These columns are
+disjoint from \(T\cup F\). The two first moments would then sum
+to at least \(16+16=32\), exceeding 28.
+Therefore a flip with score \(4y_c\ge n\) exists. By
+\eqref{eq:flip} its error is strictly below \(16n\) and is
+\(24\bmod 32\). The strict threshold gives a one-entry repair
+there. Inequality \eqref{eq:edit} excludes distance zero or one
+at the starting error, and separation of Hadamard matrices
+\cite[Corollary 4.3]{Farrell} gives uniqueness.
+
+Now suppose all dots on both axes are divisible by four. If
+there are \(a\) active rows and \(b\) active columns, meaning
+nonzero rows of \(A\) and \(B\), the support bound gives
+\(E\ge16na/b\) and, by transposition, \(E\ge16nb/a\).
+Equality implies \(a=b\), every active degree is \(s=n/a\)
+on either axis, and every nonzero dot has magnitude four.
+
+Let \(C\) be the active columns, \(M_C=X[:,C]X[:,C]\tr\), and
+\(W=M_C-A\). The inactive columns are orthogonal, so
+\(W^2=nW\), \(W_{ii}=a\), and \(WA=nA\). If \(A_{ij}\ne0\),
+the sum of the squares of \(A_{ij}W_{j\ell}-a A_{i\ell}\)
+is zero, by these identities and \(as=n\). Thus the support of
+row \(j\) of \(W\) is the neighborhood of \(i\) in the row
+defect. Two neighborhoods that meet are equal. For adjacent
+\(i,j\) we have \((M_C)_{ij}=A_{ij}\). Rows sharing a neighbor
+agree up to sign on \(C\), and a pair with neither an edge nor
+a common neighbor has \((M_C)_{ij}=0\). The column calculation
+also partitions \(C\) into neighborhoods of size \(s\) on which
+the product of any two active rows is constant.
+
+For active rows \(i,j,k\), sum \(1+xy+xz+yz\) over \(C\) for
+their three signs \(x,y,z\). Each summand is zero or four, so
+\[
+ 4s\mid a+(M_C)_{ij}+(M_C)_{ik}+(M_C)_{jk}.
+\]
+Repeating a row gives \(2s\mid a+(M_C)_{ij}\). Fix an edge
+\(ij\). If \(a=2s\), then \(2s\mid4\) and \(n\le8\).
+Otherwise there is a row \(k\) outside the two disjoint
+neighborhoods of \(i,j\). Then \(2s\mid a\). If \(a\le4s\)
+this gives \(a=4s\). If \(a>4s\), choose a neighbor \(\ell\)
+of \(k\) and a row outside the neighborhoods of \(i,j,k,\ell\).
+Together with \(i,k\) it gives three zero off-diagonal entries
+of \(M_C\), so \(4s\mid a\). In either case the triple \(i,j,k\)
+now gives \(4s\mid4\), hence \(s=1\). Both matchings follow.
+Each paired row dot needs at least two edits to cancel, and the
+pairs are disjoint. The rectangle assertion is the matching
+inequality of \cite[Section 6]{Farrell}.
+\end{proof}
+
+The skew family of \cite[Theorem 1.3]{Farrell} attains the matching
+branch at its orders \(4q\). Its exhibited target is at distance \(n\),
+and every target is at least that far away. The negative of the
+exhibited target is at distance \(n^2-n\). At order eight, Mark's
+rectangle example \cite[Proposition 2.4]{Mark} has error \(128\),
+homogeneous defects on both axes, and distance four. Section~\ref{sec:census}
+records the certified examples at this order.
+
+\begin{lemma}[Formal]\label{le:radial}
+Let \(X,Y\) be sign squares of order \(n\). If \(X\) is a
+matching square and \(k=d(X,Y)\), then
+\[
+ E(Y)\ge16n+8k(n-4-k).
+\]
+\end{lemma}
+\begin{proof}
+Put \(L=(Y-X)/2\), \(U=LX\tr\), \(V=LY\tr\), and \(T=LL\tr\).
+The change in the row Gram is
+\(M=2(U+U\tr)+4T\), and \(V=U+2T\). Entrywise,
+\[
+ M_{ij}^2=4U_{ij}^2+4U_{ji}^2+8(V_{ij}V_{ji}-2T_{ij}^2).
+\]
+If \(k_i\) entries change in row \(i\), the last parenthesis is
+a sum of \(k_i k_j\) signs. In the product \(V_{ij}V_{ji}\)
+the terms from pairs of columns edited in both rows sum to
+\(T_{ij}^2\). Subtracting twice that square reverses those signs.
+Thus \(\norm{M}_F^2\ge8\norm{U}_F^2-8k^2\). We have
+\(\norm{U}_F^2=nk+\ip{L}{LB}_F\) and
+\(2\ip{A}{M}_F=8\ip{L}{AX+AL}_F\), with the Frobenius pairing.
+Using \(AX=XB\) gives
+\[
+ E(Y)-E(X)\ge8k(n-k)+4\ip{L}{AY+YB}_F .
+\]
+Each entry of \(AY\) and of \(YB\) has magnitude four. There
+are \(k\) nonzero entries of \(L\), of magnitude one.
+This bounds the last term below by \(-32k\).
+\end{proof}
+
+\begin{theorem}[Formal]\label{th:peak}
+Let \(4\mid n\), \(n\ge12\), and let \(X\) be a matching sign
+square of order \(n\). Every finite path of single flips from
+\(X\) to any Hadamard matrix reaches error at least \(2n^2+32\),
+including paths that revisit entries. If \(H\) is a Hadamard matrix
+with \(d(X,H)=n\), some path of \(n\) flips from \(X\) to \(H\)
+has peak exactly \(2n^2+32\). On this path the square at step
+\(n-2\) is at distance \(n-2\) from \(X\) and has error \(16(n-2)\).
+Every sign square of error strictly below \(16n\) is at least
+\(n-2\) edits from \(X\).
+\end{theorem}
+\begin{proof}
+Each target is at distance at least \(n\) by the row matching.
+Distance from \(X\) changes by one at a step, so every path
+crosses the distance \(n/2-2\), when Lemma~\ref{le:radial} gives
+the claimed peak lower bound. If the error of \(Y\) is below
+\(16n\), either \(Y\) is a target or it lies within two edits of
+one by \cite[Theorem 1.1]{Farrell}. This gives the last assertion
+by the triangle inequality and uses only the row matching.
+
+For a target at distance \(n\), each matched pair on each axis
+has exactly two edits. The edit counts on each axis have a
+common parity because all old and new dots are divisible by four.
+If on an axis all counts are odd, each line changes once.
+Otherwise, in each pair one line is untouched and the other
+changes twice. Suppose both axes have the latter property.
+Put \(m=n/2\) and choose a changed column \(b\) with edits in
+rows \(i,j\). Let \(a,c\) be the other edited columns of \(i,j\).
+On the \(m\) untouched rows, a signing of column \(a\) agrees
+with \(b\) except at the mate of \(i\). This follows by comparing
+the original dot with row \(i\) and its zero dot after the two
+edits. The same holds for \(c\) with the mate of \(j\). These
+exceptions differ, and \(a\ne c\), since the two signed columns
+agree on the other untouched rows and disagree at the exceptions.
+The sum of the three signed columns of \(H\) has squared norm
+\(3n\). On the untouched rows alone it has squared norm
+\(9(m-2)+2>3n\) for \(m\ge6\). This rules out even counts on
+both axes.
+
+Transpose if necessary so each column changes once. Take \(k\)
+columns from \(H\) and keep the others as in \(X\). Two columns
+from \(H\) are orthogonal, a mixed pair has dot of magnitude two,
+and two kept columns contribute only if matched. If \(p\) pairs
+are wholly kept, the error is \(8k(n-k)+32p\).
+Take one column from each pair before taking their mates. For
+\(k\le n/2\), \(p=n/2-k\), so the error equals the bound of
+Lemma~\ref{le:radial}. For \(k\ge n/2\) it is \(8k(n-k)\).
+The first part peaks at \(k=n/2-2\) and the second part is
+bounded by \(2n^2\). At \(k=n-2\) the error is \(16(n-2)\).
+The path is shortest since each step changes just one entry.
+\end{proof}
+
+The attained peak applies to the skew family with \(n\ge12\).
+Banica's different family \cite[Theorem 8.1]{Stuck} gives a
+quadratic rise in error between constant multiples of \(n^2\).
+Here the peak has an exact value whenever the matching admits
+an \(n\)-edit repair.
+
+\section{The next levels}\label{sec:levels}
+
+Call the Gram test positive if \(E<16n\), or if \(E=16n\) and at
+least one axis has mixed parity.
+
+\begin{theorem}[Formal]\label{th:interval}
+Let \(X\) be a sign square with \(4\mid n\) and \(n\ge12\).
+\begin{enumerate}
+\item The Gram test is positive precisely when some Hadamard
+matrix has distance at most two from \(X\).
+\item If \(E(X)>16n\), then \(\dH(X)=3\) precisely when a single
+flip gives a positive test. Here the equality asserts attainment.
+\item If \(16n<E(X)<32(n-4)\), then every Hadamard target
+either is at distance three, in which case
+\[
+ E(X)=L_j:=24(n-3)+32j,\qquad j\in\{0,1,2,3\},
+\]
+or is at distance at least \(n-3\). If no flip gives a positive
+test, the lower bound is \(n-2\) for \(E(X)\equiv0\bmod32\)
+and \(n-3\) otherwise.
+\item Given any Hadamard matrix \(H\) of order \(n\), the four
+\(L_j\) are exactly the energies of sign squares \(X\) with
+\(d(X,H)=\dH(X)=3\), before restricting the energy to the interval.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The strict threshold, its zero case, and Theorem~\ref{th:boundary}
+prove sufficiency of the Gram test. Inequality \eqref{eq:edit}
+puts any input within two entries at or below \(16n\), where the
+matching alternative excludes a target that close. Flipping
+towards a target at distance three passes the test. A successful
+flip gives a target within three by the triangle inequality, and
+\(E>16n\) excludes smaller distances.
+
+Inequality \eqref{eq:edit} excludes \(4\le d\le n-4\) in the
+open interval. The parity of \(d\) is the parity of the total
+number of negative entries of \(X\), since a Hadamard target at
+these orders has even total. The size of either parity class
+has the same parity. Thus \eqref{eq:budget} gives \(E\equiv0\)
+for even \(d\), and \(E\equiv24\) for odd \(d\), modulo 32.
+At distance three, \eqref{eq:edit} and this residue give the
+four values. The even residue also gives the stronger
+lower bound on the far distance.
+
+For attainment choose three distinct rows \(i,j,k\) of \(H\).
+Flip \((i,p),(j,q),(k,r)\) in three distinct columns. If \(a,b,c\)
+are the three rectangle products for pairs of flipped positions
+in \(H\), the resulting error is \(24(n-1)+16(a+b+c)\) by
+\eqref{eq:flip}. Each pair of prescribed relative signs on the
+three rows occurs \(n/4\) times. This follows by summing
+\((1+uH_iH_j)(1+vH_iH_k)\) entrywise for \(u,v\in\{\pm1\}\).
+At \(p\) prescribe the \(ij\) and \(ik\) products to be positive.
+At \(q\) prescribe \(ji=a\) and \(jk=1\), and at \(r\) prescribe
+\(ki=b\) and \(kj=c\). The counts permit distinct columns and
+give any three signs. The resulting energies all exceed \(16n\),
+so the three edits are minimal. The strict upper endpoint
+retains \(j=0,1\) at order 12, \(j=0,1,2\) at order 16, and
+all four from order 20.
+\end{proof}
+
+\begin{proposition}[Formal]\label{pr:adjacent}
+Let \(X\) be a sign square of order \(n>4\) whose row defect
+is four times a signed perfect matching, with \(E(X)=16n\).
+Suppose a Hadamard matrix \(H\) satisfies \(d(X,H)=n\).
+There are single flips at \(X\) giving respectively
+\[
+ (E,\dH)=(24n-40,n-1),\qquad (24n+24,n+1).
+\]
+In particular these pairs occur next to the skew family of
+\cite[Theorem 1.3]{Farrell} for every skew Hadamard factor
+of order \(q\ge2\), with \(n=4q\).
+\end{proposition}
+\begin{proof}
+The score \(X_{ic}(AX)_{ic}\) is \(4\) or \(-4\), and the
+scores of any row sum to 16. A negative score exists since
+\(n>4\). Flipping there increases the magnitude of one matched
+dot from four to six, so the disjoint pairs require at least
+\(n+1\) edits. Returning through \(X\) attains that distance.
+Every flip towards \(H\) therefore has score four and gives
+distance \(n-1\) by the triangle inequality in both directions.
+The energy values follow from \eqref{eq:flip}.
+\end{proof}
+
+\begin{proposition}[Formal]\label{pr:three}
+Let \(4\mid n\), \(n>12\), and let \(X\) be a sign square with
+\(E(X)=24(n-3)\). If its two parity minorities \(R,C\) both
+have size three, a flip in \(R\times C\) gives error \(16(n-2)\)
+and \(\dH(X)=3\).
+\end{proposition}
+\begin{proof}
+Equality in \eqref{eq:budget} gives zero within each part of
+either defect and magnitude two across the cut. Let \(R=\{i,j,k\}\).
+Choose \(p,q\notin C\) with relative products \(ij,ik\) both
+positive at \(p\) and both negative at \(q\). Each pattern
+occurs \(n/4>3\) times by orthogonality. For \(\ell\notin R\),
+use \(AX=XB\) at \((\ell,p),(\ell,q)\), multiplying by
+\(X_{ip},X_{iq}\) respectively and adding. This gives
+\[
+ 2A_{i\ell}=\sum_{c\in C} X_{\ell c}(B_{cp} X_{ip}+B_{cq}X_{iq}).
+\]
+Each coefficient is zero or has magnitude four, so one or
+three are nonzero. If all three are nonzero, the same pattern
+count on the columns of \(C\) allows a row outside \(R\)
+making all three terms agree in sign. The magnitude twelve
+contradicts the left side. Thus the vector \(A_{i\ell}\) over
+the majority rows is twice a single column \(c\in C\), up to sign.
+
+With \(m=n-3\), all scores \(X_{ib}(AX)_{ib}\) have magnitude
+at most \(2m\), and the score at \(c\) has this magnitude.
+The sum of the scores is \(4m\). Exactly half lies on \(C\),
+by expanding \(X_{ib}(XB)_{ib}\) and pairing the two ends of
+every cross term. If the score at \(c\) is negative, the other
+two scores on \(C\) are both \(2m\). In either case
+\eqref{eq:flip} gives a flip to \(16(n-2)\), and
+Theorem~\ref{th:interval} then gives the distance.
+\end{proof}
+
+\subsection{A cut at the upper endpoint}
+A positive cut on an axis is a defect equal to \(+2\) across a
+set of four labels and its complement, and zero within either part.
+For \(n=4+4q\) with \(q\ge2\) even, a positive Hall defect means
+positive cuts on both axes.
+
+\begin{theorem}[Formal]\label{th:hall-form}
+Let \(X\) be a sign square of order \(n=4+4q\), with \(q\ge2\)
+even, and fix four rows \(R\) and four columns \(C\).
+It has the positive cuts at \(R,C\) exactly when, up to relabelling
+within the parts and a global sign, it is obtained from a Hadamard
+matrix in Orrick's form \cite[Section 3.5, equations (3.3) and
+(3.4)]{Orrick} by the following replacement. Put \(P=J_4-2I_4\)
+and keep the large square \(D_0\), with its four row and column
+fields of size \(q\). Replace the corner by \(P\) and the upper
+and lower wing templates in field \(j\) by column \(j\) and row
+\(j\) of \(P\), respectively. In this case both defects have
+rank two and \(E(X)=32(n-4)\).
+\end{theorem}
+\begin{proof}
+In Orrick's display the corner is \(-P\), the upper wing
+templates \(w_j\) are orthogonal of squared norm four, and
+the lower wing templates are \(s_jw_j\) with \(s=(1,-1,-1,-1)\).
+The block of \(D_0\) between two fields has row and column sums
+two in matching fields and zero otherwise. Replacing the
+templates leaves the same-part dots unchanged. The mixed dot
+of small row \(i\) and a large row in field \(j\) becomes
+\((PP\tr)_{ij}+2P_{ij}=2\). The same holds on the column axis.
+
+Conversely write \(X\) in the four blocks on \(R,C\) and their
+complements. Equating blocks in \(AX=XB\) gives a common row
+and column sum \(a\) for the corner and the large square. Each
+column of the upper wing and each row of the lower wing has
+sum \(b\), and each row of the upper wing and column of the
+lower wing has sum \(qb\). The dot of the sum of the small
+rows and the sum of the large rows is \(32q\) by the cuts,
+and \(8qab\) by the block sums. Thus \(ab=4\). Since the
+short sums \(a,b\) are even, a global sign makes both two.
+
+Each short line now has one negative entry. Order the corner
+columns to make the corner \(P\). Each column of the upper wing
+and row of the lower wing has one negative entry specifying its
+field. The long wing sums \(2q\) give size \(q\) for each
+field. For a large row in field \(j\), let \(v\) be its four
+field sums in \(D_0\). Its mixed dots give \(Pv+4e_j=2\mathbf1\).
+Since \(P^2=4I\), \(v=2e_j\). Transpose for the column sums.
+Restoring Orrick's templates and corner preserves the same-part
+dots and cancels each mixed dot, since \((-P)s_jw_j=-2w_j\).
+The restored sign matrix is Hadamard. Each defect is a nonzero
+cut with two independent indicator columns. Counting its entries
+gives the error.
+\end{proof}
+
+\begin{theorem}[Formal, with certified computations at orders 12 and 20]\label{th:hall-distance}
+Let \(X\) have a positive Hall defect, possibly after independent
+signed permutations on the two axes, so \(n=4+4q\) with \(q\ge2\)
+even. There is a Hadamard target at distance \(n+2\). The nearest
+distance is 10 at \(n=12\), 22 at \(n=20\), and one of \(n,n+2\)
+at \(n>20\).
+\end{theorem}
+\begin{proof}
+Use the positive form of Theorem~\ref{th:hall-form}. Write
+\(m=n-4\) and \(Q\) for the \(4\times4\) sign matrix with negative
+row masks \(0,6,12,10\), with bit zero in column zero. Replace
+the lower wing by the rows of \(Q\) in the same fields and the
+corner by \(V\), obtained from \(Q\) by negating column zero.
+The upper wing and \(D_0\) stay in place. Both new short
+matrices have row Gram \(4I\), and \(VQ\tr=-2P\). The mixed
+dots therefore vanish. Each large row changes once and the
+corner changes six times, giving \(m+6\) edits.
+
+For any target \(H\), let \(d=d(X,H)\) and let \(k_i\) be the
+number of edits in row \(i\). Each of the row and column cuts
+must be covered by changed lines. A repair in at most four edits
+would therefore change each small row and column once in the
+corner. Every edited column would have to be constant on the
+large rows to remove its changed row's mixed dots. Two such
+columns could not be orthogonal: they would agree or disagree in
+all \(m>4\) large rows. Thus \(d>4\), and \eqref{eq:edit}
+gives \((d-4)(m-d)\le0\), so \(d\ge m\). The edit counts have
+one parity on one part and the opposite parity on the other.
+Both parts are even, so \(d\) is even.
+
+For every edit \((i,c)\), expanding \(HB=n(X-H)+H(X-H)\tr X\)
+gives
+\begin{equation}
+  2(n-d)\le X_{ic}(HB)_{ic}\le X_{ic}(XB)_{ic}+4k_i .
+  \label{eq:halledit}
+\end{equation}
+The first inequality bounds the sum of \(d\) signed terms
+of magnitude two. The score on the right before \(4k_i\) is
+\(mX_{ic}\) in the corner and \(4X_{ic}\) elsewhere.
+If \(d=m\), flipping any differing entry and applying
+\eqref{eq:edit} at distance \(m-1\) shows its score is at
+most eight. In a row of at most two edits, \eqref{eq:halledit}
+forces all edited signs to be positive. Since \(B\) is
+nonnegative, \(X_{ic}(HB)_{ic}\) at those edits is at most the
+score. Hence every edited large row costs at least three.
+The odd counts must be on the four small rows. If \(m>8\)
+an edited small row needs a corner edit, since otherwise
+\(B\) vanishes among all its edited columns and the score there
+is at most four. The corner score must be \(-m\). The required
+\(8\le -m+4k_i\) on each small row exceeds the total budget.
+If \(m=8\), either all four small rows cost at least three each,
+or a small row changes once. Its column has at least two of
+the eight large rows of the wrong sign to cancel their mixed dots.
+Their edits cost at least six in addition to the four small rows.
+This also excludes \(d=m\).
+
+Suppose \(d=n-2\). Write \(u_i,v_i\) for the sums in row \(i\)
+of \(H\) on \(C\) and its complement. The first inequality in
+\eqref{eq:halledit} says \(X_{ic}u_i\ge2\) for an edit outside
+\(C\), and \(X_{ic}v_i\ge2\) for one in \(C\). If equality
+holds, every term in that inequality is tight. In particular
+\begin{equation}
+ X_{ic}H_{ib}X_{jb}X_{jc}=-1
+ \quad\text{for every edit }(j,b).
+ \label{eq:hallequality}
+\end{equation}
+The short sums \(u_i\) are \(0,\pm2,\pm4\). The number of zeros
+is three times the number of sums of absolute value four, since
+\(\sum_i u_i^2=4n\). These statements also hold for columns.
+
+If the large rows were odd, at most two edits would lie on small
+rows. There could be at most two zero short column sums, so all
+short column sums would have magnitude two. Any changed short
+column segment would require two positive entries to change
+by the common sign condition from \eqref{eq:halledit}. Those
+two small rows would have positive even counts, exceeding the
+budget of two. With the small rows untouched, a large row
+cannot change once since every column has both signs on the
+small rows. The budget fails again. Thus the odd rows and odd
+columns are precisely \(R,C\).
+
+If neither axis has a zero short sum, every short sum has
+magnitude two. Any large column with edits on \(R\) must have
+two positive edits there. The corresponding rows have \(u_i=2\),
+hence no edits on \(C\). Equation \eqref{eq:hallequality} at
+the two edits, using an edit in each column of \(C\), makes
+the two corner rows equal. This contradicts the corner \(P\).
+If there are no such edits, the four small rows have even
+counts, because edits on short parts with sums of magnitude two
+come in pairs. So one axis has a zero short sum. Transpose to
+make it a row sum. Each zero short sum gives a singleton
+positive edit in \(C\), and there are exactly three such rows,
+all in \(R\). The three singleton edits must use one column.
+Otherwise two distinct columns of \(C\) would agree on every
+unchanged large row, more than \(m/2\) such rows, whereas the
+two columns are orthogonal with at least two agreements on \(R\).
+The common column's sum on \(R\) becomes \(-4\). The transpose
+argument now gives the same short-sum pattern on both axes,
+\(0,0,0,-4\) on the four small lines. There are no wing edits,
+since each would need a pair on a short part with at most one
+available position. The corner costs six. If \(b\) edits remain
+in the large square, they change positive signs and
+\(\sum_i u_i v_i=4m-4b-2m=0\), so \(b=m/2\). The budget
+\(m+2=6+m/2\) forces \(m=8\).
+
+At \(m=8\) one can attain ten edits by making the first row
+and first column of \(P\) all negative and negating the first
+diagonal field block of \(D_0\), which is all positive at this
+order. The corner Gram stays \(4I\). The large row dots
+are unchanged by the zero cross-field sums, and the altered
+corner cancels the mixed dots with the new field sums.
+
+At \(n=20\) the remaining distance to exclude is \(20\).
+The certified check uses the multiset of row profiles
+\((k_i,u_i^2,v_i^2,u_iv_i)\), whose sum must be \((20,80,320,0)\).
+An unchanged large row contributes \((0,4,4,4)\).
+If \(x=2-u_i\) and \(y=b_i-v_i\), with \(b_i=8\) on \(R\)
+and \(2\) elsewhere, then
+\[
+ |x|+|y|\le2k_i,\quad x+y\equiv2k_i\pmod4,\quad
+ xv_i\ge0,\quad yu_i\ge0.
+\]
+When both sums are nonzero the first inequality is an equality,
+by \eqref{eq:halledit}. With at most six changed large rows,
+a singleton small row has \(u_i=0\) and needs at least four
+changed large rows, because its edited column must have
+constant sign on all unchanged large rows. A double edit in
+a large row requires exactly six changed large rows and has
+\(u_i=2\). Indeed the edited columns must agree or disagree
+on every unchanged large row. Their prescribed dot and their
+nonnegative dot on \(R\) force disagreement and both columns
+in the same part. Two small columns cannot supply their
+required total sum of 16 on the large rows from at most six
+changed rows. This proves the double-edit restriction.
+
+The profile enumeration first excludes odd large rows and
+then excludes seven or eight changed large rows. With six,
+the double-edit restriction and the check exclude such
+profiles, and five changed large rows would need a double
+edit. With four changed large rows all four need at least
+four edits each. The check with that restriction leaves at
+most three changed large rows. The singleton restriction then
+forces at least three edits in each small row, leaving at most
+two changed large rows. Apply the same conclusion to columns,
+so each row has at most two edits outside \(C\).
+In the last check \(|y|\le4\), \(k_i\le6\), and if \(v_i\ne0\),
+then \(2k_i\le |x|+4\) by the common sign of edits in \(C\).
+This excludes zero, one and two changed large rows. Each check
+enumerates the admissible multisets with repetitions and tests
+the required total.
+\end{proof}
+
+\begin{theorem}[Formal]\label{th:one-cut}
+Let \(X\) be a sign square of order \(n=4+4q\), \(q\ge2\).
+Suppose signing rows gives a positive row cut on \(R\).
+Then \(E(X)=32(n-4)\), and exactly one of the following holds.
+\begin{enumerate}
+\item A reversal on \(R\) in one column repairs \(X\), and \(\dH(X)=4\).
+\item \(q\) is odd, a reversal on \(R\) and a set of \(q\) columns
+repairs \(X\), and \(\dH(X)=n-4\).
+\item \(q\) is even, and after also signing columns \(X\) has a
+positive Hall defect with row cut \(R\). It comes from the
+replacement in Theorem~\ref{th:hall-form}. The distance is ten
+at \(n=12\) and lies in \(\{n,n+2\}\) for \(n\ge20\), with
+the exact value at 20 in Theorem~\ref{th:hall-distance}.
+\end{enumerate}
+A positive row cut has rational rank two and \(R\) is a parity
+class. Conversely, if \(E(X)=32(n-4)\), the row defect has
+rational rank two, and a parity class has size four on either
+axis, then a signing gives a positive cut on at least one axis.
+\end{theorem}
+\begin{proof}
+Work with positive row dots across the cut and write \(m=4q\).
+Let \(r,v\) be the indicator vectors of \(R\) and its complement
+and put \(a=X\tr r,\ b=X\tr v\). With
+\(s=(b-a)/(q-1)\), \(\ell=a-s\), direct multiplication gives
+\[
+ Xs=4\mathbf1,\quad X\ell=mr+4v,\quad
+ \norm{s}^2=16,\quad \norm{\ell}^2=4m,\quad
+ 2B=s\ell\tr+\ell s\tr.
+\]
+For the last identity one can use \(AX=XB\) and invertibility
+of \(X\), since the two exceptional eigenvalues of \(XX\tr\)
+are \(n\pm4\sqrt m>0\). The zero diagonal of \(B\) separates
+the supports of \(s,\ell\). Each nonzero entry equals the
+corresponding short sum \(a_j\). Column signs make them two
+or four. If \(s\) has a single four, its column is constant by
+\(Xs=4\mathbf1\). Reversing on \(R\) there repairs, and
+covering the row cut costs at least four.
+
+Otherwise \(s\) has four twos. For a column on its support
+and one off its support, the respective full column sums
+are \(2(q+1)\) and \(2\ell_j\), and their dot is \(\ell_j\).
+The dot is congruent modulo four to the sum of their column
+sums. Thus \(\ell_j\equiv 2(q+1)\pmod4\) off the support of
+\(s\). If \(q\) is even all these \(\ell_j\) are two, giving
+the second positive cut. If \(q\) is odd the nonzero
+\(\ell_j\) are four, at \(q\) positions. On these columns
+the small rows are positive and each large row sums to one
+by \(X\ell=mr+4v\). Reversing the indicated rectangle cancels
+all mixed row dots. A four-edit repair would need a column
+constant on the large rows, since every small row would edit
+once. The possible full large-row sums \(b_j\) are
+\(2q,4,0\), all smaller than \(m\) in magnitude. Thus \(d>4\),
+and \eqref{eq:edit} forces \(d\ge m\).
+Undoing the signings transports the repairs with their costs.
+
+The positive cut has two independent indicator columns,
+and the cross dots distinguish the parity classes. For the
+converse on the row axis, \eqref{eq:budget} is tight for the
+class of size four. Its cross block has entries \(\pm2\)
+and all other entries of the defect vanish. The rank of the
+defect is twice the rank of the cross block. Rank one of
+that block permits signing it to be positive. The column
+axis follows by transposition. The two defects have equal
+rank because \(X\) and \(X\tr/n\) induce inverse maps on
+their kernels in the appropriate directions.
+\end{proof}
+
+The rectangle case uses the repair criterion of
+\cite[Section 5, Theorem 3]{Trades}. Mark's rank two
+quantization \cite[Theorem 2.1]{Mark} gives \(E=8a(n-a)\)
+for some integer \(a\) with \(1\le a\le n/2\).
+A cut of size four gives \(a=4\). The classification here
+uses the cut itself and gives the nearest distances under
+that hypothesis.
+
+\subsection{Small orders}\label{sec:census}
+
+\begin{proposition}[Certified computation in Lean]\label{pr:hall-count}
+At order 12 there is one equivalence class admitting the two
+positive Hall cuts. In the normalized display with its four
+fixed fields, the orientation check retains 128 of the 4096
+choices for the off-diagonal field blocks.
+At order 20 there are at least seven equivalence classes
+admitting the two positive Hall cuts. Under the hypothesis
+\texttt{Marked.Classified}, there are exactly seven.
+This hypothesis says that every Hadamard matrix of order 20
+is equivalent to one of the three specific Hadamard bases
+\texttt{Marked.H} in the audit.
+\end{proposition}
+
+At order 12 the diagonal field blocks of the large square are
+all positive. Each off-diagonal block has row and column sums
+zero, so there are two orientations. The check compares the
+retained forms under row and column swaps within fields and
+transports arbitrary positive cuts to these labels. At order 20
+the lower count checks seven representatives and excludes all
+equivalences between them. For the upper count, apply the
+\(n+2\) repair and mark the four small rows \(R\) and column
+zero \(k\) of the repaired corner. Products on \(R\) recover
+the corner columns as those with the same product as column
+\(k\). For an outside column \(j\), the quantity
+\[
+ H_{ik}H_{ij}\sum_{\ell\in R}H_{\ell k}H_{\ell j}
+\]
+recovers twice the original entry in the small rows and minus
+twice the entry in the large rows, in the repaired labels.
+The corner and lower wing then follow from the field sums.
+Thus a mark determines at most one class. On each supplied base
+the check covers 1140 eligible marks by signed automorphisms
+from three, three and one starting marks, respectively.
+Hall's classification, reported in \cite[Section 6]{Orrick},
+gives the three Hadamard classes. Coverage by the specific
+bases is the named hypothesis. The distance 22 in
+Theorem~\ref{th:hall-distance} is independent of it.
+
+\begin{proposition}[Certified computation in Lean]\label{pr:finite-levels}
+At order eight, sign squares of error 128 occur at each of
+the nearest distances two, four and eight. In the open interval
+\(16n<E<32(n-4)\), there are examples with
+\((n,E,\dH)=(12,216,9),(12,248,11)\) and two certified inputs
+at \((16,344,15)\). The input at \((12,216,9)\) has parity
+minorities of size three on both axes, and every flip strictly
+increases its error.
+\end{proposition}
+
+The certified checks use the displayed matrices and their witnesses,
+the recognition test, and matching lower bounds. A separate external
+enumeration in C++ and Python covers \(0\le E\le32(n-4)\) at
+orders \(8,12,16,20\). It finds 56604 classes under signed
+permutations of the two axes. In the open interval it finds only
+the listed three-edit energies and four classes farther than
+three. To enumerate, generate the majority rows before the
+minority rows under the remaining budget from \eqref{eq:budget}.
+A reverse deletion order taking a row of greatest incident
+cost within its part gives the necessary prefix tests. Signed
+equivalence of prefixes is tested by a colored graph with two
+vertices for the signs of each line. An exact target search
+checks the nearest distance of each retained class. The
+\levelsfile{census/README.md}{enumeration files} give the
+algorithm, counts and reproduction commands. The exhaustive
+claim belongs to this external computation.
+
+\section{Completion of a matching transversal}\label{sec:transversal}
+Let \(n=4q\) with \(q\ge2\), and let \(X\) be a matching sign
+square. A transversal selects one row of each matched pair.
+The selected rows are mutually orthogonal. A completion is
+a Hadamard matrix agreeing with these rows at their original
+labels. For a partial extension the added sign rows must be
+mutually orthogonal and perpendicular to the same selection.
+
+\begin{theorem}[Formal]\label{th:lines}
+Every such \(X\) is equivalent to
+\begin{equation}
+ \begin{pmatrix}V+U&V-U\\ V-U&V+U\end{pmatrix},
+ \qquad UU\tr=aI,\quad VV\tr=bI,\qquad a=q-1,\quad b=q+1 ,
+ \label{eq:pair}
+\end{equation}
+where \(U,V\) are complementary ternary squares of order \(2q\).
+At each position exactly one of \(U,V\) has a nonzero entry,
+which is a sign. Conversely any such pair yields the two matching
+defects. In these labels a fixed transversal has rows
+\([\,V+SU\ \ V-SU\,]\) with \(S\) diagonal of signs. Set
+\(W=SU\) and \(T=-W\tr V\). Its available sign lines, identifying
+a sign row with its negative, are in bijection with pairs
+\(\{c,-c\}\) of vectors \(c\in\mathbb Z^{2q}\) satisfying
+\begin{equation}
+ a\mid Tc\ \text{entrywise},\qquad c\tr c=a,\qquad
+ [\,c+e\ \ c-e\,]\ \text{has uniform parity},\quad e=Tc/a .
+ \label{eq:unit}
+\end{equation}
+Every pair of distinct lines is orthogonal. The number of
+lines is the maximum number of rows that can be added.
+A full extension exists if and only if there are \(2q\) lines.
+In that event the added rows are unique up to signs and order.
+The assertions transport to the original labels of the selected rows.
+\end{theorem}
+\begin{proof}
+Sign each matched pair positively on both axes and place the
+two members in opposite halves. The equation \(AX=XB\)
+gives identical diagonal blocks and identical off-diagonal
+blocks. Their half-sum and half-difference give \(V,U\).
+The diagonal and off-diagonal blocks of the new row Gram
+are \(2(VV\tr+UU\tr)\) and \(2(VV\tr-UU\tr)\).
+This gives the two weights. Conversely the two block Gram
+calculations give the matching defects, since square factors
+with positive weight also have scalar column Grams.
+
+Write a possible added row as \([\,c+e\ \ c-e\,]\), taking
+half-sums and differences. Orthogonality is equivalent to
+\(Vc=-We\), or \(ae=Tc\). For two such solutions \(c,e\)
+and \(x,y\) the balance identity is
+\[
+ b\,c\tr x=a\,e\tr y.
+\]
+The dot of the joined vectors is \(2(c\tr x+e\tr y)\).
+For a sign addition, squared norm \(4q\) and balance give
+\(c\tr c=a\) and \(e\tr e=b\). Conversely a unit in
+\eqref{eq:unit} has joined norm squared \(4q\).
+If the joined entries are odd this makes them all signs.
+If \(q\) is odd and the joined entries \(z_i\) are even,
+take a retained row \(r\). The congruence \(z_i^2\equiv
+2r_i z_i\bmod8\) and orthogonality give \(8\mid4q\), a
+contradiction. If \(q\) is even, \(a\) is odd and
+\(W(c+e)=(W-V)c\) is odd entrywise, because \(W-V\) is
+a sign square and \(c\tr c=a\) is odd. Each column of \(W\)
+has odd weight \(a\), so \(a(c+e)=W\tr W(c+e)\) is odd
+entrywise as well. Both halves are then odd.
+
+For two joined vectors passing the parity condition, subtract
+a retained row from each odd vector to make it even.
+Their original dot is divisible by four by orthogonality to
+that row and its squared length \(4q\). Thus \(c\tr x+e\tr y=2k\)
+for some integer \(k\), and balance gives
+\(q\,c\tr x=a k\). It follows that \(a\mid c\tr x\).
+Distinct unit lines have \(|c\tr x|<a\), so their dot is zero.
+Each line can be used once and all can be used together.
+A full extension exhausts the lines, and undoing the
+normalizing permutations and signs returns the chosen rows
+to their original entries.
+\end{proof}
+
+\begin{proposition}[Formal]\label{pr:lattice}
+For a pair and fixed transversal as in Theorem~\ref{th:lines},
+if \(q\) is even then
+\[
+ \Lambda=\{c\in\mathbb Z^{2q}: a\mid Tc\ \text{entrywise}\},
+ \qquad (c,x)_\Lambda=c\tr x/a
+\]
+is an integral self-dual lattice. Every unit gives a sign
+addition. The fixed transversal completes exactly when
+\(\Lambda\) is isometric to the ordinary integer lattice.
+For any \(q\ge2\), if diagonal sign matrices \(S,F\) satisfy
+\(SVU=UVF\), then the transversal for \(S\) completes.
+In particular the all-positive choice of \(S\) works when
+\(U\) and \(V\) commute.
+\end{proposition}
+\begin{proof}
+The congruence lattice contains \(a\mathbb Z^{2q}\).
+At even \(q\), balance and \(\gcd(a,b)=1\) give integrality.
+Pairing a real dual vector with \(a e_i\) forces its coordinates
+to be integers. Since \(TT\tr=abI\), the vectors \(T\tr e_i\)
+also belong to \(\Lambda\), and pairing with them forces
+\(a\mid Tc\). Thus the dual equals \(\Lambda\). The oddness
+argument in Theorem~\ref{th:lines} makes the unit parity
+condition automatic. A full set of orthogonal units gives an
+isometry onto the lattice, since its Gram is the identity
+in the scaled product and the coordinates of all lattice
+vectors in this basis are integral. Conversely such an
+isometry supplies the units.
+
+For the sufficient condition use the rows of \(U\tr\) for \(c\)
+and the corresponding rows of \(-F V\tr\) for \(e\).
+The vectors are complementary and the displayed matrix
+equation is precisely \(Vc=-SUe\) for each row.
+Their scaled products give the full number of additions.
+\end{proof}
+
+At even \(q\) the survival test for a unit \(c\) when the sign
+choice changes on a set of rows with projection \(P_I\) is
+\(W\tr P_I Vc\equiv0\bmod a\). The change in \(ae\) is twice
+this vector, with \(a\) odd. For one changed row \(i\), the
+test is \((Vc)_i\in\{0,a,-a\}\), using the weight of \(c\).
+When the changed rows of \(W\) are independent modulo every
+prime dividing \(a\), reduction and division by those primes
+give equivalence to the separate tests. Orthogonality and odd
+row weight give separate support positions for any two rows.
+For three rows and primes at least five, a putative dependence
+with nonzero first coefficient forces the other two coefficients
+to equal it up to signs, by testing separate support positions.
+The signed sum would then be zero over the integers, since its
+entries have magnitude at most three. Thus the independence
+condition holds for two rows, and for three if \(3\nmid a\).
+These are formal tests in \levelsfile{MoveAudit.lean}{the move audit}.
+
+\begin{proposition}[Formal]\label{pr:ternary}
+If \(q\) is odd and \(r\) is an integer with \(3\nmid r\),
+there is no integer matrix \(M\) of order \(2q\) with
+\(MM\tr=3rI\). In particular no sign square has both matching
+defects at order 20 or 28.
+\end{proposition}
+\begin{proof}
+Reduce \(M\) modulo three to \(N\), and put
+\(Q(x)=\sum_i x_i^2\) over \(\mathbb F_3\).
+The image of \(N\tr\) consists of isotropic vectors. If \(Nx=0\),
+lift \(x\) to an integer vector \(z\) with \(Mz=3v\).
+As \(r\ne0\), \(M\tr M=3rI\), so \(r z\tr z=3v\tr v\) and
+\(Q(x)=0\). Set \(f(0)=2,\ f(1)=f(2)=-1\).
+Summing \(f(u^2+v^2+t)\) over \(u,v\in\mathbb F_3\) gives
+\(-3f(t)\), hence \(\sum_x f(Q(x))=2(-3)^q<0\).
+Sum \(f(Q(x)+2y\tr Nx)\) over \(x,y\).
+For fixed \(y\) translation by \(N\tr y\) gives the same
+negative sum. For fixed \(x\) the sum over \(y\) vanishes
+if \(Nx\ne0\), and otherwise every term is two. This is
+impossible. At order 20 use \(V\) of weight six in
+\eqref{eq:pair}. At order 28 use \(U\) of weight six.
+\end{proof}
+
+\begin{theorem}[Certified computation in Lean]\label{th:first}
+Among orders \(n\ge8\) divisible by four, the least order of a
+matching sign square with no completing transversal is 32.
+There is one matching class at each of orders \(8,12,16\)
+under independent signed permutations, and every pairwise
+orthogonal selection of rows extends at those orders.
+Every matching square at order 24 has a completing choice.
+The explicit inputs \(X_{32}\) and \(X_{36}\) defined in the
+audit have no completing choice. Their maxima over transversal
+choices are eight and ten added rows, respectively.
+\end{theorem}
+\begin{proof}
+For the two explicit inputs use the normal form
+\eqref{eq:pair}. Their coefficients and extension rows are
+given in the \levelsfile{completion/certificate/README.md}{order 32 data}
+and \levelsfile{completion/odd/README.md}{order 36 data}.
+In each case, if a vector \(w\) has \(|c\tr w|\ge a\) for
+every possible added unit \(c\), Bessel's inequality bounds
+the number of added rows by \(\norm{w}^2/a\).
+
+At order 32 use an odd vector \(w\in\Lambda\) of squared
+norm 56. The product \(c\tr w\) is odd and divisible by
+\(a=7\). Each certificate record specifies such a \(w\)
+and a restricted sign choice on the support of \(Vw\bmod7\).
+It imposes \(U\tr S Vw=0\bmod7\). The same test holds for
+any signs outside that support, and for a common reversal
+of the signs on the support. The checked cover supplies a
+vector for every \(S\).
+
+At order 36 the records give a vector \(e\) with
+\(t_0=U\tr e\) divisible by \(a=8\) entrywise and
+\(\sum_i(t_0)_i\equiv8\bmod16\). Take \(w\) congruent to
+\(t_0-V\tr Se\) modulo 16, with squared norm at most 80.
+For an addition \([\,c+z\ \ c-z\,]\),
+\(Vc=-SUz\) gives \(c\tr w\equiv(c+z)\tr t_0\equiv8\bmod16\).
+Here the support of \(e\bmod8\) gives the sign pattern
+to be covered. This cover is also checked for all \(S\).
+The two norm bounds give eight and ten, and the explicit
+extension rows attain them for masks 464 and 21402 in the
+paired labels, using a set bit for the second row of a pair.
+
+For the smaller orders the proof covers the supports of the
+two complementary factors and their orthogonal signings.
+The reduction checks row and column permutations along the
+prefix search and transfers completing choices to the original
+labels. At orders \(8,12,16\) the checks give a single class
+and check every choice on its representative. An orthogonal
+selection contains at most one row from each pair and can be
+enlarged to a transversal. At order 24 the certified signings
+reach a checked list of 74 packed pairs, each supplied with a
+completing choice. Proposition~\ref{pr:ternary} excludes order
+20 and order 28.
+\end{proof}
+
+The least order refers to failure for every choice on one input.
+The external
+\levelsfile{completion/wide/README.md}{mask counts}
+already find failing choices at order 24 on each of the listed
+inputs. For both certified counterexamples, the largest partial
+extension has \(n-8\) rows in total. This reaches the general
+ceiling from Verheiden's seven-row completion theorem, as quoted
+in \cite[Section 1]{Kline} and \cite[following Theorem 1]{Diakin}.
+
+Completion of fixed rows and shortest repair measure different
+constraints. The external study records 800000 and 800015 at
+order 32 both have distance bounds from 38 to 96. The mask counts
+give 68 completing choices on the first and zero on the second.
+See the \href{\repobase/hadamard/near-miss/results/algebraic.csv}{distance bounds}
+and \levelsfile{completion/search/blocks.csv}{mask data}.
+Record 800015 is an input in the
+\href{\repobase/hadamard/near-miss/results/runs.csv.gz}{near-miss study records}.
+Its array uses the circulant construction of
+\cite[Section 9, Theorem 9.1]{Stuck}. The certificate for
+\(X_{32}\) uses a signed relabelling of that input. The
+normalized pair has positive matching edges. The stored array
+has negative edges on both axes before the sign changes.
+
+\begin{theorem}[Formal]\label{th:trans-tensor}
+Let \(n=4q\), \(q\ge2\), and let \(X\) be a matching sign square.
+Fix a transversal \(R\) with \(k\) perpendicular sign lines.
+For any Hadamard matrix \(Q\) of positive order \(t\), the
+maximum number of mutually orthogonal sign rows perpendicular
+to \(Q\otimes R\) is \(tk\). For \(X_{32}\) and \(X_{36}\)
+the corresponding maxima over choices of this single repeated
+transversal are \(8t\) and \(10t\), respectively.
+\end{theorem}
+\begin{proof}
+Write an added row in \(t\) blocks \(z_1,\ldots,z_t\) of length
+\(n\). For every retained row \(r\) the orthogonality conditions
+are \(Q(\ip{r}{z_1},\ldots,\ip{r}{z_t})\tr=0\), so each
+block is on an available sign line. This is the slice argument
+of Bulutoglu and Kaziska given in \cite[Section 5]{Kline}.
+The span of these lines in all \(t\) blocks has dimension
+\(tk\), bounding the size of any orthogonal family. Tensoring
+\(Q\) with one row from each of the \(k\) mutually orthogonal
+lines attains it. The maxima over choices follow from
+Theorem~\ref{th:first}. Both tensor examples remain short
+by \(8t\) rows.
+\end{proof}
+
+\section{Repair after tensoring}\label{sec:tensor}
+For a sign square \(X\) of an order admitting a Hadamard
+matrix, let \(\dst(X)\) be the infimum of
+\(\dH(Q\otimes X)/t^2\) over Hadamard factors \(Q\) of
+positive order \(t\). Let \(F(X)\) be the minimum expected
+distance from \(X\) among laws of sign squares \(Y\) of its order
+satisfying
+\begin{equation}
+ \mathbb E(YY\tr)=\mathbb E(Y\tr Y)=nI .
+ \label{eq:law}
+\end{equation}
+The latter definition makes sense at every positive order, since
+independent fair signs give feasible means.
+
+\begin{theorem}[Formal]\label{th:relax}
+Let \(X\) be a sign square of positive order \(n\) and suppose
+a Hadamard matrix of order \(n\) exists. Then
+\(F(X)\le\dst(X)\le D(X)\). The real minimum in the definition
+of \(F\) is attained at a rational vertex, and is the infimum of
+costs of rational laws with finite support.
+For any factor \(Q\) and any Hadamard repair \(H\) of
+\(Q\otimes X\), the normalized cost of \(H\) is attained at
+some factor of order \(ut\) whenever a Hadamard matrix of
+order \(u\) is supplied.
+\end{theorem}
+\begin{proof}
+Write \(H_{pq}\) for a block of size \(n\times n\) of \(H\).
+Remove the outer sign by setting \(Y_{pq}=Q_{pq} H_{pq}\).
+In a fixed block row \(\sum_q Y_{pq}Y_{pq}\tr=tnI\)
+from \(HH\tr=tnI\), and likewise the column Gram sums in a
+fixed block column equal \(tnI\). A uniform block gives a law
+satisfying \eqref{eq:law}. Its expected cost is the full edit
+count divided by \(t^2\), since the outer signs preserve all
+disagreements in a block. The upper inequality follows by the
+order-one factor.
+
+Combine repeated outcomes to get probabilities on the finite
+set of sign squares. The feasible set is a compact rational
+polytope and contains a point mass at a Hadamard target.
+The objective is rational linear and has a minimum at a vertex,
+which is rational since its independent active equations
+have rational coefficients.
+
+For persistence, tensor the input and repair with the same
+Hadamard matrix of order \(u\) and regroup the indices. Both
+the edit count and the square of the factor order multiply
+by \(u^2\). The energy scaling for a sign square \(Z\) is
+\begin{equation}
+ E(Q\otimes Z)=t^3 E(Z),\qquad
+ d(Q\otimes X,Q\otimes Z)=t^2 d(X,Z).
+ \label{eq:scales}
+\end{equation}
+Indeed the tensor row Gram has \(t\) copies of the row Gram of
+\(Z\), each multiplied by \(t\). This energy identity is also
+the constant-layer case of \cite[Theorem 7.1]{Mark}.
+\end{proof}
+
+A pointwise inequality for every sign outcome \(Y\),
+\[
+ \alpha+\ip{C_1}{YY\tr}_F+\ip{C_2}{Y\tr Y}_F\le d(X,Y),
+\]
+gives the lower bound \(\alpha+n\operatorname{tr}(C_1)
++n\operatorname{tr}(C_2)\) on \(F(X)\) by averaging. The
+coefficient matrices can be symmetrized because both Grams are
+symmetric. This is the weak dual bound for the finite
+linear program.
+
+\begin{proposition}[Formal with certified matrices]\label{pr:mark}
+For Mark's order-eight input \(M\) of
+\cite[Proposition 7.1]{Farrell}, \(F(M)=\dst(M)=D(M)=7\).
+Every Hadamard factor of positive order \(t\) has
+\(\dH(Q\otimes M)=7t^2\).
+\end{proposition}
+\begin{proof}
+Use the disjoint column pairs \((0,2),(1,5),(3,7),(4,6)\)
+in the fixed input. Their dot products are \(-4,4,-4,-2\).
+Twice the number of edits in a pair bounds the change of its
+dot product in the signed direction of its original value.
+Average over a feasible law. The mean of each repaired dot is
+zero, so the expected cost is at least \((4+4+4+2)/2=7\).
+The repair in \cite[Proposition 7.1]{Farrell}, from Mark's
+construction \cite[Theorem 7.3]{Mark}, attains seven. Tensor
+that repair for the upper bound at each factor.
+\end{proof}
+
+\begin{theorem}[Formal with certified witnesses]\label{th:ones}
+For the all-ones square \(J\) of order eight,
+\[
+ D(J)=22,\qquad F(J)=\dst(J)=64/3 .
+\]
+A specified Hadamard factor of order 12 has a repair at
+distance 3072, saving 96 entries over separate repairs.
+For each supplied Hadamard matrix of order \(u\) there is
+a factor of order \(12u\) attaining the normalized cost \(64/3\).
+\end{theorem}
+\begin{proof}
+A column sum \(s\) of an order-eight sign square is even,
+so \((s-2)(s-4)\ge0\). The mean sum of squared column
+sums is 64 by the row Gram constraint. Summing and averaging
+the inequality gives mean total sign sum at most \(64/3\),
+or expected distance at least \(64/3\). At base order,
+integrality rounds up to 22. In the Walsh square of order
+eight negate column zero and then all rows other than row
+zero. The new row sums are \(6,2,\ldots,2\), giving distance 22.
+
+Let \(A_0,A_1\) be the circulant sign squares on
+\(\mathbb Z/8\mathbb Z\) with negative first-row positions
+\(\{0,4\}\), \(\{0,1,3\}\), respectively. Their costs are
+16 and 24. Aside from shift zero, the autocorrelations of
+\(A_0\) and \(A_1\) vanish except at shift four, where they
+are \(8,-4\), respectively. Thus the law with weights
+\(1/3,2/3\) attains \(64/3\) and has both mean Grams as in
+\eqref{eq:law}. Also \(A_0 A_1\tr=A_1 A_0\tr\).
+For example, \(A_0\) is symmetric and the sums of the
+coefficients of \(A_1\) on pairs of positions four apart
+are symmetric modulo four.
+
+To arrange the two tiles, use the Goethals-Seidel array of
+\cite[Theorem 9.1]{Stuck}, with the reversal \(i\mapsto-i\)
+modulo three, on the four words
+\[
+ (x,y,y),\qquad(-x,y,y),\qquad(-y,x,y),\qquad(-y,x,y).
+\]
+Their cyclic correlations sum to zero at shifts one and two,
+and to \(4x^2+8y^2\) at shift zero. In shift one the first
+two words contribute \(2y^2\), and the last two contribute
+\(-2y^2\). Write the resulting array as \(xS_0+yS_1\).
+The two coefficient matrices have disjoint supports,
+\(S_0 S_0\tr=4I,\ S_1 S_1\tr=8I\), and
+\(S_0 S_1\tr+S_1 S_0\tr=0\). Hence \(Q=S_0+S_1\)
+is Hadamard. The two mixed identities cancel cross terms
+in the row Gram of
+\[
+ H=S_0\otimes A_0+S_1\otimes A_1.
+\]
+The unmixed Gram is \(I_{12}\otimes(4A_0A_0\tr+8A_1A_1\tr)
+=96I\), so \(H\) is a Hadamard matrix. Removing the outer
+signs gives 48 blocks of cost 16 and 96 of cost 24.
+Thus \(d(Q\otimes J,H)=3072\), which attains the fractional
+lower bound. Separate repairs cost \(144\cdot22=3168\).
+Persistence is Theorem~\ref{th:relax}.
+\end{proof}
+
+The \tensorfile{verify_witness.py}{witness data} also specify an
+independent repair using four words on
+\(\mathbb Z/3\mathbb Z\times\mathbb F_2^3\).
+Its correlations, outer factor, tile counts and cost are
+certified in Lean.
+\begin{proposition}[Formal]\label{pr:sm-factors}
+For \(J\) as above, no factor of order a power of two attains
+\(64/3\). At order two the separate cost \(88\) is minimal.
+If a sign factor of order four and a Hadamard repair give
+a cost below \(352\), the total sign sum of the blocks after
+removing the factor signs is \(324,328,332\) or \(336\).
+For every real law satisfying \eqref{eq:law} at order eight,
+if its cost for \(J\) is at most \(64/3+\eta\), the probability
+of any row or column sum outside \(\{2,4\}\) is at most \(3\eta\).
+\end{proposition}
+\begin{proof}
+The integer \(64t^2/3\) would be required for exact attainment,
+which excludes the powers of two. At order two or four,
+apply the column-sum inequality in a block row with \(t\)
+tiles. The block Gram equation bounds its total corrected
+sign sum by \(64t/3\). The sign sum is a multiple of four,
+since the eight full rows have the same parity of negative
+counts and de-signing a block of width eight preserves parity.
+This rounds the bound to 40 per block row at \(t=2\) and
+84 at \(t=4\). The former gives \(88\) edits. At \(t=4\)
+a strict gain requires a total above \(320\) and at most \(336\).
+For the probability bound, the expected sum of
+\((s-2)(s-4)\) over all columns is 12 times the excess cost,
+and the row calculation gives the same identity. Each offending
+line contributes at least eight to one of the sums.
+\end{proof}
+
+Diakin's fractional completions \cite[Theorem 2 and Section 6]{Diakin}
+and \cite[Part I, Section 2, Scope]{Hidden} also
+distinguish fractionally feasible Grams from simultaneous
+orthogonality for prescribed rows. Here both Grams are averaged
+over entire squares and the infimum concerns joint repairs as
+the factor varies.
+
+\section{Gram error of explicit sign squares}\label{sec:explicit}
+A sign completion appends sign rows to a prescribed array to make
+a square. The appended rows may have nonzero inner products.
+Truncation of a larger Hadamard matrix gives one construction when
+no rows are prescribed. There is a different estimate for a sign
+completion that keeps the two-block array of
+\cite[Sections 3 to 5]{Kline}.
+
+\begin{proposition}[Formal]\label{pr:corner}
+Let \(X\) be an integer square of order \(n\), \(B_0\) a sign
+matrix of size \(n\times r\), and \(C_0\) a sign square of
+order \(r\). Suppose the distinct row dots of \(X\) and \(B_0\)
+sum to zero and \(B_0\tr B_0+C_0\tr C_0=(n+r)I\).
+These conditions hold when
+\(\left(\begin{smallmatrix}X&B_0\\ *&C_0\end{smallmatrix}\right)\)
+is Hadamard. With \(E\) counting ordered off-diagonal squares,
+\[
+ E(X)=nr(n-r)+E(C_0),\qquad
+ \sum_{j\ne i}\ip{X_i}{X_j}^2=nr-\norm{C_0(B_0)_i\tr}^2 .
+\]
+The contribution from each row is between \(nr-r^3\) and \(nr\).
+If that row has \(k_i\) nonorthogonal partners then
+\(k_i r^2\ge nr-r^3\).
+\end{proposition}
+\begin{proof}
+Each off-diagonal entry of \(XX\tr\) is the negative of the
+corresponding entry of \(B_0B_0\tr\). Likewise the off-diagonal
+entries of \(C_0\tr C_0\) and \(B_0\tr B_0\) are negatives.
+The equality \(\norm{B_0B_0\tr}_F^2=\norm{B_0\tr B_0}_F^2\)
+gives \(E(X)+nr^2=E(C_0)+rn^2\). For one row \(i\),
+apply \(B_0\tr B_0+C_0\tr C_0=(n+r)I\) to \((B_0)_i\tr\)
+and take the dot with that vector. Removing the diagonal
+term \(r^2\) gives the formula. The \(r\) entries of
+\(C_0(B_0)_i\tr\) have absolute value at most \(r\).
+Each nonzero off-diagonal row dot also has absolute value
+at most \(r\), giving the partner bound.
+\end{proof}
+
+\begin{theorem}[Formal]\label{th:trunc}
+For every \(\eps>0\), all sufficiently large orders \(n\)
+admit a sign square with \(E(X)\le n^2(\log n)^\eps\).
+For every \(\eps,\delta>0\) and all sufficiently large \(n\),
+one can truncate a Hadamard matrix of order \(n+r\) with
+\(0<r\le(\log n)^\eps\) so every retained row and column
+contributes between \((1-\delta)nr\) and \(nr\) and has at
+least \(n/r-r\) nonorthogonal partners.
+\end{theorem}
+\begin{proof}
+Kolpakov \cite[Corollary 2]{Kolpakov} bounds the positive gap
+\(r\) using base-two logarithms. Changing the base introduces
+a constant, which is absorbed by using a smaller exponent and
+increasing the threshold on \(n\). This gives
+\(r\le(\log n)^\eps\) with natural logarithms.
+In the Lean proof the gap is obtained from
+the smooth-summand theorem of the after-Young port and the
+packet argument of that corollary. Proposition~\ref{pr:corner}
+and its transpose give the estimates, since \(r^2/n\) tends
+to zero. Summing the upper row bound gives \(E\le n^2r\).
+\end{proof}
+
+\subsection{Finite two-block arrays}
+Write \(w=th+d\), \(d=s_0+s_1\). The \(th\) prescribed rows
+are
+\begin{equation}
+ G=[\,S\mid P_0\otimes v_0\mid P_1\otimes v_1\,],
+ \qquad GG\tr=wI .
+ \label{eq:seed}
+\end{equation}
+The finite block data consist of an integer \(th\times th\)
+core \(S\), two orthogonal length-\(t\) sign columns \(v_j\),
+and integer \(h\times s_j\) matrices \(P_j\) with
+\(P_jP_j\tr=s_j I\), such that \(G\) is a sign array.
+There are integer \(h\times h\) matrices \(T_j\) and positive
+integers \(\mu_j\) with
+\begin{equation}
+ S(a\otimes v_j)=(2T_j a)\otimes v_j,\qquad
+ T_jT_j\tr=\mu_j I,\qquad \lambda_j=4\mu_j .
+ \label{eq:modes}
+\end{equation}
+The underlying blocks come from Young \cite[Sections 2 and 6]{Young}.
+In Kline's coordinates the two directions are constant on
+each of two equal halves of a block \cite[Sections 2 and 5]{Kline}. A core of the form
+\(a_0\otimes v_0+a_1\otimes v_1\) is a sign core if each
+block has one coefficient in \(\{\pm1\}\) and the other zero.
+Call an appended row separated if one coefficient vector is
+zero, with sign tails arbitrary. Different rows may choose
+different directions.
+
+\begin{lemma}[Formal]\label{le:rows}
+For the block data \eqref{eq:seed} and \eqref{eq:modes}, let \(z\)
+be a column consisting of a core with the indicated coefficient
+condition and sign tails \(y_j\) of lengths \(s_j\). Then
+\[
+ \norm{Gz}^2=t\sum_j \norm{2T_j a_j+P_j y_j}^2
+ \le2t\sum_j(\lambda_j\norm{a_j}^2+s_j^2).
+\]
+If \(z\) is separated and
+\(10\lambda_j h\ge h^2+12s_j^2\) for both \(j\), then
+\(\norm{Gz}^2\ge th^2/60\).
+\end{lemma}
+\begin{proof}
+The actions and the orthogonality of \(v_0,v_1\) give the
+identity. The two norm estimates for each mode are
+\(\norm{2T_j a_j}^2=\lambda_j\norm{a_j}^2\) and
+\(\norm{P_j y_j}^2\le s_j^2\), the latter by Bessel.
+For the occupied direction of a separated row put \(u=2T_j a_j\)
+and \(v=P_j y_j\). The inequality \(\norm{5u+6v}^2\ge0\)
+gives \(30\norm{u+v}^2\ge5\norm{u}^2-6\norm{v}^2\ge h^2/2\).
+\end{proof}
+
+\begin{proposition}[Formal]\label{pr:finite-completion}
+For the block data \eqref{eq:seed} and \eqref{eq:modes},
+assume the finite size conditions
+\begin{equation}
+ \begin{gathered}
+ d=2h+r,\quad 0\le r\le h,\quad rt^2\le w,\quad
+ e\ge0,\quad e^2\le w,\\
+ h\le s_j,\qquad \lambda_j=w-ts_j .
+ \end{gathered}
+ \label{eq:sizes}
+\end{equation}
+If there are Hadamard matrices of orders \(h\) and \(d+e\),
+there is a separated sign completion \(X\) with
+\(t^2E(X)\le44w^3\).
+If \(t\ge3\) and the two gap inequalities of Lemma~\ref{le:rows}
+hold, every separated sign completion satisfies
+\(120t^2E(X)\ge w^3\).
+If a Hadamard matrix of order \(2h\) is supplied in place
+of the one of order \(h\), the upper bound also holds for
+the mixed construction below, for every permutation of its
+\(2h\) columns and every choice of \(r\) distinct rows.
+\end{proposition}
+\begin{proof}
+Take the rows of an order-\(h\) Hadamard matrix in the first
+direction and then in the second direction. Repeat \(r\) of
+the distinct cores in the first bank, each once. Take the
+combined tails to be the leading \(d\times d\) truncation of a
+Hadamard matrix of order \(d+e\). For the array \(Z\) of new
+rows,
+\begin{equation}
+ E(X)=2\sum_{z\text{ a row of }Z}\norm{Gz\tr}^2
+             +\sum_{i\ne j}\ip{Z_i}{Z_j}^2 .
+ \label{eq:sum-split}
+\end{equation}
+Here the sum over rows counts their labels. When \(t=0\) the
+cores are empty and the scaled upper bound is immediate.
+For \(t>0\) the upper bound in Lemma~\ref{le:rows} is at most
+\(8w^2/t\), using \(ts_j\le w\), \(\lambda_j\le d\) and
+\(\sum_j\norm{a_j}^2=h\). The first term is at most
+\(16dw^2/t\le32w^3/t^2\). Under the lower bound hypotheses,
+each such row contributes at least \(th^2/60\ge w^2/(240t)\)
+against the old rows. The first term is at least \(dth^2/30\),
+which gives the desired lower bound since \(d\ge2h\) and
+\(w\le2th\).
+
+The core dot is \(th\) on exactly \(2r\) ordered pairs of new
+rows and zero elsewhere. Each tail dot \(c_{ij}\) has magnitude
+at most \(e\), by the deleted columns. Thus the second term
+is bounded by \(4r(th)^2+2d^2e^2\le12w^3/t^2\).
+A repeated pair contributes \((th+c_{ij})^2\). Other pairs
+contribute \(c_{ij}^2\). The tail-only sum is \(de(d-e)\)
+plus the error of the deleted corner by
+Proposition~\ref{pr:corner}.
+
+For the mixed construction use all rows of the supplied
+order-\(2h\) Hadamard matrix for the first bank, interpreting
+its \(2h\) columns as half-block coordinates. The resulting
+cores form an orthogonal basis of the mode space. Use \(r\)
+distinct rows of the same matrix after the column permutation
+for the surplus half patterns. Surplus cores are mutually
+orthogonal. Parseval gives a squared dot sum of \((th)^2\)
+against the first bank for each surplus core. The two upper estimates in
+\eqref{eq:sum-split} therefore still apply. In a normalized
+order-\(2h\) matrix the all-ones row survives every column
+permutation and, if chosen, has dot \(th\) with an all-ones
+basis core. The Parseval estimate is on the sum of squares.
+\end{proof}
+
+For comparison, if the prescribed array consists of \(w-d\)
+orthogonal sign rows of length \(w\), appending \(d\) independent
+uniform sign rows gives expected error \(wd(2w-d-1)\).
+Each ordered pair involving a new row contributes \(w\) in
+expectation, and the old pairs contribute zero.
+
+\subsection{Supplied widths and tensor factors}
+Use \(\Phi_\eps(n)=n^{7/3}(\log n)^\eps\) for the error scale.
+The parameter hypothesis \texttt{Parameters} at \(n,\eps\)
+consists of \eqref{eq:seed}, \eqref{eq:modes}, \eqref{eq:sizes},
+\(n=uw\), \(t\ge3\), maximality of \(G\), and Hadamard orders
+\(u,h,d+e\). Maximality means that no additional sign row is
+perpendicular to all the prescribed rows. There is also a
+real \(N\ge0\) satisfying
+\begin{align*}
+ 61N/64&\le h\le N,\qquad s_j\le 35N/32,\qquad
+ \lambda_j\ge13N/8,\\
+ 16n^{2/3}&\le t^2(\log n)^\eps\le64n^{2/3}.
+\end{align*}
+These bounds imply the two gap inequalities.
+
+\begin{theorem}[Formal]\label{th:supplied}
+Let \(n>1\), let \(\eps\) be real, and suppose the displayed
+\texttt{Parameters} are supplied. For each Hadamard factor \(Q\)
+of order \(u\) there is a separated sign completion \(X\)
+of the base \(G\) such that
+\[
+ \Phi_\eps(n)/7680\le E(Q\otimes X)\le 11\Phi_\eps(n)/4 .
+\]
+The lower bound holds for every separated sign completion of
+the base with arbitrary sign tails, followed by the same tensor.
+\end{theorem}
+\begin{proof}
+Use Proposition~\ref{pr:finite-completion} and the cube
+scaling in \eqref{eq:scales}. The base \(w^3\) becomes \(n^3\)
+and the bounds on \(t^2(\log n)^\eps\) give the constants.
+\end{proof}
+
+\begin{theorem}[Formal conditional on the supply]\label{th:all-orders}
+Assume \texttt{KlineSmallBranch}, the two-range supply of
+two-block data specified in Appendix~\ref{app:supply}.
+For each \(\eps>0\), every sufficiently large multiple of four
+\(n\) has a sign square of order \(n\) with
+\(E\le11\Phi_\eps(n)/4\).
+\end{theorem}
+\begin{proof}
+Use the common packet width \(W\) from
+\cite[Lemma 5 and equation (2)]{Kolpakov}, as derived in Lean
+from the packet construction. Write \(n=uw\) with \(u\) the
+full power of two dividing \(n/4\). For \(u\ge8W\), \(n/32\)
+is a positive multiple of \(W\) through \(n\), so tensor a
+Hadamard matrix of that order with a Walsh matrix of order
+32. This is the full-order branch of \cite[Section 7.1]{Kline}.
+
+For \(u<8W\), use the supply with first-prime parameter
+\(\eps/2\). It gives \(t=4P\) with
+\(n^{1/3}(\log n)^{-\eps/2}\le P\le
+2n^{1/3}(\log n)^{-\eps/2}\). With \(N=w/(t+2)\) and
+\(\Delta=w/t^2\), the widths are between \(N\) and \(N+\Delta/4\).
+Put \(z_j=s_j-N\). The width equation gives
+\(h=N-(z_0+z_1)/t\) and \(r=(1+2/t)(z_0+z_1)\).
+This gives the stated bounds on the sizes and on \(\lambda_j\).
+The supplied block count \(h=2q_0K\) and the common packets
+give the order \(h\), since \(W\mid K\) for large \(n\).
+Round \(d\) up to a multiple \(d+e\) of \(W\). Then
+\(e<W\), \(d+e\le n\), and \(e^2\le w\) eventually.
+The Walsh factor has the required order \(u\). Maximality
+follows from Kline's finite criterion, using the block
+actions and parity conditions \cite[Section 5]{Kline}.
+Theorem~\ref{th:supplied} gives the desired upper bound in
+this branch.
+\end{proof}
+
+The small branch supplies abstract finite data. The identification
+with the unmodified explicit arrays uses Kline's prime and
+multiplicity choices and his maximality argument
+\cite[Sections 3 to 5]{Kline}, and the two Gram formulas and
+block count \cite[Section 2]{KlineSizes}. These source steps are
+on paper. The separated lower bound concerns completing the base
+array before taking its Walsh tensor. The large power of two
+argument uses the full Hadamard order directly, and gives no
+completion estimate for the modified arrays of
+\cite[Section 7.1]{Kline}.
+
+\subsection{Projection of tails and a surplus of cores}
+For one mode, let \(P\) be real with \(PP\tr=sI\) for \(s>0\).
+For a target \(v\) put \(\Pi=P\tr P/s\) and \(y_*=P\tr v/s\).
+The formal identities
+\[
+ \norm{Py-v}^2=s\norm{\Pi y-y_*}^2,\qquad
+ \norm{y_*}^2=\norm v^2/s
+\]
+follow by applying \(P\tr\) to the residual. The projection is
+contractive, so nearest-sign rounding of \(y_*\) gives an upper
+bound for the projected error. It can miss the minimum:
+\(P=(1,1,1,1)\) and \(v=2\) give a constant target \(1/2\).
+Rounding up gives residual 2, while three plus signs and one
+minus sign give zero.
+
+At \(v=-2T_j a_j\), the target norm squared is
+\(\lambda_j\norm{a_j}^2/s_j\). At the above widths
+\(\lambda_j/s_j=2-(t+2)z_j/(N+z_j)\).
+When \(t\) grows, \(z_j/(\Delta/4)\) tends to one and
+\(h/s_j\) tends to one, the ratio tends to \(7/4\).
+If \(\norm{a_j}^2=h/2\), the ratio of the target squared
+norm to \(s_j\) then tends to \(7/8\). The projected-distance
+identity and rounding are in the
+\klinefile{Completions/TailBounds.lean}{tail estimates},
+and the target norm and limits are in
+\klinefile{Completions/TailSpecialization.lean}{the width specialization}.
+
+\begin{proposition}[Formal]\label{pr:surplus}
+Take a supplied \texttt{KlineArray} at width \(w>0\) and
+\(t\ge16\), as in Appendix~\ref{app:supply}, with
+\(s_0\in[N,N+\Delta/4]\) and
+\(s_1\in[N+\Delta/8,N+\Delta/4]\). Consider a sign square \(X\)
+whose leading core is \(S\) from this data. Suppose the \(d\)
+appended cores consist of a full orthogonal first bank of
+\(2h\) sign cores in the two-mode space, and \(r=d-2h\)
+surplus sign cores in that space. Then
+\[
+ w^3\le64t^2 E(X)
+\]
+for every choice of sign tails.
+\end{proposition}
+\begin{proof}
+Use the orthonormal frame \(U_0\) with columns
+\(e_i\otimes v_j/\sqrt{t}\) and put \(L=th\).
+The Gram of \(S\) on columns is \(wI-U_0
+\operatorname{diag}(ts_j)U_0\tr\), with each width repeated
+\(h\) times, by the supplied Gram formula. The first bank
+contributes \(LU_0 U_0\tr\). If the surplus cores are
+\(M U_0\tr\), the principal core block of the column defect
+is therefore
+\[
+ U_0(M\tr M-D_1)U_0\tr,\qquad
+ D_1=\operatorname{diag}(t(s_j-h)).
+\]
+Its squared norm is \(\norm{M\tr M-D_1}_F^2\).
+Since each surplus core has squared norm \(L\),
+\(\norm{M\tr M}_F^2=\norm{MM\tr}_F^2\ge rL^2\).
+The mixed trace is at most \(rLt\max_j(s_j-h)\).
+With \(s_j\ge h\) and \(\max_j(s_j-h)\le r\), this gives
+\(E(X)\ge rL^2(1-2r/h)\). The window conditions give
+\(r\ge\Delta/8\), and substitution of
+\(h=N-(z_0+z_1)/t\), \(r=(1+2/t)(z_0+z_1)\) gives
+\(64t^2 rL^2(1-2r/h)\ge w^3\).
+\end{proof}
+
+There is a weaker lower bound on paper for arbitrary appended rows
+of the unmodified base arrays. In Kline's parity calculation
+\cite[Section 5]{Kline}, \(P_jy_j\bmod4\) is a constant even
+residue and \(T_j\bmod2\) is invertible and fixes constants.
+If both directions occur, the residual in each mode has at
+least one entry of absolute value two or more. Thus
+\(\norm{Gz}^2\ge8t\). If a single direction occupies all the
+blocks, \(\sqrt{h\lambda_j}-s_j\ge N/8\) by the window
+bounds, giving \(\norm{Gz}^2\ge tN^2/64\).
+If a half is nonconstant, its squared distance to the constants
+is at least two. The complement of the two-mode space has
+core Gram \(wI\), so the response there costs at least \(2w\).
+For \(h\ge4\) and \(N^2\ge512\) all three cases give
+\(E(X)\ge16td\) after summing the old versus new row
+contribution. With a Walsh factor of order \(u\), a row
+reshaped as a \(w\times u\) sign matrix \(Z\) contributes
+\(u\norm{GZ}_F^2\) against the old rows. There are \(ud\)
+new rows, so this lower bound scales by \(u^3\) even for
+arbitrary appended rows. The per-mode estimates used here
+are checked in Lean, with the aggregate deduction on paper.
+
+\section{Open questions}\label{sec:questions}
+\begin{enumerate}
+\item Can an energy other than the four \(L_j\) occur strictly
+between \(16n\) and \(32(n-4)\)?
+\item Does a positive Hall defect ever have distance \(n\) above
+order 20, or is its distance always \(n+2\) there?
+\item Does a matching square force a Hadamard matrix of its order
+to exist even when every transversal fails?
+\item At a matching square with \(D(X)>n\), can the least peak
+error along a path of single flips exceed \(2n^2+32\)?
+\item Can using different transversals in different outer block
+rows restore completion for either of the two inputs of
+Theorem~\ref{th:first}?
+\item Is \(F(X)=\dst(X)\) whenever the latter cost is defined?
+More specifically, for \(d(X,H)=k\le n/2\) with \(H\) Hadamard,
+is the fractional cost exactly \(k\), giving tensor distance
+\(t^2k\) at every Hadamard factor of order \(t\)? Are the
+optimal law and tensor repair unique when \(k<n/2\)?
+Is \(F(X)=n\) for every matching square,
+even without a Hadamard target? If so, can the normalized tensor
+cost of record 800015 approach 32 despite its external lower bound
+38 on ordinary repair?
+\item What is the least error attainable with arbitrary appended
+rows for the unmodified arrays of \cite[Sections 3 to 5]{Kline},
+including their Walsh tensors? With \(n=uw\), \(t=4P\) and
+first-prime parameter \(\eps/2\), can one show, uniformly over
+the arrays, a lower bound of order \(u^2nt^2\), hence at least of
+order \(u^2n^{5/3}/(\log n)^\eps\)? What is attainable with
+mixed cores at small surplus \(d-2h\)?
+\item How much ordinary or normalized repair do the explicit
+constructions require? For a truncation deleting \(r\) rows and
+columns with \(1\le r\le n\), do the bounds
+\[
+ \frac{r(\sqrt n-\sqrt r)^2}{4}\le F(X)\le
+ \frac{rn^2}{2(n+r)}
+\]
+hold, and can normalized repairs achieve the same order \(nr\)
+when \(r=o(n)\)? For a sign square formed by putting new rows \(Z\)
+below orthogonal rows \(G\), is
+\(F(X)\ge\norm{ZG\tr}_F^2/(8n)\)?
+In particular, can one obtain the lower bound
+\(n^{4/3}(\log n)^\eps/122880\) for the normalized cost of the
+separated completions at the scaled widths?
+\item Can an explicit construction attain \(E=o(n^2)\) at every
+sufficiently large multiple of four?
+\end{enumerate}
+
+\appendix
+\section{The two-range supply}\label{app:supply}
+The exact supply used in Theorem~\ref{th:all-orders} is the
+proposition \texttt{Completions.KlineSmallBranch}. Let \(\log^* n\)
+be the least \(i\ge0\) for which \(n\) is at most the \(i\)th term
+of the tower beginning with 2 and sending \(a\) to \(2^a\).
+For each nonnegative integer \(C\) set \(W(n)=2^{C3^{\log^* n}}\).
+The supply assumes that for every \(n\) and \(1\le a\le n\) the
+two-sided packet predicate \texttt{PacketAt} holds at length
+\(a\) and exponent \(C3^{\log^* n}\), as defined in the
+\href{\repobase/submitted-lean/hadamard-orders-after-young-v2/after-young/ButsonTowers/ShortIntervalTheorem.lean}{packet development}.
+Whenever this packet assumption holds, the supply requires
+the following for each \(\alpha>0\) and all sufficiently large
+\(n\). For every \(n=2^v(4m)\) with \(m\) odd and \(2^v<8W(n)\),
+put \(w=4m\), \(Y=n^{1/3}(\log n)^{-\alpha}\).
+Each of the ranges \([Y,11Y/10]\) and \([19Y/10,2Y]\)
+contains a prime \(P\equiv1\bmod4\) with the following data.
+
+Set
+\[
+ t=4P,\quad N=w/(t+2),\quad \Delta=w/t^2,\quad
+ g=2^{\lceil\sqrt{W(n)\log\log n}\rceil},\quad K=g^2 .
+\]
+There is a prime \(p\) with \(N<p\le N+\Delta/8\), and
+nonnegative integers \(d_0,B_0,B_1,M,\xi,x_0,x_1,\rho\)
+such that
+\begin{align*}
+ w&=4(32g^2M+d_0),\qquad g\mid B_1,\\
+ p+1+(t-4)d_0+tB_0&=16g^2\xi,\\
+ 2x_0&\equiv \xi\pmod P,\qquad x_0+x_1\equiv4M\pmod P,\\
+ \rho+tB_1&\equiv32g^2x_1\pmod{4tK}.
+\end{align*}
+The spacing satisfies \(4tK\le\Delta/8\).
+There is a \texttt{KlineArray} at \((w,t,p+1,s_1,K)\)
+for every integer \(s_1\in[N,N+\Delta/4]\) congruent to
+\(\rho\bmod4tK\).
+
+Here a \texttt{KlineArray} at \((w,t,s_0,s_1,K)\) means the
+block data \eqref{eq:seed} and \eqref{eq:modes}, a nonnegative
+integer \(q_0\) with \(h=2q_0K\), the width equation
+\(w=th+s_0+s_1\), and \(\lambda_j=w-ts_j\).
+It includes \(\det S\ne0\), commutation of \(S\) with
+\(I_h\otimes v_jv_j\tr\) for each \(j\), and the column Gram
+identity
+\[
+ S\tr S=wI-I_h\otimes\bigl(s_0v_0v_0\tr+s_1v_1v_1\tr\bigr).
+\]
+The residue conditions imply \(p\equiv3\bmod4\) and \(g\mid s_1\).
+The lower bound on the spacing as a positive integer and its
+upper bound \(\Delta/8\) imply \(p+1\le N+\Delta/4\),
+and one may choose \(s_1\) in the upper half of its window.
+The conditional hypothesis supplies one successful first prime
+in each range. The multiplicities of successful primes and the
+explicit Paley, Walsh and signed shift construction used by
+\cite[Sections 3 to 5]{Kline} lie outside the predicate.
+
+\section{Lean verification}\label{app:lean}
+The three projects are at commit
+\href{https://github.com/paf0186/math/tree/4639c1c1ab370a61d6800783bf4d81f86a7eaec1}{\texttt{4639c1c1ab370a61d6800783bf4d81f86a7eaec1}}
+of \nolinkurl{github.com/paf0186/math}. Use Lean
+\texttt{v4.38.0-rc2} and Mathlib at \texttt{3b556f8}.
+The audits give 451 axiom reports across 36 files.
+The only axioms reported are \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+A certified computation uses Lean to check finite data or
+enumeration steps as part of a proof. The external energy census
+and mask experiments use separate programs. The build instructions
+and full scope ledger are in the
+\levelsfile{LEAN-STATUS.md}{Lean inventory} and the three
+project READMEs.
+
+In the first table, names written with the prefix \texttt{Levels.}
+use the root namespace \texttt{Levels}. The other names are
+relative to \texttt{NearMiss.Levels}.
+In the other tables all names are relative to
+\texttt{TensorRepair} or \texttt{Completions}, respectively.
+The audit files print the assertions or their axiom dependencies.
+
+\newcommand{\dcl}[1]{\nolinkurl{#1}}
+\newcommand{\laudit}[1]{\levelsfile{#1.lean}{\texttt{#1}}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\small
+\begin{longtable}{@{}P{.085\linewidth}P{.24\linewidth}P{.605\linewidth}@{}}
+\toprule
+Result & Levels audit & Declarations\\
+\midrule
+\endhead
+\ref{th:boundary} & \laudit{BoundaryAudit}, \laudit{MixedAudit},
+\laudit{HomogeneousAudit} &
+\dcl{boundary}, \dcl{Levels.mixed_boundary}, \dcl{homogeneous_obstruction},
+\dcl{Perfect.far}\\
+\ref{le:radial} & \laudit{PeakAudit} &
+\dcl{Peak.distance_lower}\\
+\ref{th:peak} & \laudit{PeakAudit} &
+\dcl{Peak.path_lower}, \dcl{Peak.improvement_lower}, \dcl{Peak.one_edit_axis},
+\dcl{Peak.stage_energy}, \dcl{Peak.shortest_path_exact},
+\dcl{Peak.nearest_improvement}\\
+\ref{th:interval} & \laudit{BoundaryAudit}, \laudit{SpectrumAudit} &
+\dcl{repairable_iff}, \dcl{recognize_three}, \dcl{no_repair},
+\dcl{cut_budget}, \dcl{energy_mod}, \dcl{d_parity},
+\dcl{open_interval}, \dcl{triple_spectrum}\\
+\ref{pr:adjacent} & \laudit{SpectrumAudit} &
+\dcl{adjacent}, \dcl{adjacent_family}\\
+\ref{pr:three} & \laudit{ThreeAudit}, \laudit{CensusAudit} &
+\dcl{ThreeCut.three_by_three}, \dcl{ThreeCut.pattern_count}, \dcl{ThreeCut.nonzero_count}\\
+\ref{th:hall-form} & \laudit{HallAudit}, \laudit{HallCensusAudit} &
+\dcl{Levels.Hall.positive_defect_iff_orrick}, \dcl{Levels.Hall.normal_form},
+\dcl{Levels.Hall.energy}, \dcl{hall_rank}\\
+\ref{th:hall-distance} & \laudit{DistanceAudit}, \laudit{LowerAudit},
+\laudit{ExceptionAudit}, \laudit{TwelveAudit}, \laudit{TwentyAudit} &
+\dcl{Levels.PositiveHallDefect.distance_upper},
+\dcl{Levels.PositiveHallDefect.distance_lower},
+\dcl{Tight.distance_options}, \dcl{Twelve.all_twelve},
+\dcl{Twelve.hall_levels}, \dcl{Twenty.all_twenty},
+\dcl{Twenty.signed_twenty}\\
+\ref{th:one-cut} & \laudit{OneCutAudit} &
+\dcl{OneCut.classify_signed}, \dcl{OneCut.Cut.rank_and_parity},
+\dcl{OneCut.of_minority_four}, \dcl{OneCut.rank_transpose}\\
+\ref{pr:hall-count} & \laudit{OrientationsAudit}, \laudit{HallCensusAudit} &
+\dcl{HallCensus.Orientations.count}, \dcl{HallCensus.Orientations.one_orbit},
+\dcl{HallCensus.seven_classes}, \dcl{HallCensus.Marked.exact_seven}\\
+\ref{pr:finite-levels} & \laudit{CensusAudit}, \laudit{HomogeneousAudit} &
+\dcl{Census.two}, \dcl{order_eight_boundary}, \dcl{Census.eight},
+\dcl{Census.three_at_twelve}, \dcl{Census.eleven},
+\dcl{Census.fifteenA}, \dcl{Census.fifteenB}\\
+\ref{th:lines} & \laudit{NormalAudit}, \laudit{TransversalAudit},
+\laudit{ParityAudit}, \laudit{SmallAudit} &
+\dcl{Completion.normalize}, \dcl{Completion.Normal.transversal},
+\dcl{Completion.Pair.both_perfect}, \dcl{Completion.Pair.refined_iff},
+\dcl{Completion.Pair.orthogonal_additions},
+\dcl{Completion.Pair.adds_iff_lines}, \dcl{Completion.Pair.lines_exhausted}\\
+\ref{pr:lattice} & \laudit{CompletionAudit}, \laudit{MoveAudit} &
+\dcl{Completion.Pair.integral}, \dcl{Completion.Pair.real_self_dual},
+\dcl{Completion.Pair.unit_sign}, \dcl{Completion.Pair.standard_iff},
+\dcl{Completion.Pair.by_ratios}, \dcl{Completion.Pair.commuting}\\
+\ref{pr:ternary} & \laudit{TernaryAudit} &
+\dcl{Completion.Ternary.obstruction}, \dcl{Completion.Ternary.no_twenty},
+\dcl{Completion.Ternary.no_twenty_eight}\\
+\ref{th:first} & \laudit{FirstAudit}, \laudit{PrefixAudit},
+\laudit{SigningAudit}, \laudit{SmallAudit}, \laudit{FailureAudit}, \laudit{OddAudit} &
+\dcl{Completion.Small.first_failure}, \dcl{Completion.Small.every_selection},
+\dcl{Completion.Small.all_twenty_four},
+\dcl{Completion.Small.Orbit.one8}, \dcl{Completion.Small.Orbit.one12},
+\dcl{Completion.Small.Orbit.one16}, \dcl{Completion.Counterexample.failure},
+\dcl{Completion.Odd.failure}\\
+\ref{th:trans-tensor} & \laudit{TensorCountAudit} &
+\dcl{Completion.Normal.tensorAdds_max},
+\dcl{Completion.exists_normal_tensorAdds_max},
+\dcl{Completion.Counterexample.tensorAdds_max},
+\dcl{Completion.Odd.tensorAdds_max}\\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{@{}P{.085\linewidth}P{.24\linewidth}P{.605\linewidth}@{}}
+\toprule
+Result & Tensor repair audit & Declarations\\
+\midrule
+\endhead
+\ref{th:relax} & \tensorfile{Audit.lean}{\texttt{Audit}} &
+\dcl{tile_rowGram}, \dcl{tile_columnGram}, \dcl{tile_law},
+\dcl{tile_expectedDistance}, \dcl{relaxation_bounds}, \dcl{realLP_minimum},
+\dcl{tensor_distance}, \dcl{tensor_cost_multiple}, \dcl{realLP_dual_lower}\\
+\ref{pr:mark} & \tensorfile{Audit.lean}{\texttt{Audit}} &
+\dcl{markDual_certificate}, \dcl{mark_costs}, \dcl{mark_tensor_minimum}\\
+\ref{th:ones} & \tensorfile{Audit.lean}{\texttt{Audit}} &
+\dcl{J8_attains_fractional}, \dcl{J8_mixed_hadamard}, \dcl{J8_mixed_distance},
+\dcl{J8_tensor_repair_savings}, \dcl{J8_optimal_at_multiple_of_twelve},
+\dcl{FourWords.hadamard}, \dcl{FourWords.cost}\\
+\ref{pr:sm-factors} & \tensorfile{Audit.lean}{\texttt{Audit}} &
+\dcl{J8_dyadic_no_attainment}, \dcl{J8_factor_two_lower},
+\dcl{J8_factor_four_excess}, \dcl{J8_column_gap}, \dcl{J8_row_gap},
+\dcl{J8_inequalityTile_probability}\\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{@{}P{.085\linewidth}P{.24\linewidth}P{.605\linewidth}@{}}
+\toprule
+Result & Construction audit & Declarations\\
+\midrule
+\endhead
+\ref{pr:corner} & \klinefile{Audit.lean}{\texttt{Audit}} &
+\dcl{corner_error}, \dcl{corner_profile}, \dcl{corner_row_bound},
+\dcl{corner_partner_bound}\\
+\ref{th:trunc} & \klinefile{Audit.lean}{\texttt{Audit}} &
+\dcl{unrestricted_proved}, \dcl{kolpakov_proved},
+\dcl{kolpakov_truncation_profiles}\\
+\ref{le:rows} & \klinefile{Audit.lean}{\texttt{Audit}} &
+\dcl{cross_identity}, \dcl{cross_bound}, \dcl{separated_lower}\\
+\ref{pr:finite-completion} &
+\klinefile{Audit.lean}{\texttt{Audit}},
+\klinefile{PatternAudit.lean}{\texttt{PatternAudit}} &
+\dcl{complete}, \dcl{lower}, \dcl{patterns}, \dcl{stack_energy},
+\dcl{separated_row_cost}, \dcl{repeated_pair_count},
+\dcl{repeated_pair_contribution}, \dcl{truncated_tail_corner},
+\dcl{permuted_completion_upper}, \dcl{permuted_patterns_parseval}\\
+\ref{th:supplied} & \klinefile{Audit.lean}{\texttt{Audit}} &
+\dcl{Parameters.gap}, \dcl{kline_completion}, \dcl{any_tails},
+\dcl{tensor_energy}\\
+\ref{th:all-orders} & \klinefile{Audit.lean}{\texttt{Audit}} &
+\dcl{common_packets}, \dcl{large_power_of_two_order},
+\dcl{parameters_of_kline_array}, \dcl{kline_from_source},
+\dcl{all_orders_from_source}\\
+\ref{pr:surplus} &
+\klinefile{Audit.lean}{\texttt{Audit}},
+\klinefile{TailAudit.lean}{\texttt{TailAudit}} &
+\dcl{mixed_core_defect}, \dcl{TailBounds.surplus_gram_lower},
+\dcl{surplus_window_scale}, \dcl{kline_mixed_surplus_lower}\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Farrell}
+P.~Farrell, Sign matrices with Gram error below \(16n\) are within
+two entries of a Hadamard matrix, \hexag{2612.11970v1}.
+
+\bibitem{Trades}
+P.~Farrell, Minimum trades in Hadamard matrices, \hexag{2612.11583v1}.
+
+\bibitem{Hen}
+A.~Henriksson, Robust forms of the Hadamard conjecture: recovering
+Hadamard matrices from near-optimal certificates, version 1,
+\doi{10.5281/zenodo.24491094}.
+
+\bibitem{Stuck}
+Lynx 2.2 and GPT 6.3 (manuscript byline), Hadamard matrices and the
+art of getting stuck, \hexag{2612.04791v1}, contributed by T.~Banica.
+
+\bibitem{Orrick}
+W.~P.~Orrick, Switching operations for Hadamard matrices,
+\arx{math/0507515v4}.
+
+\bibitem{Mark}
+J.~Mark, Phase geometry, discrete traps, and exact rounding for
+Hadamard matrices, \href{https://aixiv.online/abs/2611.03103}{aiXiv 2611.03103v1}.
+
+\bibitem{Local}
+J.~Kline, A Hadamard matrix is determined by a vanishing fraction
+of its entries, \hexag{2612.04862v1}.
+
+\bibitem{Recovery}
+J.~Kline, Polynomial-time recovery of Hadamard matrices from random
+erasures and sign flips, \hexag{2612.07930v1}.
+
+\bibitem{Kline}
+J.~Kline, Partial Hadamard matrices with deficit near \(n^{2/3}\),
+\hexag{2612.07897v1}.
+
+\bibitem{Young}
+C.~Young, An asymptotic form of the Hadamard conjecture,
+\hexag{2612.00752v1}.
+
+\bibitem{KlineSizes}
+J.~Kline, Prescribing the size of maximal partial Hadamard matrices,
+\hexag{2612.07927v1}.
+
+\bibitem{Diakin}
+V.~Diakin, Three signed Hadamard blocks: exact extension maxima
+and structural rigidity of equivalence classes, \hexag{2612.00559v1}.
+
+\bibitem{Hidden}
+V.~Diakin, Hidden correlations in fractional Hadamard completions:
+sharp recovery thresholds, Gram-matrix prediction, and a finite
+limit of 86 copies, \hexag{2612.10770v1}.
+
+\bibitem{Kolpakov}
+A.~Kolpakov, Hadamard orders in short intervals, \hexag{2612.00445v3}.
+
+\end{thebibliography}
+\end{document}
