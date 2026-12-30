@@ -3,3 +3,9 @@ import Completions.Profile
 import Completions.Orders
 import Completions.TailBounds
 import Completions.KlineParameters
+import Completions.CompletionDetails
+import Completions.RandomCompletion
+import Completions.TailSpecialization
+import Completions.MixedGeometry
+import Completions.PermutedPatterns
+import Completions.TruncationProfile

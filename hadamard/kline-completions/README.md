@@ -80,10 +80,23 @@ The paper's appendix maps the numbered results to the original declarations.
   orders, and proves `Kline` from `KlineSmallBranch`. It uses Kline's
   published Lean proofs of the finite maximality criterion and the
   Bulutoglu and Kaziska tensor lemma.
+* [CompletionDetails](Completions/CompletionDetails.lean) gives the
+  separate row cost, the old-row multiplicities and the exact tail
+  corner contribution. [RandomCompletion](Completions/RandomCompletion.lean)
+  computes the finite expectation for independent uniform new rows.
+  [TruncationProfile](Completions/TruncationProfile.lean) proves the
+  uniform relative row and column cost and the partner count.
+* [PermutedPatterns](Completions/PermutedPatterns.lean) gives the exact
+  repeated-pair counts and contributions. It proves the Parseval sum,
+  the all-ones example and the upper bound for every permutation and
+  every selection of distinct surplus patterns.
 * [TailBounds](Completions/TailBounds.lean) checks the projection and
-  surplus calculations and the parity estimates described in
-  [TAILS.md](TAILS.md). The geometric identification of the Gram blocks
-  and the further deductions about unrestricted rows there are on paper.
+  surplus calculations and the parity estimates in [TAILS.md](TAILS.md).
+  [TailSpecialization](Completions/TailSpecialization.lean) proves the
+  mode target norm, the two width limits and the surplus scale.
+  [MixedGeometry](Completions/MixedGeometry.lean) identifies the actual
+  principal core block and proves the lower bound for every choice of
+  tails with the prescribed first bank and a large surplus.
 
 The separate [pattern](PatternAudit.lean) and [tail](TailAudit.lean)
 audits are optional. The combined audit includes their results.

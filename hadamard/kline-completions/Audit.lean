@@ -147,3 +147,65 @@ open Completions.TailBounds
 #print axioms kline_from_source
 #check maximal_tensor
 #print axioms maximal_tensor
+
+#print CompletionSigns
+#print randomCompletion
+#print repeatedKey
+#print ModeIndex
+#print mixedCore
+#print modeRatio
+#print modeFrame
+#print rowCost
+#print rowPartners
+#check random_completion_expected_error
+#print axioms random_completion_expected_error
+#check separated_row_cost
+#print axioms separated_row_cost
+#check old_new_half_counts
+#print axioms old_new_half_counts
+#check truncated_tail_corner
+#print axioms truncated_tail_corner
+#check corner_partner_bound
+#print axioms corner_partner_bound
+#check truncated_row_profile
+#print axioms truncated_row_profile
+#check kolpakov_truncation_profiles
+#print axioms kolpakov_truncation_profiles
+#check repeated_pair_count
+#print axioms repeated_pair_count
+#check repeated_pair_contribution
+#print axioms repeated_pair_contribution
+#check mixed_core_halves
+#print axioms mixed_core_halves
+#check permuted_patterns_parseval
+#print axioms permuted_patterns_parseval
+#check permuted_all_ones_dot
+#print axioms permuted_all_ones_dot
+#check permuted_core_energy
+#print axioms permuted_core_energy
+#check permuted_completion_upper
+#print axioms permuted_completion_upper
+#check mode_target_norm
+#print axioms mode_target_norm
+#check width_ratio_identity
+#print axioms width_ratio_identity
+#check width_ratio_normalized
+#print axioms width_ratio_normalized
+#check mode_ratio_limits
+#print axioms mode_ratio_limits
+#check relative_width_estimates
+#print axioms relative_width_estimates
+#check width_window_limits
+#print axioms width_window_limits
+#check surplus_window_scale
+#print axioms surplus_window_scale
+#check mode_frame_orthonormal
+#print axioms mode_frame_orthonormal
+#check kline_seed_in_modes
+#print axioms kline_seed_in_modes
+#check mixed_core_defect
+#print axioms mixed_core_defect
+#check surplus_energy_chain
+#print axioms surplus_energy_chain
+#check kline_mixed_surplus_lower
+#print axioms kline_mixed_surplus_lower

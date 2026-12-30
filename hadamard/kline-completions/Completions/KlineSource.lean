@@ -78,6 +78,12 @@ structure KlineArray (w t s₀ s₁ K : ℕ) where
     B.S * (1 : Matrix (Fin h) (Fin h) ℤ).kronecker (vecMulVec B.v' B.v') =
       (1 : Matrix (Fin h) (Fin h) ℤ).kronecker (vecMulVec B.v' B.v') * B.S
 
+  /-- The column Gram formula in Kline 2612.07927v1, Section 2. -/
+  columnGram :
+    B.S.transpose * B.S = (w : Int) • (1 : Matrix (Core h t) (Core h t) Int) -
+      (1 : Matrix (Fin h) (Fin h) Int).kronecker
+        ((s₀ : Int) • vecMulVec B.v B.v + (s₁ : Int) • vecMulVec B.v' B.v')
+
 /-- The first and second prime and the free second-width coset in Kline
 2612.07897v1, Sections 3 and 4, for the small power of two branch.
 The bound on the step uses the source's eventual 4 t K = o(Delta). -/
