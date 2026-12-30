@@ -151,9 +151,23 @@ The [Lean audit](DistanceAudit.lean) checks the general bounds
 and repair, the two concrete defect and witness pairs, and the
 order 12 lower bound under the stated column counts. Those
 counts and the exact distance of the displayed order 12
-representative are also checked in Lean. The orbit census is a computational check in C++.
+representative are also checked in Lean. The search for all the orbits runs in C++.
 [TwentyAudit.lean](TwentyAudit.lean) proves the order 20 distance
 for all inputs satisfying the cuts.
+[HallCensusAudit.lean](HallCensusAudit.lean) verifies that the seven
+order 20 representatives have the required cuts and lie in different
+signed permutation classes. This proves the lower bound of seven
+independently of the search. The upper bound still uses the enumeration.
+
+For the inequivalence check, the signs on each axis are constant by
+the positive cross defects. Their product is positive by the corner.
+The corner and the aligned diagonal then force identical permutations
+of the twenty row and column labels. For each pair of representatives,
+[Seven.lean](Levels/HallCensus/Seven.lean) specifies a short sequence
+of labels in one matrix. Lean tries to map them into the other,
+checking equality of fields and both directed entries on each pair of
+labels. No such map exists. Every equivalence would give such a map,
+as proved by `HallCensus.equivalence` and `Matches.search_ok`.
 
 To reproduce from this directory, supply the order 20 file whose
 SHA256 is listed in [the near-miss checksums](../checksums).

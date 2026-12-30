@@ -187,3 +187,8 @@ matching, so the matching lower bound and the triangle inequality
 apply. The audit also checks distances two and eight at the order
 eight boundary. These checks do not establish class counts or
 exhaustion of the census.
+
+[HallCensusAudit.lean](../HallCensusAudit.lean) checks seven inequivalent
+Hall representatives at twenty by the [partial pattern test](../Distance.md).
+Its lower bound on the number of classes does not require the classification
+of the starting Hadamard matrices.

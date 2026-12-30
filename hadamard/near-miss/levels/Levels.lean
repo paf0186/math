@@ -7,3 +7,5 @@ import Levels.Twelve
 import Levels.Twenty
 import Levels.Census
 import Levels.ThreeCount
+import Levels.HallCensus.Seven
+import Levels.CutRank
