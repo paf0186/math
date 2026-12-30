@@ -33,18 +33,21 @@ targets do not assert that a target exists.
 | [Twelve](Twelve.md) and [Twenty](Twenty.md). Every Hall input at 12 has distance 10 and at 20 has distance 22, including the signed versions. | Formal. `all_twelve`, `hall_levels`, `all_twenty`, `signed_twenty`. The order 20 exclusion uses row moments and the edit inequality. | TwelveAudit.lean, TwentyAudit.lean |
 | [Distance, finite checks](Distance.md#finite-checks). At 12 the 4096 orientations yield 128 distinct retained forms and a single signed class. | Certified computation. `Orientations.exhaust`, `count`, `classification`, `distinct_forms`, `same_class`, `field_form`, `one_orbit` include the reduction from arbitrary cuts. | OrientationsAudit.lean |
 | At 20 at least seven signed classes occur, all at distance 22. | Certified computation. `HallCensus.equivalence`, `aligned`, `exclusions`, `seven_classes`, `nearest20`. The equivalence test applies to the aligned forms. | HallCensusAudit.lean, TwentyAudit.lean |
+| [Marked choices at 20](Marked.md). Exactly seven classes conditional on the three explicit Hadamard bases being exhaustive. Each base has 1140 marked choices, covered from 3, 3 and 1 starting choices. | Certified computation and formal reduction. `Marked.hadamard`, `counts`, `representatives`, `appears`, `Copy.cut`, `Copy.outside`, `reduce`, `unique`, `exact_seven`. | HallCensusAudit.lean |
 | [Census](census/README.md). Occurrence of boundary distances 2, 4 and 8 at eight, the four distant examples of [far.csv](census/far.csv) at distances 9, 11, 15 and 15, and the strict stall at 12 refuting the extension of the minority theorem. | Certified computation. `Census.two`, `order_eight_boundary`, `Census.eight`, `Census.three_at_twelve`, `Census.eleven`, `Census.fifteenA`, `Census.fifteenB`. | CensusAudit.lean, HomogeneousAudit.lean |
 
 The following census totals still depend on external computations.
 
-* **On paper.** [The order 20 Hall inversion](Distance.md#finite-checks)
-  retains 52416 outputs and reduces them to at most seven classes. A
-  proof by this route needs the completeness of the three input
-  Hadamard classes (Orrick, arXiv:math/0507515v4, Section 6), a cover
-  of the ordered signed quadruples and their forced remaining labels,
-  and a checked permutation to a representative for every success.
-  The saved totals do not supply these certificates. The radius 20
-  search is redundant for the distance conclusion.
+* **On paper.** `Marked.Classified` states the order 20 Hadamard
+  classification for the three supplied bases (Orrick,
+  arXiv:math/0507515v4, Section 6). The finite checks verify that
+  these bases are Hadamard. Coverage of all Hadamards is external.
+  The [separate inversion](Distance.md#finite-checks) count of 52416
+  labelled outputs and its per-class frequencies would require a
+  checked enumeration and deduplication of the ordered signed row
+  choices. The marked choice proof bypasses those intermediate counts.
+  The probe totals in the distance searches describe the external
+  programs. The lower bounds have independent proofs.
 * **On paper.** [The full census](census/README.md) counts 56604 classes
   through the upper endpoint at 8, 12, 16 and 20. This includes the
   tables by energy, parity, rank, stall and distance, the transpose and

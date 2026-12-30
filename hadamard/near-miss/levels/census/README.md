@@ -192,3 +192,6 @@ exhaustion of the census.
 Hall representatives at twenty by the [partial pattern test](../Distance.md).
 Its lower bound on the number of classes does not require the classification
 of the starting Hadamard matrices.
+The [marked choice proof](../Marked.md) checks the upper bound of
+seven from the classification of the three starting Hadamards. Its
+enumeration is independent of the raw inversion count.

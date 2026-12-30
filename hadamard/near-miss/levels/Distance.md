@@ -158,13 +158,16 @@ The [Lean audit](DistanceAudit.lean) checks the general bounds
 and repair, the two concrete defect and witness pairs, and the
 order 12 lower bound under the stated column counts. Those
 counts and the exact distance of the displayed order 12
-representative are also checked in Lean. At twenty, C++ supplies the upper bound on the number of orbits.
+representative are also checked in Lean. The labelled output count at
+twenty comes from the C++ program.
 [TwentyAudit.lean](TwentyAudit.lean) proves the order 20 distance
 for all inputs satisfying the cuts.
 [HallCensusAudit.lean](HallCensusAudit.lean) verifies that the seven
 order 20 representatives have the required cuts and lie in different
 signed permutation classes. This proves the lower bound of seven
-independently of the search. The upper bound still uses the enumeration.
+independently of the search. For the upper bound the same audit
+checks [the marked choices](Marked.md) using only the classification
+of order twenty Hadamard matrices as a hypothesis.
 
 For the inequivalence check, the signs on each axis are constant by
 the positive cross defects. Their product is positive by the corner.
