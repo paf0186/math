@@ -6,3 +6,12 @@ import TensorRepair.Witness
 import TensorRepair.Design
 import TensorRepair.Mark
 import TensorRepair.Parity
+import TensorRepair.Attainment
+import TensorRepair.RealLP
+import TensorRepair.BlockParity
+import TensorRepair.Equality
+import TensorRepair.Translation
+import TensorRepair.Examples
+import TensorRepair.Permuted
+import TensorRepair.FourSlots
+import TensorRepair.FourWordProof

@@ -11,6 +11,9 @@ squares of all entries of A, equally of B. Distance counts different
 entries in fixed labels. A claim about every Hadamard target does
 not assume that a target exists.
 
+The [Lean inventory](LEAN-STATUS.md) lists the audited statements,
+checked computations and remaining external inputs.
+
 ## General results
 
 Assume n >= 12. Each of the following results has a Lean proof.
@@ -40,11 +43,12 @@ Assume n >= 12. Each of the following results has a Lean proof.
   against n-4 and zero elsewhere. This is equivalent to the block
   replacement in [Hall](Hall.md) on a Hadamard matrix in Orrick's
   displayed Hall form. The energy is 32(n-4). The distance is ten
-  at order twelve and either n or n+2 for larger orders. See
+  at order twelve, 22 at order twenty and either n or n+2 above twenty. See
   [Distance](Distance.md) for the repair and first bounds,
   [Lower](Lower.md) for the exclusion of n-4,
   [Exception](Exception.md) for the exclusion of n-2 above order
-  twelve and [Twelve](Twelve.md) for the ten entry construction.
+  twelve and [Twelve](Twelve.md) for the ten entry construction. See
+  [Twenty](Twenty.md) for the exclusion of distance twenty.
 
 The full spectrum between the endpoints remains open in general.
 An additional energy would have to occur far from every target.
@@ -66,8 +70,19 @@ In the open interval no additional energies occur through order
 twenty. Four classes there have distance greater than three,
 including a counterexample at order twelve to extending the result
 on two minorities of size three. At order twenty all seven Hall
-classes have distance twenty-two. These exhaustive statements are
-computations in C++ and Python, separate from the Lean proofs.
+classes have distance twenty-two. The distance follows for every such
+input from [Twenty](Twenty.md). [HallCensusAudit.lean](HallCensusAudit.lean)
+also verifies seven pairwise inequivalent representatives and the
+real rank of both positive Hall defects. The [marked choices](Marked.md)
+give a checked upper bound of seven conditional on the three
+Hadamard representatives covering order twenty. Coverage of the
+full census still uses the external C++ and Python programs.
+[OrientationsAudit.lean](OrientationsAudit.lean) proves that all positive
+Hall inputs at twelve are equivalent and counts the 128 retained forms.
+[CensusAudit.lean](CensusAudit.lean) checks each of the four distant
+examples, as well as the occurrences of distances two and eight on
+the order eight boundary. [HomogeneousAudit.lean](HomogeneousAudit.lean)
+includes the distance four example.
 
 Run the following from this directory with distinct scratch paths.
 The second calculation enumerates the Hall forms separately using
@@ -125,9 +140,9 @@ From this directory fetch the Mathlib cache before building.
     ./audit.sh
 
 [Levels.lean](Levels.lean) imports the final modules. The
-[script](audit.sh) saves the build log and ten audit logs in
+[script](audit.sh) saves the build log and fourteen audit logs in
 .lake/audits or a directory supplied as its argument. It checks
-all 64 axiom reports against propext, Classical.choice and
+all 118 axiom reports against propext, Classical.choice and
 Quot.sound. These files list the statements to compare with the
 proofs above.
 
@@ -136,4 +151,6 @@ proofs above.
 | Matching and mixed cases, recognition | [Homogeneous](HomogeneousAudit.lean), [Mixed](MixedAudit.lean), [Boundary](BoundaryAudit.lean) |
 | Intermediate energies | [Spectrum](SpectrumAudit.lean), [Three](ThreeAudit.lean) |
 | Hall form and repair | [Hall](HallAudit.lean), [Distance](DistanceAudit.lean) |
-| Sharp lower bounds and small order | [Lower](LowerAudit.lean), [Exception](ExceptionAudit.lean), [Twelve](TwelveAudit.lean) |
+| Sharp lower bounds and small order | [Lower](LowerAudit.lean), [Exception](ExceptionAudit.lean), [Twelve](TwelveAudit.lean), [Twenty](TwentyAudit.lean) |
+| Census examples and supporting counts | [Census](CensusAudit.lean) |
+| Rank and Hall representatives | [HallCensus](HallCensusAudit.lean), [Orientations](OrientationsAudit.lean) |

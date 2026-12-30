@@ -54,3 +54,7 @@ entry gives energy 24m + 8(n-1-2m) = 16(n-2). Apply the
 [recognition test](Boundary.md) to finish.
 
 [ThreeAudit.lean](ThreeAudit.lean) checks both conclusions.
+[CensusAudit.lean](CensusAudit.lean) checks the exact pattern count,
+the number of nonzero coefficients and the counterexample at twelve.
+The latter has energy 216, minorities of size three and minimum
+distance nine. Every single flip increases its energy.

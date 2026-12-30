@@ -6,3 +6,8 @@ import Levels.Completion.Parity
 import Levels.Completion.Ternary
 import Levels.Completion.Failure
 import Levels.Completion.Odd.Example
+import Levels.Completion.Small.Data
+import Levels.Completion.Small.Transfer
+import Levels.Completion.Small.All
+import Levels.Completion.RealDual
+import Levels.Completion.Small.MatchingClasses

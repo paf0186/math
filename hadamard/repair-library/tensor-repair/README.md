@@ -19,6 +19,9 @@ available at every further Hadamard multiple by tensoring the repair
 and the input with the same Hadamard matrix. In particular the strict
 gain for J persists at every such multiple of twelve.
 
+The [Lean inventory](../../near-miss/levels/LEAN-STATUS.md) lists the audited statements,
+checked computations and remaining external inputs.
+
 ## The relaxation
 
 For any repaired Hadamard H of order tn, multiply its block H_pq by
@@ -168,8 +171,14 @@ do not give a gap for this tensor infimum.
 Run `python3 verify_witness.py` with NumPy. It reconstructs the
 order-twelve factor and the order-96 witness from fixed data,
 checks both Grams and all tile line sums, and counts the edits.
-It verifies both the short two-tile witness in Lean and the
-independent four-word witness found by the search.
+Lean checks both the short two-tile witness and the independent
+four-word witness. In the namespace `FourWords`, `same_factor`
+identifies the outer factor, `correlations` and `hadamard` check
+orthogonality, and `column`, `row` and `counts` give 48 tiles of
+line sum four and 96 of line sum two after correcting their signs.
+The theorem `cost` gives 3072 edits. The proof uses the displayed
+masks directly and does not depend on the search history.
+
 `python3 search_goethals_seidel.py` reproduces the original
 independent Fourier search with a fixed seed. That search uses
 four complementary words on Z/3 times F2^3. Its frequency
@@ -193,19 +202,39 @@ shift-one sum is -8.
 
 Lean imports the rational sign and Hadamard predicates from the
 deposited after-Young port, and the two Mark matrices from the
-deposited near-miss proof. The audit includes the relaxation,
-the weak dual, the exact lifting identities, the Mark certificate,
-and the exact value of each of F, D_st and D for J. The rational
-point description of the finite LP and the frequency-search
-derivation remain on paper. The audit includes the two-copy
-parity bound and the line inequality used in the equality-set
-argument. The averaging of that inequality is given above.
+deposited near-miss proof. The audit includes the exact lifting
+identities, the Mark minimum at each factor, the values of F, D_st
+and D for both Mark and J, and persistence under further Hadamard
+factors.
+
+The theorem `realLP_minimum` identifies the rational infimum with
+the minimum of the real linear program and produces a rational
+vertex attaining it. The audit checks the compactness of the
+feasible set, the merging of repeated outcomes, weak duality over
+the reals, and the effect of symmetrizing the dual coefficients.
+
+The audit checks the line inequality, the two-copy lower bound,
+divisibility by four of the sign sum in each block row, and the
+four possible excesses for a strict gain at factor four. Both slack
+identities, the probability bound for a tile outside the equality
+set, and membership of every order-96 witness tile are in the audit.
+
+The audit also checks the circulant correlations, the uniformly
+permuted regular law, the Walsh repair description, the design word
+correlations and color counts, the realification identity, the binary
+character and the dyadic exclusion. It checks the uniform law for the
+four-slot example and the obstruction to arranging it. Entry (2,6)
+of the shift-one mixed sum is nonzero for every placement and every
+admissible character row.
 
 From this project directory on Sookie, run:
 
 ```sh
 . ../../../tools/lean-env.sh
-lake exe cache get Mathlib.Tactic Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.LinearAlgebra.Matrix.Kronecker Mathlib.Algebra.Star.Rat
+lake exe cache get Mathlib.Tactic Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.LinearAlgebra.Matrix.Kronecker Mathlib.Algebra.Star.Rat \
+  Mathlib.Analysis.Convex.Topology Mathlib.Analysis.Convex.Extreme \
+  Mathlib.LinearAlgebra.Basis.VectorSpace Mathlib.Algebra.BigOperators.ModEq \
+  Mathlib.Basic.Complex.Basic
 lake build
 lake env lean -j1 Audit.lean
 ```

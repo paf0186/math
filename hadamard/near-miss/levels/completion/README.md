@@ -12,6 +12,9 @@ pair of rows. These rows are mutually orthogonal. We ask for a
 Hadamard matrix agreeing with X on the chosen rows in their
 original positions. All other entries may change.
 
+The [Lean inventory](../LEAN-STATUS.md) lists the audited statements,
+checked computations and remaining external inputs.
+
 ## Counterexamples
 
 The table gives the maximum over every transversal of the indicated
@@ -26,10 +29,10 @@ input data, certificate format and generation method.
 | 36 | 18 | 10 | 21402 | [Residues modulo sixteen](odd/) |
 
 In particular the answer is negative for both parities of q.
-The order 32 failure is the first, using exhaustive computations
-through order 24 and the [proof excluding order 28](Ternary.md).
-This minimality statement uses computations outside Lean. The
-failures themselves have full Lean proofs.
+The order 32 failure is the first. [FirstAudit.lean](../FirstAudit.lean)
+checks this statement for all eligible orders without a census
+hypothesis. See [the certificate](wide/Support.md) for the coverage
+proof through order 24 and [the obstruction](Ternary.md) at 28.
 
 ## General results
 
@@ -45,7 +48,8 @@ failures themselves have full Lean proofs.
   squared length a for c and uniform parity of the entries of
   [c+d,c-d]. It suffices to count the c up to sign.
 * For even q, the lattice of integral c admitting integral d is
-  unimodular with product (c.x)/a. Its units need no further test.
+  unimodular with product (c.x)/a. The equality with its dual holds in the ambient real space.
+  Its units need no further test.
   A choice is completable exactly when this lattice is isometric
   to the ordinary integer lattice.
 * For even q there is an exact congruence for simultaneous changes
@@ -63,8 +67,18 @@ failures themselves have full Lean proofs.
 [Small orders and samples](wide/) gives algorithms, scripts, all
 counts and row witnesses. The results below are finite computations
 with the specified coverage. The two sharp counterexamples and the general results in the
-preceding sections have Lean proofs. The counts below come from
-the search programs.
+preceding sections have Lean proofs. The search programs also supply the counts below.
+[FirstAudit.lean](../FirstAudit.lean) verifies the matching class
+counts through 16 independently. [SmallAudit.lean](../SmallAudit.lean) checks
+all choices for the displayed representatives at 8, 12 and 16, and
+one successful choice on each of 74 distinct normalized pairs at 24.
+It also checks that any full choice exhausts the possible added
+lines and that k distinct lines suffice for a partial extension by k rows.
+[SigningAudit.lean](../SigningAudit.lean) checks sign normalization,
+the exhaustive search for orthogonal signings, and its connection to
+the full extensions. [PrefixAudit.lean](../PrefixAudit.lean) checks
+the coverage of the unsigned support search, including every row
+and column permutation used to reduce a prefix.
 
 * Orders 8, 12, 16 and 20 use the [full census](../census/).
   There is one matching class at each of the first three orders,
@@ -131,7 +145,7 @@ Mathlib cache before building.
 
 The [audit script](audit.sh) writes a build log and one log for
 each file below in .lake/completion-audits or a directory given
-as its argument. It checks all 94 axiom reports and accepts only
+as its argument. It checks all 146 axiom reports and accepts only
 propext, Classical.choice and Quot.sound. The data checks use
 kernel reduction. Neither search programs nor externally supplied
 lemmas are trusted to prove the two failures.
@@ -147,3 +161,7 @@ lemmas are trusted to prove the two failures.
 | Order 32 pair, eight additions and conditional bound | [Bound](../BoundAudit.lean) |
 | Order 32 finite cover and unconditional Counterexample.failure | [Witness](../WitnessAudit.lean), [Failure](../FailureAudit.lean) |
 | General residue bound, order 36 cover and unconditional Odd.failure | [Odd](../OddAudit.lean) |
+| Small orders, partial extensions and uniqueness | [Small](../SmallAudit.lean) |
+| Independent sign changes and exhaustive signings | [Signing](../SigningAudit.lean) |
+| Coverage of the support search | [Prefix](../PrefixAudit.lean) |
+| First failure, smaller orders and matching classes through 16 | [First](../FirstAudit.lean) |

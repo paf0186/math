@@ -1,11 +1,10 @@
 # The first failure and further examples
 
-Every smaller eligible order admits a completing transversal whenever
-there is a matching input. This uses exhaustive computations through
-order 24 and the [proof excluding order 28](../Ternary.md). At
-order 32 the [counterexample](../certificate/) has a maximum of
-eight additions. All the counts on this page are computations,
-separate from the Lean proof of that maximum.
+A matching input with no completing transversal first occurs at
+order 32. [The Lean proof](Support.md) covers all smaller eligible
+orders. At 32 the [counterexample](../certificate/) has a maximum
+of eight additions. Class counts and the mask histograms at and
+above 24 remain separate computations.
 
 ## Exhaustive inputs through order 20
 
@@ -77,6 +76,50 @@ All 74 pairs admit a full choice. Among 2048 choices up to overall
 sign, the numbers of full choices are 548, 654, 690 and 713 on 6,
 32, 32 and 4 pairs respectively. The explicit added rows give a
 second check of the positive results without the unit line argument.
+
+## Lean certificates through order 24
+
+[SmallAudit.lean](../../SmallAudit.lean) checks the following statements
+in the namespace NearMiss.Levels.Completion. For the normalized pair
+produced from each of the three census representatives,
+`Small.every8`, `Small.every12` and `Small.every16` quantify over
+all sign masks. The proof checks an explicit extension at every mask
+and a bit table covering all masks. By `Pair.lines_exhausted`, any
+other possible added sign row is one of the listed rows up to sign.
+The orthogonal added rows give different lines by `Pair.adds_iff_lines`.
+
+For order 24, `Small.size24` and `Small.distinct24` count 74 different
+packed inputs. For each record `Small.success24` proves the pair
+conditions and completion at its stated mask. The entries of U and V
+are packed in two bits each as the entry plus one, low column first.
+The added rows have one bit per entry, set for a minus, with the left
+half first. The [checker](../../Levels/Completion/Small/Check.lean)
+verifies the two Gram equations, complementarity, and the dots of
+each added row against the chosen rows and all other additions.
+`Pair.choice_iff` carries a success back to any pair of labellings.
+
+[SigningAudit.lean](../../SigningAudit.lean) also checks the signing
+counts in the table. The proof of `Small.normalize_signs` chooses a row
+sign using the first old column and sets the new column signs without
+changing any earlier row. `Small.covered` proves that the finite search
+contains every normalized array with the required Gram matrix.
+`Small.hits_all` checks that every output pair occurs among the 74
+witnesses. `Small.transfer` carries an extension back through independent
+row and column signs. As a result `Small.supported_success` applies to
+all signings of each listed support. `Small.all_eight` proves completion
+for every choice at order eight directly from the lattice criterion.
+
+To regenerate [the data](../../Levels/Completion/Small/Data.lean)
+from the scratch file q6 produced below, run
+
+    python3 -B certify.py /path/to/scratch/q6 > /path/to/check.lean
+    cmp /path/to/check.lean ../../Levels/Completion/Small/Data.lean
+
+The Lean proof of [support coverage](Support.md) also checks every
+choice at orders twelve and sixteen independently of the census.
+[FirstAudit.lean](../../FirstAudit.lean) also checks the one-class
+counts at 8, 12 and 16. The numbers of successful masks at 24
+still use the external programs.
 
 ## Sampled inputs at orders 32 and 40
 
