@@ -1,4 +1,4 @@
-import WholeLines.Quad
+import WholeLines.Rate
 
 #print WholeLines.Draw.prob
 #print WholeLines.Draw.avoid
@@ -43,3 +43,24 @@ import WholeLines.Quad
 #print WholeLines.Draw.uniform
 #print WholeLines.Draw.approxMean
 #print WholeLines.Draw.drawError
+
+#print WholeLines.closedSets
+#print WholeLines.Draw.mean
+#print WholeLines.Draw.err
+#print WholeLines.Draw.rateConst
+#check WholeLines.closed_packing
+#print axioms WholeLines.closed_packing
+#check WholeLines.packing_count
+#print axioms WholeLines.packing_count
+#check WholeLines.walsh_partner
+#print axioms WholeLines.walsh_partner
+#check WholeLines.walsh_closed_count
+#print axioms WholeLines.walsh_closed_count
+#check WholeLines.Draw.mean_error
+#print axioms WholeLines.Draw.mean_error
+#check WholeLines.Draw.exact_avoidance
+#print axioms WholeLines.Draw.exact_avoidance
+#check WholeLines.Draw.err_le
+#print axioms WholeLines.Draw.err_le
+#check WholeLines.Draw.err_tendsto
+#print axioms WholeLines.Draw.err_tendsto
