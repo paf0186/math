@@ -95,9 +95,51 @@ equivalence classes. Every transversal is tested on each sample.
 | 32 | 17 | 16 | 1 | 15 |
 | 40 | 102 | 98 | 4 | 20, 30, 71, 85 |
 
+## A family at order 36
+
+The search here exhausts a particular construction. Take four
+ternary circulant matrices A, B, C, D of order nine with A and C
+complementary entrywise and likewise B and D. Use the two arrays
+
+    U = [  A    B  ]       V = [  C    D  ]
+        [ -B^T A^T ]           [ -D^T C^T ].
+
+Their weights must be eight and ten respectively. Since circulants
+commute, the Gram conditions reduce to cancelling the nonzero
+periodic autocorrelations in each of the two pairs of first rows
+(A,B) and (C,D). Shifts one through four suffice by reversal.
+[nine.py](nine.py) tries every ternary word of length nine up to
+sign and matches these four correlations on complementary supports.
+
+The search identifies arrays related by the following operations.
+
+* Negate any word. Row and column signs on the corresponding two
+  block rows and columns realize either individual sign change.
+  The signs for U and V are independent as at order 24.
+* Shift A and C by r, and B and D by s. For the convention that
+  entry i,j is indexed by j-i, shift the first and second column
+  blocks by r and s. Shift the lower block of rows by r+s.
+* Multiply all indices by the same unit modulo nine, a common row
+  and column permutation. Interchange the two blocks of columns
+  and negate the lower rows to exchange (A,C) with (B,D).
+
+These reductions give 20 inputs. They need not be inequivalent
+under arbitrary signed permutations. Thus the counts below apply
+to the reduced inputs. This is a sample of general matching squares
+of order 36.
+
+| Maximum additions | Inputs | Zero-based indices |
+| ---: | ---: | --- |
+| 6 | 3 | 5, 7, 8 |
+| 10 | 8 | 2, 3, 4, 6, 10, 11, 18, 19 |
+| 18 | 9 | 0, 1, 9, 12, 13, 14, 15, 16, 17 |
+
+Every choice is counted. See also the independent [certificate for
+input 3](../odd/), which establishes the exact maximum of ten.
+
 ## Counting and checking
 
-[count.cpp](count.cpp) uses the even q criterion. For each support
+[count.cpp](count.cpp) uses the addition test for all q. For each support
 of c of size a it enumerates c and d on complementary supports,
 taking each first nonzero entry positive. A Gray code updates Vc
 and Ud. A hash table groups equal absolute values, with a full
@@ -109,19 +151,22 @@ relative signs while identifying a row with its negative. The
 uniqueness of d for fixed c and S prevents duplicate counts.
 Orthogonality between distinct lines holds by the criterion.
 
-The files [order24.csv](order24.csv), [order32.csv](order32.csv)
-and [order40.csv](order40.csv) have no header. Each line gives q,
+The files [order24.csv](order24.csv), [order32.csv](order32.csv),
+[order36.csv](order36.csv) and [order40.csv](order40.csv) have no
+header. Each line gives q,
 the zero-based input index, four source words, the maximum number
 of lines, the least mask attaining it, the number of full choices
 and a histogram indexed from zero to m. At order 24 the support
-number and three zeros replace the source words. A set bit means
+number and three zeros replace the source words. At order 36 read
+the four words A, B, C, D in base three, with first position least
+significant and digit x+1 for entry x. A set bit means
 a negative sign, starting at bit zero. The histogram and full count
 use masks with top bit clear to identify S with -S. This differs
 from the low bit convention in the [path search](../search/).
 
 [direct.py](direct.py) checks both weighing matrix identities and
 the histogram totals at every order. For the displayed maximizing
-mask of every input at orders 24 and 32 it also enumerates sign
+mask of every input at orders 24, 32 and 36 it also enumerates sign
 rows by matching the dot products of the two halves with opposite
 signs, fixing the last entry of the first half positive. It checks
 all dot products of retained and added rows directly. Each line of

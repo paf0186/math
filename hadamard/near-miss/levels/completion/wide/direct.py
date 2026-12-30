@@ -57,7 +57,7 @@ def check(data, records):
             assert count == hist[-1] and best == max(i for i, t in enumerate(hist) if t)
             a, b, v, u = read(stream)
             assert (a, b) == (q, idx)
-            if q <= 8:
+            if q <= 9:
                 extra = additions(v, u, mask)
                 assert len(extra) == best
                 if q == 6:
@@ -68,5 +68,5 @@ def check(data, records):
 
 if __name__ == '__main__':
     root = Path(sys.argv[1])
-    for q in (6, 8, 10):
+    for q in (6, 8, 9, 10):
         check(root / f'q{q}', root / f'r{q}')

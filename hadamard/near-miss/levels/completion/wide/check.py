@@ -14,7 +14,7 @@ def read(path):
 
 def main(root):
     src = Path(__file__).resolve().parent
-    for q in (6, 8, 10):
+    for q in (6, 8, 9, 10):
         records = list(read(root / f'r{q}'))
         expected = list(read(src / f'order{4*q}.csv'))
         assert records == expected

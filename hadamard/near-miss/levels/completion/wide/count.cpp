@@ -19,7 +19,7 @@ struct Data {
     Column v[24], u[24];
     bool read() {
         if (!(cin>>q>>id)) return false;
-        assert(q>=2 && q<=12 && q%2==0);
+        assert(q>=2 && q<=12);
         m=2*q;
         for (auto &a:w) cin>>a;
         for (Column *p:{v,u}) {
