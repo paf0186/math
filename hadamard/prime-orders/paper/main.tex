@@ -1,0 +1,1181 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,hyperref}
+\hypersetup{hidelinks,pdfauthor={Patrick Farrell},
+  pdftitle={Hadamard orders 4P for almost all primes P congruent to 1
+  modulo 8 via Young's construction}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\widowpenalty=6000
+\clubpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\leanrepo}{\href{https://github.com/paf0186/math/tree/65fe0153924fe938e47c79dcf58db51ceca0dbca/submitted-lean/prime-orders}{\nolinkurl{github.com/paf0186/math}, commit \texttt{65fe015}}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\title[Young's construction and orders $4P$]{Hadamard orders $4P$ for almost all primes\\
+$P\equiv1\pmod8$ via Young's construction}
+\author{Patrick Farrell}
+\email{patrick@mulberrytree.us}
+\date{}
+\begin{document}
+\begin{abstract}
+Write $H(v)$ for the existence of a real Hadamard matrix of order $v$.
+For almost all odd primes $P$, the odd part $m$ of $P-1$ satisfies
+$H(8m)$. Consequently $H(64P)$ holds for almost all primes, and
+$H(4P)$ holds for almost all primes congruent to one modulo eight.
+We use the Riemann hypothesis for Dirichlet $L$-functions
+\cite[p.~1]{Alpoge}, \cite[\texttt{src/Main.lean}]{RHLean} only at powers of two. A mean square estimate for
+short intervals bounds the number of exceptional cofactors in
+Young's construction. We also count, up to constant factors,
+the primes missed by a specified divisor test.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A real Hadamard matrix of order $v$ is a sign matrix $A$ with
+$AA^{\mathsf T}=vI_v$. Write $H(v)$ if one exists. For each odd
+prime $P$ put $j=\nu_2(P-1)$ and $m=(P-1)/2^j$. Almost all in a set of
+primes means that the proportion of exceptions among its members up
+to $x$ tends to zero.
+
+\begin{theorem}\label{main}
+Using the dyadic nonvanishing theorem (G) below, we have
+for all but $o(x/\log x)$ odd primes $P\le x$
+\[
+ H(8m)\qquad\text{and}\qquad H\big(4\cdot4^{\max(0,3-j)}P\big).
+\]
+In particular the same bound holds for each fixed $j\ge1$.
+Almost all primes satisfy $H(64P)$, almost all primes $P\equiv1\pmod4$
+satisfy $H(16P)$, and almost all primes $P\equiv1\pmod8$ satisfy $H(4P)$.
+\end{theorem}
+
+We use Alp\"oge's proof of the generalized Riemann hypothesis
+\cite[p.~1 and footnote~1]{Alpoge}. Its Lean statement
+\cite[\texttt{src/Main.lean}]{RHLean} gives the nonvanishing in
+\cite[Remark~3.10]{F}. We need only the following restriction.
+\begin{itemize}
+\item[(G)] For each power of two $q$, including one, and every
+Dirichlet character $\chi$ modulo $q$, we have $L(s,\chi)\ne0$
+for $\Re s>1/2$, apart from the pole at one of the principal character.
+\end{itemize}
+This includes imprimitive characters. We give the transfer also
+under a short interval estimate (SI), and prove (SI) from (G).
+
+Farrell \cite[Theorem~1 and Section~6]{S} obtained $H(16m)$ for almost all odd
+primes $P$, giving $H(256P)$ for almost all primes. Young
+\cite[Theorem~1.1]{Y} proved $H(8m)$ for almost all integers $m$.
+We apply his construction to the odd part of $P-1$ by
+estimating the exceptions before summing over divisors of $m$.
+All five numbered results have been proved in Lean.
+
+\section{Relation to earlier work}
+
+Young's bound for the number of exceptions up to $X$ is
+$O(X(\log\log X)^{-1+o(1)})$ \cite[Theorem~1.1 and Section~11]{Y}.
+For fixed $j$ it could contain every odd $m$ for which $2^j m+1$
+is prime. We use Young's matrix theorem and the first cofactor
+average \cite[Theorem~2.1 and Lemma~9.1]{Y} separately. The new
+step in the transfer is to control the remaining prime sum in
+each required class on Young's grid by averaging the squared error over the possible starts.
+The number of bad pairs $(m,r)$ with $m=rn$ is smaller in order
+than the number of target primes, even before imposing primality
+on $2^jm+1$.
+
+The divisor moments and the final passage back to $P$ follow
+\cite[Section~4]{F} and \cite[Section~6]{S}. The latter uses GRH
+pointwise for the divisor moments. Here the Bombieri and Vinogradov theorem suffices
+for those moments, which involve moduli with odd factors. We use
+(G) for short intervals in power-of-two progressions.
+At width $4r$ the labelled matrix in \cite[Sections~1 and~6]{S}
+has weight $4n$. Young's has weight $2n$. Filling gives order
+$8m$ in place of $16m$. In the implication
+\[
+ H(s(P-1))\ \Longrightarrow\ H(4s^2P)
+\]
+of \cite[Lemma~4.3]{F}, this lowers the required $s$ from
+$2^{\max(0,4-j)}$ to $2^{\max(0,3-j)}$. Squaring accounts for the
+factor of four in the first three rows. The table gives the common
+multipliers obtainable for almost all primes in each set by doubling.
+\[
+\begin{array}{lcc}
+\text{Primes} & \text{Farrell \cite[Theorem~1]{S}} & \text{Here (G)}\\ \hline
+\text{All} & 256 & 64\\
+P\equiv1\pmod4 &64&16\\
+P\equiv1\pmod8 &16&4\\
+P\equiv1\pmod{16} &4&4
+\end{array}
+\]
+
+This comparison concerns the transfer of these constructions.
+The short interval estimate below is an auxiliary mean square bound,
+for which we give a proof to specify uniformity. We make no priority
+claim for that estimate. Beyond the qualitative transfer, we give
+matching bounds for misses of the specified test, a range of growing
+valuations and a sufficient condition using only nonempty intervals.
+These refinements concern the test and do not occur in the arguments
+of \cite[Section~4]{F}, \cite[Section~6]{S} or \cite[Sections~8 to~11]{Y}.
+
+\section{The cofactor scales and the analytic input}\label{scales}
+
+All logarithms are natural except in Young's $\log^*$.
+A dyadic integer is a power of two, including one.
+Let $X$ be a large integer, $\mathcal L=\log X$. Apply Young
+\cite[Sections~2 and~8]{Y} at parameter $2X$. Fix for each $X$ a
+common dyadic packet order $B\ge8$ for lengths through $8X$ with
+the growth bound below. Use this same choice in both tests and in
+the hypotheses (SI) and (NE).
+Put
+\[
+ g=16^{6B},\qquad G=64g,\qquad D=2gG,\qquad M=Dg.
+\]
+In particular $M$ is dyadic and $M=(\log\log X)^{o(1)}$. Indeed
+Young \cite[Section~2]{Y}, using \cite[Lemma~A.1]{D}, gives $\log B=O(11^{\log^* X})$, with binary
+logarithms iterated down to at most two. For $y$ large,
+$11^{\log^* y}=o(y)$ by iterating $11\log_2 y\le y/2$ down to a
+fixed threshold. Apply this to the fourth iterated binary logarithm
+of $X$ to get $\log B=o(\log\log\log\log X)$. Thus
+$\log M=O(B)=o(\log\log\log X)$. For each dyadic $R$ with
+$\exp(\mathcal L^{9/10})\le R$ and $2R\le X^{1/10}$ put
+\[
+ N=X/R,\qquad Y=R^{1/100},\qquad
+ H=\lfloor Y/\mathcal L^4\rfloor,\qquad \Phi=\varphi(M).
+\]
+We use $H$ for a length and $H(v)$ for the matrix assertion.
+Uniformly, $N\ge X^{9/10}$, $Y\le X^{1/1000}$ and $H$ exceeds every
+fixed power of $\mathcal L$ for large enough $X$.
+
+Let $\theta(I;q,a)$ sum $\log p$ over primes $p\in I$ in the class
+$a\bmod q$. The following hypothesis involves only the prescribed grid.
+
+\begin{itemize}
+\item[(SI)] For some fixed $C$, uniformly over these $X,R$ and all reduced
+  classes $a\bmod M$,
+  \[
+   \int_{N/3}^{3N}\left|\theta((x,x+H];M,a)-H/\Phi\right|^2 dx
+   \ll NH\mathcal L^C .
+  \]
+\end{itemize}
+The constant and the threshold are independent of $R$ and $a$.
+Sections~\ref{test} to~\ref{return} prove Theorem~\ref{main} from
+(SI) alone. First we derive (SI) from (G).
+
+\section{The short interval estimate}
+
+\begin{proposition}\label{si}
+Assume (G). For every sufficiently large real $N$, uniformly for
+dyadic $q\le N$, $(a,q)=1$ and real $1\le h\le N$, we have
+\[
+ \int_{N/3}^{3N}|\theta((x,x+h];q,a)-h/\varphi(q)|^2\,dx
+ \ll Nh\log^6 N. \tag{1}
+\]
+In particular (SI) holds with $C=6$.
+\end{proposition}
+
+The implied constant and the threshold are independent of $q,a,h$.
+A pointwise GRH error of
+order $\sqrt N$ times logarithms at both endpoints would not suffice
+at the shortest scales.
+
+\subsection{Control of the logarithmic derivative}
+
+Let $\chi$ be any character modulo $q$, and $b=1$ for the principal
+character, $b=0$ otherwise. Put
+\[
+ \delta=1/\log N,\quad \sigma=1/2+\delta,\quad
+ F(s)=L(s,\chi)\left(\frac{s-1}{s+1}\right)^b,\qquad
+ A(s)=-L'(s,\chi)/L(s,\chi).
+\]
+If $c$ is the mean of $\chi$ over a period, then
+$\sum_{n\le u}\chi(n)=cu+O(q)$, with $c=0$ unless $b=1$, when
+$c=\varphi(q)/q$. Partial summation gives
+\[
+ L(s,\chi)=\frac{cs}{s-1}
+ +s\int_1^\infty\left(\sum_{n\le u}\chi(n)-cu\right)u^{-1-s}\,du
+ \quad(\Re s>0)
+\]
+by continuation from $\Re s>1$. Thus $F$ is holomorphic and nonzero
+on $\Re s>1/2$ by (G), including $F(1)=c/2$ in the principal case.
+On the disk of radius $3/2-\delta/4$ about $2+it$,
+$|F|\ll q(3+|t|)$. At its center choose a logarithm of bounded modulus,
+using the absolutely convergent Euler product and the bounded logarithm
+of the pole-removing factor there. Continue it over the disk.
+
+The inequality of Borel and Carath\'eodory bounds $|\log F|$ by
+$O(\delta^{-1}\log(q(3+|t|)))$ on the disk of radius $3/2-\delta/2$.
+To see this, subtract the center value from the logarithm to obtain
+$f$ with $\Re f<K$ for some $K\ll\log(q(3+|t|))$. Apply Schwarz's
+lemma to $f/(2K-f)$ on the larger disk. Its modulus on the smaller
+one is at most the ratio of the radii, which is $1-\Omega(\delta)$.
+Solving for $f$ gives the claimed bound. Cauchy's derivative estimate
+on circles of radius $\delta/4$ now bounds $|F'/F|$ by
+$O(\delta^{-2}\log(q(3+|t|)))$ at $u+it$, $\sigma\le u\le2$.
+Restoring the rational factor gives
+\[
+ |A(u+it)|\ll \delta^{-2}\log(q(3+|t|)) \tag{2}
+\]
+on $u=\sigma$ and also on $\sigma\le u\le2$ for $|t|\ge1$.
+These sets stay a fixed distance from the pole. This uses the disk
+argument of Young \cite[Lemma~10.1]{Y}, with a different zero-free
+region and with the principal pole removed. No character is discarded.
+
+\subsection{A contour identity with bounded endpoint error}
+
+Write $\Lambda$ for the von Mangoldt function. For $y\asymp N$ use
+\[
+ S(y)=\sum_{n\ge1}\Lambda(n)\chi(n)
+ \big((y+1-n)_+-(y-n)_+\big),\qquad v_+=\max(v,0).
+\]
+The difference from $\sum_{n\le y}\Lambda(n)\chi(n)$ has modulus
+$O(\log N)$ since at most one integer is strictly between $y$ and $y+1$.
+The kernel identity
+\[
+ (v-n)_+=\frac1{2\pi i}\int_{\Re s=2}
+               \frac{v^{s+1}n^{-s}}{s(s+1)}\,ds \quad (v,n>0)
+\]
+follows by moving left for $v>n$ (residues $v,-n$), right for $v<n$,
+and by continuity at equality. The horizontal sides tend to zero for
+each fixed shift, and the far vertical side is
+$O(v(v/n)^{\Re s}/|\Re s|)$ for $|\Re s|\ge2$.
+Sum on the line $2$ by absolute convergence, using
+$A(s)=\sum_n\Lambda(n)\chi(n)n^{-s}$ there. Moving to $\sigma$ gives
+\[
+ S(y)=b(y+1/2)+\frac1{2\pi i}\int_{\Re s=\sigma}
+ A(s)\frac{(y+1)^{s+1}-y^{s+1}}{s(s+1)}\,ds. \tag{3}
+\]
+By (G) only the principal pole at $1$ can contribute, with residue
+one for $A$. Equation (2) and the quadratic denominator justify the
+shift and absolute convergence for each fixed $y$.
+
+\subsection{Mean square on the new line}
+
+Subtract (3) at $x$ from (3) at $x+h$. First truncate both integrals
+at a common height $T>N/h$ and put $U=N/h$. Write $s=\sigma+it$.
+For $|t|\le U$ the differenced kernel equals
+\[
+ \int_0^1\int_0^h (x+v+w)^{s-1}\,dw\,dv .
+\]
+For $U<|t|\le T$ use instead
+\[
+ \int_0^1\frac{(x+h+v)^s-(x+v)^s}{s}\,dv .
+\]
+For $\alpha\in\{\sigma-1,\sigma\}$, any $0\le c'\le h+1$
+and square integrable $a(t)$ of bounded support, Plancherel gives
+\[
+ \int_{N/3}^{3N}\left|\int a(t)(x+c')^{\alpha+it}\,dt\right|^2 dx
+ \ll N^{2\alpha+1}\int |a(t)|^2\,dt .
+\]
+Indeed $u=\log(x+c')$ gives $dx=e^u du$ and $e^u\asymp N$.
+For the low frequencies Cauchy's inequality in $(v,w)$ and Plancherel
+give a squared norm at most
+\[
+ \ll h^2 N^{2\sigma-1}\int_{|t|\le U}|A(s)|^2\,dt
+ \ll h^2 U\log^6 N .
+\]
+For the high frequencies take the two endpoints separately and apply
+Cauchy's inequality in $v$. The squared norm is
+\[
+ \ll N^{2\sigma+1}\int_{|t|>U}|A(s)/s|^2\,dt
+ \ll N^2 U^{-1}\log^6 N .
+\]
+Here $N^{2\delta}=e^2$, $1\le U\le N$, and
+$\int_U^\infty \log^2(q(3+t))\,dt/t^2\ll U^{-1}\log^2 N$
+by splitting at $2^k U$ and summing $2^{-k}(\log N+k)^2$.
+Both bounds are $O(Nh\log^6 N)$ by (2). Let $T\to\infty$ by
+(3) and Fatou's lemma. The endpoint errors cost $O(N\log^2 N)$.
+This proves the desired bound for
+$\sum_{x<n\le x+h}\Lambda(n)\chi(n)-bh$.
+
+By character orthogonality the error in one reduced class for
+$\Lambda$ is the sum of these errors times $\overline{\chi(a)}/\varphi(q)$.
+Cauchy's inequality bounds its square by the average of their squares,
+uniformly in $a,q$. For each $k\ge2$ there are
+$O(1+h/\sqrt N)$ integers $d$ with $x<d^k\le x+h$, by the derivative
+of $u^{1/k}$ on this range. There are $O(\log N)$ relevant exponents.
+The squared cost of removing all proper prime powers is at most
+$O(N(1+h/\sqrt N)^2\log^4 N)\ll Nh\log^4 N$ since $1\le h\le N$.
+This proves (1) under (G), hence (SI) with $C=6$ since
+$M\le N$ and $1\le H\le N$ for all the required scales.
+
+\section{The cofactor test under (SI)}\label{test}
+
+Assume (SI) for the rest of the proof of Theorem~\ref{main}. Use
+$N/2\le n\le2N$, $z=H\lfloor n/H\rfloor$, $I_z=[z-4H,z-3H)$ and
+$w=2n-1-p$. Write $\mathcal E$ for the primes in $(Y,2Y]$ and
+$\rho=\sum_{e\in\mathcal E}1/e\asymp1/\log Y$ by \cite[Theorem~3.4]{F}. The two functions in Young \cite[Section~9]{Y} are
+\[
+ \begin{aligned}
+ f_R(n)&=\frac{\Phi}{H}\theta(I_z;M,2n-1),\\
+ F_R(n)&=\frac{\Phi}{H\rho}
+  \sum_{\substack{p\in I_z\ {\rm prime}\\M\mid w}}
+  (\log p)\sum_{e\in\mathcal E}\mathbf1_{e\mid w}.
+ \end{aligned}
+\]
+Thus $F_R(n)>0$ supplies primes $p,e$ with $Me\mid w$ since $e$ is
+odd and $M$ dyadic. Each $2n-1$ is a reduced class, even when $n$
+is even.
+
+\subsection{Sliding intervals and the grid}
+
+For a fixed reduced $a$, call a block $[z,z+H)$ meeting $[N/2,2N]$
+deficient in $a$ if $\theta(I_z;M,a)<H/(2\Phi)$. Put $t=z-4H$ and
+$\eta=H/\mathcal L^4$. For every $x\in[t,t+\eta]$, the symmetric
+difference of $I_z$ and $(x,x+H]$ contains at most $2\eta+4$ integers.
+This includes the possible difference at both integer endpoints.
+The loss in either direction is at most
+\[
+ (2\eta+4)\log(4N)=o(H/\Phi)
+\]
+uniformly since $\Phi\le\mathcal L$ and $H$ exceeds all fixed powers
+of $\mathcal L$. In particular the absolute error in (SI) on this
+whole interval is at least $H/(4\Phi)$ for a deficient block.
+The intervals of starts are disjoint for distinct $z$ at fixed $a$,
+since consecutive $z$ differ by $H$. They lie inside $[N/3,3N]$
+since $N/2-5H\le t\le2N$ and $H=o(N)$.
+
+Thus (SI) bounds the number of deficient blocks in class $a$
+by $O(N\mathcal L^C\Phi^2/(\eta H))$.
+Count at most $H$ integers per block and sum over all $\Phi$
+possible classes. For each fixed $A>0$ this gives
+\[
+ \#\{n:f_R(n)<1/2\}
+ \ll N\Phi^3\mathcal L^{C+4}/H
+ \ll_A N\mathcal L^{-A}. \tag{4}
+\]
+The union over classes is needed because the class depends on $n$.
+Only a lower bound for $f_R$ is used.
+
+\subsection{The extra divisor}
+
+Young \cite[Lemma~9.1]{Y} gives
+\[
+ \frac1N\sum_{N/2\le n\le2N}|F_R(n)-f_R(n)|^2
+ \ll \frac{\Phi^2\mathcal L^2 Y}{\rho^2 H^{3/2}}
+ \ll_A \mathcal L^{-A}. \tag{5}
+\]
+Here is a check of the uniformity and normalization in that lemma.
+On the cyclic group of order $8H$, use the functions
+\[
+ \begin{aligned}
+ a_z(i)&=\mathbf1_{-4H\le i<-3H}\lambda(z+i),\\
+ \Delta_z(l)&=\mathbf1_{2H\le l<7H}\mathbf1_{M\mid z+l}
+   \sum_{e\in\mathcal E}(\mathbf1_{e\mid z+l}-1/e),
+ \end{aligned}
+\]
+with $\lambda(p)=\log p$ on primes and zero elsewhere. Use the
+displayed integer representatives on the supports, zero elsewhere.
+For $j'=n-z$ in $[0,H)$ and $i$ in the first support,
+$2j'-1-i\in[2H,7H)$ and $w=z+(2j'-1-i)$ for $p=z+i$. Thus
+\[
+ (a_z*\Delta_z)(2j'-1)=(H\rho/\Phi)(F_R(n)-f_R(n))
+\]
+for unnormalized convolution, at distinct output positions.
+
+For a fixed frequency in the unnormalized Fourier transform, fix
+$z/H\bmod M$. The $M$-indicator is then fixed. Each prime $e$
+contributes a periodic function of the successive block index in
+this class, of period $e$ and mean zero since $(HM,e)=1$. Its
+absolute value is at most two since $5H<e$. In the fourth power of
+the modulus a tuple with any singleton prime has mean zero over a
+full period by the Chinese remainder theorem. There are $O(Y^2)$
+other tuples. Each period is at most $(2Y)^4$, each class has
+$\gg N/(HM)$ blocks, and there are $O(Y^4)$ tuples. The incomplete
+period error in the average is $O(Y^8 HM/N)=o(1)$. Thus the fourth
+moment per frequency is $O(Y^2)$, so the mean over blocks of
+$\max_\xi|\widehat\Delta_z(\xi)|^2$ is $O(Y\sqrt H)$ by summing
+fourth powers before taking the square root. Parseval bounds the
+sum of squared convolution outputs on a block by
+$O(H\mathcal L^2\max_\xi|\widehat\Delta_z(\xi)|^2)$. Summing over
+$O(N/H)$ blocks and restoring the normalization gives (5).
+
+If $F_R(n)=0$ and $f_R(n)\ge1/2$, its summand in (5) is at least
+$1/4$. Hence under (SI), for every fixed $A>0$, uniformly in $R$,
+\[
+ \#\{N/2\le n\le2N:F_R(n)=0\}\ll_A N\mathcal L^{-A}. \tag{6}
+\]
+
+\section{The matrix for a successful cofactor}
+
+This step needs no prime distribution hypothesis. We use
+Young \cite[Theorem~2.1, Lemma~3.1(i) and Section~8]{Y}.
+The width rules are those of \cite[Lemma~2.1]{D}.
+Write $R(t,b)$ for a square matrix $W$ of order $tb$ with entries
+in $\{0,\pm1\}$, $WW^{\mathsf T}=tI$, and
+$t$ column labels, each seen once on the support of every row.
+Such a matrix has weight $t$ and width $b$.
+Each label has $b$ columns since $W^{\mathsf T}W=tI$. Widths
+$b$ add by direct sum at fixed $t$. Multiplying the columns of each
+label by a Hadamard matrix of order $b$ fills every entry by a sign
+and multiplies the Gram matrix by $b$, giving $H(tb)$.
+
+Suppose $X\le m<2X$ is odd, $r\mid m$ is prime in $(R,2R]$ and
+$n=m/r$. Then $N/2\le n\le2N$ and $n$ is odd. If $F_R(n)>0$ take
+the primes just obtained. Put
+\[
+ L=De,\qquad Q=w/L,\qquad u=w-n=n-1-p,\qquad v=L-u.
+\]
+Then $g\mid Q$, $u$ is odd, $3H\le u\le5H-2$, $w=n+u\le4X$ and
+$p=w-2u-1$. Indeed $p$ is odd since $I_z$ lies above two, and
+$z\le n\le z+H-1$ while $z-4H\le p\le z-3H-1$. As $L/u\ge D\mathcal L^4/5$, we have
+$L\ge100(u+1)$ and $L\ge u\log^3 u$ for large $X$. Both $u$ and
+$v$ exceed $8gG^2$. Young \cite[Theorem~2.1]{Y} gives $R(2n,4d')$ with
+$d'$ odd and
+\[
+ d'\ll B^2 L^{14}\ll B^2(2D)^{14} R^{14/100}\le R^{1/3}
+\]
+for large $X$ (absorbing constants). Young \cite[Section~2]{Y} also gives
+$R(2n,b_0)$ for $b_0=B/2$, dyadic and divisible by four. This follows
+by evaluating a length $n$ packet at the cyclic shift of order $n$.
+The packet identity gives weight $2n$ and each row sees both column
+colors once per cyclic position, giving $2n$ labels at order $nB$.
+Since $d'b_0<r$, choose $0\le i<b_0/4$ solving
+$d'i\equiv r\bmod (b_0/4)$. Then $4r=4d'i+b_0 k$ with $k\ge0$.
+Thus we have $R(2n,4r)$.
+
+To fill it we need just $H(4r)$. For $r\equiv1\bmod M$ we have
+$g\mid r-1$ and $r-1\le4X$. Young \cite[Lemma~3.1(i)]{Y} gives a skew
+conference matrix of order $r-1$, so adding the identity gives
+$H(r-1)$. The implication (8) proved below with $s=1$ gives $H(4r)$.
+Filling now gives $H(8rn)=H(8m)$. In particular the congruence
+on $r$ was used only to supply $H(4r)$.
+
+\section{Divisor moments under (SI)}
+
+Fix $j\ge1$, write $a_0=2^j$, and take the primes
+$P=a_0m+1$ with $X\le m<2X$ odd. Let $\mathcal P_R$ consist of
+the primes in $(R,2R]$ congruent to $1\bmod M$, and let
+$\mathcal P$ be their union. Set
+\[
+ \mu=\sum_{r\in\mathcal P}\frac1r,\qquad
+ S=\sum_{r\in\mathcal P}\frac1{r-1},\qquad
+ W(m)=\sum_{r\in\mathcal P}\mathbf1_{r\mid m}.
+\]
+The Siegel and Walfisz estimate \cite[Theorem~3.4]{F} and
+partial summation as in Young \cite[Section~11]{Y} give
+\[
+ S=\mu+o(1),\qquad
+ \mu=\frac{(1/10)\log\log X+O(1)}{\Phi}
+     =(\log\log X)^{1-o(1)}. \tag{7}
+\]
+Indeed the full blocks form one interval with endpoints within a factor
+two of $\exp(\mathcal L^{9/10})$ and $X^{1/10}$. The main integral is
+$\Phi^{-1}\int dt/(t\log t)$ between those endpoints. At every $t$
+here $M\le\log t$ for large $X$, so a weighted error $O(t/\log^3 t)$
+gives $o(1/\Phi)$ after partial summation. Also
+$\sum_{r\in\mathcal P}1/(r(r-1))=o(1)$ by the lower cutoff.
+
+\subsection{The first two moments}
+
+Use the Bombieri and Vinogradov theorem as stated in \cite[Theorem~4.2]{F}, following \cite[Section~4.1]{F}. Let
+\[
+ T_j=\frac{\operatorname{Li}(2a_0X+1)-\operatorname{Li}(a_0X+1)}
+                {\varphi(2a_0)}\sim X/\log X .
+\]
+For $d=1$, a single $r$, or a product of two distinct primes of
+$\mathcal P$, the condition $d\mid m$ selects one class modulo $2a_0d$,
+given by
+\[
+ P\equiv a_0+1\bmod 2a_0,\qquad P\equiv1\bmod d .
+\]
+It is reduced and $\varphi(2a_0d)=\varphi(2a_0)\varphi(d)$.
+Write the count as $T_j/\varphi(d)+E_d$. Distinct unordered products
+give distinct moduli by unique factorization. All are at most
+$2a_0X^{1/5}$, below the level in \cite[Theorem~4.2]{F} at both endpoints
+for fixed $j$ and large $X$. Thus
+$\sum_d|E_d|\ll_j X/\mathcal L^5$. Switching endpoint conventions
+costs at most $O(1)$ per modulus, hence $O(X^{1/5})$ overall.
+
+Write $\Pi$ for the number of primes in the sample. With sums over
+that sample, expansion of $W$ and $W^2$ gives
+\[
+ \begin{aligned}
+ \Pi&=T_j+O_j(X/\mathcal L^5),\\
+ \sum_P W(m)&=T_j S+O_j(X/\mathcal L^5),\\
+ \sum_P W(m)^2&=T_j\left(S+S^2-\sum_{r\in\mathcal P}(r-1)^{-2}\right)
+                      +O_j(X/\mathcal L^5).
+ \end{aligned}
+\]
+The diagonal contributes $S$, and each unordered off-diagonal pair
+occurs twice. Division by $\Pi$ gives mean $S+O_j((1+S)/\mathcal L^4)$.
+The variance is at most $S+O_j((1+S)^2/\mathcal L^4)=S+o(1)$,
+hence at most the mean plus $o(1)$. By (7) and Chebyshev's inequality only
+$O_j(\Pi/S)$ primes have $W(m)<S/2$.
+
+\subsection{Exceptional pairs}
+
+Under (SI), (6) bounds the number of pairs $(m,r)$ with $r\mid m$,
+$r\in\mathcal P_R$ and $F_R(m/r)=0$, summed over all scales, by
+\[
+ \ll_A \mathcal L^{-A}\sum_R|\mathcal P_R|X/R
+ \le 2X\mathcal L^{-A}\mu
+\]
+up to the implied constant. This counts even the pairs for which
+$a_0m+1$ is composite. At $A=4$ it is $o(\Pi)$.
+If $W(m)\ge S/2$ but $H(8m)$ fails, at least $S/2$ such pairs belong
+to $m$. Together with the small values of $W$ this gives
+$O_j(\Pi/S)=o_j(X/\log X)$ exceptions in the block.
+
+To pass to $P\le x$ discard $m\le\sqrt x$ and use dyadic blocks
+up to $x/a_0$, enlarging the top block if needed. The relative error
+tends uniformly to zero on the remaining blocks for fixed $j$, and
+their lengths sum to $O_j(x)$. Thus (SI) gives $H(8m)$ outside $o_j(x/\log x)$ exceptions
+for each fixed $j$.
+
+\section{Returning to the prime}\label{return}
+
+The following matrix implication is independent of (SI). For an
+odd prime $P$ and dyadic $s$, Farrell \cite[Lemma~4.3]{F} gives
+\[
+ H(s(P-1))\ \Longrightarrow\ H(4s^2P). \tag{8}
+\]
+Here is a check, including the multiplicities. Take disjoint sets
+$A,B'$ of size $a=P-1$, and two further points $e,f$. Each point
+has $s$ labels indexed by $V=\mathbb F_2^{\log_2 s}$. Write $W_s$
+for the Walsh matrix. On each of $A\cup\{e,f\}$ and $B'\cup\{e,f\}$
+take $s$ copies of a conference matrix of order $P+1$ tensored with
+$W_s$, labelling by point and inner index. Each row omits one whole
+point on its side and each omission occurs $s^2$ times. For the
+conference input (Young \cite[Section~3]{D}), border the matrix
+$(\chi(x-y))_{x,y\in\mathbb F_P}$ of quadratic characters by ones,
+with zero corner. Its core row sums vanish, and distinct core rows
+have dot product $-1$ since $(x-y)/(x'-y)$ runs over the field
+except $1$ as $y\ne x'$ varies. Thus the bordered Gram is $PI$.
+
+For a Hadamard matrix $J$ of order $sa$ put
+\[
+ U=J\otimes I_s,\qquad V_0=I_{sa}\otimes W_s,\qquad
+ Z=\begin{pmatrix}U&V_0\\V_0^T&-U^T\end{pmatrix}.
+\]
+The diagonal Grams add to $(sa+s)I=sPI$, and $UV_0-V_0U=0$.
+Index the columns in each half by $(z,h,i)$ with point $z$ of
+that side and $h,i\in V$, and label by $(z,h+i)$. Each top row
+sees all of $A$ and one point of $B'$ because $U$ varies $h$ at
+fixed $i$ at every point and $V_0$ varies $i$ at fixed $h$ at one
+point. Each bottom row has the reversed description. Each pattern
+occurs $s^2$ times.
+
+In the direct sum pair each ordinary omission with the row seeing
+the opposite ordinary side and that point. Pair omissions of $e$
+with omissions of $f$ across sides in both directions. There are
+$2sP$ labels and order $2s^2(P+1)+2s^2a=4s^2P$. The rows in each
+pair have disjoint supports and complementary labels. Sums and
+differences double the weight, giving $R(2sP,2s)$, filled by
+$W_{2s}$. This proves (8), including the case $s=1$ of \cite[Lemma~3.3]{D}.
+
+Under (SI) take $s=2^{\max(0,3-j)}$. Then $s(P-1)=2^{\max(3,j)}m$,
+so tensoring with a Walsh matrix as needed supplies the premise
+of (8) from $H(8m)$. The resulting multipliers of $P$ are $64,16,4$ for $j=1$, $j=2$ and
+$j\ge3$, respectively. Doubling reaches each asserted common
+multiplier. For fixed $J$ the classes $1\le j<J$ together cost
+$o_J(x/\log x)$ exceptions. The tail $j\ge J$ has limiting fraction
+$1/\varphi(2^J)$ among all primes by the prime number theorem in
+progressions (\cite[Theorem~3.4]{F}). Let $J$ tend to
+infinity. The classes $1\bmod4$ and $1\bmod8$ each have positive
+relative density, so the same tail argument applies within them.
+In fact the same tail argument pools the failures of the two
+assertions for $m$ and $P$ into one exceptional set of size
+$o(x/\log x)$. This proves Theorem~\ref{main} under (SI), and
+Proposition~\ref{si} supplies (SI) under (G).
+
+\section{Counting the primes missed by the test}\label{quant}
+
+We can now use the prime conclusion to supply more of the matrices
+$H(4r)$ used for filling. Counting odd parts with no such divisor
+gives a stronger bound than the variance argument. It also gives a
+lower bound on the number missed by this particular test.
+
+Here is the precise rule. Assign each odd prime $P$ to the
+dyadic block $X\le m<2X$ containing the odd part of $P-1$.
+The original test in Sections~\ref{test} to~\ref{return} succeeds
+if some $r\mid m$ in $\mathcal P_R$ has $F_R(m/r)>0$.
+Fix a sufficiently large integer $b$. In both tests declare every
+block with $X<b$ to be a miss. Call a prime
+$r\equiv1\pmod8$ eligible if this original test succeeds with
+$r$ as target. Thus (8) supplies $H(4r)$ for each eligible $r$.
+For either cutoff below retain dyadic $R$ up to $2R\le X^{1/10}$.
+The new test succeeds if for some such $R$ there is an eligible
+$r\in(R,2R]$ dividing $m$ with $F_R(m/r)>0$.
+Only the original test is used to decide eligibility.
+
+\begin{theorem}\label{misses}
+For every sufficiently large fixed $b$, under the respective inputs
+the number of odd primes $P\le x$
+missed by the new test has the following orders of magnitude.
+\[
+ \begin{array}{c|c|c}
+ \text{input}&\text{lower cutoff for }R&
+       \text{number missed}\\ \hline
+ \text{(SI)}&\exp(\mathcal L^{9/10})&
+       \asymp (x/\log x)(\log x)^{-1/40}\\
+ \text{(G)}&\mathcal L^{4000}&
+       \asymp (x/\log x)(\log\log x/\log x)^{1/4}
+ \end{array} \tag{9}
+\]
+The same bounds hold for each fixed $j\ge1$. The constants may
+depend on $b$ and, for the fixed valuation bounds, on $j$. The
+upper bounds also hold for the number of odd primes failing any
+applicable conclusion of Theorem~\ref{main}. We assert no lower
+bound for failures of matrix existence.
+\end{theorem}
+
+\subsection{The extra scales under (G)}
+
+Under (G) keep $2R\le X^{1/10}$ but allow $R\ge\mathcal L^{4000}$.
+We still have $N\ge X^{9/10}$ and $Y\le X^{1/1000}$, now with
+$Y\ge\mathcal L^{40}$ and $H\gg\mathcal L^{36}$. The matrix
+inequalities above continue to hold since $B,D,g,G$ are all
+$\mathcal L^{o(1)}$. Equation (1) applies, the endpoint error is
+still $o(H/\Phi)$, and the first bound in (4) divided by $N$ is
+$O(\mathcal L^{-23})$ using $C=6$ and $\Phi\le\mathcal L$.
+In the proof of (5), $5H<Y$, $Y^8HM/N=o(1)$, and the first bound
+there is
+\[
+ \ll \mathcal L^{12}/\sqrt Y\le\mathcal L^{-8}
+\]
+using $\rho^{-1}\ll\log Y\ll\mathcal L$ and $\Phi\le\mathcal L$.
+Thus on either grid in (9), under its indicated input, the number
+of bad pairs for any subset of the primes in the grid is
+$O(X\mathcal L^{-3})$ by the summation after (7), using only
+$\sum_{r\le X}1/r\le 1+\log X$ over all positive integers.
+This bound is uniform in $j$.
+
+\subsection{Counting missing divisors}
+
+The next count uses just the prime estimates in
+\cite[Theorems~3.4 and~4.2]{F}. Let $\mathcal T$ be any subset of the primes
+$r\equiv1\bmod8$ in either grid. For $a_0=2^j\le\mathcal L^3$ in
+the sample above, put $S_{\mathcal T}=\sum_{r\in\mathcal T}1/(r-1)$.
+Uniformly,
+\[
+ \#\{P=a_0m+1\ {\rm prime}: X\le m<2X,\ m\ {\rm odd},
+          \ r\nmid m\ \text{for all }r\in\mathcal T\}
+ \asymp \frac{X}{\mathcal L}\exp(-S_{\mathcal T}). \tag{10}
+\]
+
+To prove this, split $\mathcal T$ into bands indexed by $i\ge0$ with
+\[
+ X^{1/(10\cdot4^{i+1})}<r\le X^{1/(10\cdot4^i)}.
+\]
+Use only nonempty bands. For $p_r=1/(r-1)$ each band has mass
+$\lambda_i=\sum_{r\ {\rm in\ band}\ i}p_r\le(\log4)/4+o(1)<0.4$.
+This follows by partial summation in the class $1\bmod8$. Even the
+lower endpoint of the last nonempty band tends to infinity, since it
+is at least the fourth root of the grid cutoff.
+
+Let $W_i$ count the divisors from band $i$, $I_i=\mathbf1_{W_i=0}$,
+and set
+\[
+ k_i=2(i+1),\qquad
+ U_i=\sum_{l=0}^{k_i}(-1)^l\binom{W_i}{l},\qquad
+ D_i=\binom{W_i}{k_i+1}.
+\]
+The alternating binomial identity gives $0\le U_i-I_i\le D_i$.
+Telescoping the difference of products gives
+\[
+ \prod_i U_i-\sum_i D_i\prod_{b\ne i}U_b
+ \ \le\ \prod_i I_i\ \le\ \prod_i U_i. \tag{11}
+\]
+Both bounds expand in divisibility indicators $\mathbf1_{d\mid m}$
+for squarefree $d$ with coefficients of modulus at most one. Each
+subset is specified by its primes in each band, and in a correction
+term just one band exceeds its cutoff. All such products satisfy
+\[
+ \frac{\log d}{\log X}
+ \le\frac1{10}\left(1+\sum_{i\ge0}\frac{2(i+1)}{4^i}\right)
+ =\frac{41}{90}<\frac12 .
+\]
+Thus $2a_0d$ is still in the range of the Bombieri and Vinogradov theorem at both
+endpoints. As in the moment calculation, each different $d$ gives
+a different modulus. With exponent nine in \cite[Theorem~4.2]{F} the total
+counting error in either bound is $O(X\mathcal L^{-6})$, including
+$O(X^{41/90})$ for endpoints. Here $a_0\le\mathcal L^3$ and
+$T_j\sim X/\mathcal L$ uniformly.
+
+The main terms equal $T_j$ times the expectations of the bounds in
+(11) for independent Bernoulli variables, one per prime with probability
+$p_r$, since their joint moments are $1/\varphi(d)$. In this model
+\[
+ E I_i=\prod_{r\ {\rm in\ band}\ i}(1-p_r)\ge1-\lambda_i\ge0.6,
+ \qquad E D_i\le\lambda_i^{k_i+1}/(k_i+1)!.
+\]
+The sum of $E D_i/E I_i$ is at most
+$\sum_{i\ge0}0.4^{2i+3}/(0.6(2i+3)!)<0.02$ since the first term
+is less than $0.018$ and the successive ratios are at most $0.008$.
+Consequently $\prod E U_i$ is between $\prod E I_i$ and
+$e^{0.02}\prod E I_i$. The subtracted terms in expectation total
+at most $0.02\prod E U_i$ by independence. Both bounds are therefore
+comparable to
+$\prod_{r\in\mathcal T}(1-p_r)=\exp(-S_{\mathcal T}+o(1))$,
+since $\sum p_r^2=o(1)$. Also
+$S_{\mathcal T}\le(\log\log X)/4+O(1)$ by the same prime estimate,
+so the counting error is negligible. This proves (10).
+
+On either grid under its indicated input, suppose every $r\in\mathcal T$
+comes with $H(4r)$. Use only these $r$ and require $F_R(m/r)>0$ for
+one divisor on the grid. The number missed is at least (10). Any
+additional miss supplies a bad pair, and the pair bound above is
+$o((X/\mathcal L)e^{-S_{\mathcal T}})$. Thus (10) also gives the
+order of magnitude of misses. In particular, with the original
+$r\equiv1\bmod M$ under (SI), the fraction missed is comparable to
+$e^{-S}$ with $S$ from (7).
+
+\subsection{Reusing the prime conclusion}
+
+First assume (SI) and keep the original test $r\equiv1\bmod M$.
+For sufficiently large $X$, (7) gives $S\ge2\sqrt{\log\log X}$.
+Thus the preceding estimate gives
+\[
+ \ll (X/\mathcal L)\exp(-2\sqrt{\log\log X})
+\]
+misses in the block, uniformly in $2^j\le\mathcal L^3$.
+
+Here and for (9), sum a block bound up to $x$ by first discarding
+$2^j>(\log x)^2$. Such $P$ are all one modulo the least power of
+two exceeding $(\log x)^2$, costing $O(x/\log^2 x)$ even among
+integers. Among the remaining $j$ discard $m\le\sqrt x$ at cost
+$O(\sqrt x\log\log x)$. On all blocks left, $\log X\asymp\log x$
+and $2^j\le\mathcal L^3$ for large $x$. Their lengths sum to $O(x)$
+by the geometric sum over $j$. For lower bounds in (9), one full
+block with $X\asymp x/2^j$ for fixed $j$ suffices.
+
+It follows under (SI) that the original test misses at most
+$O((x/\log x)\exp(-\sqrt{\log\log x}))$ primes up to $x$.
+Their reciprocal sum converges by partial summation, since
+$\int_1^\infty e^{-\sqrt u}\,du<\infty$ with $u=\log\log x$.
+
+Now take $\mathcal T$ to be the eligible primes on the chosen grid.
+
+On either grid under its indicated input, the omitted primes in this
+class have mass $o(1)$ as the lower cutoff tends to infinity by the
+convergence just proved. Thus, writing $R_{\min}$ for the cutoff,
+\[
+ S_{\mathcal T}=\frac14(\log\log X-\log\log R_{\min})+O(1)
+\]
+by partial summation in the class $1\bmod8$, including dyadic
+rounding. For the original grid under (SI) this gives
+$e^{-S_{\mathcal T}}\asymp\mathcal L^{-1/40}$. For the extended
+grid under (G) it gives
+$e^{-S_{\mathcal T}}\asymp(\log\mathcal L/\mathcal L)^{1/4}$.
+Applying (10) to the misses and summing as above proves (9).
+
+\section{Uniformity for growing valuations}\label{grow}
+
+\begin{corollary}\label{uniform}
+Assume (G). Among primes $P\le x$ with $\nu_2(P-1)=j$, the
+fraction missed by the extended test of (9) is
+$O((\log\log x/\log x)^{1/4})$, uniformly for
+\[
+ 1\le j,\qquad 2^j\le c_0\sqrt x/\log x
+\]
+for some $c_0>0$. These samples are nonempty for all sufficiently
+large $x$. The same upper bound holds for the fraction failing any
+applicable conclusion of Theorem~\ref{main}.
+\end{corollary}
+
+The proof avoids summing progression errors
+for products involving a large $2^j$.
+
+First take arbitrary $a_0=2^j$, $j\ge1$, in the block $[X,2X)$.
+For primes $a_0m+1$ with no divisor of $m$ in $\mathcal T$, the
+possible $m$ avoid one residue modulo every odd prime $p\le X^{1/10}$,
+namely $-a_0^{-1}$. They avoid the additional distinct residue zero
+if $p\in\mathcal T$. Call the number of these exclusions $\omega(p)$,
+using zero elsewhere. Apply the arithmetic large sieve of \cite[Theorem~2.5]{F} to $m$ with $Q=X^{1/3}$. Its numerator is
+$O(X)$ and its denominator is
+\[
+ \sum_{d\le Q,\ d\ {\rm squarefree}}
+      \prod_{p\mid d}\frac{\omega(p)}{p-\omega(p)} .
+\]
+Without the cutoff this is $\prod_p(1-\omega(p)/p)^{-1}$. Normalize
+the summands by the full product. Each prime then occurs with
+probability $\omega(p)/p$, so the mean of $\log d$ is at most
+$2\sum_{p\le X^{1/10}}(\log p)/p=(1/5)\log X+O(1)$ by \cite[Theorem~3.4]{F}. Markov's inequality leaves a fixed positive fraction
+of the product below $Q$. The same theorem gives
+\[
+ \prod_p(1-\omega(p)/p)
+ \ll \mathcal L^{-1}\prod_{r\in\mathcal T}(1-1/(r-1))
+ \le \mathcal L^{-1}e^{-S_{\mathcal T}}.
+\]
+Adding the bad pairs gives the upper bound in (10) for test misses
+under the indicated input, now uniformly in $j$ without a cutoff.
+
+It remains to lower bound the sample size. We give the smoothed
+estimate used for this, to specify the logarithm in the range of $j$.
+
+\subsection{A smoothed count under (G)}
+
+Fix a nonnegative smooth $w$ supported in $(1/2,1)$ with integral one.
+Under (G), for dyadic $q\le x$ and $(a,q)=1$, we have
+\[
+ \sum_{p\equiv a\bmod q}(\log p) w(p/x)
+ =x/\varphi(q)+O_w(\sqrt x\log x), \tag{12}
+\]
+where the sum is over primes. Use the notation of (2) with $N=x$.
+The Mellin transform $W(s)=\int_0^\infty w(y)y^{s-1}\,dy$ and its
+first two derivatives are $O_w((1+|t|)^{-2})$ on
+$1/2\le\Re s\le2$, by integration by parts in $\log y$. Mellin
+inversion (Fourier inversion in $\log y$) and the shift used in (3)
+give
+\[
+ \sum_n\Lambda(n)\chi(n)w(n/x)=bx+
+ \frac{x^\sigma}{2\pi}\int_{\mathbb R}
+          A(\sigma+it)W(\sigma+it)x^{it}\,dt .
+\]
+Equation (2) justifies the shift. For the sharper bound on the integral
+we keep the poles of the logarithmic derivative individually.
+
+For any integer $k$, on $|t-k|\le1$ one has
+\[
+ A(\sigma+it)=-\sum_{\rho}\frac1{\sigma+it-\rho}
+                    +O(\log(q(3+|k|))), \tag{13}
+\]
+where the sum lists the zeros of $F$ within distance $1.90$ of
+$2+ik$, with multiplicity, and there are $O(\log(q(3+|k|)))$ such
+zeros. Here is a proof. In coordinates $z=s-2-ik$, $F$ is bounded
+by $O(q(3+|k|))$ on $|z|\le r_0=1.95$ by the partial summation
+formula above. Its center value has modulus bounded below by a
+positive constant by the Euler product. Divide out each listed zero
+$\alpha=\rho-2-ik$ by the factor
+\[
+ \frac{r_0(z-\alpha)}{r_0^2-\bar\alpha z}.
+\]
+This factor has modulus one on the boundary, and at most $1.90/r_0$
+at the center. The quotient is holomorphic, so its upper bound is
+unchanged by the maximum principle. The increase at the center proves
+the asserted zero count. It also leaves a lower bound at the center.
+The quotient is zero-free on $|z|<1.90$, so the disk argument of
+(2) with fixed radii gives a logarithmic derivative
+$O(\log(q(3+|k|)))$ on $|z|\le1.81$. This contains the needed
+segment since $\sqrt{1.5^2+1}<1.81$. Each removed factor has
+logarithmic derivative $1/(z-\alpha)+O(1)$ there. Restoring the
+principal rational factor costs $O(1)$. This proves (13).
+
+For each $k\in\mathbb Z$ integrate on $[k,k+1]$. Put
+$L_0=\log x$, $f(t)=W(\sigma+it)$ and
+$B_k=\sup_{[k,k+1]}(|f|+|f'|)\ll_w(1+|k|)^{-2}$.
+For a zero $\rho=\beta+i\gamma$ in (13) let
+$d=\sigma-\beta\ge1/L_0$ by (G). Integrating once by parts against
+$e^{itL_0}$ gives
+\[
+ \left|\int_k^{k+1}\frac{e^{itL_0}f(t)}{d+i(t-\gamma)}\,dt\right|
+ \le \frac{B_k}{L_0}
+ \left(\frac3d+\int_{\mathbb R}\frac{dt}{d^2+(t-\gamma)^2}\right)
+ \le (3+\pi)B_k .
+\]
+The two boundary terms and the derivative of $f$ account for $3/d$.
+Counting zeros and including the remainder in (13), the full
+integral costs
+$O_w(\sum_k\log(q(3+|k|))/(1+|k|)^2)=O_w(\log x)$.
+Since $x^\sigma=e\sqrt x$, averaging over characters now gives (12)
+with prime powers included. Squares cost $O(\sqrt x\log x)$ and
+higher powers $O(x^{1/3}\log^2 x)$, proving (12).
+
+With $q=2a_0$, $a=a_0+1$, take $c_0$ small enough that the error
+in (12) is at most half of $x/a_0$ for $a_0\le c_0\sqrt x/\log x$.
+As $w$ is bounded, this gives $\gg x/(a_0\log x)$ primes in the
+sample. Put $Z=x/a_0$ and discard $m\le\sqrt Z$. On the remaining
+dyadic blocks $\log X\asymp\log x$ since $Z\ge\sqrt x$. Summing
+the uniform upper bound for the extended test costs
+$O((Z/\log x)(\log\log x/\log x)^{1/4})$, also absorbing $\sqrt Z$.
+Division gives the fraction in Corollary~\ref{uniform} under (G).
+Each test success supplies the applicable orders, which proves
+the last assertion.
+
+\section{A hypothesis on nonempty intervals}\label{alternate}
+
+One prime in almost every short interval supplies many primes in a
+longer block. We give a qualitative criterion which uses this
+observation in place of a main term for the short interval.
+
+\begin{itemize}
+\item[(NE)] For some fixed $0<\alpha<1/14$, on the original grid
+  there are real lengths $1\le h=h(X,R)\le R^\alpha$ such that,
+  uniformly in $R$ as the integer $X$ tends to infinity,
+  \[
+   \sum_{a\bmod M,\ (a,M)=1}
+    \operatorname{meas}\{x\in[N/3,3N]:
+                        \theta((x,x+h];M,a)=0\}=o(N\Phi).
+  \]
+\end{itemize}
+Equivalently one can require that for each $\epsilon>0$, at every
+sufficiently large $X$ and each such $R$ there is an admissible $h$
+giving a sum at most $\epsilon N\Phi$. Indeed one can take
+$h=R^\alpha$ by monotonicity. With $\alpha=1/100$, (SI) suffices by
+taking $h=H$, dividing by $(H/\Phi)^2$ and summing over classes.
+
+\begin{proposition}\label{ne}
+Under (NE) the conclusions of Theorem~\ref{main} hold without
+using (SI) or (G).
+\end{proposition}
+
+\subsection{One scale for each cofactor interval}
+
+Assume (NE). Fix $\max(\alpha,1/100)<\beta<1/14$ and an integer
+$k\ge2$ with $\alpha<\beta(1-1/k)$. For every large integer $N$ put
+$V=(\log N)^{9/10}$. Choose a dyadic $R$ in
+$[\exp(3V/2),2\exp(3V/2)]$ and set $X=NR$.
+Then $\log X=\log N+O(V)$, so $R\ge\exp((\log X)^{9/10})$ and
+$2R\le X^{1/10}$. This is why (NE) uses all large integer $X$.
+In this subsection and the next, $M,\Phi,\mathcal L$ refer to this $X$.
+Put
+\[
+ Y'=R^\beta,\qquad H'=\lfloor Y'/\mathcal L^4\rfloor .
+\]
+Use primes $Y'<e\le2Y'$ and denote their reciprocal sum by $\rho'$.
+The proof of the second width works with $Y',H'$ for every odd
+$n\in[N,2N]$ passing this cofactor test. Indeed $L/u\ge D\mathcal L^4/5$
+and $d'b_0\ll B^3(2D)^{14}R^{14\beta}=o(R)$. In particular
+$d'\le R\le25\exp(2V)$. The prime used to fill this width will be
+chosen separately.
+
+\subsection{The number of bad cofactors}
+
+Write $z=H'\lfloor n/H'\rfloor$, $t=z-4H'-1$ and
+$\Theta_{z,a}=\theta((t,t+H'];M,a)$. For a block meeting $[N,2N]$
+consider starts $x\in[t,t+H'-h)$. Each prime in the class contributes
+to windows on a set of measure at most $h$. If
+$\Theta_{z,a}<H'/(8h)$, there are at most $H'/(4h)$ such primes,
+since $\log 2>1/2$. We have $h=o(H')$, so at least $H'/2$ of these
+starts have empty windows. At fixed $a$ the ranges of starts are
+disjoint and lie inside $[N/3,3N]$. Thus (NE) leaves $o(N\Phi/H')$
+deficient pairs of a block and a class. Each has at most $H'/\Phi+1$
+relevant integers $n$, since $2n-1\equiv a\pmod M$ specifies one
+class modulo $\Phi=M/2$. This loses only $o(N)$ integers.
+
+Use the kernel of (5) with the new parameters and put
+$D_z=\max_\xi|\widehat{\Delta'_z}(\xi)|$. Repeating the proof of (5)
+at moment $2k$ gives
+\[
+ \mathbb E_z|\widehat{\Delta'_z}(\xi)|^{2k}\ll_k(Y')^k,
+ \qquad \mathbb E_z D_z^2\ll_k Y'(H')^{1/k}.
+\]
+Indeed the tuples with no singleton use at most $k$ distinct primes.
+There are $O_k((Y')^{2k})$ tuples in all, each of period at most
+$(2Y')^{2k}$ and bounded contribution. The error from incomplete
+periods is $O_k((Y')^{4k}H'M/N)=o(1)$ since $R=N^{o(1)}$.
+Sum over $8H'$ frequencies before taking the $k$-th root.
+
+Restrict $a_z$ from (5) to primes in class $a$. Its squared norm is
+$O(\mathcal L\Theta_{z,a})$. For $n$ in this block with
+$2n-1\equiv a\bmod M$ and no successful pair of primes, the
+convolution with $\Delta'_z$ equals $-\rho'\Theta_{z,a}$. Its
+output positions are distinct. Parseval bounds the number of such
+failures on a nondeficient pair by
+\[
+ \ll \frac{\mathcal L D_z^2}{(\rho')^2\Theta_{z,a}}
+ \ll \mathcal L^3 D_z^2 h/H' ,
+\]
+since $1/\rho'\ll\log Y'$ by \cite[Theorem~3.4]{F}. After summing
+and dividing by $N$ we get
+\[
+ \ll_k\Phi\mathcal L^3 hY'(H')^{1/k-2}
+ \ll_k\mathcal L^{12} R^{\alpha-\beta(1-1/k)}=o(1).
+\]
+We used $H'\asymp Y'/\mathcal L^4$ and $\Phi\le\mathcal L$.
+Consequently all but $o(N)$ odd $n\in[N,2N]$ admit
+\[
+ R(2n,4d'),\qquad d'\text{ odd},\qquad
+ d'\le25\exp(2(\log N)^{9/10}). \tag{14}
+\]
+
+\subsection{Filling the widths in (14)}
+
+Return to a dyadic target block $X\le m<2X$ with $a_0=2^j$ fixed.
+Choose the packets and $M$ for this $X$. Take the original set of
+filling primes from (7) but raise the lower endpoint for $R$ to
+$\exp(3\mathcal L^{9/10})$. This changes the main integral by
+$O(1)/\Phi$, so (7) and the two moment calculation still hold.
+For each retained scale let $N=X/R$. Apply (14) at $N/2$ and $N$.
+Outside a set $E_R$ of $o(N)$ odd cofactors in $[N/2,2N]$ we have
+$d'b_0\le25\exp(2\mathcal L^{9/10})b_0<R$. The bound is uniform
+since $N\ge X^{9/10}$. The width combination and filling with
+$H(4r)$ therefore give $H(8m)$ for every such factorization outside
+$E_R$. The parameters used in proving (14) need not equal those
+of this last filling step.
+
+The error $o(N)$ need not save a logarithm, so now count the exceptional
+pairs with primality imposed, as in \cite[Section~4.2]{F}. Let $b_R(n)$
+count $r\in\mathcal P_R$ with $a_0rn+1$ prime. We claim
+\[
+ \sum_{N/2\le n\le2N}b_R(n)^2
+ \ll_j N\left(\frac{R}{M\log R\log X}\right)^2. \tag{15}
+\]
+For completeness use the two sieve bounds in \cite[Theorem~2.4]{F}, due to Young \cite[Lemmas~5.1 and~5.2]{D}.
+Put $G_*(d)=\prod_{\ell\mid d,\ \ell\ {\rm prime}}(1+4/\ell)$.
+For $r\ne r'$ apply the first bound to $a_0rn+1,a_0r'n+1$.
+Both values exceed $(2N)^{1/100}$ and the product of the slopes
+times the determinant is $a_0^3rr'(r-r')$. Its $G_*$ is
+$O(G_*(r-r'))$ as $a_0$ is dyadic. Thus the count is
+$O_j(NG_*(r-r')/\log^2 X)$. The second bound applied to the form
+$r'$ itself in the class $1\bmod M$, with shift $r$ and exponent
+one, gives $\sum_{r'\ne r}G_*(r-r')\ll R/(M\log R)$. Here
+$M\le R^{1/5}$, $G_*(M)=3$, $r\le2R$ and $r'>R$. Exponent zero
+also bounds $|\mathcal P_R|$ by $O(R/(M\log R))$. The diagonal
+costs $O(NR/(M\log R))$, negligible since $R$ exceeds every fixed
+power of $\mathcal L$. This proves (15).
+
+By Cauchy's inequality the exceptional pairs with prime target in this
+block number at most
+\[
+ \sum_{n\in E_R} b_R(n)
+ =o_j\left(\frac{X}{M\log R\log X}\right).
+\]
+Summing over the retained scales gives $o_j(\Pi S)$, since
+$\sum_R1/\log R=O(\log\log X)$ and $\Phi=M/2$. The first two
+moments still give $W(m)\ge S/2$ outside $o_j(\Pi)$ exceptions.
+Each remaining miss contributes at least $S/2$ exceptional pairs,
+so there are only $o_j(\Pi)$ misses. The dyadic summation, (8)
+and the tail in $j$ prove Proposition~\ref{ne}.
+
+\section{Limits of the divisor test}\label{limits}
+
+Keep the conditions $r\equiv1\pmod8$ and $r\le X^{1/10}$.
+For the standard length $H\ge1$ we must have
+$R^{1/100}\ge\mathcal L^4$, hence $r>R\ge\mathcal L^{400}$.
+Allow every prime in this enlarged range and impose no cofactor
+condition. Even then, for every fixed $j\ge1$ the number of primes
+up to $x$ in that sample with no such divisor is
+\[
+ \gg_j (x/\log x)(\log\log x/\log x)^{1/4}.
+\]
+Indeed the proof of (10) applies to this larger set since the lower
+endpoint of every nonempty band is at least $\mathcal L^{100}$.
+Its mass is $(\log\mathcal L-\log\log\mathcal L)/4+O(1)$
+by \cite[Theorem~3.4]{F} and partial summation. One complete
+dyadic block of size comparable to $x/2^j$ gives the bound.
+This lower bound uses neither interval hypothesis. It concerns
+divisor availability alone. Under (G) the extended test has a
+matching upper bound by Theorem~\ref{misses}.
+
+\appendix
+\section{Lean verification}\label{lean}
+
+All five numbered results are machine checked. The repository is
+\leanrepo. In \code{submitted-lean/prime-orders/} the audit file is
+\code{OrdersAudit.lean}. The table uses paths relative to
+\code{PrimeOrders/}. The namespace for \code{Orders.lean} is
+\code{Young.PrimeOrders}. For every other file in the table, prepend
+\code{Primes/} to the filename and use \code{Young.PrimeOrders.Primes}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}
+\hline
+Result & Lean declarations and files\\
+\hline
+Theorem~\ref{main} &
+\code{prime_valuations}, \code{prime_orders}, \code{prime_64},
+\code{prime_16}, \code{prime_4}, \code{orders_g} in \code{Orders.lean}.
+\code{orders_paper_si} in \code{Quantitative.lean}.
+\code{joint_g}, \code{joint_si} in \code{Theorems.lean}.\\
+Proposition~\ref{si} &
+\code{full_si} in \code{FullSI.lean}, \code{full_to_grid} in
+\code{GridTransfer.lean} and
+\code{paper_si_of_g} in \code{Quantitative.lean}.\\
+Theorem~\ref{misses} &
+\code{misses_si}, \code{failures_si}, \code{misses_g}, \code{failures_g}
+in \code{Quantitative.lean}.\\
+Corollary~\ref{uniform} &
+\code{smooth_of_g}, \code{uniform_g} in \code{Quantitative.lean} and
+\code{uniform_failures} in \code{Theorems.lean}.\\
+Proposition~\ref{ne} &
+\code{orders_ne} in \code{Alternate.lean} and
+\code{joint_ne} in \code{Theorems.lean}.\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Statements and hypotheses}
+The predicate \code{Young.H} uses Mathlib's \code{Matrix.IsHadamard}
+over the reals. The statement \code{Joint} counts a prime only once
+if either of the two assertions in Theorem~\ref{main} fails.
+\code{Conclusions} bounds exceptions to $H(8m)$ by $o(x/\log x)$,
+counting $2$ as an exception, and gives the three relative bounds
+with the corresponding prime samples as denominators. The natural
+cutoffs in these qualitative statements give the same conclusions
+for real $x$ by taking floors. The five \code{prime} declarations in
+the first row use \code{LFunction_ne_zero_of_half_lt_re} of
+\cite[\texttt{src/Main.lean}]{RHLean} through the restriction to
+powers of two. The conditional declarations for (G), (SI) and
+(NE) take these inputs separately.
+
+In \code{Primes/Grids.lean}, \code{PaperSI} is (SI) at the indicated
+grid lengths, allowing any fixed natural exponent. This is
+equivalent to allowing a real exponent by rounding it up and
+increasing it to zero if negative. \code{FullSI} uses all real
+$N,h$ in Proposition~\ref{si}. The paper uses Plancherel in the
+logarithm of the start. The formal proof uses truncated Perron
+integrals and a Gaussian mean square for integer starts. For
+$T=\lfloor N\rfloor+1$, each real window has integer start
+$\lfloor x\rfloor$ and integer length $\lfloor h\rfloor$ or
+$\lfloor h\rfloor+1$, both at most $T$. Each start has measure at
+most one. The change in the main term is at most one. Conversely at
+integral length every complete unit cell of starts gives exactly
+one summand. The modulus for each $X$ in (SI) and (NE) uses the common
+packet choice in \code{Eight/Packets.lean} at $8X$.
+
+In \code{Primes/Tests.lean}, \code{Misses} quantifies over all
+sufficiently large initial thresholds $b$. It asserts upper and
+lower bounds for the test, both overall and at each fixed positive
+valuation. The upper bound for actual failures uses \code{fails},
+the union of violations of the joint assertion and the applicable
+common multipliers. The uniform fraction includes positivity of the
+denominator. The audit also checks the passage from success to the
+matrix orders, (14) under (NE), and the results \code{positive_length}
+and \code{unavoidable} of \code{Primes/Limits.lean} for
+Section~\ref{limits}.
+
+\subsection{Build and audit}
+Use Lean~4.38.0-rc2, Mathlib \texttt{3b556f8} and GRH
+\texttt{cd18123}. Run the following in the standalone project.
+\begingroup\small
+\begin{verbatim}
+./prepare.sh
+lake build
+lake env lean OrdersAudit.lean
+\end{verbatim}
+\endgroup
+All 26 axiom lists contain exactly \code{propext},
+\code{Classical.choice} and \code{Quot.sound}, including dependencies
+from the imported proofs.
+
+\section*{Provenance}
+
+Under the author's direction, OpenAI Codex agents
+(\texttt{gpt-6.3-astra}) developed the arguments, wrote the draft
+and proved the results in Lean. The port includes earlier proofs
+by Codex and Claude Code \cite[Lean proofs and use of AI]{F}.
+Two further Codex agents independently reviewed the mathematical
+argument. Two more compared the Lean statements and definitions
+with the claims, first for the qualitative result and then for all
+five. All used \texttt{gpt-6.3-astra}. Claude Code coordinated the
+work, running \texttt{claude-opus-5-5} for most of it and
+\texttt{claude-fable-5-2} for part. It checked that the Lean sources
+match the snapshot and reran the audit of all 26 declarations.
+
+\begin{thebibliography}{9}
+\bibitem{Alpoge} L. Alp\"oge, \emph{Untitled note on the Riemann hypothesis},
+\href{https://alpo.ge/remark.pdf}{alpo.ge/remark.pdf}, 20 November 2026.
+The proof is the Lean development \cite{RHLean}.
+\bibitem{RHLean} L. Alp\"oge and Lean community contributors,
+\emph{riemann-hypothesis: a Lean proof of the Riemann hypothesis and of
+GRH for Dirichlet $L$-functions},
+\href{https://github.com/leanprover-community/riemann-hypothesis/tree/cd181234705059a5719c24808d66945e79a23cab}{revision cd18123}, 2026.
+Theorem \code{LFunction_ne_zero_of_half_lt_re} in \texttt{src/Main.lean},
+statement in \texttt{src/Statements.lean}.
+\bibitem{F} P. Farrell, \emph{Hadamard orders after Young: almost all
+multiples of 64, prime targets, explicit bounds, and a formal
+verification of Young's theorem},
+\href{https://hexagonmath.org/pdf/2612.09452v1}{Hexagon 2612.09452v1}.
+\bibitem{S} P. Farrell, \emph{Real Hadamard matrices at almost all
+multiples of sixteen},
+\href{https://hexagonmath.org/pdf/2612.09468v1}{Hexagon 2612.09468v1}.
+\bibitem{D} C. Young, \emph{A positive lower density of real Hadamard
+orders}, \href{https://hexagonmath.org/pdf/2612.08633v1}{Hexagon 2612.08633v1}.
+\bibitem{Y} C. Young, \emph{Almost all multiples of eight are Hadamard
+orders}, \href{https://hexagonmath.org/pdf/2612.10047v1}{Hexagon 2612.10047v1}.
+\end{thebibliography}
+\end{document}

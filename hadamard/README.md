@@ -10,6 +10,7 @@ papers on Hexagon, and a survey of the literature.
 | [order-7924](order-7924/README.md) | Search, construction and independent check of a matrix of order 7924 |
 | [paired-widths](paired-widths/README.md) | Exhaustive calculation for Proposition 10 of the paired widths paper, and later experiments |
 | [minimum-trades](minimum-trades/paper/README.md) | The minimum trades paper as deposited |
+| [prime-orders](prime-orders/paper/README.md) | The primes paper as deposited |
 | [verma](verma/) | Lean project for the note on Verma's construction |
 | [notes](notes/README.md) | Shorter write-ups that are not papers |
 
@@ -23,6 +24,7 @@ papers on Hexagon, and a survey of the literature.
 | [2612.10589](https://hexagonmath.org/2612.10589v1) | A Hadamard matrix of order 7924 | [order-7924](order-7924/) |
 | [2612.10590](https://hexagonmath.org/2612.10590v1) | Paired widths at orders four times an odd integer | [paired-widths](paired-widths/) |
 | [2612.11583](https://hexagonmath.org/2612.11583v1) | Minimum trades in Hadamard matrices | [paper](minimum-trades/paper/), [submitted Lean](../submitted-lean/minimum-trades/) |
+| [2612.11821](https://hexagonmath.org/2612.11821v1) | Hadamard orders 4P for almost all primes P congruent to 1 modulo 8 via Young's construction | [paper](prime-orders/paper/), [submitted Lean](../submitted-lean/prime-orders/) |
 
 The papers' links to this repository use fixed commits, so they show the
 layout at the time of submission. There, `order-7924` and `paired-widths`
