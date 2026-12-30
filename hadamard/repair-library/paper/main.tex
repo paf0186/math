@@ -1,0 +1,1855 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,longtable,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Identifying Hadamard matrices from partial and damaged data},
+ pdfauthor={Patrick Farrell}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\Hn}{\mathcal H_n}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\umin}{U_{\min}}
+\newcommand{\hexag}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\leancommit}{f5d9634084ce767976500efdcf063629171c38c8}
+\newcommand{\projecturl}{https://github.com/paf0186/math/tree/\leancommit/hadamard/repair-library}
+\newcommand{\proofurl}{https://github.com/paf0186/math/blob/\leancommit/hadamard/repair-library}
+\urlstyle{tt}
+\title[Identifying Hadamard matrices]{Identifying Hadamard matrices\\
+from partial and damaged data}
+\author{Patrick Farrell}
+\email{patrick@mulberrytree.us}
+\date{}
+\begin{document}
+\begin{abstract}
+We give bounds for determining and recovering real Hadamard matrices
+from partial or damaged data. At powers of two one mask hides
+$\Theta(n^2/\log^2 n)$ cells while separating all targets.
+A sign square with a linear error budget has a quasipolynomial
+repair list. Fresh observations resolve the list with failure probability
+at most $n^{-2}$ at a matching worst case scale when the flip probability
+is bounded away from zero. Bounded row product support permits polynomial
+recovery from a vanishing fraction of entries. Delete independent
+uniform sets of $r$ rows and $c$ columns with $r,c=O(n^{1/4})$.
+The completion classes modulo signed permutations of lost lines are
+usually indexed by independent sets in a graph on lost closed
+quadruples. These results complement
+Kline's determination theorem
+\cite[Theorem~1.1]{K} and his constant-rate decoders
+\cite[Theorems~1 and~2]{Kd}. Farrell's minimum
+trades control separation \cite[Section~3]{Ftr}. His near-miss
+threshold gives a repair guarantee under a Gram error bound
+\cite[Theorem~1.1]{N}. The appendix identifies the Lean declarations.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+We study when partial or damaged data determine a Hadamard matrix and
+how to find the compatible matrices. A real Hadamard matrix is an
+$n\times n$ sign matrix $H$ with $HH\tr=nI$, where $n>0$.
+Write $\Hn$ for the set of such matrices, with labels in
+$[n]=\{0,\ldots,n-1\}$. Let $d(X,Y)$ count unequal entries. We retain
+labels and signs throughout, except for the specified operations
+within the missing lines in Section~\ref{sec:lines}. Logs are natural
+unless the base is shown.
+
+For a fixed observation set that must separate all targets, the
+largest number of hidden cells has order $n^2/\log^2 n$ at powers
+of two. A mask of this size can retain at least $(1-\epsilon)n$
+of the distance between every distinct pair, for any fixed
+$0<\epsilon<1$. The lower bound on the hidden area holds at all
+orders. The upper bound depends on the factors of the order.
+
+For a sign square $X$ and a fixed $C\ge1$, we list all Hadamard
+matrices at distance at most $Cn$ in quasipolynomial time. Suppose
+the target is in this list. Fresh observations with retention
+probability $p$ and conditional flip probability $(1-\rho)/2$
+identify it with failure probability at most $n^{-2}$ when
+$np\rho^2$ is at least a constant times $\log^2 n$.
+This scale is necessary in the worst case along powers of two for
+$\rho$ bounded away from one. For clean observations we give a
+threshold for the ambiguity caused by a family of Walsh trades.
+
+With no damaged copy, a polynomial decoder learns the coefficients
+of products of three rows from the observed signs. If each distinct
+triple has at most $s$ main coefficients and the sum of absolute
+values outside them is at most $1/16$, recovery succeeds with
+probability at least $1-3/n^2$ when $np^4\rho^8\ge65536s^2\log n$.
+For whole-line loss, delete independent uniform sets of $r$ rows
+and $c$ columns and keep their common surviving rectangle. At
+$r,c=O(n^{1/4})$, the completion classes correspond, with probability
+tending to one, to independent sets in the graph on lost closed
+quadruples. We give the graph law for Walsh matrices.
+
+Kline \cite[Theorem~1.1]{K} shows that $O(n^2/\log n)$ uniformly
+chosen visible entries determine a target fixed before the draw
+with high probability. His Corollary~1.10 gets the same query count
+by choosing the cells adaptively. At a Hadamard order $n\ge2$,
+his Proposition~1.3 requires more than $n^2/4$ fixed visible cells
+to distinguish every target. At powers of two our bound for that
+last question requires $n^2-O(n^2/\log^2 n)$ visible cells.
+Kline \cite[Theorems~1 and~2]{Kd} gives randomized polynomial-time
+algorithms for arbitrary fixed targets with $57.5\%$ erasures
+or $14.257\%$ sign flips in separate models. The probability
+of error tends to zero in both. Here the sparse row product
+condition allows both kinds of damage in a single observation law
+and can permit vanishing observation density.
+
+The trade bound of \'O Cath\'ain and Wanless \cite[Theorem~4]{OW}
+gives $d(H,Y)\ge n$ for distinct $H,Y\in\Hn$. Farrell
+\cite[Theorem~1 and Section~3]{Ftr} describes the minimum trades
+when $n\equiv4\pmod8$, and gives the block structure used below at
+all orders. His results on prescribed erasures count labelled
+completions of the same visible data \cite[Section~6]{Ftr}.
+For sign squares with Gram error $\|XX\tr-nI\|_F^2$ strictly between
+zero and $16n$, at orders $4\mid n$ with $n\ge12$, the near-miss
+threshold gives a unique Hadamard matrix within two edits. At orders
+$n=4q$ with a skew Hadamard factor of order $q$, the matching
+construction at error $16n$ has minimum distance $n$, attained
+by a specified repair \cite[Theorems~1.1 and~1.3]{N}.
+Our damaged-copy results use
+a Hamming radius as input. They concern the recovery side of repair:
+the possible targets and how the given data constrain them.
+
+\section{Fixed observation masks}\label{sec:masks}
+
+A mask $M$ specifies the hidden cells. A trade is the support of
+$H-Y$ for distinct $H,Y\in\Hn$. Thus the entries outside $M$
+distinguish every pair exactly when $M$ contains no trade. Call
+such a mask safe, and let $U(n)$ be its maximum size.
+Let $\umin(n)$ be the maximum size when only trades of size $n$
+are excluded. At an order admitting no matrix both maxima are
+$n^2$. At a Hadamard order a line negation attains the lower bound
+$n$ on trade size.
+
+\begin{theorem}[Lean]\label{th:mask}
+For every $n\ge2$,
+\[
+ \frac{n^2}{4608(\log n)^2}\le U(n)\le\umin(n).
+\]
+There is an absolute $A>0$ such that for all powers of two $n\ge2$,
+$\umin(n)\le A n^2/(\log n)^2$.
+\end{theorem}
+
+\subsection{Counting signed differences}
+
+Let $n>0$, $H,Y\in\Hn$, and $D=(H-Y)/2$. Let $d$ be its number
+of nonzero entries. A row basis is a set of actual rows forming a
+basis of the row space, and likewise for columns.
+
+\begin{lemma}[Lean]\label{lem:basis}
+If $D$ vanishes outside $R\times C$, it has a row basis containing
+at most $|C|d/n$ nonzeros in total and a column basis containing at
+most $|R|d/n$.
+\end{lemma}
+
+\begin{proof}
+Every column outside $C$ is shared by $H$ and $Y$, hence perpendicular
+to every column of $D$. The column space of $D$ lies in the span
+of the columns of $H$ indexed by $C$. Those columns divided by
+$\sqrt n$ are orthonormal and the projection onto their span has
+every diagonal entry $|C|/n$. The projection onto the column space
+of $D$ has no larger diagonal entries.
+
+Write $Q$ for a matrix whose $k$ columns form an orthonormal basis
+of that space. At $k=0$ use the empty basis. Otherwise give a
+$k$-set $J$ of row indices weight $\det(Q[J,*])^2$. The weights
+sum to one by Cauchy-Binet. Zeroing row $i$ of $Q$, originally
+$q_i$, removes just the weights that contain $i$. The sum left
+is $\det(I-q_i\tr q_i)=1-\|q_i\|^2$ by the rank-one determinant
+identity. Thus the inclusion probability of $i$ is
+$(QQ\tr)_{ii}\le |C|/n$. A positive weight implies that the
+selected rows form a basis of the row space of $D$, since
+$D=Q(Q\tr D)$ and $Q\tr D$ has rank $k$. Averaging the selected
+nonzero counts gives the row bound. Apply the same argument to
+$D\tr$ for the column bound.
+\end{proof}
+
+\begin{proposition}[Lean]\label{pr:diffcount}
+Let $n>0$, and fix sets $R,C$ each of size $r$. The set of signed
+differences $(H-Y)/2$ supported in $R\times C$ with exactly $d$
+nonzeros is finite and has size at most
+$(2n^2+1)^{2\lfloor rd/n\rfloor}$. If $d>0$ and the set is
+nonempty, $\lfloor rd/n\rfloor\ge1$.
+\end{proposition}
+
+\begin{proof}
+Record the locations and signs of the nonzeros on the two bases from
+Lemma~\ref{lem:basis}. Use one list per basis and pad each with blanks
+to length $\lfloor rd/n\rfloor$. There are $2n^2+1$ symbols per place.
+A basis contains no zero line, so the lists determine the index sets.
+If $D,E$ have the same lists, write row $i$ of $D$ in its recorded
+basis with coefficients $u_a$ and column $j$ of $E$ in its recorded
+basis with coefficients $v_b$. Then, with $a,b$ ranging over the
+recorded rows and columns,
+\[
+ D_{ij}=\sum_a u_a E_{aj}=\sum_{a,b}u_a v_b D_{ab}
+       =\sum_b v_b E_{ib}=E_{ij}.
+\]
+A nonzero difference needs an occupied place in both lists.
+\end{proof}
+
+\begin{proposition}[Lean]\label{pr:halfsquare}
+For integers $n>0$ and $0\le r\le n$, if
+$3r\log(2n^2+1)\le n\log 2$, some safe mask has at least $r^2/2$ cells.
+\end{proposition}
+
+\begin{proof}
+Choose a subset of an $r\times r$ square uniformly. For weight $d>0$
+put $t=\lfloor rd/n\rfloor$ and $A=2n^2+1$. If the weight occurs,
+Proposition~\ref{pr:diffcount} gives $t\ge1$, so
+$(2t+1)\log A\le 3t\log A\le d\log2$. A specified difference is
+hidden with probability $2^{-d}$, giving cost at most $1/A$ per
+weight. Fewer than half the subsets are unsafe because there are at
+most $n^2$ weights. Complementation in the square then pairs two safe
+subsets. Take the larger one.
+\end{proof}
+
+For the lower bound in Theorem~\ref{th:mask}, put $z=n/(24\log n)$.
+Since $2n^2+1\le n^4$ and $\log 2\ge1/2$, $r=\lfloor z\rfloor$
+satisfies Proposition~\ref{pr:halfsquare}. For $z\ge2$ use
+$r\ge z/2$. For $z<2$, a single hidden cell is safe by the distance
+bound and $z^2/8<1$. The inequality $U(n)\le\umin(n)$ follows by
+inclusion of the admissible masks.
+
+\subsection{Forcing minimum trades}
+
+\begin{lemma}[Lean]\label{lem:embed}
+Let $\ell,b$ be powers of two, including one. Let $a>0$ admit an
+integer Hadamard matrix with a specified all-positive column and
+suppose $n=\ell ab$. Any $\ell$ prescribed rectangles of size
+$a\times b$ with disjoint row sets and disjoint column sets are the
+exact $n$ disagreements of two real Hadamard matrices.
+\end{lemma}
+
+\begin{proof}
+Take a skew Hadamard matrix $S$ of order $\ell$, so $S+S\tr=2I$.
+Starting with $[1]$, the replacement
+$S\mapsto\left(\begin{smallmatrix}S&S\\-S\tr&S\tr\end{smallmatrix}\right)$
+doubles the order and preserves both identities
+\cite[Section~6]{N}. Let $U$ have order $a$ with positive column
+$j_0$, and let $W$ be the Walsh matrix of order $b$ with first
+row and column positive. In $S\otimes U\otimes W$ use rows
+$(i,x,0)$ and columns $(j,j_0,y)$. The resulting blocks have
+constant sign $S_{ij}$. Negate the matched blocks $i=j$.
+This is the block converse in \cite[Section~3]{Ftr}. The contribution
+of the selected columns to the Gram of the selected rows is unchanged
+because $S-2I=-S\tr$. For each unselected row the last index is nonzero
+and the sum over each selected column group vanishes by orthogonality
+in $W$. Thus the Gram across the boundary is also unchanged.
+Independent label permutations put the rectangles in the prescribed
+positions. An arbitrary Hadamard factor can be normalized to have
+a positive column by row signs.
+\end{proof}
+
+\begin{theorem}[Paper proof]\label{th:factor}
+There is an absolute $A>0$ such that if $n=hm$ with $h$ a Hadamard
+order and $m\ge2$ a power of two, then
+$\umin(n)\le A n^2/\log^2 m$.
+\end{theorem}
+
+\begin{proof}
+Regard the mask as a bipartite graph with $e$ edges. We use the
+following finite averaging bound. In a graph on at most $R$ vertices
+on each side with at least $qR^2$ edges, if $q>0$ and
+$1\le b\le qR/2$, some $b$ distinct columns have at least
+$R(q/2)^b$ common rows. Pad with isolated vertices. For a row of
+degree $d$ the probability of belonging to the common neighbourhood
+of a uniformly chosen $b$-set is at least
+$(\max(0,d-b)/R)^b$, by the falling factorial formula.
+The mean of $\max(0,d-b)$ is at least $qR/2$. Convexity gives
+the claim. The sample room condition implies that the required
+$b$-set exists in the padded graph, and the positive common
+neighbourhood excludes padded columns.
+
+Put $T=n/\log m$. Consider a subgraph on at most $R$ rows and
+$R$ columns whose row degrees are at most $2e/R$, with
+$T\le R\le2n$. Write $w=R/T$ and its edge count as $pR^2$.
+If $p<w^{-3}$ its edge count is less than $T^2/w$. Otherwise take
+\[
+ a=h\,2^{\lfloor(\log_2 m)/4\rfloor},\qquad
+ b=\text{largest power of two at most }
+       \frac{\log m}{8\log(4/p)} .
+\]
+For large $m$ these choices work uniformly. Indeed
+$1\le w\le 2\log m$, $\log(4/p)\le3\log(4w)$, and
+$(a/h)b\le m$. Thus $\ell=n/(ab)$ is a power of two, and a tensor
+with a Walsh factor supplies order $a$. Also
+\[
+ pR\ge n/(4\log^3 m)\ge4b,\qquad
+ R(p/4)^b\ge Tm^{-1/8}\ge a .
+\]
+While at least half the original edges remain, apply the averaging
+bound with $q=p/2$ to find a rectangle and delete its rows and
+columns. If the mask excludes minimum trades, there cannot be
+$\ell$ such disjoint rectangles by Lemma~\ref{lem:embed}. Each
+deletion costs at most $2ae/R+bn$ edges. Therefore in this case
+\[
+ pR^2\le 2\ell(2ae/R+bn)
+       =\frac{4ne}{bR}+\frac{2n^2}{a}
+       \le 192e\frac{\log(4w)}{w}+\frac{4n^2}{m^{1/4}} .
+\]
+
+Order the two sides by decreasing degrees. Let $r=\lceil2^{20}T\rceil$
+and use the square of ranks at most $r$ followed by bands of radii
+$R=2^j r$, up to the first radius reaching $n$. Each new edge has an
+endpoint of rank greater than $R/2$, whose degree is at most $2e/R$.
+Apply the subgraph bound to those edges on the row side and after
+transposition on the column side. There are $O(\log m)$ bands.
+The coefficient of $e$ sums to at most
+\[
+ \frac{384}{2^{20}}\sum_{j\ge1}
+       \frac{\log(4\cdot2^j\cdot2^{20})}{2^j}<\frac12,
+\]
+because $\log(4w)/w$ decreases for $w\ge1$.
+The sparse charges sum to $O(T^2)$, and the sum of $4n^2/m^{1/4}$
+over the bands and both orientations is $o(T^2)$.
+The starting square has at most $r^2=O(T^2)$ edges. Hence
+$e\le e/2+O(T^2)$. Bounded $m$ is covered by increasing $A$ and
+using $e\le n^2$.
+\end{proof}
+
+For $h=1$, the preceding proof gives the dyadic upper bound in
+Theorem~\ref{th:mask}. The dyadic band choices, packing and summation
+are formalized. The change of scale from $n$ to $m$ in
+Theorem~\ref{th:factor} is on paper. If $m\ge n^\delta$ for fixed
+$\delta>0$, the upper bound has the order of the general lower bound
+for $U(n)$.
+
+\begin{theorem}[Paper proof]\label{th:mask4}
+As $n$ tends to infinity through Hadamard orders congruent to four
+modulo eight,
+\[
+ \frac{\umin(n)}{n^2}\longrightarrow\frac1{\sqrt2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Two rows cannot have $n/2$ common holes in an admissible mask.
+Otherwise a column permutation puts the disagreement half of two
+Hadamard rows in those holes, and exchanging the rows gives a
+minimum trade \cite[Proposition~1.3 and its proof in Section~6]{K}.
+For column hole counts $d_j$ with mean $\bar d$, double counting
+row pairs and using convexity gives
+\[
+ n\bar d(\bar d-1)\le \sum_j d_j(d_j-1)
+ \le n(n-1)(n/2-1).
+\]
+This bounds $\bar d/n$ above by $1/\sqrt2+o(1)$.
+
+For the lower bound keep a whole row and column visible and hide
+other entries independently with a fixed probability
+$0<q<1/\sqrt2$. The visible cross meets every whole line, every
+opposite-sign exchange of two lines and every skew diagonal.
+By \cite[Theorem~1 and Section~3]{Ftr}, the remaining minimum
+trades are rectangles of area $n$ with both sides even.
+Let $s$ be the shorter side. For each fixed even $2\le s<16$,
+the common hole count for $s$ rows is bounded by a binomial
+variable with parameters $n,q^s$. Since
+$q^s<2^{-s/2}\le1/s$, its probability of reaching $n/s$ is
+exponentially small in $n$, by applying exponential Markov to
+the binomial generating function. This covers the polynomially
+many choices for $s<16$ on either axis. For $16\le s\le\sqrt n$
+dividing $n$, the logarithm of the number of placements in one
+orientation is at most
+\[
+ s\log(en/s)+(n/s)\log(es)
+ \le o(n)+n\log(16e)/16,
+\]
+uniformly in $s$, where $e=\exp(1)$ in this display.
+Each placement is hidden with probability at most $q^n$.
+Since $\log(16e)/16<\log\sqrt2$, the union bound tends to zero.
+The fraction of hidden cells tends to $q$ in probability by
+the variance bound. Let $q$ approach $1/\sqrt2$.
+\end{proof}
+
+There are arbitrarily large orders in this class, for instance
+$3^{2j+1}+1$ by the Paley construction cited in \cite[Section~1]{N}.
+Theorem~\ref{th:mask4} concerns the obstruction from minimum
+trades. Larger trades can constrain $U(n)$ further.
+
+\subsection{Retaining visible distance}
+
+For any two arrays let $d_M$ be the number of their disagreements
+outside $M$.
+
+\begin{proposition}[Lean]\label{pr:finitevis}
+Let $n\ge2$ and $l\ge1$ be integers and let $0\le r\le n$ be an
+integer. Write $s=lr$ and $L=2^{3l}$. If $s\le n$,
+$64s\log n\le n$ and $Ln^2<2^n$, there is a mask with
+$L|M|\ge r^2$ and $l\,d_M(H,Y)+n\ge ln$ for all distinct
+$H,Y\in\Hn$.
+\end{proposition}
+
+\begin{proof}
+Use a square $A\times A$ of side $r$. If a trade meets $u$ rows,
+each such row has at least $n/u$ changes. Indeed, its signed half
+difference $x$ has $k>0$ nonzeros and is orthogonal to the
+unchanged rows. Hence $nk=\|Hx\|^2\le uk^2$
+\cite[Section~3]{Ftr}. For $u>s$ the affected rows outside
+the square already contribute at least $(u-r)n/u\ge(1-1/l)n$
+visible disagreements. Transposition gives the same bound on
+the other axis. A support violating the desired distance thus
+meets at most $s$ rows and at most $s$ columns. Its weight $d$
+is at least $n$.
+
+Pad both affected sets to size $s$. There are at most $n^{2s}$
+choices of padded sides, so Proposition~\ref{pr:diffcount} bounds
+the number of supports of weight $d$ by
+\[
+ n^{2s}(2n^2+1)^{2\lfloor sd/n\rfloor}\le2^d .
+\]
+For the last step use $\log(2n^2+1)\le4\log n$, $d\ge n$ and
+$64s\log n\le n$. The resulting logarithm is at most $10d/64$.
+Colour the square independently and uniformly with $L$ colours.
+If hiding a colour leaves too few visible differences, a subset
+of at least $d/l$ cells of some support has that colour. For
+a given colour and support there are at most $2^d$ subsets to
+consider, and each qualifying subset has probability at most
+$L^{-d/l}=2^{-3d}$. Summing over weights, colours and supports
+costs at most $Ln^2 2^{-n}<1$. A largest colour class in a
+successful colouring has size at least $r^2/L$. This proof places
+the witness in the chosen square. The exported statement gives
+its area and separation.
+\end{proof}
+
+\begin{theorem}[Lean]\label{th:visible}
+For each real $0<\epsilon<1$ there are $c_\epsilon>0$ and a
+natural $N$ such that for every $n\ge N$ some mask $M$ has
+$|M|\ge c_\epsilon n^2/(\log n)^2$ and
+$d_M(H,Y)\ge(1-\epsilon)n$ for all distinct $H,Y\in\Hn$.
+\end{theorem}
+
+\begin{proof}
+Fix an integer $l>\max(1,1/\epsilon)$ and take
+$r=\lfloor n/(64l\log n)\rfloor$. The hypotheses of
+Proposition~\ref{pr:finitevis} eventually hold. Then
+$r\ge n/(128l\log n)$, yielding the claim with
+$c_\epsilon=1/(2^{3l}(128l)^2)$.
+\end{proof}
+
+\begin{proposition}[Lean]\label{pr:visunique}
+Let every distinct pair in $\Hn$ have $d_M$ at least $b$, for a
+real $b$. Let $e,h$ be nonnegative integers with $2e+h<b$, and let
+$E$ be a further erased set with $|E|\le h$. For any received
+array $X$ and $H,Y\in\Hn$, if
+$d_{M\cup E}(X,H),d_{M\cup E}(X,Y)\le e$, then $H=Y$.
+\end{proposition}
+
+\begin{proof}
+The visible disagreements between $H$ and $Y$ lie in $E$ or
+in the union of the two mismatch sets with $X$. Thus their
+visible distance is at most $h+2e$.
+\end{proof}
+
+In particular the masks in Theorem~\ref{th:visible} give uniqueness
+when $2e+h<(1-\epsilon)n$. At powers of two their hidden area has
+the optimal order by Theorem~\ref{th:mask}.
+
+\section{Listing near a sign square}\label{sec:list}
+
+For $C\ge1$ let $L_C(X)=\{H\in\Hn:d(X,H)\le Cn\}$. The
+centre $X$ can be any sign square. Kline's sparse range bound implies
+$\log\max(1,|L_C(X)|)=O_C(\sqrt n\log^2(2n))$
+\cite[Section~5, Proposition~5.2]{K}. The following count replaces
+the factor $\sqrt n$ by a constant. The search underlying it uses
+the cubic score studied by Kolpakov \cite[What the score measures]{Kol}.
+We estimate a term in its error and then erase the cells where the
+rounded prediction may still be wrong. Kolpakov's deterministic
+decoder for fewer than $n/2$ sign errors addresses the unique-decoding
+radius \cite[Recognizing and recovering individual rows]{Kolrad}.
+
+\begin{theorem}[Lean]\label{th:listcount}
+For each real $C\ge1$ there is a natural $A$ such that, for every
+$n\ge2$ and sign square $X$ of order $n$, the filtered repair list
+using exhaustive completion of each accepted partial square has
+membership exactly $L_C(X)$ and at most
+$2^{A(\lfloor\log_2(2n)\rfloor+1)^2}$ members. The record search
+uses radius bound $\lceil C\rceil$ and the filter uses the integer
+cutoff $\lfloor Cn\rfloor$.
+\end{theorem}
+
+\begin{theorem}[Paper proof]\label{th:listsearch}
+For every fixed integer $D\ge1$ there is a deterministic algorithm
+taking a sign square $X$ of positive order $n$ and a nonnegative
+integer cutoff $k\le Dn$. It lists precisely the labelled Hadamard
+matrices at distance at most $k$ in
+$\exp(O_D(\log^2(2n)))$ bit operations.
+\end{theorem}
+
+The list may be empty. If it is nonempty, its least distance is the
+distance to a nearest Hadamard matrix, and ties between nearest
+members are possible.
+
+\subsection{Producing partial squares}
+
+For the coverage argument fix any positive-distance target $H$ in
+the ball of radius $Cn$ for a rational bound $C\ge1$. Write
+$X=H+2E$, and let $t,r_i,c_j$ count the total edits and the
+edits in row $i$ and column $j$. Thus $E_{ij}$ is either zero or
+$X_{ij}$. Put $A=XX\tr-nI$ and $F=EH\tr E$. Expanding and using
+$H\tr H=nI$ gives
+\[
+ AX=2nE+2XE\tr X+4F,\qquad |F_{ij}|\le r_i c_j .
+\]
+On a uniformly sampled edited cell $(a,b)$, the sign
+$X_{ib}X_{ab}X_{aj}$ has mean $(XE\tr X)_{ij}/t$. For $m$
+independent draws with replacement let $Z_{ij}$ be $t$ times
+the sample mean. Hoeffding's inequality \cite[Theorem~2]{Hoeff}
+bounds the chance of error exceeding $n/8$ at a fixed cell by
+$2\exp(-m/(128C^2))$. Thus $m=O_C(\log(2n))$ suffices for some
+record of $t$ and the sampled coordinates to give simultaneous
+accuracy. Each record can be read using $X$ alone.
+
+Round $((AX)_{ij}/2-Z_{ij})/n$ to the nearer of zero and $X_{ij}$,
+choosing zero at a tie. A wrong decision with an accurate record
+requires $|F_{ij}|\ge n/8$: if $|F_{ij}|<n/8$, the error in the
+quantity being rounded is at most $1/8+2/8<1/2$.
+This also gives the direct cubic list for the small-load case.
+Enumerate just the cubic records, insert $X$ as a candidate,
+and keep exactly proposed Hadamard matrices within the cutoff
+whose true edit counts satisfy $r_ic_j<n/8$ for all $i,j$.
+
+To locate the remaining uncertain cells set
+\[
+ L=4C,\quad b=32L,\quad \eta=1/(64b^2),\quad K=2+8C.
+\]
+The operator norm satisfies $\|X\|_{\mathrm{op}}^2\le Kn$ by
+$X=H+2E$ and $\|E\|_F^2=t\le Cn$. Since
+$A=2EH\tr+2XE\tr$, its squared Frobenius norm is at most
+$8(1+K)nt$. The observable scores
+$g_i=\sum_k A_{ik}^2/(\eta n)$ consequently sum to at most
+$8(1+K)Cn/\eta$.
+
+For each row $i$ for which some $j$ has
+$|F_{ij}|\ge n/8$ and $r_i c_j\le Ln$, we want an upper
+estimate of $r_i$. Use $g_i$ directly when $g_i\ge r_i$.
+Otherwise put $r=r_i>0$ and $S=EH\tr$, and consider
+$F_{ij}=\sum_k S_{ik}E_{kj}$. The indices with $r_k>16Cr$
+are at most $n/(16r)$ and cost at most $n/16$ in absolute
+contribution, since $|S_{ik}|\le r$. Indices with
+$|S_{ik}|<r/b$ cost at most $r c_j/b\le n/32$.
+At least $n/(32r)$ contributing indices remain.
+Among all indices at most $n/(64r)$ have
+$|A_{ik}|\ge r/b$, by $g_i<r$. On the remaining indices,
+$A_{ik}/2=S_{ik}+(XE\tr)_{ik}$ gives
+\[
+ r/(2b)\le |(XE\tr)_{ik}|\le r_k\le16Cr .
+\]
+A draw of $k$ with probability $r_k/t$ finds one of these
+indices with probability at least $p_0=1/(128bC)$. In
+particular, a witness meets both the load floor $r_i/(2b)$
+and the true normalized score condition
+$|(XE\tr)_{ik}|/r_k\ge\alpha=1/(32Cb)$.
+
+A row record contains the sampled label $k$, its load $r_k$ and
+a constant number of independent uniform edited columns in that
+row. The sample mean of $X_{i\ell}X_{k\ell}$ estimates
+$(XE\tr)_{ik}/r_k$ with probability of error at least
+$\alpha/4$ bounded by $p_0/16$, using the variance bound
+$1$ per draw and Chebyshev. For row $i$ call a draw passing
+when the estimated magnitude is at least $\alpha/2$.
+Call a passing draw false when the true magnitude is less than
+$\alpha/4$. A draw is a passing witness with probability at
+least $p_0(1-p_0/16)$ where a witness is needed, and a false
+pass has probability at most $p_0/16$ at every row. With
+$O_C(\log(2n))$ independent row draws, a union bound with
+Hoeffding's inequality gives a record with at least a $p_0/2$
+fraction of passing witnesses at every row needing them and at most
+a $p_0/4$ fraction of false passes at every row.
+
+Let $h_i$ be the largest recorded load such that at least a
+$p_0/2$ fraction of draws pass at that load or above, or zero
+if none passes the test. Take $u_i=\max(g_i,2bh_i)$. This
+dominates $r_i$ where required. If $h_i>0$, at least a
+$p_0/4$ fraction of draws pass at load at least $h_i$ and true
+magnitude at least $\alpha/4$. For a fixed sampled $k$ with
+$r_k>0$,
+\[
+ \sum_i ((XE\tr)_{ik})^2\le Knr_k .
+\]
+Hence at most $16Kn/(\alpha^2r_k)$ rows have such true magnitude.
+Charging $h_i$ across its qualifying draws, with $h_i\le r_k$ on
+each, gives $\sum_i h_i\le64Kn/(p_0\alpha^2)$. The inferred
+loads therefore sum to at most $M_Cn$, where
+\[
+ M_C=8(1+K)C/\eta+128bK/(p_0\alpha^2).
+\]
+The transposed argument gives $v_j$ with the same mass bound.
+
+With $P$ the set of predicted edits, form
+\[
+ U=P\cup\{(i,j):u_iv_j\ge n/8\}.
+\]
+For a good record, $|P|\le (C+8C^2)n$ since a false positive
+requires $r_ic_j\ge n/8$ and $\sum_{ij}r_ic_j=t^2$. The second
+set has size at most $8M_C^2n$. It marks all wrong predictions
+with true load product in $[n/8,Ln]$. An edit in row $i$ outside
+$U$ must have $r_ic_j>Ln$. There are at most $r_i/4$ columns
+with that property since $\sum_j c_j\le Cn$. Thus twice the
+count $a_i$ of marks in row $i$ of $U$ dominates $r_i$.
+Twice the column count $b_j$ dominates $c_j$ by transposition.
+Use the final holes
+\[
+ G=\{(i,j):32a_i b_j\ge n\},\qquad |G|\le 32|U|^2/n.
+\]
+Every wrong prediction is now a hole. The good record therefore
+preserves every entry of $H$ outside $G$. Reject records that
+exceed the proved mass, mark size or hole budgets. The hole
+budget is $Bn$ for an integer $B$ depending only on $C$.
+On every accepted record, sorting columns by decreasing $b_j$
+makes each row's holes a prefix. This nesting property holds
+for arbitrary guesses in the record.
+
+\subsection{Completing the predicted square}
+
+\begin{proposition}[Lean]\label{pr:nested}
+Let a partial sign square have order $n>0$ and row hole sets
+ordered by inclusion. If its total number of holes is at most
+$Bn$ for an integer $B\ge1$, every set of labelled Hadamard
+completions has size at most $2^{16B^2}$.
+\end{proposition}
+
+\begin{proof}
+Order columns so each row's holes are a prefix. Visit rows in
+increasing order of their number of holes $f_i$, checking the
+complete rows first. Keep only orthogonal accepted sign rows that
+extend the prescribed entries. For each power of two $t\le n$,
+group the rows having $t\le f_i<2t$ and let $R_t$ count
+all rows with $f_i\ge t$. At the start of the group let $A$
+contain the $n-R_t$ accepted rows. The space $V$ of vectors
+supported on the first $\min(2t,n)$ coordinates and orthogonal
+to these rows has dimension at most $k_t=\lfloor 2tR_t/n\rfloor$.
+Indeed its projection is dominated by $I-A\tr A/n$, whose
+diagonal is $R_t/n$, and vanishes off those coordinates.
+This is the projection estimate used for one row in
+\cite[Section~5, Lemma~5.1]{Stuck}.
+
+At each node solve the affine system imposing orthogonality
+to the accepted rows and agreement with known entries.
+Its direction space lies in the current $V$ obtained by
+adding the subsequent orthogonality constraints of the group.
+Try signs on a set of free coordinates determining the row,
+at most $k_t$, and keep all sign solutions. If two feasible
+rows $x,y$ differ, $x-y\in V$ and
+$x\tr(x-y)=2d(x,y)>0$. Appending any feasible row therefore
+lowers the dimension at a branching node, by taking another
+feasible row as $y$. Each group has at most $k_t$ branching
+nodes along a path, each with at most $2^{k_t}$ children.
+This gives at most $2^{k_t^2}$ leaves per incoming node,
+including paths ending early.
+
+Each row with $f_i>0$ contributes $\sum_{t\le f_i}t<2f_i$
+to $\sum_t tR_t$, with $t$ a power of two. Hence
+$\sum_t k_t\le4B$ and $\sum_t k_t^2\le16B^2$. Multiplying
+the leaf bounds gives the count.
+\end{proof}
+
+The same search lists the completions in $2^{O(B^2)}n^{O(1)}$
+bit operations. There are at most $(n+1)2^{16B^2}$ nodes even
+with early rejections. Trying the failed sign assignments costs
+at most another factor $2^{4B}$ at each node. Each system is
+rebuilt from sign rows and coordinate constraints. Fraction-free
+elimination and back substitution have polynomial bit cost because
+their minors have $O(n\log(2n))$ bits by the determinant bound.
+The general completion count and listing procedure in
+\cite[Section~5, Theorem~5.5 and Proposition~5.6]{Stuck}
+cover arbitrary erasure patterns. The nested search uses the
+same row order on every path and gives a direct solver for the
+holes encountered here.
+
+To prove Theorems~\ref{th:listcount} and~\ref{th:listsearch},
+enumerate the edit count, the cubic sample and the two
+line records at the lengths above, allowing repetitions.
+For the algorithm use $C=D$. All record coordinates and loads
+have at most $n^2+1$ possibilities each, with
+$O_D(\log(2n))$ entries per record. The record checks use
+exact rational arithmetic. For fixed $D$, the sample counts
+and the denominators and magnitudes in the dot products,
+quantiles and thresholds have polynomial bounds in $n$.
+Complete the partial squares of accepted records and insert
+$X$ itself for the zero-distance case. At $n=1$ check both signs
+directly. Finally test the Gram identities and the input cutoff,
+and remove duplicates. Each possible target has a preserving
+record, so the verification gives exact membership. With $N$
+records, the total number of proposals is at most $2+N2^{16B^2}$
+if each partial square contributes its distinct completions.
+Even pairwise deduplication takes polynomial time in this bound
+and $n$. The exhaustive solver used in the Lean membership and
+count theorem yields the same finite list. The direct nested
+procedure and the bit-cost argument give the time bound on paper.
+
+\subsection{Walsh lists and fresh observations}\label{sec:fresh}
+
+\begin{proposition}[Lean]\label{pr:graphtrades}
+For every natural $k$ put $n=2^k$, $a=\lfloor k/2\rfloor$ and
+$b=k-a$. On $\F^a\times\F^b$ the Walsh matrix
+$X_{uv}=(-1)^{u\cdot v}$ is Hadamard and has a family of
+$N=2^{ab}$ distinct Hadamard neighbours at distance exactly $n$.
+\end{proposition}
+
+\begin{proof}
+For every binary $b\times a$ matrix $M$ use the rectangle
+\[
+ S_M=\{(x,Mx):x\in\F^a\}\times\{(-M\tr y,y):y\in\F^b\}.
+\]
+These are subspace rectangles as in \cite[Theorem~11.5 and its
+proof]{Stuck}. The two sides are a subspace and its annihilator
+for the binary dot product. The rectangle is positive and has
+area $n$. Negate it to obtain $H_M$. For a changed and an
+unchanged row the sum of products over the selected columns
+vanishes by character orthogonality, so the switch preserves
+the Gram. The affected rows determine $M$. This gives exactly
+$N$ distinct neighbours.
+\end{proof}
+
+In particular the largest $L_C(X)$ for fixed $C\ge1$ has size
+$\exp(\Theta_C(\log^2 n))$ along powers of two. We now fix
+$X$ and $H\in L_C(X)$ before obtaining new data. Conditional
+on $X,H$, observe each cell independently with probability $p$,
+then independently flip a retained sign with probability
+$(1-\rho)/2$. Use $Z$ for the resulting ternary array, with
+zero for erasure. Denote this law at $H$ by $P_H$. Count
+disagreements on the nonzero entries of $Z$.
+
+\begin{theorem}[Lean]\label{th:fresh}
+For each real $C\ge1$ there is $A_C>0$ with the following
+property. Let $n\ge2$, $X$ be a sign square of order $n$,
+$H\in L_C(X)$, and $0\le p,\rho\le1$. If
+$np\rho^2\ge A_C\log^2 n$, the probability that any other
+member of $L_C(X)$ ties or beats $H$ in disagreements with
+the fresh observations is at most $n^{-2}$.
+\end{theorem}
+
+\begin{proof}
+At a differing cell, the disagreement score of $H$ minus
+that of a competitor is $W\in\{0,-1,1\}$ on erasure, correct
+observation or flip, respectively. Then $\E W=-p\rho$ and
+$\E W^2=p$. Using $e^t\le1+t+t^2$ for $|t|\le1$ gives
+$\E e^{\rho W/2}\le e^{-p\rho^2/4}$. A rival at distance $d$
+ties or wins with probability at most $e^{-p\rho^2 d/4}$ by
+independence and exponential Markov. This is the pair estimate
+of \cite[Remark~1.8 and Section~6]{K} for this channel.
+Since $d\ge n$, the union bound is at most
+$|L_C(X)|e^{-np\rho^2/4}$. Theorem~\ref{th:listcount} gives
+$\log |L_C(X)|\le B_C\log^2(2n)$ for a constant $B_C$.
+Now $\log(2n)\le2\log n$ and $\log n\ge\log2$, so
+$A_C=16B_C+8/\log2$ suffices.
+\end{proof}
+
+Minimizing disagreements thus recovers $H$ with error at most
+$n^{-2}$ for any tie rule. Listing and one scan of the observations
+per candidate take quasipolynomial time by Theorem~\ref{th:listsearch}.
+
+\begin{theorem}[Lean]\label{th:freshnoisy}
+Use $k,n,a,b,X,N$ as in Proposition~\ref{pr:graphtrades}.
+There exists a family $\mathcal F$ of $N$ Hadamard matrices
+at distance $n$ from $X$ such that for all $0\le p\le1$,
+$0\le\rho<1$ and pairwise disjoint decision events $(D_Y)_{Y\in\mathcal F}$,
+\[
+ \frac1N\sum_{Y\in\mathcal F}P_Y(D_Y)
+ \le \sqrt{\frac{(1+4p\rho^2/(1-\rho^2))^n}{N}} .
+\]
+For any real $\rho_0<1$, along sequences of real parameters with
+$p\ge0$, $0\le\rho\le\rho_0$ and
+\[
+ np\rho^2\le \frac{1-\rho_0^2}{64\log2}\log^2 n
+\]
+eventually, the bound tends to zero as $k\to\infty$.
+\end{theorem}
+
+\begin{proof}
+On paper take the family in Proposition~\ref{pr:graphtrades}.
+For $Y$ at distance $n$, put $L_Y=dP_Y/dP_X$ on the common
+support. At a changed cell with $p>0$ the masses
+$u=p(1+\rho)/2$ and $v=p(1-\rho)/2$ exchange places, giving
+a second moment factor $1-p+v^2/u+u^2/v$.
+The other cells contribute one. Multiplying, and using the
+point mass directly when $p=0$, gives
+$\E_X L_Y^2=(1+4p\rho^2/(1-\rho^2))^n$.
+Cauchy-Schwarz on the disjoint events gives
+\[
+ \frac1N\sum_Y\E_X[L_Y1_{D_Y}]
+ \le \frac1N\sqrt{\Big(\sum_Y\E_X L_Y^2\Big)
+                       \Big(\sum_Y P_X(D_Y)\Big)} .
+\]
+The second sum is at most one. Under the rate bound the logarithm
+of the numerator inside the square root is at most
+$\log^2 n/(16\log2)$, whereas
+$\log N=\log^2 n/(4\log2)+O(1)$.
+\end{proof}
+
+For an estimator using an independent random seed, apply the
+inequality for each seed and average. Hence worst case success
+tends to zero even if the estimator has the centre and whole
+list. The formal statement quantifies existentially over the
+neighbour family. The explicit graph trades above witness it on paper.
+
+\begin{theorem}[Lean]\label{th:freshclean}
+Let the target be the Walsh centre $X$ of
+Proposition~\ref{pr:graphtrades}. For each $k$ let $0\le p<1$
+and observe cells independently with probability $p$, with no
+flips. Let $Z_0$ count supports $S_M$ entirely missed by
+the observations and put $\lambda=-n\log(1-p)$. As $k\to\infty$,
+$\Pr(Z_0>0)$ tends to one if $\log N-\lambda\to+\infty$,
+and to zero if $\lambda-\log N\to+\infty$.
+\end{theorem}
+
+\begin{proof}
+For $M,M'$ with difference of rank $t$, the two sides of the
+intersection are indexed by the kernels of $M-M'$ and its
+transpose. Hence $|S_M\cap S_{M'}|=2^{a-t}2^{b-t}=n/4^t$.
+Two rectangles are both missed when their union is erased.
+For a uniform binary $b\times a$ matrix $D$ this gives
+\[
+ \E Z_0=Ne^{-\lambda},\qquad
+ \frac{\E Z_0^2}{(\E Z_0)^2}
+   =\E_D\exp(\lambda/4^{\operatorname{rank}D}).
+\]
+Above the threshold the first moment tends to zero.
+Below it rank zero contributes $e^\lambda/N=o(1)$.
+Put $T=\lfloor k/8\rfloor$. Maps of rank at most $T$ factor
+through $\F^T$, so at most $2^{kT}$ such maps exist. The
+positive ranks through $T$ contribute at most
+$2^{kT}e^{\lambda/4}/N\le 2^{kT-3ab/4}=o(1)$.
+At higher ranks the multiplier tends uniformly to one since
+$\lambda/4^T\le\log N/4^T$. Apply
+$\Pr(Z_0>0)\ge(\E Z_0)^2/\E Z_0^2$.
+\end{proof}
+
+A missed support leaves both $X$ and $H_M$ consistent, for
+every $C\ge1$. Thus the lower limit concerns unique consistency
+in the full list. The upper limit rules out the displayed
+family of rivals. Whether a clean-sample estimator can succeed
+with fewer observations remains a separate question.
+
+\section{Recovery from products of rows}\label{sec:products}
+
+For $H\in\Hn$ define
+\[
+ T(i,a,b,k)=\frac1n\sum_{\ell}H_{i\ell}H_{a\ell}H_{b\ell}H_{k\ell}.
+\]
+These are the coefficients of the pointwise product $H_iH_aH_b$
+in the row basis. When $i,a,b$ are distinct, the coefficients at
+$i,a,b$ vanish by orthogonality. Parseval gives
+$\sum_k T(i,a,b,k)^2=1$. We use the same independent observation
+law as in Section~\ref{sec:fresh}, but the data consist only of
+$Z$, the channel parameters and a sparsity parameter.
+
+\begin{theorem}[Lean]\label{th:products}
+Fix a finite linearly ordered label set of cardinality $n\ge4$
+and a Hadamard square $H$ on it. Let $s$ be a positive integer.
+Suppose for each distinct $i,a,b$ there is a set $S$ of at most $s$
+indices with $\sum_{k\notin S}|T(i,a,b,k)|\le1/16$. Let
+$0<p,\rho\le1$ and use independent
+erasures and flips as above. If
+\[
+ np^4\rho^8\ge65536s^2\log n,
+\]
+the decoder defined below returns all labelled entries of $H$ with
+probability at least $1-3/n^2$.
+\end{theorem}
+
+The order on the labels can be chosen arbitrarily before observation.
+It fixes the order for the greedy packing and the voting blocks.
+For target column $j$ estimate the coefficient by
+\[
+ E(i,a,b,k,j)=\frac{\sum_{\ell\ne j}
+             Z_{i\ell}Z_{a\ell}Z_{b\ell}Z_{k\ell}}{np^4\rho^4}
+\]
+for four distinct rows, setting the repeated output indices to zero
+when $i,a,b$ are distinct. Retain estimates of magnitude at least
+$1/(8s)$, writing $w_k$ for the estimate if retained and zero
+otherwise. For fixed $i,j$, each pair $a<b$ avoiding $i$ gives a
+group containing $a,b$ and the retained indices for $(i,a,b)$.
+Scan these pairs in decreasing lexicographic order and keep a group
+if it is disjoint from all groups already kept. Take the kept
+pairs in increasing lexicographic order. For each such pair form the
+score
+\[
+ Y=\frac{Z_{aj}Z_{bj}\sum_k w_kZ_{kj}}{(p\rho)^3}.
+\]
+Use consecutive full blocks of $\lceil80/(p^3\rho^6)\rceil$
+scores. The output is $+1$ if strictly more than half of the
+block sums are positive, and $-1$ otherwise. With a nonempty set
+of blocks this is the sign of the lower median, with zero assigned
+to $-1$.
+
+\begin{proof}[Proof of Theorem~\ref{th:products}]
+For four distinct rows, each unscaled summand of $E$ has second
+moment $p^4$. Its centred version $V$ has $|V|\le2$ and
+$\E e^{tV}\le \exp(t^2p^4)$ for $|t|\le1/2$ by the elementary
+exponential inequality used above. The expectation of $E$ differs
+from $T$ by at most $1/n$ because one column is omitted.
+The rate implies $n\ge32s$. Using $t=\rho^4/(64s)$ in both
+directions gives a probability of error above $1/(16s)$ of at
+most $2e^{-np^4\rho^8/(4096s^2)}$. The union over at most $n^5$
+estimates gives probability at most $2/n^2$.
+
+Fix the observations outside column $j$ with all its estimates
+within that error. A retained true coefficient has magnitude at
+least $1/(16s)$. Hence each expansion has at most $2s$ retained
+terms, since the tail outside its main set can supply at most $s$.
+In the main set each coefficient costs at most $3/(16s)$ in
+absolute error even if omitted. In the tail the cost is at most
+its original mass $1/16$ plus the estimation errors on its at most
+$s$ retained terms. Thus $\sum_k |w_k-T(i,a,b,k)|\le5/16$.
+
+Each group has at most $2s+2$ members. A row label belongs to
+at most $n-2$ groups as one of the designated pair. As a retained
+index $k$, for each $a$ it has at most $2s$ choices of $b$,
+because $T(i,a,b,k)=T(i,a,k,b)$ and each such coefficient has
+magnitude at least $1/(16s)$. This bounds the incidence of a
+label by $3ns$ groups. Each selected group therefore meets
+at most $12ns^2$ of the original groups. Greedy selection meets
+all $\binom{n-1}{2}$ candidates and retains at least $n/(64s^2)$.
+
+Given the observations outside $j$, scores from the selected groups
+are independent because they use disjoint cells in column $j$.
+With $v=\sum_k w_k H_{kj}$ the score has mean $H_{aj}H_{bj}v$.
+The true expansion shows that its mean multiplied by $H_{ij}$
+is at least $11/16$. Its second moment is
+\[
+ \frac{(1-p\rho^2)\sum_k w_k^2+p\rho^2v^2}{p^3\rho^6}
+ <\frac{2}{p^3\rho^6},
+\]
+because $\|w\|_2$ and $|v|$ are at most $21/16$. Chebyshev
+gives probability at most $1/16$ that a block average has
+incorrect sign or equals zero. If the vote fails, at least
+half the full blocks are wrong or zero, so with $B$ full
+blocks the failure bound is $2^B(1/16)^{B/2}=2^{-B}$.
+The given rate implies $np^3\rho^6\ge65536s^2\log n$, since
+$p\rho^2\le1$. The block width is at most $81/(p^3\rho^6)$,
+so $B\ge4\log_2 n$ and the conditional failure probability
+is at most $n^{-4}$.
+
+For each cell the conditioning was only on the other columns,
+whose data determine the accuracy event for that column.
+Average the conditional bounds and sum over the $n^2$ cells.
+Adding the probability of an inaccurate estimate gives $3/n^2$.
+\end{proof}
+
+\begin{proposition}[Lean]\label{pr:rowwork}
+On a finite linearly ordered label set of size $n$, write
+$p=a/b$, $\rho=d/e$ with positive integer numerators and
+$a\le b$, $d\le e$. For every natural $s$ and integer input
+array the shared numerator table and the indexed integer
+decoder schedule count at most $13n^5+4n^4$ operations.
+With $s>0$ the integer decoder agrees with the real score
+decoder at every cell. Under the hypotheses of
+Theorem~\ref{th:products} with this rational channel it has
+the same success bound.
+\end{proposition}
+
+For implementation sum each four-row product once and subtract
+the summand at $j$. Write $z$ for the resulting integer numerator
+and set it to zero at the repeated indices. Comparison with the
+retention threshold uses
+\[
+ n a^4 d^4\le8s |z| b^4 e^4 .
+\]
+The positive common scale cancels from the block sign tests.
+Use integer block width $\lceil80 b^3 e^6/(a^3d^6)\rceil$.
+The schedule forms the shared table, checks each threshold,
+uses an occupied-label table for the greedy scan, and accumulates
+integer scores and block sums. On ternary inputs the raw
+numerators are bounded by $n$, the scores by $n^2$ and the
+block sums by $n^4$. Including the arithmetic for the parameters,
+the magnitudes have bit lengths polynomial in the input lengths.
+Only full blocks are visited even when the width is larger than
+the group count. Table addressing, finite ordering and integer
+arithmetic then give polynomial bit complexity. This last
+translation of the operation and operand bounds is on paper.
+
+For a Walsh matrix the row product is the row at binary index
+$i+a+b$, so $s=1$. More generally the coefficients of a tensor
+product factor across the two matrices by separation of the
+column sum. Tensoring Walsh with a fixed Hadamard square of order
+$b$ gives $s\le b$. This gives vanishing observation density for
+fixed positive $\rho$. Exact sparsity also persists under a
+bounded number of disjoint closed-quadruple row switches. If
+$H'=MH$ is a sign square and $M$ is orthogonal with at most $h$
+nonzeros per row and column, a triple of new rows expands into
+at most $h^3$ old triples. Each old triple uses at most $s$
+old rows, with repeated triples using just one. Each old row
+uses at most $h$ new rows by $M\tr$, giving support at most
+$h^4s$. A round of disjoint row switches has $h\le4$ by the
+reflection formula in Section~\ref{sec:lines}. Then $d$ such rounds
+give support at most $\min(n,256^d s)$.
+
+Kline's lower bounds for direct rounding of fitted scores
+address a class built from entrywise and matrix products with
+spatial coefficients allowed only in the final additive fit
+\cite[Part~G, Section~1 and Scope and open problems]{Kd}.
+The decoder here uses the other columns to select specific
+groups of rows separately for each column, then votes using
+those groups. The sparsity hypothesis is a restriction on the
+target, and the method uses the given channel parameters.
+
+\section{Completion after whole-line loss}\label{sec:lines}
+
+Fix $H\in\Hn$. For sets $R,C$ of lost row and column labels,
+the data are the rectangle on the two complements. Write
+\[
+ H=\begin{pmatrix} A&X\\ B&D\end{pmatrix},
+\]
+where $A$ is visible and $D=H[R,C]$. A completion is a matrix
+in $\Hn$ agreeing on $A$. Here we identify completions under
+signed permutations within $R$ and within $C$. The same actions
+apply to the corner: if the missing row and column transforms
+are $U,V$, the new corner is $UDV\tr$. All visible labels and
+signs stay fixed. With fully labelled equality a single lost
+row would already admit two completions by row negation.
+
+For a set $Q$ of four distinct rows let
+$T_Q=n^{-1}\sum_j\prod_{i\in Q}H_{ij}$. Call $Q$ closed if
+the product is constant, equivalently $|T_Q|=1$. Use the transposed
+definition for columns. The graph $G(H,R,C)$ has as vertices
+the closed quadruples wholly contained in $R$ or wholly contained
+in $C$, on their respective sides. A row vertex $Q$ and a
+column vertex $P$ are adjacent exactly when $H[Q,P]$ is Hadamard.
+It is the same coefficient $T_Q$ that appears in the row product
+decoder. The graph uses the original square.
+
+\subsection{From sign lines to completion classes}
+
+The two Grams of $A$ determine $B\tr B=nI-A\tr A$ and
+$XX\tr=nI-AA\tr$, so $A$ fixes the two border spans. If $rc<n$,
+where $r=|R|$, $c=|C|$, the rows of $B$ and the columns of $X$
+are independent. For example the full Gram of the $r$ rows is
+$nI$, and deleting $c$ columns subtracts a sum of $c$ matrices
+of rank one each with norm $r$. The same estimate applies to
+columns. A second border $B'$ therefore has the form $UB$ for
+an orthogonal $U$. Indeed $(B')\tr B'=B\tr B$, and if $BL=I$
+then $U=B'L$ satisfies $U\tr U=I$ and $U\tr B'=B$. Similarly
+$X'=XV\tr$. Orthogonality of the whole square gives
+$A(B')\tr+X'(D')\tr=0$, which determines $D'$ uniquely from
+the borders since $X'$ has full column rank. In particular
+$D'=UDV\tr$. These identities also cover zero-size borders.
+For a real combination giving a sign line in a border, full rank
+and rational elimination give rational coefficients.
+
+A sign line of a border is a pair of opposite sign vectors
+in its span. On the row side consider the following property of
+the coefficients, in the basis of the rows of $B$. A coefficient
+vector gives a sign vector if and only if it is a signed coordinate
+vector or is supported on a lost closed $Q$, has coefficients
+$\pm1/2$ there, and the product of those four coefficient signs
+is $-T_Q$. Use the same property on the column side. We call
+this the sign line description.
+
+\begin{theorem}[Lean]\label{th:graphdet}
+Suppose $H\in\Hn$, $rc<n$, the sign line description holds on
+both borders, and the lost closed quadruples on each side are
+pairwise disjoint. For every choice of a reference column and a
+reference row of $H$, the independent sets of $G(H,R,C)$
+give Hadamard representatives agreeing on $A$. Each completion
+is equivalent to precisely one of these choices.
+\end{theorem}
+
+\begin{proof}
+On a lost closed $Q$ there are eight coefficient vectors of
+signed halves of the stipulated parity, giving four lines.
+Distinct lines are orthogonal, since two representatives
+differ in two signs. Each half line has nonzero inner product
+with every coordinate line in its block. An orthonormal basis
+of sign lines therefore chooses all four coordinate lines or
+all four half lines on each $Q$, and uses the coordinate lines
+elsewhere. Up to signs and ordering it is specified by a
+selection of blocks, separately on each border.
+
+For the row basis change on $Q$ use the reflection
+$I-uu\tr/2$ with $u$ the four signs of the chosen reference
+column. The reflection is orthogonal and the signs of twice
+each row of it have product $-T_Q$. For each column, its
+four signs either equal $\pm u$ or are perpendicular to $u$,
+because they have the same parity as $u$. Thus the reflection
+negates the field of columns with pattern $\pm u$. This is
+the closed-quadruple switch of Orrick
+\cite[Section~3.2, Proposition~3.2]{O}. Apply the corresponding
+rule with the chosen reference row to column blocks.
+
+It remains to test the corner where two reflections act.
+For a selected pair $Q,P$, normalize the columns of
+$H[Q,P]$ to start positive. Their patterns are
+$(1,a,b,\sigma ab)\tr$, where $a,b\in\{-1,1\}$ and
+$\sigma=T_Q$. All normalized row products are positive
+because each original row product on $P$ was the same.
+Thus both the count with $a=-1$ and the count with $b=-1$
+are even. Together with total count four, this forces the
+four pattern counts to have the same parity. The odd case
+is one of each and is exactly the case of a Hadamard corner.
+The row reflection flips one pattern class, so it reverses
+row parity precisely in that case. The column reflection
+uses a vector $v$ of the original row parity. A sign row
+of that parity has dot product with $v$ equal to zero or
+$\pm4$, and stays a sign row after reflection. A sign row
+of opposite parity has dot product $\pm2$, so its reflected
+entries are even integers. The two reflections are therefore
+compatible precisely on nonedges. Each selected pair of
+blocks tests a disjoint submatrix. All other cells retain
+their signs because at most one reflection acts on them.
+
+The resulting signed matrices satisfy both Gram identities.
+The border and corner formulas show that two choices are
+equivalent exactly when their respective coefficient bases
+agree up to signs and order. The basis decomposition gives
+a unique choice for each completion class.
+\end{proof}
+
+In particular $z$ vertices on one axis alone give $2^z$ classes,
+and one edge on two vertices gives three. The empty selection
+represents the original square.
+
+\subsection{The critical deletion scale}
+
+Choose $R$ and $C$ independently and uniformly among sets of
+sizes $r,c$. Write $x=n^{1/4}$, a real fourth root. For $K\ge0$
+define the constants used in the finite bounds by
+\[
+\begin{split}
+ D_K&=2K^5+3K^6+4K^7+12K^8+\bigl(K(1+K^2)\bigr)^2,\\
+ S_K&=4K^4+2560000000(K+1)D_K+96(K^7+K^6+K^5)+4K^5,\\
+ A_K&=K^2+4K^7+13K^4 .
+\end{split}
+\]
+
+\begin{theorem}[Lean]\label{th:graphprob}
+Let $H\in\Hn$, let $r,c$ be nonnegative integers, and take
+real $x,K$ with $n=x^4$, $K\ge0$, $x\ge12$, $x\ge K+1$ and
+$r,c\le Kx$. The probability that the graph representatives
+fail to give the completion list as in Theorem~\ref{th:graphdet}
+for every pair of reference labels is at most $2S_K/\sqrt x$.
+Consequently the probability of failure tends to zero along any
+sequence of fixed targets with $x\to\infty$ and $r,c\le Kx$
+eventually for one fixed $K\ge0$.
+\end{theorem}
+
+In the finite statement the representatives are formed by the
+following rule, which agrees with simultaneous disjoint reflections
+under the hypotheses of Theorem~\ref{th:graphdet}. For a selected
+family on the row side, use the row of the reflection belonging
+to the selected block containing that row, or use the coordinate
+row if there is no such block. If several selected blocks contain
+it, fix one of them as a function of the selected family and row
+label. Apply this rule to the column side and transform $H$ by
+the two resulting matrices. The proof bounds the probability
+of any overlap among lost closed quadruples as part of the
+probability that the sufficient conditions fail.
+
+\begin{proof}
+The following argument is on the row side. Let $u_{\{i,j\}}=
+H_iH_j/\sqrt n$ for each unordered pair. For any fixed $i$ the
+$n-1$ vectors through $i$ form an orthonormal basis of the
+space perpendicular to the constants. Summing these basis
+projections shows that the full pair Gram $G$ satisfies
+$G^2=(n/2)G$. Thus $W=G-I$ has zero diagonal, vanishes
+between different pairs sharing a label, and has entry $T_{P\cup Q}$
+for disjoint pairs $P,Q$. Its squared row sums are $n/2-1$,
+and the sum of squares in a row over all pairs through any fixed
+label is at most one by the basis projection.
+
+Let $W_R$ restrict $W$ to pairs in $R$. Set $p_R=r/n$.
+A prescribed set of $j$ labels is included with probability
+$(r)_j/(n)_j\le p_R^j$, where $(u)_j$ is the falling factorial.
+Define
+\[
+ D_R=\sum_P\ \sum_{Q\ne L}(W_R)_{PQ}^2(W_R)_{PL}^2 ,
+\]
+with all pair labels in $R$. If $Q,L$ overlap, sum first
+over $L$ using the two shared-label basis bounds, then sample
+the five distinct labels of a nonzero term. If they are disjoint
+there are six labels
+and the squared row-sum bound applies. This gives
+$\E D_R\le n^3p_R^5+n^4p_R^6$. In each row, if $s_0$ is the
+sum of squared entries and $m_0$ their maximum, the ordered
+cross terms total at least $(s_0-m_0)^2$. Thus the excess of
+a row's squared sum over its largest squared entry is bounded
+by $\sqrt{D_R}$.
+
+For the off-diagonal squared Frobenius norm of $W_R^2$, expand
+as a sum over cycles $P,Q,P',Q'$ of four pairs with $P\ne P'$.
+The terms with $Q=Q'$ are accounted for by $D_R$.
+For $Q\ne Q'$ classify by $|P\cap P'|$ and $|Q\cap Q'|$,
+each zero or one. With two shared labels, fixing these labels
+gives the fourth-power trace sum of the change of basis between
+two pair bases after dropping their common vector. Its
+unrestricted sum is $n-2$, and the removal of equal indices
+costs $O(n)$ for each fixed pair of shared labels, so the
+signed sum is $O(n^3)$. With one shared label, the unrestricted
+sum over $Q,Q'$ vanishes by
+$W^2=(n/2-2)W+(n/2-1)I$. Removing the terms with the other
+overlaps again leaves a signed sum of size $O(n^3)$.
+With neither overlap the full trace $\operatorname{tr}(W^4)$
+is $O(n^5)$ by the pair Gram identity, and the repeated-pair
+terms cost $O(n^4)$. Within each class the inclusion probability
+is the same for every term, so the signed sums can be used
+before bounding the expectations. The finite estimates give
+\[
+ \E\|\operatorname{offdiag}(W_R^2)\|_F^2
+ \le n^3p_R^5+n^4p_R^6+n^3p_R^6+4n^3p_R^7+12n^5p_R^8 .
+\]
+
+Call a four-set exceptional when $|T_Q|>1/2$. For any triple,
+Parseval gives at most four exceptional fourth partners.
+Consequently the expected number $J_R$ of exceptional
+quadruples in $R$ is at most $4n^3p_R^4$. The expected number
+of ordered overlapping distinct pairs is bounded by
+$96(n^5p_R^7+n^4p_R^6+n^3p_R^5)$: for an overlap of size
+$j=1,2,3$, choose the first quadruple, the shared labels,
+and $3-j$ further labels, then use bounded triple codegree.
+For each sampled exceptional nonclosed quadruple, fix a
+minority-parity column before drawing $C$. The probability of
+losing any of those witnesses is at most
+$4n^3p_R^4 c/n$, by independence of $C$ and the first moment.
+
+To see why these estimates control sign lines, adjoin the
+normalized constant vector to the pair products. Its Gram
+is $\operatorname{diag}(1,I+W_R)$ before column loss.
+Deleting the columns in $C$ subtracts a positive semidefinite
+matrix of operator norm at most $\delta=c(1+\binom r2)/n$,
+by summing the norms of the deleted outer products.
+If $z$ is a coefficient vector of a sign row of $B$, square
+the row entrywise. Then
+\[
+ g=(\|z\|^2-1)/2,\qquad b_{\{i,j\}}=z_i z_j
+\]
+give a kernel vector $(g,b)$ of the restricted Gram.
+
+Let $\mathcal V$ be the pairs outside the exceptional
+quadruples. Every entry in the corresponding rows of $W_R$
+has magnitude at most $1/2$. If $D_R\le d^2$ and
+$\|\operatorname{offdiag}(W_R^2)\|_F^2\le f^2$ with $d,f\ge0$,
+the compression of $W_R^2$ to $\mathcal V$ is bounded above
+in operator norm by $1/4+d+f$. The square of the compression
+of $W_R$ is dominated by that compression of $W_R^2$.
+Thus the $\mathcal V$ Gram block is bounded below by $1-t$
+when $t\ge0$ and $1/4+d+f\le t^2$. At $t=3/4$ the constant
+and $\mathcal V$ equations give
+$|g|+\|b_{\mathcal V}\|\le(4k+10e)\|b\|$ when the coupling
+between exceptional and remaining pairs has Frobenius norm
+at most $k$, and the erasure perturbation has operator norm
+at most $e$ with $0\le e\le1/2$.
+
+For the uniform numerical bounds put
+$\mathcal D_R=D_R+\|\operatorname{offdiag}(W_R^2)\|_F^2+\delta^2$.
+The expectation bounds give $\E\mathcal D_R\le D_K/x^2$.
+The finite residual argument uses the event
+\[
+ 1280000000\,\mathcal D_R(r+1)(J_R+1)\le1.
+\]
+A row of $W_R$ with an entry exceeding $1/2$ in magnitude has
+its remaining squared mass bounded by its contribution to $4D_R$.
+The constant and pair equations bound the norm of
+$(g,(I+W_R)b)$ by $\delta\|(g,b)\|\le2\delta\|b\|$.
+For a large pair entry, dropping all products except the one
+with its partner costs at most $2\sqrt{D_R}\|b\|$ in
+that row equation. The coupling from exceptional pairs to
+$\mathcal V$ has norm at most $2\sqrt{D_R}$ by summing the
+squared mass bounds. The inverse Gram on $\mathcal V$ has norm
+at most four on the stated event.
+
+Put $\eta=128\mathcal D_R$. Each squared residual of a
+large pair with its partner, the squared norm error
+$(\|z\|^2-1)^2$ and the small-pair energy $\|b_{\mathcal V}\|^2$
+are at most $\eta\|b\|^2$. The case $b=0$ gives an original
+coordinate line. Otherwise write $M\ge m>0$ for the two largest
+coefficient magnitudes. The exceptional pairs contribute at
+most $6J_R(Mm)^2$ to $\|b\|^2$, so
+$\|b\|^2\le12(J_R+1)(Mm)^2$ since $\eta\le1/2$. Thus
+$\eta(r+1)\|b\|^2\le (Mm)^2/100000$. The largest product $Mm$
+must occur in an exceptional block $Q$ because its square
+exceeds the small-pair energy. Number that block with the two
+largest magnitudes first. The pair and norm residual bounds
+give the pair and norm inequalities below. Pairing the largest
+coefficient with each outside label uses pairs in $\mathcal V$.
+This bounds the squared tail by $\eta\|b\|^2/M^2$, and
+Cauchy-Schwarz bounds the absolute tail by
+$m/\sqrt{100000}\le1/8$, since the norm bound gives $m\le M\le2$.
+\[
+ \begin{split}
+ |z_1z_2+T_Q z_3z_4|&\le Mm/32,\\
+ \sum_{i\notin Q}z_i^2&\le M^2/32,\qquad
+ |\|z\|^2-1|\le M^2/32,\qquad
+ \sum_{i\notin Q}|z_i|\le1/8 .
+ \end{split}
+\]
+The pair inequality and $|T_Q|\le1$ force each magnitude on
+$Q$ to be at least $31M/32$. The norm bounds then put all four
+in $[7/16,9/16]$, and the product of their signs is opposite
+to $\operatorname{sgn} T_Q$. Round to signed halves on $Q$
+and zero elsewhere. Every surviving coordinate changes by
+at most $4/16+1/8=3/8$. For a nonclosed $Q$ with a surviving
+minority column, the rounded sum on that column is even,
+which contradicts its distance from the original sign.
+On a closed $Q$ the rounded sum is a sign in every column,
+since the parity is odd. It must equal the original sign
+on surviving columns. Full rank forces equality of coefficients.
+Conversely these signed halves give sign rows. This proves the
+sign line description simultaneously for every possible
+coefficient vector under the stated event conditions.
+
+For the chance of violating the numerical condition, split
+at $J_R=\sqrt x$ and use Markov on each term. Since
+$\E J_R\le4K^4$ and $r+1\le(K+1)x$, the failure probability
+is at most
+$[4K^4+2560000000(K+1)D_K]/\sqrt x$.
+Adding the overlap and minority-column bounds costs at most
+$[96(K^7+K^6+K^5)+4K^5]/x$. Thus the sign line description and
+disjointness hold on this axis except with probability at most
+$S_K/\sqrt x$. The same estimate on the other axis and the
+union bound give the theorem by Theorem~\ref{th:graphdet},
+since the stated size hypotheses imply $rc<n$.
+\end{proof}
+
+Schur independence of the original sign lines would make the
+constant and pair products independent. Kueng and Tropp
+\cite[Definition~2.1 and Theorem~I]{KT} use that condition for
+polynomial sign decomposition. Here the kernel can be nontrivial
+on the exceptional blocks. The argument controls those
+dependencies and classifies the extra sign lines.
+
+\subsection{Uniqueness and closed-quadruple counts}
+
+Let $Q_r,Q_c$ be the numbers of closed quadruples on the two
+axes of $H$ and set
+\[
+ \mu_r=Q_r\frac{(r)_4}{(n)_4},\qquad
+ \mu_c=Q_c\frac{(c)_4}{(n)_4}.
+\]
+A falling factorial of a nonnegative integer smaller than its
+length is zero. Let $\mathcal U$ be the event of a unique
+completion class and let $\mathcal A$ be the event of at least
+one lost closed quadruple on either axis.
+
+\begin{theorem}[Lean]\label{th:unique}
+Under the finite hypotheses of Theorem~\ref{th:graphprob},
+\[
+ \Pr(\mathcal U^c\mathbin{\triangle}\mathcal A)
+   \le 2S_K/\sqrt x,\qquad
+ \left|\Pr(\mathcal U)-e^{-\mu_r-\mu_c}\right|
+   \le 2S_K/\sqrt x+2A_K/x .
+\]
+Along sequences with $x\to\infty$, $n=x^4$ and $r,c\le Kx$
+eventually for one fixed $K\ge0$, both errors tend to zero.
+\end{theorem}
+
+\begin{proof}
+A graph has only one independent set if and only if it has
+no vertices. The graph result therefore gives the first
+inequality.
+
+For the second, consider a family of $Q$ closed quadruples on
+one axis. Each triple has at most one closed fourth partner:
+the product of the three lines determines the fourth up to
+sign, and distinct rows are orthogonal. Thus
+$24Q\le(n)_3$. For a fixed size $r$, first draw $r$ labels
+independently with replacement. Each four-set of positions has
+hit probability $q=24Q/n^4\le1/n$. When testing avoidance of
+one more hit, remove from the avoidance condition all earlier
+events whose positions intersect it. The remaining condition
+is independent of the new hit. Restoring the removed events
+costs at most the sum of their joint hit probabilities and
+the sum of the products of their marginal probabilities.
+Given a hit on four positions, an intersecting different
+four-set of positions has hit probability at most $1/n$,
+since at least one fresh label remains and three distinct
+labels determine at most one fourth. There are at most
+$4\binom{r-1}{3}$ intersecting events for each test, so the
+avoidance recurrence differs from successive multiplication
+by $1-q$ by at most $4r^3/n^2$ per test. The product of
+$\binom r4$ factors differs from
+$\exp(-Q(r)_4/n^4)$ by at most $\binom r4 q^2$.
+
+Conditioning on distinct labels gives the uniform $r$-set,
+at a cost bounded by the collision probability, at most $r^2/n$.
+For $n\ge12$ the change of exponential mean from
+$Q(r)_4/n^4$ to $Q(r)_4/(n)_4$ costs at most $12r^4/n^2$,
+by the falling factorial expansion and $Q\le n^3$.
+Altogether the error for one side is at most
+\[
+ \frac{r^2}{n}+\binom r4\frac{4r^3+1}{n^2}
+       +\frac{12r^4}{n^2}\le A_K/x
+ \quad (n=x^4,\ r\le Kx,\ x\ge1).
+\]
+The row and column avoidance events are independent. Their
+product approximates $e^{-\mu_r-\mu_c}$ with error at most
+$2A_K/x$. The first inequality transfers this to $\Pr(\mathcal U)$.
+\end{proof}
+
+In particular, if both closed-set counts are $o(n^3)$, then
+$\Pr(\mathcal U)\to1$ throughout the fourth-root range.
+At $r,c=o(n^{1/4})$, the same conclusion holds without
+that restriction because $Q_r,Q_c=O(n^3)$.
+
+The distinction between a fixed size draw and independent
+deletion matters for the count law. The next bound is for
+independent loss of lines on one axis.
+
+\begin{proposition}[Lean]\label{pr:bern}
+Let $H\in\Hn$. Independently delete each row with probability
+$0\le p\le1$, and let $Z_c$ count the closed row quadruples
+entirely deleted, with $Q$ closed quadruples before deletion.
+For any $J\subseteq\mathbb N$,
+\[
+ \left|\Pr(Z_c\in J)-\operatorname{Poisson}(Qp^4)(J)\right|
+ \le Q(32n^2p^7+48np^6+32n^2p^8+p^8).
+\]
+If $n=x^4$, $x\ge1$ and $p\le K/x^3$ for a real $K$, the
+bound can be replaced by $(32K^7+48K^6+33K^8)/x$.
+\end{proposition}
+
+\begin{proof}
+Expose the hit indicators of the quadruples in any fixed order.
+When adding a quadruple, temporarily remove the earlier indicators
+with intersecting labels. The sum left is independent of the new
+hit. For any count event the cost of replacing the joint probability
+of the old sum and the new hit by the product of marginals is
+bounded by the sum of joint hits on the removed indicators plus
+$p^4$ times their marginal hit probabilities. There are at
+most $16n^2$ intersecting earlier quadruples, at most $24n$
+of them with a two-label intersection, and none with a three-label
+intersection. Thus a bound for the product replacement error is
+$16n^2p^7+24np^6+16n^2p^8$. The recurrence for a count event
+and its unit shift uses this error twice. An independent Poisson
+increment of mean $p^4$ has masses $e^{-p^4},p^4e^{-p^4}$
+at zero and one. Comparing these with a Bernoulli increment in
+the upper inequality costs at most $p^8$, using
+$1-p^4\le e^{-p^4}$. The same upper inequality for the
+complement of the event bounds the error below. Telescoping
+over all $Q$ steps gives the first bound. Use $Q\le n^3$ and
+$p\le K/x^3$ to obtain the second.
+\end{proof}
+
+\subsection{The Walsh graph law}
+
+In a Walsh matrix the four labels of a closed quadruple sum
+to zero, by nondegeneracy of the binary dot product. Thus the
+quadruples are affine binary planes and each triple has one
+fourth partner. On both axes $Q_r=Q_c=(n)_3/24$. If
+$r/n^{1/4}\to u$ and $c/n^{1/4}\to v$, Theorem~\ref{th:unique}
+gives the uniqueness limit $\exp(-(u^4+v^4)/24)$.
+The full graph law specifies the dependence between simultaneous
+row and column choices.
+
+Order the lost row planes and the lost column planes independently
+and uniformly within each family. Let a fixed $a\times b$ binary
+matrix $F$ with $m$ ones represent an ordered incidence pattern.
+The restricted mass of $F$ is the probability of that pattern,
+with these two side sizes and with pairwise disjoint planes on
+each side. An outcome with overlap contributes zero.
+
+\begin{theorem}[Lean]\label{th:walshrestricted}
+Consider Walsh squares on $\F^{d_k}\times\F^{e_k}$ with
+$n_k=2^{d_k+e_k}=x_k^4$ for each $k$ and real $x_k\to\infty$.
+Let $r_k,c_k$ be the fixed deletion sizes on the two axes.
+If $r_k/x_k\to u$ and $c_k/x_k\to v$, the restricted mass
+of every fixed $a\times b$ incidence pattern $F$ tends to
+\[
+ e^{-\alpha-\beta}\frac{\alpha^a}{a!}\frac{\beta^b}{b!}
+       (3/8)^m(5/8)^{ab-m},\qquad
+ \alpha=u^4/24,\quad\beta=v^4/24.
+\]
+The probability of overlap among distinct lost planes on either
+axis tends to zero.
+\end{theorem}
+
+\begin{proof}
+The overlap estimate in the proof of Theorem~\ref{th:graphprob}
+applies to closed planes. For the mass on disjoint families,
+fix the row size $r$ and suppose $r\ge4a$. Draw $a$ independent
+uniform triples $(t_i,x_i,y_i)$ of binary vectors and an
+independent uniform $(r-4a)$-set of remaining labels.
+Use the slots $t_i,t_i+x_i,t_i+y_i,t_i+x_i+y_i$ for plane $i$.
+Require distinct slots avoiding the remainder and exactly the
+specified planes in the combined set. Make the independent
+construction on the column side with $c,b$. Require the desired
+pattern $F$. Each row family in the original draw has a unique
+remainder and $24^a$ descriptions by triples. The probability
+for the original draw with uniform ordering is therefore the
+probability in this construction multiplied on the row side by
+\[
+ \frac{n^{3a}\binom n{r-4a}}{24^a a!\binom nr}
+ =\frac{n^{3a}(r)_{4a}}{24^a a!(n-r+4a)_{4a}},
+\]
+and by the analogous column factor. If the side has too few
+slots the restricted mass is zero. In that case a positive
+requested plane count has limiting factor zero along such a
+subsequence. In the other cases the two factors tend to
+$\alpha^a/a!$ and $\beta^b/b!$ by the falling factorials.
+
+With the remainder fixed, a collision involving a slot has
+probability $1/n$. Any additional putative plane involving
+a slot and different from a prescribed group of four has
+zero sum with probability $1/n$: some nonempty proper subset
+of a triple's four slots occurs in it, so its sum is a nonzero
+linear form of that triple's independent vector variables.
+There are $O_a((r+1)^3)$ tests involving slots, so their
+total error is $o(1)$, and likewise on the column side.
+It suffices to test avoidance in the two remainder sets
+and the desired pattern on the independently sampled directions.
+The remainder avoids lost planes with product probability
+$e^{-\alpha-\beta}+o(1)$ by the avoidance estimate above.
+
+Translating each plane to the origin changes only row or
+column signs of the corner. The corner is Hadamard exactly
+when the $2\times2$ matrix pairing the two row directions
+with the two column directions is nonsingular over $\F$.
+In the singular case two rows on the direction space are
+equal, and in the nonsingular case the rows are all four
+characters. With probability $1-O_a(1/n)$ the $2a$ row
+direction draws are linearly independent. Then the pairing
+map on each column direction is onto $\F^{2a}$ with equal
+fibres. For the $2b$ independent column directions the
+$4ab$ bits are independent fair bits. Each of the $ab$
+separate binary matrices is invertible with probability
+$6/16=3/8$. Multiplication gives the prescribed mark mass
+and the claimed limit.
+\end{proof}
+
+\begin{corollary}[Paper proof]\label{co:walshgraph}
+Under the hypotheses of Theorem~\ref{th:walshrestricted}, the
+full ordered graph converges in total variation to the graph
+with independent Poisson side sizes of means $\alpha,\beta$,
+and independent edges of probability $3/8$ conditional on
+the sizes. The number of completion classes converges in
+distribution to the number of independent sets in this graph.
+\end{corollary}
+
+\begin{proof}
+The unrestricted ordered masses differ from the restricted
+ones by at most the probability of overlap, which tends to
+zero. The limiting masses sum to one. On this countable
+space, truncate to a finite set of patterns of arbitrarily
+large limiting mass, and apply convergence on that set.
+This gives total variation convergence. Take the independent-set
+count and use Theorem~\ref{th:graphprob} to pass to the
+completion classes, with probability of discrepancy tending
+to zero.
+\end{proof}
+
+\section{Open questions}
+
+\begin{itemize}
+\item At Hadamard orders $n\equiv4\pmod8$, can $U(n)$ have
+positive density, even along orders of the form $4p$ for an odd
+prime $p$? Can a deterministic polynomial-time algorithm produce
+a universally safe mask with the proved order of hidden area?
+
+\item For fixed $0<\delta<1/2$, is the largest list at radius
+$(1-\delta)n$ polynomial in $n$? The Walsh rectangles in
+Proposition~\ref{pr:graphtrades} all contain $(0,0)$. Reversing
+that entry in the centre puts their neighbours at distance
+$n-1$, so at that radius a quasipolynomial list is possible.
+How many clean fresh observations suffice for worst case
+estimation if unique consistency is unnecessary?
+
+\item Can a polynomial-time decoder for an arbitrary fixed target
+use a vanishing observation density without a damaged copy?
+Kline asks this for random erasures
+\cite[Scope and open problems]{Kd}.
+
+\item Can closed quadruples give a polynomial decoder for the
+noisy cell channel even when the row product tail bound is too
+large? For a closed $Q=\{i,a,b,k\}$ the sign identity is
+$H_{ij}=T_QH_{aj}H_{bj}H_{kj}$, so
+$T_Q Z_{aj}Z_{bj}Z_{kj}/(p\rho)^3$ is one unbiased vote.
+Suppose $n\ge4$, every nonclosed quadruple has $|T_Q|\le1/2$,
+and each $i$ belongs to at least $L$ closed quadruples whose
+triples of other labels are pairwise disjoint. Can one estimate
+and use such votes to obtain failure probability at most
+$3/n^2$ whenever $np^4\rho^8\ge65536\log n$ and
+$Lp^3\rho^6\ge4096\log n$?
+
+\item Can one find the completion list in polynomial bit time
+from the visible rectangle alone, with a declared failure
+outcome of probability $o(1)$ at the fourth-root scale?
+The Gram gives the two border spaces. Enumerating sign
+assignments on pivots in both spaces gives a finite search.
+The graph classification describes the list relative to a
+known target. When both closed-set counts are $o(n^3)$,
+what controls the first larger scale with appreciable ambiguity?
+
+\item Which Hadamard matrices are nearest to the matching Gram
+error family in Farrell \cite[Theorem~1.3]{N}, and how many are
+there?
+\end{itemize}
+
+\appendix
+\section{Lean verification}\label{sec:lean}
+
+The source is at \href{\projecturl}{commit
+\texttt{\leancommit}} of \texttt{paf0186/math}.
+Each audit path below is relative to its project in
+\path{hadamard/repair-library}. The toolchain is Lean
+\texttt{4.38.0-rc2}, with Mathlib at
+\texttt{3b556f815b813d7d43e156c4ffc2c07abb413ce0}.
+The masks use Mathlib's real Hadamard predicate. The other
+three projects use rational signs and rational Gram equations,
+which give the same sign squares over the reals. Their
+probability bounds are real. Where the real border span is
+used, full-rank rational elimination gives rational coefficients
+for each sign vector.
+
+From each project directory in a full checkout, source
+\path{../../../tools/lean-env.sh}, run
+\verb|lake exe cache get| and \verb|lake build|,
+then run \verb|lake env lean -j2| on each audit file.
+The audits of the four identification projects give 554 axiom
+reports. The only axioms appearing are \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+The tables map the numbered statements to their declarations.
+Rows marked Paper proof give audited ingredients where applicable.
+
+\newcommand{\dec}[1]{\nolinkurl{#1}}
+\newcolumntype{Y}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\ma}[1]{\href{\proofurl/masks/#1}{\nolinkurl{#1}}}
+\newcommand{\laudit}[1]{\href{\proofurl/list-repair/#1}{\nolinkurl{#1}}}
+\newcommand{\raudit}[1]{\href{\proofurl/row-products/#1}{\nolinkurl{#1}}}
+\newcommand{\waudit}[1]{\href{\proofurl/whole-lines/#1}{\nolinkurl{#1}}}
+
+\subsection{Fixed observation masks}
+The declarations are in namespace \dec{Masks}.
+
+\begin{longtable}{@{}Y{.09\linewidth}Y{.55\linewidth}Y{.29\linewidth}@{}}
+\toprule
+Result & Lean declaration or ingredient & Audit in \dec{masks}\\
+\midrule
+\endhead
+\ref{th:mask} &
+ \dec{U_lower}, \dec{U_le_Umin}, \dec{fixed_masks} &
+ \ma{Audit.lean}\\
+\ref{lem:basis} & \dec{fixed_bases} & \ma{Audit.lean}\\
+\ref{pr:diffcount} & \dec{difference_count} & \ma{Audit.lean}\\
+\ref{pr:halfsquare} & \dec{fixed_square} & \ma{Audit.lean}\\
+\ref{lem:embed} & \dec{block_trade_of_hadamard} & \ma{EmbedAudit.lean}\\
+\ref{th:factor} & Paper proof. \dec{block_trade_of_hadamard},
+ \dec{exists_commonRows}, \dec{pack_blocks_of_density}
+ are ingredients. &
+ \ma{EmbedAudit.lean}, \ma{PackAudit.lean}\\
+\ref{th:mask4} & Paper proof. The trade classification is
+ \dec{Switch.classify} in the deposited minimum trades project. &
+ \href{https://github.com/paf0186/math/blob/\leancommit/submitted-lean/minimum-trades/Audit.lean}{\nolinkurl{minimum-trades/Audit.lean}}.\\
+\ref{pr:finitevis} & \dec{exists_finite_visible_mask} &
+ \ma{DistanceAudit.lean}\\
+\ref{th:visible} & \dec{exists_visible_distance} &
+ \ma{DistanceAudit.lean}\\
+\ref{pr:visunique} & \dec{unique_of_visible_distance} &
+ \ma{DistanceAudit.lean}\\
+\bottomrule
+\end{longtable}
+
+The dyadic upper bound uses \dec{band_bound},
+\dec{dyadic_packing} and \dec{upper_of_packing} in
+\ma{Audit.lean}. The distinct sample bound
+\dec{exists_commonRows} requires $b\le qR/2$. The finite
+visible-distance proof uses \dec{visible_confinement}, which
+gives at most $s$ affected labels on each axis, and
+\dec{smallSupports_le_pow} for the padded-support count.
+Both are in \ma{DistanceAudit.lean}.
+
+\subsection{Listing and fresh observations}
+The declarations are in \dec{ListRepair}, with fresh sampling
+in \dec{ListRepair.Fresh}.
+
+\begin{longtable}{@{}Y{.09\linewidth}Y{.55\linewidth}Y{.29\linewidth}@{}}
+\toprule
+Result & Lean declaration or ingredient & Audit in \dec{list-repair}\\
+\midrule
+\endhead
+\ref{th:listcount} & \dec{exhaustive_repairList_growth} &
+ \laudit{NestedAudit.lean}\\
+\ref{th:listsearch} & Paper proof. \dec{exists_preserving_record},
+ \dec{repairRecord_card_bound}, \dec{mem_repairList_iff},
+ \dec{erasedProblem_nested}, \dec{nested_completion_card_le} &
+ \laudit{Audit.lean}, \laudit{NestedAudit.lean}\\
+\ref{pr:nested} &
+ \dec{nested_completion_card_le}, \dec{Nested.exists_pivotCoordinates},
+ \dec{Nested.differenceSpace_dim_drop} &
+ \laudit{NestedAudit.lean}\\
+\ref{pr:graphtrades} & \dec{walsh_list_lower},
+ \dec{graphTrade_diff}, \dec{graphTrade_hadamard},
+ \dec{graphTrade_distance}, \dec{graphTrade_injective} &
+ \laudit{WalshAudit.lean}\\
+\ref{th:fresh} & \dec{Fresh.exhaustive_fresh_failure_le_inv_sq},
+ \dec{Fresh.pair_tie_or_beat_le} &
+ \laudit{FreshUpperAudit.lean}\\
+\ref{th:freshnoisy} & \dec{Fresh.walsh_average_success_le},
+ \dec{Fresh.walsh_success_bound_tendsto_zero} &
+ \laudit{FreshLowerAudit.lean}\\
+\ref{th:freshclean} & \dec{graphTrade_inter_card},
+ \dec{clean_miss_tendsto_zero}, \dec{clean_miss_tendsto_one} &
+ \laudit{CleanAudit.lean}\\
+\bottomrule
+\end{longtable}
+
+The exact cubic-only list with its true load test is
+\dec{cubicList_iff} in \laudit{TailAudit.lean}.
+The passing-witness statement \dec{exists_passing_row_draws}
+in \laudit{Audit.lean} includes the true score threshold and
+the load floor. \laudit{ArithmeticAudit.lean} checks the
+rational record comparisons and operand bounds. The separate
+machine declarations \dec{listing_at_cutoff} and
+\dec{listing_quasipolynomial} take the named
+\dec{PrescribedErasureListing} premise for an encoded general
+solver. The paper's bit-cost proof uses the nested search.
+The formal size and membership theorem uses the exhaustive
+finite solver.
+
+\subsection{Row product recovery}
+The declarations are in namespace \dec{RowProducts}. The schedule
+bound is defined in \dec{RowProducts/Work.lean}.
+
+\begin{longtable}{@{}Y{.09\linewidth}Y{.55\linewidth}Y{.29\linewidth}@{}}
+\toprule
+Result & Lean declaration or ingredient & Audit in \dec{row-products}\\
+\midrule
+\endhead
+\ref{th:products} & \dec{recovery_failure_bound},
+ \dec{recovery_success_bound} & \raudit{Audit.lean}\\
+\ref{pr:rowwork} & \dec{decoder_work_le},
+ \dec{integer_decode_eq}, \dec{integer_recovery_bound} &
+ \raudit{WorkAudit.lean}\\
+\bottomrule
+\end{longtable}
+
+The estimates, weights and moments are real. The $\le1/(16s)$
+accuracy event is for estimates formed without the target column.
+\dec{greedy_pack_properties} gives the disjointness and coverage
+of the deterministic greedy selection, and the moment and
+majority results apply to that selection in the fixed label
+order. The counted schedule charges indexed reads and threshold
+tests as operations. The rational comparison, vote and operand
+bounds are in \raudit{WorkAudit.lean}. Bit complexity also uses
+the implementation argument in Section~\ref{sec:products}.
+The Walsh and switch examples are checked in
+\raudit{ExamplesAudit.lean}.
+
+\subsection{Whole-line loss}
+The declarations are in \dec{WholeLines}. The Bernoulli count
+bound uses \dec{WholeLines.Bernoulli}. The symbols $S_K,A_K$
+in Section~\ref{sec:lines} are respectively \dec{spanConstant}\,$K$
+and \dec{Draw.rateConst}\,$K$.
+
+\begin{longtable}{@{}Y{.09\linewidth}Y{.55\linewidth}Y{.29\linewidth}@{}}
+\toprule
+Result & Lean declaration or ingredient & Audit in \dec{whole-lines}\\
+\midrule
+\endhead
+\ref{th:graphdet} & \dec{graph_completion_list},
+ \dec{graph_completion_classes}, \dec{graphRepresentative_completion}
+ & \waudit{GraphListAudit.lean}\\
+\ref{th:graphprob} & \dec{finite_graph_completion_law},
+ \dec{graph_completion_law}, \dec{sign_line_classification_rate}
+ & \waudit{GraphListAudit.lean}, \waudit{SignLinesAudit.lean}\\
+\ref{th:unique} & \dec{finite_completion_law}, \dec{completion_law},
+ \dec{Draw.exact_avoidance}
+ & \waudit{CriticalAudit.lean}, \waudit{AvoidAudit.lean}\\
+\ref{pr:bern} & \dec{Bernoulli.closed_poisson},
+ \dec{Bernoulli.closed_poisson_rate} & \waudit{PoissonAudit.lean}\\
+\ref{th:walshrestricted} & \dec{walsh_ordered_incidence_limit},
+ \dec{walsh_graph_overlap_limit} & \waudit{WalshGraphLawAudit.lean}\\
+\ref{co:walshgraph} & Paper proof. The incidence masses and overlap
+ bound are those of Theorem~\ref{th:walshrestricted}. &
+ \waudit{WalshGraphLawAudit.lean}\\
+\bottomrule
+\end{longtable}
+
+The border calculation uses \dec{border_independent} in
+\waudit{CompletionAudit.lean} and \dec{Oracle.basis_iff} in
+\waudit{OracleAudit.lean}. The finite spectral and erasure
+estimates are \dec{sampled_isolated_eigenvalue_lower_bound}
+and \dec{sampled_kernel_residual} in \waudit{GramAudit.lean}.
+Their hypotheses include the squared bounds on $D_R$ and on
+the off-diagonal norm, and the kernel estimate requires
+$0\le e\le1/2$. The numerical residual conditions and their
+consequences are in \waudit{ResidualAudit.lean},
+\waudit{RateAudit.lean} and \waudit{SignLinesAudit.lean}.
+The row and column corner tests are in
+\waudit{GraphCornerAudit.lean} and \waudit{GraphBasisCornerAudit.lean}.
+The Walsh uniqueness limit and subcritical uniqueness are also
+audited directly in \waudit{FrameAudit.lean}.
+
+\subsection{Finite checks}
+
+The repository also gives small computational checks. The repair
+script uses known edits to test good records. The noisy row product
+trials use the true support size, a supplied odd block count and
+a positive vote at a zero median. Those trials are for a variant
+of the rule in Theorem~\ref{th:products}. The whole-line script
+uses both hidden borders and the corner of a known target to
+enumerate completions by rational pivots. For example, on
+McKay's order-12 representative, deleting rows $\{0,1,2,3\}$ and
+columns $\{2,4,6,7\}$ gives two classes with no closed quadruple
+deleted. On his three order-20 inputs, rows $\{0,1,2,3\}$ and
+columns $\{0,9,14,15\}$ give the same count
+\cite[orders~12 and~20]{McKay}. These finite checks illustrate
+Hall-set switching \cite[Proposition~3.4]{O}. The input-specific
+counts are computational, while the exhaustive full-rank
+criterion is proved in \waudit{OracleAudit.lean}.
+
+\begin{thebibliography}{10}
+
+\bibitem{Hoeff}
+W.~Hoeffding, Probability inequalities for sums of bounded random
+variables, Journal of the American Statistical Association 58
+(1963), 13 to 30.
+\href{https://doi.org/10.1080/01621459.1963.10500830}{doi:10.1080/01621459.1963.10500830}.
+
+\bibitem{K}
+J.~Kline, A Hadamard matrix is determined by a vanishing fraction
+of its entries, \hexag{2612.04862v1}, manuscript version 1.1.0.
+\href{https://doi.org/10.5281/zenodo.25452098}{doi:10.5281/zenodo.25452098}.
+
+\bibitem{Kd}
+J.~Kline, Polynomial-time recovery of Hadamard matrices from
+random erasures and sign flips, \hexag{2612.07930v1}.
+
+\bibitem{Kol}
+S.~Kolpakov, Correcting unmarked sign errors with a cubic score,
+\href{https://github.com/sashakolpakov/butson_towers/blob/9ad9e0eeefec5fe48694106ed279ad5c1dbf553b/theory/proofs/cubic_sign_decoder.md}{Butson Towers, commit \texttt{9ad9e0e}}.
+
+\bibitem{Kolrad}
+S.~Kolpakov, Recovering a Hadamard matrix from fewer than half
+an order of sign errors,
+\href{https://github.com/sashakolpakov/butson_towers/blob/9ad9e0eeefec5fe48694106ed279ad5c1dbf553b/theory/proofs/hadamard_decoding_radius.md}{Butson Towers, commit \texttt{9ad9e0e}}.
+
+\bibitem{KT}
+R.~Kueng and J.~A.~Tropp, Binary component decomposition part I.
+The positive-semidefinite case, \arx{1907.13603v1}.
+
+\bibitem{Stuck}
+Lynx 2.2 and GPT 6.3 (manuscript byline), Hadamard matrices and
+the art of getting stuck, \hexag{2612.04791v1}, contributed by T.~Banica.
+
+\bibitem{McKay}
+B.~D.~McKay,
+\href{https://users.cecs.anu.edu.au/~bdm/data/hadamard.html}{Hadamard matrix catalogue}.
+
+\bibitem{OW}
+P.~\'O Cath\'ain and I.~M.~Wanless, Trades in complex Hadamard
+matrices, \arx{1502.02353v1}.
+
+\bibitem{O}
+W.~P.~Orrick, Switching operations for Hadamard matrices,
+\arx{math/0507515v4}.
+
+\bibitem{Ftr}
+P.~Farrell, Minimum trades in Hadamard matrices, \hexag{2612.11583v1}.
+
+\bibitem{N}
+P.~Farrell, Sign matrices with Gram error below $16n$ are within
+two entries of a Hadamard matrix, \hexag{2612.11970v1}.
+
+\end{thebibliography}
+\end{document}
