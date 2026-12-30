@@ -101,8 +101,8 @@ theorem cellsOfQuaternary {n : Nat} (h : Quaternary n) : Cells n := by
       star_trivial, Z, Matrix.of_apply, entry_dot, Matrix.smul_apply, Matrix.one_apply,
       Prod.mk.injEq, Fintype.card_prod, Fintype.card_fin, Fintype.card_bool, smul_eq_mul]
     cases u <;> cases v <;>
-      simp only [Bool.false_eq_true, Bool.true_eq_false, and_false, and_true, if_true, if_false,
-        if_pos rfl, <- Finset.mul_sum, re, im, mul_zero, Nat.cast_mul, Nat.cast_ofNat] <;>
+      simp only [Bool.false_eq_true, Bool.true_eq_false, and_false, and_true, ite_true, ite_false,
+         <- Finset.mul_sum, re, im, mul_zero, Nat.cast_mul, Nat.cast_ofNat] <;>
       split_ifs <;> ring
   . apply IsRegular.of_ne_zero
     have hc : Ne (Fintype.card (Prod (Fin n) Bool)) 0 := by simp [h0]
