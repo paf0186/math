@@ -92,43 +92,53 @@ theorem extra_iff (r c : Labels q n) :
   rw [relabel_dot c,row,e]
   exact (hf.1 t).2 i
 
-theorem short_bound (eq : q % 2 = 0) (hk : p.Adds k) {w : Vec q}
-    (hw : p.L w) (ho : forall i, w i % 2 = 1) :
+theorem bound (hk : p.Adds k) {w : Vec q}
+    (hw : forall c d, p.Rel c d -> Signs (join c d) ->
+      a q * a q <= dotProduct c w * dotProduct c w) :
     (k:Int) * a q <= dotProduct w w := by
   cases hk
   rename_i f hf
-  have v (i) := (p.addition_iff eq).mp (hf.1 i)
+  have v (i) := split_word (hf.1 i).1
   let C (i) := Classical.choose (v i)
   let D (i) := Classical.choose (Classical.choose_spec (v i))
-  have e (i) : And (f i = join (C i) (D i)) (And (p.UnitLine (C i)) (p.Rel (C i) (D i))) :=
-    Classical.choose_spec (Classical.choose_spec (v i))
+  have e (i) : f i = join (C i) (D i) := Classical.choose_spec (Classical.choose_spec (v i))
+  have signs (i) : Signs (join (C i) (D i)) := by rw [<- e]; exact (hf.1 i).1
+  have rel (i) : p.Rel (C i) (D i) := p.cross.mpr (by rw [<- e]; exact (hf.1 i).2)
   have gram (i j) : dotProduct (C i) (C j) = if i=j then a q else 0 := by
     split
     . subst j
-      exact (e i).2.1.2
+      exact (p.weights (rel i) (signs i)).1
     rename_i ne
-    apply (p.orth_iff (e i).2.2 (e j).2.2).mp
-    rw [<- (e i).1,<- (e j).1]
+    apply (p.orth_iff (rel i) (rel j)).mp
+    rw [<- e,<- e]
     exact hf.2 i j ne
-  have step (i) : a q * a q <= dotProduct (C i) w * dotProduct (C i) w := by
-    have hz := odd_dot (c := C i) (by rw [(e i).2.1.2]; unfold a; omega) ho
-    cases p.integral eq (e i).2.1.1 hw
-    rename_i t ht
-    have hn : Ne t 0 := by
-      intro h
-      rw [ht,h,mul_zero] at hz
-      contradiction
-    have hab := p.apos
-    rcases (show Or (t <= -1) (1 <= t) by omega) with h|h
-    . have hle : dotProduct (C i) w <= -a q := by nlinarith
-      nlinarith
-    have hle : a q <= dotProduct (C i) w := by nlinarith
-    nlinarith
+  have step (i) := hw _ _ (rel i) (signs i)
   have bound := le_trans (sum_le_sum (s := univ) fun i _ => step i) (bessel C p.apos gram w)
   rw [sum_const,nsmul_eq_mul,card_univ,Fintype.card_fin] at bound
   apply le_of_mul_le_mul_left _ p.apos
   convert bound using 1
   ring
+
+theorem multiple_bound {t z : Int} (ha : 0 < a q) (e : z = a q*t) (hn : Ne t 0) :
+    a q * a q <= z*z := by
+  rcases (show Or (t <= -1) (1 <= t) by omega) with h|h
+  . have hle : z <= -a q := by nlinarith
+    nlinarith
+  have hle : a q <= z := by nlinarith
+  nlinarith
+
+theorem short_bound (eq : q % 2 = 0) (hk : p.Adds k) {w : Vec q}
+    (hw : p.L w) (ho : forall i, w i % 2 = 1) :
+    (k:Int) * a q <= dotProduct w w := by
+  apply p.bound hk
+  intro c d rel hs
+  have hz := odd_dot (c := c) (by rw [(p.weights rel hs).1]; unfold a; omega) ho
+  cases p.integral eq (p.mem.mpr (Exists.intro d rel)) hw
+  rename_i t ht
+  apply multiple_bound p.apos ht
+  intro h
+  rw [ht,h,mul_zero] at hz
+  contradiction
 
 end Pair
 end NearMiss.Levels.Completion
