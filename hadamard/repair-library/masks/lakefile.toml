@@ -18,3 +18,8 @@ roots = ["NearMiss.Family"]
 
 [[lean_lib]]
 name = "Masks"
+
+[[lean_lib]]
+name = "Switch"
+srcDir = "../../../submitted-lean/minimum-trades"
+roots = ["Switch.RealBlocks"]
