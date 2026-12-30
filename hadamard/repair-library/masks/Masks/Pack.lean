@@ -12,7 +12,7 @@ noncomputable section
 
 variable {n : Nat}
 
-private theorem maskScale_pos (hn : 1 < n) : 0 < maskScale n := by
+theorem maskScale_pos (hn : 1 < n) : 0 < maskScale n := by
   have hn' : (1 : Real) < n := by exact_mod_cast hn
   exact div_pos (by positivity) (Real.log_pos hn')
 
@@ -27,7 +27,7 @@ private theorem powTwo_pos {a : Nat} (h : PowTwo a) : 0 < a := by
   rw [hk]
   positivity
 
-private theorem packed_mono {E M : Mask n} (hEM : E <= M) (h : Packed E) : Packed M := by
+theorem packed_mono {E M : Mask n} (hEM : E <= M) (h : Packed E) : Packed M := by
   unfold Packed at h
   choose l a b hsize using h
   choose f g hblocks using hsize.2.2.2.2
