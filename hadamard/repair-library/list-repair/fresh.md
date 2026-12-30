@@ -42,9 +42,17 @@ Section 6. Distinct Hadamard matrices have $d\ge n$ by Farrell,
 Hexagon 2612.11583, Section 3. The union bound therefore gives
 at most $|L|\exp(-np\rho^2/4)$ even counting ties as failures.
 By [nested completion](nested.md) and the record count,
-$\log |L|\le D_C\log^2(2n)$. Since $\log(2n)\le2\log n$ for
-$n\ge2$, one may take $A_C=16D_C+8/\log 2$. Scoring each list
-member costs one scan of the square.
+$\log |L|\le D_C\log^2(2n)$. In fact, writing the size bound as
+$2^{A(\lfloor\log_2(2n)\rfloor+1)^2}$, one can take
+$D_C=4A/\log 2$. The error is at most $n^{-2}$ as soon as
+
+$$
+ np\rho^2\ge (4D_C+8/\log 2)\log^2(2n),
+$$
+
+since $\log^2(2n)\ge(\log 2)\log n$. Now $\log(2n)\le2\log n$
+for $n\ge2$, so $A_C=16D_C+32/\log 2$ suffices. Scoring each
+list member costs one scan of the square.
 
 ## Walsh alternatives with noise
 
@@ -90,8 +98,8 @@ $$
 
 Here $\log N=(\log n)^2/(4\log 2)+O(1)$. For instance, if
 $\rho\le\rho_0<1$ and $np\rho^2\le
-(1-\rho_0^2)(\log n)^2/(32\log 2)$, the logarithm of the
-numerator under the root is at most $(\log n)^2/(8\log 2)$.
+(1-\rho_0^2)(\log n)^2/(64\log 2)$, the logarithm of the
+numerator under the root is at most $(\log n)^2/(16\log 2)$.
 Average success tends to zero, so the worst target has success
 tending to zero even with the centre and the whole list supplied.
 
