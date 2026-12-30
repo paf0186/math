@@ -16,6 +16,10 @@ papers on Hexagon, and a survey of the literature.
 | [prime-orders](prime-orders/paper/README.md) | The primes paper as deposited |
 | [young-eight](young-eight/paper/README.md) | The note on the Lean proof of Young's theorem on multiples of eight, as deposited |
 | [near-miss-threshold](near-miss-threshold/paper/README.md) | The note on sign matrices with Gram error below $16n$, as deposited |
+| [near-miss](near-miss/README.md) | The near-miss study behind that note, the Gram error [levels](near-miss/levels/README.md) at and above $16n$, and the [completion](near-miss/levels/completion/README.md) of stuck matrices by keeping one row from each pair. Not deposited |
+| [kline-completions](kline-completions/README.md) | Gram error of truncated Hadamard matrices and of sign completions of Kline's arrays, with a paper draft. Not deposited |
+| [repair-library](repair-library/README.md) | Repair and recovery techniques: fixed observation masks, list repair, repair after tensoring, recovery from row products and from lost lines. Not deposited |
+| [primes-8p](primes-8p/README.md) | Hadamard orders $8P$ for almost all primes $P\equiv29\pmod{32}$ under Dirichlet GRH, with a paper draft. Not deposited |
 | [verma](verma/) | Lean project for the note on Verma's construction |
 | [pairing](pairing/) | Lean project for the note on balanced counts and row pairs |
 | [notes](notes/README.md) | Shorter write-ups that are not papers |
@@ -37,3 +41,11 @@ papers on Hexagon, and a survey of the literature.
 The papers' links to this repository use fixed commits, so they show the
 layout at the time of submission. There, `order-7924` and `paired-widths`
 are in `hadamard/search/`.
+
+## Work not yet deposited
+
+The folders marked "Not deposited" above hold results from 29 and 30
+December 2026. For each, an independent agent compared the Lean
+statements with the written claims and found them to match. The parts
+each README marks as on paper, and the computations, have not been
+reviewed.
