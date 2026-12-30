@@ -17,6 +17,17 @@ All arithmetic in the record search can be rational. One can use an
 integer upper bound for C throughout the localization and keep the
 specified integer distance cutoff for final verification.
 
+## Fresh observations
+
+Given a target in the list, a [fresh sample](fresh.md) identifies
+it with error at most n^(-2) when n p rho^2 >= A_C log^2 n. Each
+entry is retained independently with probability p and each
+retained sign flipped independently with probability (1-rho)/2.
+Minimize disagreements over the list. At powers of two, for
+0 < rho <= rho_0 < 1, a smaller constant times the same scale
+forces worst case success to tend to zero. With no flips, the
+lower bound concerns unique consistency with the sample.
+
 ## Cubic prediction
 
 Fix a target H, write X = H + 2D, and let t, r_i, c_j count the changed

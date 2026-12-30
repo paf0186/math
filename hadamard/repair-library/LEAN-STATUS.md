@@ -81,6 +81,12 @@ remaining operations, including enumeration and duplicate removal,
 to bit complexity is on paper. A machine proof would require
 implementing those loops and their data structures.
 
+The [fresh sample bounds](list-repair/fresh.md) concern a fixed
+target in the list. The noisy lower bound is for estimation, the
+clean lower bound for uniqueness among consistent candidates.
+The channel calculation and Walsh intersection estimates are on
+paper pending separate audits.
+
 ## Recovery from products of rows
 
 The [decoder](row-products/README.md) uses the observations, channel
