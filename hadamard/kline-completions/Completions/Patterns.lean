@@ -1,15 +1,7 @@
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Order.Ring.Abs
-import Mathlib.Data.Fin.Embedding
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.SplitIfs
+import Mathlib
 
 namespace Completions
 
-open Matrix
 
 /-- A sign matrix with pairwise orthogonal rows. -/
 def Had (m : Nat) : Prop :=
@@ -158,8 +150,8 @@ theorem patterns {h t s u r e : Nat} (hr : s + u = 2 * h + r) (hrh : r <= h)
   next =>
     intro i
     cases hk : key i with
-    | inl k => exact Or.inr (by simp [b, bBase, hk, Sum.elim])
-    | inr k => exact Or.inl (by simp [a, aBase, hk, Sum.elim])
+    | inl k => exact Or.inr (by funext j; simp [b, bBase, hk, Sum.elim])
+    | inr k => exact Or.inl (by funext j; simp [a, aBase, hk, Sum.elim])
   let coreDot (i j : Fin (s + u)) : Int :=
     (t : Int) * (dotProduct (a i) (a j) + dotProduct (b i) (b j))
   let tailDot (i j : Fin (s + u)) : Int := dotProduct (y i) (y j) + dotProduct (z i) (z j)
