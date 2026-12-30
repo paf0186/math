@@ -2,6 +2,14 @@ import ListRepair.FreshList
 
 open ListRepair.Fresh
 
+#print ListRepair.Fresh.cellMass
+#print ListRepair.Fresh.sampleMass
+#print ListRepair.Fresh.eventMass
+#print ListRepair.Fresh.mismatches
+#print ListRepair.Fresh.disagreements
+#print ListRepair.Fresh.failure
+
+#check pair_tie_or_beat_le
 #check fresh_failure_le
 #check fresh_failure_le_inv_sq
 #check exhaustive_fresh_failure_le_inv_sq

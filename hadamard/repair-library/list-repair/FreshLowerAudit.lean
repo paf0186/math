@@ -2,6 +2,12 @@ import ListRepair.FreshRate
 
 open ListRepair.Fresh
 
+#print ListRepair.Fresh.averageSuccess
+#print ListRepair.Fresh.noiseFactor
+#print ListRepair.Fresh.walshSuccessBound
+#print ListRepair.Fresh.walshNoiseCutoff
+
+#check sample_second_moment
 #check walsh_average_success_le
 #check walsh_success_bound_tendsto_zero
 
