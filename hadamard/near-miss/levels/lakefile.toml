@@ -1,0 +1,14 @@
+name = "levels"
+defaultTargets = ["Levels"]
+
+[[require]]
+name = "nearmiss"
+path = "../../../submitted-lean/near-miss-threshold"
+
+[[lean_lib]]
+name = "Young"
+srcDir = "../../../submitted-lean/hadamard-orders-after-young-v2/after-young"
+roots = ["Young.Widths"]
+
+[[lean_lib]]
+name = "Levels"
