@@ -30,6 +30,19 @@ Thus Q_r = Q_c = n(n-1)(n-2)/24. If r/n^(1/4) tends to u and
 c/n^(1/4) tends to v, the limit is exp(-(u^4+v^4)/24). If neither
 axis has closed quadruples, the probability tends to one.
 
+## All completion classes
+
+The [complete list](graph.md) has a graph description with
+probability tending to one in the same range. Take one vertex
+for each lost closed quadruple on either axis. Join a row vertex
+to a column vertex if the four by four corner on those labels
+is Hadamard. Each independent set specifies one completion class
+by switching exactly those vertices. For Walsh the limiting
+side sizes are independent Poisson variables of means u^4/24 and
+v^4/24. Given the sizes, the edges are independent with probability
+3/8. In particular, the uniqueness limit above is the probability
+that both sides are empty.
+
 ## From a rectangle to its borders
 
 Partition H into blocks A, X, B, D, with A the known rectangle,
@@ -510,5 +523,7 @@ first pivot sign and then ignoring the order of the basis rows.
 This checks the algebra of the search. The Python implementation,
 the catalogue inputs and the reported trial counts are unaudited.
 
-The completion calculation is a finite oracle. An efficient algorithm
-at the critical scale is open in this entry.
+The completion calculation is a finite oracle. Can one list all
+classes from the visible rectangle alone in polynomial bit time,
+allowing a declared failure with probability tending to zero at
+the critical scale? The graph description uses the unknown target.

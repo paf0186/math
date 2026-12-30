@@ -10,11 +10,11 @@ predate the extensions in that inventory.
 
 | Entry | Question | Main result |
 |---|---|---|
-| [masks](masks/README.md) | How many entries can a fixed mask hide and still distinguish every labelled Hadamard matrix of order n? | Of order $n^2/(\log n)^2$: at least $n^2/(4608(\log n)^2)$ for every $n\ge2$, and at most a constant times that at powers of two. Fully in Lean, with a paper draft |
-| [list-repair](list-repair/README.md) | Can one list every Hadamard matrix within $Cn$ entries of a sign matrix? | Lean proves the record construction, exact filtering and record count. The fast listing bound uses the published erasure results |
+| [masks](masks/README.md) | How many entries can a fixed mask hide and still distinguish every labelled Hadamard matrix of order n? | At least $n^2/(4608(\log n)^2)$ for all $n\ge2$, with matching order at powers of two. A fixed mask can also retain nearly the full minimum distance |
+| [list-repair](list-repair/README.md) | Can one list every Hadamard matrix within $Cn$ entries of a sign matrix? | A nested completion search gives quasipolynomial listing. Fresh observations distinguish the candidates without a row product assumption |
 | [tensor-repair](tensor-repair/README.md) | Does repairing many copies at once, after tensoring, cost less per copy? | Yes: for the all-ones square of order 8 the cost per copy falls from 22 to 64/3, the value of a linear program, attained by a design of order 96. In Lean |
 | [row-products](row-products/README.md) | Can a Hadamard matrix be recovered from sparse, noisy observations when products of rows have sparse expansions? | Lean proves simultaneous recovery under the stated independent observation model |
-| [whole-lines](whole-lines/README.md) | After losing random whole rows and columns, when is the completion unique? | Lean proves the critical law governed by closed quadruples, with a uniform finite error bound |
+| [whole-lines](whole-lines/README.md) | After losing random whole rows and columns, which completions remain? | At the fourth-root scale the classes correspond with high probability to independent sets of the graph on lost closed quadruples |
 
 The near-miss work in [../near-miss](../near-miss/README.md) and the
 Gram error of explicit constructions in

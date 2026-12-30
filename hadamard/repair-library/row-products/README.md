@@ -204,6 +204,13 @@ for arbitrary fixed Hadamard matrices, a sharp rate for the sparse
 class, and coefficient support under alternating row and column
 switches.
 
+Can one replace the expansion tail bound by a gap between closed
+and nonclosed quadruples and a supply of disjoint closed triples
+through each target row? A closed quadruple gives an exact product
+identity. The question is whether selecting and combining those
+votes can give polynomial recovery at vanishing observation density
+even when the tail bound is too large.
+
 ## Lean
 
 From this folder, source the repository's tools/lean-env.sh, then run

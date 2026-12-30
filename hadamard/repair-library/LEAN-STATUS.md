@@ -175,6 +175,14 @@ the discrepancy probability by `2 * spanConstant K / sqrt x`.
 The error in the exponential approximation has the additional term
 `2 * Draw.rateConst K / x`. Neither bound depends on the choice of H.
 
+The [complete list](whole-lines/graph.md) uses the same residual
+and rank estimates with closed quadruples allowed. The basis
+classification, the corner test and the marked Walsh law extend
+the uniqueness statements above. Their additional Lean coverage
+will be recorded separately. The proposed decoder using disjoint
+closed triples in [row products](row-products/README.md) is an
+open question.
+
 ## Computational checks
 
 The tables of small examples, seeded simulations, integer checks and
