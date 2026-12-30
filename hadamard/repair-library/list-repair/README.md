@@ -10,8 +10,9 @@ distance to X.
 
 The proof locates a set of O_C(n) cells outside which a predicted sign
 square agrees with each possible target, using a different sample
-record for each target. It enumerates all records and uses the published
-algorithm for prescribed erasures on each resulting partial square.
+record for each target. It enumerates all records and uses a
+[direct completion search](nested.md) on the nested sets of holes
+in the resulting partial squares.
 All arithmetic in the record search can be rational. One can use an
 integer upper bound for C throughout the localization and keep the
 specified integer distance cutoff for final verification.
@@ -122,11 +123,12 @@ size is at most 32 |U|^2/n = O_C(n).
 Enumerate t and every coordinate and load record of the lengths
 above, including repeats. For each record compute P, u, v, U and G.
 Discard records exceeding the proved mass and mask bounds. Erase G
-from the square obtained by changing P in X. List all completions
-using Hexagon 2612.04791, Proposition 5.6, then keep only actual
-Hadamard matrices within the input distance cutoff and deduplicate.
-The subroutine runs in 2^(20 B^2) n^O(1) for at most Bn holes,
-including when the partial matrix is inconsistent. The good record
+from the square obtained by changing P in X. Order columns by
+decreasing count in U. Each row of G is a prefix in this order,
+so the [nested search](nested.md) lists all completions in
+2^O(B^2) n^O(1) for at most Bn holes, even on inconsistent records.
+Keep only actual Hadamard matrices within the input distance cutoff
+and deduplicate. The good record
 for any target passes every size check and preserves all of its
 entries outside G. Verification makes arbitrary bad records harmless.
 There are n^O_C(log(2n)) records, and the cost per record is polynomial
@@ -143,9 +145,9 @@ are in Kolpakov, Butson Towers 9ad9e0e, hadamard_decoding_radius.md,
 "Recognizing and recovering individual rows", and
 cubic_sign_decoder.md, "What the score measures". The use of the score
 here estimates and subtracts the term X D^T X, then locates the
-remaining uncertain cells. The completion algorithm and its separate
-list bound are Hexagon 2612.04791, Section 5, Proposition 5.6 and
-Theorem 5.5.
+remaining uncertain cells. For arbitrary prescribed holes see Hexagon 2612.04791,
+Section 5, Proposition 5.6 and Theorem 5.5. The argument for nested
+holes uses the dimension estimate of Lemma 5.1 there.
 
 The quasipolynomial scale is necessary on powers of two. For order
 2^k, the Walsh matrix has a distinct size-n rectangular trade on
@@ -236,8 +238,9 @@ reduction at small orders.
 [SearchAudit.lean](SearchAudit.lean) checks the combined bound.
 Theorem `exhaustive_list` gives exact output for every real radius
 constant at least one using a finite exhaustive solver. Its correctness
-does not need a published result. The speed guarantee uses the
-published solver. Theorem `listing_quasipolynomial` selects one
+does not need a published result. The machine time guarantee in this
+audit uses the general solver. The [nested proof](nested.md)
+explains which conclusions can be obtained without it. Theorem `listing_quasipolynomial` selects one
 solver and one exponent for all orders and inputs at a fixed radius
 constant. It assumes only `PrescribedErasureListing`. It bounds the
 output cardinality plus `searchWork` by 2^(A L^2) for n at least two,

@@ -10,9 +10,10 @@ these extensions.
 Each directory is its own Lake project. Audit names in the tables are
 relative to that directory. The shared binary character construction
 is in [Identification/Walsh.lean](Identification/Walsh.lean).
-The projects use the rational sign and Hadamard predicates from the
-deposited after-Young port. All signs are rational, even when the
-orthogonality equations are regarded as real equations. Probability
+The masks project uses Mathlib's real Hadamard predicate.
+The remaining identification projects use the rational sign and
+Hadamard predicates from the deposited after-Young port. For sign
+matrices the rational and real Gram equations agree. Probability
 bounds and limits use real numbers.
 
 ## Fixed observation masks
@@ -65,9 +66,12 @@ resulting simultaneous error bound. The inner search quantifies
 over finite samples with repeated labels. The witness estimates
 use quadratic forms directly.
 
-The prescribed erasure machine and count are external inputs from
-Hexagon 2612.04791, Section 5, Proposition 5.6 and Theorem 5.5,
-respectively. Their definitions in `ListRepair/ErasureListing.lean`
+The [nested completion proof](list-repair/nested.md) gives the
+list and time bounds on paper without a general erasure solver.
+It accounts separately for the raw proposals and failed trials.
+The conditional results above use the general machine and count
+modelled on Hexagon 2612.04791, Section 5, Proposition 5.6 and
+Theorem 5.5, respectively. Their definitions in `ListRepair/ErasureListing.lean`
 specify the input and output encoding, step limit and count.
 The algorithm takes the integer cutoff as input, so it need not
 compute the floor of a multiple of an arbitrary real number.
