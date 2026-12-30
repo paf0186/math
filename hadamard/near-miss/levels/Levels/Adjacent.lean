@@ -93,6 +93,24 @@ theorem Perfect.negative_far (hp : Perfect X) (hx : IsSign X)
     change (n:Int)+1 <= d Y H
     omega
 
+theorem edit_at (hx : IsSign X) (hh : IsSign H) {i c : Fin n}
+    (hc : Ne (X i c) (H i c)) : d (Cutoff.flip X i c) H = d X H - 1 := by
+  have he : -X i c = H i c := by
+    rcases hx i c with a|a <;> rcases hh i c with b|b <;> omega
+  rw [d_sum,d_sum]
+  have eq (a b : Fin n) :
+      (if Ne (Cutoff.flip X i c a b) (H a b) then (1:Int) else 0) =
+      (if Ne (X a b) (H a b) then (1:Int) else 0) -
+      (if a = i then (if b = c then 1 else 0) else 0) := by
+    by_cases ha : a = i
+    . subst a
+      by_cases hb : b = c
+      . subst b; simp [Cutoff.flip,he,hc]
+      simp [Cutoff.flip,hb]
+    simp [Cutoff.flip,ha]
+  simp only [eq,sum_sub_distrib]
+  simp
+
 theorem edit_towards (hx : IsSign X) (hh : IsSign H) (hd : 0 < d X H) :
     Exists fun i => Exists fun c => d (Cutoff.flip X i c) H = d X H - 1 := by
   have h : Exists fun i => Exists fun c => Ne (X i c) (H i c) := by
@@ -104,22 +122,7 @@ theorem edit_towards (hx : IsSign X) (hh : IsSign H) (hd : 0 < d X H) :
     simp [he,d_sum] at hd
   cases h with | intro i hi =>
     cases hi with | intro c hc =>
-      refine Exists.intro i (Exists.intro c ?_)
-      have he : -X i c = H i c := by
-        rcases hx i c with a|a <;> rcases hh i c with b|b <;> omega
-      rw [d_sum,d_sum]
-      have eq (a b : Fin n) :
-          (if Ne (Cutoff.flip X i c a b) (H a b) then (1:Int) else 0) =
-          (if Ne (X a b) (H a b) then (1:Int) else 0) -
-          (if a = i then (if b = c then 1 else 0) else 0) := by
-        by_cases ha : a = i
-        . subst a
-          by_cases hb : b = c
-          . subst b; simp [Cutoff.flip,he,hc]
-          simp [Cutoff.flip,hb]
-        simp [Cutoff.flip,ha]
-      simp only [eq,sum_sub_distrib]
-      simp
+      exact Exists.intro i (Exists.intro c (edit_at hx hh hc))
 
 def atDistance (X : Mat n) (t : Int) : Prop :=
   And (Exists fun H => And (IsHadamard H) (d X H = t)) (minDist X = t)
