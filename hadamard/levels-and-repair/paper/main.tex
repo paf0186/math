@@ -38,9 +38,11 @@ a unique two-entry repair from signed matching defects that force
 at least \(n\) edits. For the matchings with a repair in \(n\) edits,
 the least peak error on a path of single flips is \(2n^2+32\).
 Above the threshold we give a three-edit test and a repair
-classification for a four-row cut. Among multiples of four from eight, the first matching for which
-no selection of one row per pair extends has order \(32\). Repeating a fixed selection under tensoring multiplies
-the number of rows that can be added by the factor order.
+classification for a four-row cut. Among multiples of four from
+eight, the first matching for which no selection of one row per
+pair extends has order \(32\). Tensoring with a Hadamard matrix
+of order \(t\) while keeping a fixed selection multiplies the
+number of addable rows by \(t\).
 For the all-ones square of order eight, an order-twelve factor
 lowers the normalized repair cost from \(22\) to \(64/3\).
 We also bound the error of Hadamard truncations and of sign
@@ -91,8 +93,9 @@ and \(d=d(X,H)\) these are
 \end{align}
 We also use Henriksson's support bound
 \cite[Lemma 3.1 and Corollary 3.2]{Hen}. Kline bounds the
-number of targets at a fixed distance from a sign square
-\cite[Theorem 1.2, Local count]{Local} and uses the bound for
+number of Hadamard matrices within distance \(d\) of a sign
+square of order \(n\), for \(n\le d\le n^2\)
+\cite[Theorem 1.2]{Local}, and uses the bound for
 recovery from partial observations \cite[Theorem 1.1]{Local}.
 His sign flip recovery theorem \cite[Theorem 2]{Recovery}
 concerns random errors at a fixed target. The Gram hypotheses
@@ -494,7 +497,7 @@ cut with two independent indicator columns. Counting its entries
 gives the error.
 \end{proof}
 
-\begin{theorem}[Formal, with a certified computation at order 20]\label{th:hall-distance}
+\begin{theorem}[Formal, with certified computations at orders 12 and 20]\label{th:hall-distance}
 Let \(X\) have a positive Hall defect, possibly after independent
 signed permutations on the two axes, so \(n=4+4q\) with \(q\ge2\)
 even. There is a Hadamard target at distance \(n+2\). The nearest
@@ -663,7 +666,7 @@ the exact value at 20 in Theorem~\ref{th:hall-distance}.
 A positive row cut has rational rank two and \(R\) is a parity
 class. Conversely, if \(E(X)=32(n-4)\), the row defect has
 rational rank two, and a parity class has size four on either
-axis, then a signing gives the positive cut on that axis.
+axis, then a signing gives a positive cut on at least one axis.
 \end{theorem}
 \begin{proof}
 Work with positive row dots across the cut and write \(m=4q\).
@@ -715,8 +718,9 @@ their kernels in the appropriate directions.
 
 The rectangle case uses the repair criterion of
 \cite[Section 5, Theorem 3]{Trades}. Mark's rank two
-quantization \cite[Theorem 2.1]{Mark} gives the energy
-\(32(n-4)\) for a cut of size four. The classification here
+quantization \cite[Theorem 2.1]{Mark} gives \(E=8a(n-a)\)
+for some integer \(a\) with \(1\le a\le n/2\).
+A cut of size four gives \(a=4\). The classification here
 uses the cut itself and gives the nearest distances under
 that hypothesis.
 
@@ -1004,8 +1008,6 @@ inputs. For both certified counterexamples, the largest partial
 extension has \(n-8\) rows in total. This reaches the general
 ceiling from Verheiden's seven-row completion theorem, as quoted
 in \cite[Section 1]{Kline} and \cite[following Theorem 1]{Diakin}.
-The point here is that the obstruction holds over all
-transversals while some reach that ceiling.
 
 Completion of fixed rows and shortest repair measure different
 constraints. The external study records 800000 and 800015 at
@@ -1013,11 +1015,13 @@ order 32 both have distance bounds from 38 to 96. The mask counts
 give 68 completing choices on the first and zero on the second.
 See the \href{\repobase/hadamard/near-miss/results/algebraic.csv}{distance bounds}
 and \levelsfile{completion/search/blocks.csv}{mask data}.
-The certificate for \(X_{32}\) uses the signed relabelling of
-record 800015, whose array uses the construction in
-\cite[Section 9, Theorem 9.1]{Stuck}. The normalized pair has
-positive matching edges. The stored array has negative edges
-on both axes before the sign changes.
+Record 800015 is an input in the
+\href{\repobase/hadamard/near-miss/results/runs.csv.gz}{near-miss study records}.
+Its array uses the circulant construction of
+\cite[Section 9, Theorem 9.1]{Stuck}. The certificate for
+\(X_{32}\) uses a signed relabelling of that input. The
+normalized pair has positive matching edges. The stored array
+has negative edges on both axes before the sign changes.
 
 \begin{theorem}[Formal]\label{th:trans-tensor}
 Let \(n=4q\), \(q\ge2\), and let \(X\) be a matching sign square.
@@ -1159,7 +1163,7 @@ For example, \(A_0\) is symmetric and the sums of the
 coefficients of \(A_1\) on pairs of positions four apart
 are symmetric modulo four.
 
-To arrange the two tiles, use the Goethals--Seidel array of
+To arrange the two tiles, use the Goethals-Seidel array of
 \cite[Theorem 9.1]{Stuck}, with the reversal \(i\mapsto-i\)
 modulo three, on the four words
 \[
@@ -1218,7 +1222,7 @@ line contributes at least eight to one of the sums.
 \end{proof}
 
 Diakin's fractional completions \cite[Theorem 2 and Section 6]{Diakin}
-and \cite[Part II, Theorem 1 and Section 2]{Hidden} also
+and \cite[Part I, Section 2, Scope]{Hidden} also
 distinguish fractionally feasible Grams from simultaneous
 orthogonality for prescribed rows. Here both Grams are averaged
 over entire squares and the infimum concerns joint repairs as
@@ -1272,9 +1276,12 @@ contributes between \((1-\delta)nr\) and \(nr\) and has at
 least \(n/r-r\) nonorthogonal partners.
 \end{theorem}
 \begin{proof}
-By \cite[Corollary 2]{Kolpakov}, the positive gap \(r\) can
-be taken at most \((\log n)^\eps\) for large \(n\), with
-\(\log\) natural. In the Lean proof the gap is obtained from
+Kolpakov \cite[Corollary 2]{Kolpakov} bounds the positive gap
+\(r\) using base-two logarithms. Changing the base introduces
+a constant, which is absorbed by using a smaller exponent and
+increasing the threshold on \(n\). This gives
+\(r\le(\log n)^\eps\) with natural logarithms.
+In the Lean proof the gap is obtained from
 the smooth-summand theorem of the after-Young port and the
 packet argument of that corollary. Proposition~\ref{pr:corner}
 and its transpose give the estimates, since \(r^2/n\) tends
