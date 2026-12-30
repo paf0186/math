@@ -157,8 +157,8 @@ are in Kolpakov, Butson Towers 9ad9e0e, hadamard_decoding_radius.md,
 cubic_sign_decoder.md, "What the score measures". The use of the score
 here estimates and subtracts the term X D^T X, then locates the
 remaining uncertain cells. For arbitrary prescribed holes see
-Hexagon 2612.04791, Section 5, Proposition 5.6 and Theorem 5.5. The argument for nested
-holes uses the dimension estimate of Lemma 5.1 there.
+Hexagon 2612.04791, Section 5, Proposition 5.6 and Theorem 5.5.
+The nested case uses the dimension estimate of Lemma 5.1 there.
 
 The quasipolynomial scale is necessary on powers of two. For order
 2^k, the Walsh matrix has a distinct size-n rectangular trade on
@@ -192,15 +192,15 @@ at orders 8, 16 and 32, respectively.
 The Lean project imports the rational sign and Hadamard predicates
 from the deposited after-Young v2 port. The fresh observation proof
 also imports `Switch.Bound` from the frozen minimum trade project.
-The rational formulation
-suffices for the real sign matrices in question because every entry,
-Gram and count is rational. `Audit.lean` prints the statements and
-axioms. It covers the two Grams, the cubic decomposition, the edit
-sample mean identity, rounding, the Gram and score energy bounds, the
-weighted witness bound, simultaneous finite sampling, and the
-construction, coverage and size of the final erasure mask. The
-simultaneous sampling lemma uses an exponential potential and yields
-the same logarithmic sample length with its own constants.
+The rational formulation suffices for real sign matrices because
+every entry, Gram and count is rational. `Audit.lean` prints the
+statements and axioms. It covers the two Grams, the cubic
+decomposition, the edit sample mean identity, rounding, the Gram and
+score energy bounds, the weighted witness bound, simultaneous finite
+sampling, and the construction, coverage and size of the final
+erasure mask. The simultaneous sampling lemma uses an exponential
+potential and yields the same logarithmic sample length with its own
+constants.
 
 [TailAudit.lean](TailAudit.lean) checks the individual Hoeffding
 bound with exponent -m/(128 C^2) and the union bound over all cells.
@@ -273,14 +273,15 @@ hypothesis. The bit cost of the direct search is proved in
 
 [SearchAudit.lean](SearchAudit.lean) checks the combined bound.
 Theorem `exhaustive_list` gives exact output for every real radius
-constant at least one using a finite exhaustive solver. Its correctness
-does not need a published result. The machine time guarantee in this
-audit uses the general solver. Theorem `listing_quasipolynomial`
-selects one solver and one exponent for all orders and inputs at a
-fixed radius constant. It assumes only `PrescribedErasureListing`. It bounds the
-output cardinality plus `searchWork` by 2^(A L^2) for n at least two,
-where L is `Nat.log2 (2*n) + 1`. This argument needs no separate
-bound on the number of completions.
+constant at least one using a finite exhaustive solver. Its
+correctness does not need a published result. The machine time
+guarantee in this audit uses the general solver. Theorem
+`listing_quasipolynomial` selects one solver and one exponent for
+all orders and inputs at a fixed radius constant. It assumes only
+`PrescribedErasureListing`. It bounds the output cardinality plus
+`searchWork` by 2^(A L^2) for n at least two, where L is `Nat.log2
+(2*n) + 1`. This argument needs no separate bound on the number of
+completions.
 
 The work measure counts the sample terms and quantile comparisons
 on both axes, square and cubic loops per record, solver step limits,

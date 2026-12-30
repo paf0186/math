@@ -503,10 +503,16 @@ The proof of the fixed-size law uses the following calculations.
   in the lost set. It gives both directions of the classification
   into coordinate lines and signed halves. It also bounds the
   probability that the classification or disjointness fails.
+* [GraphBasisAudit.lean](GraphBasisAudit.lean) checks the canonical
+  reflections and proves that every orthogonal change giving a
+  sign border is a signed permutation of the reflections on a
+  unique selection of lost closed quadruples.
 * [GraphCornerAudit.lean](GraphCornerAudit.lean) checks that a pair
   of signed halves gives a sign exactly when its corner is not
   Hadamard. It applies this test simultaneously to any bases
   described by their coordinate lines and selected quadruples.
+  [GraphBasisCornerAudit.lean](GraphBasisCornerAudit.lean) applies
+  this test to the canonical reflections.
 * [WalshMarksAudit.lean](WalshMarksAudit.lean) identifies a Walsh
   edge by a binary determinant. For any fixed incidence matrix
   it bounds the error in the product law when the plane parameters
