@@ -8,7 +8,7 @@ three-square theorem have no analytic hypothesis.
 ## Checked declarations
 
 The new namespace is `Young.SignedOrders`. The audit files below
-are in [Package](Package). The integration checks so far allow only
+are in [Package](Package). The integration checks allow only
 `propext`, `Classical.choice` and `Quot.sound`.
 
 | File and statement | Scope | Audit |
@@ -16,7 +16,10 @@ are in [Package](Package). The integration checks so far allow only
 | [Hits](Package/Hits.lean), [Targets](Package/Targets.lean) | Definitions of the cofactor test, both samples and the prime table. The imported results include the signed fill, Traverso Gianini's three-square theorem and the prime estimates from Farrell 2612.11821, Sections 4 to 9. | [InputsAudit](Package/InputsAudit.lean) |
 | [Count](Package/Count.lean), `count` | Under (G), for each fixed threshold, successful divisors for almost every odd integer and for the odd parts of almost all odd prime predecessors. | [CountAudit](Package/CountAudit.lean) |
 | [Gap](Package/Gap.lean), `threeSquares_of_safe`, `eventually_quaternary_of_pass`, `of_hit` | The congruence gives a three-square gap. Above one threshold every odd integer with a hit gives $Q(4m)$. | [GapAudit](Package/GapAudit.lean) |
-| [Cells](Package/Transfers/Cells.lean), `cellsOfQuaternary`, `tiledOfQuaternary`, `realOfTiled` | $Q(q)$ gives a real matrix in rotation cells and $T(2q)$, which gives $H(2q)$. | [TransfersAudit](Package/TransfersAudit.lean) |
+| [Cells](Package/Transfers/Cells.lean), `cellsOfQuaternary`, `tiledOfQuaternary`, `realOfTiled` | $Q(q)$ gives a real matrix in rotation cells and $T(2q)$, which gives $H(2q)$. | [CellsAudit](Package/CellsAudit.lean) |
+| [Determinant](Package/Transfers/Determinant.lean), `determinantTransfer` | For a prime $r$ congruent to one modulo four, $Q((r-1)/2)$ gives $Q(2r)$. The same audit checks the complex labelled fill. | [PatternAudit](Package/PatternAudit.lean) |
+| [Scale](Package/Transfers/Scale.lean), `scaleTransfer`, and [Transfers](Package/Transfers.lean), `tableOfOddPart` | $Q(s(P-1))$ gives $Q(4s^2P)$ at scales one and two. The prime table follows from $Q(4m)$ at the odd part. | [TransfersAudit](Package/TransfersAudit.lean) |
+| [Orders](Package/Orders.lean), `signedPredecessorOrders`, `signedOrders` | Under (G) only, $Q(4m)$ and $T(8m)$ for both samples. One prime exceptional set covers $H(32P)$, the table and, for $j$ at least two, $Q(P-1)$, $T(2(P-1))$ and $H(8P)$. | [OrdersAudit](Package/OrdersAudit.lean) |
 | [Young](Package/Young.lean), `young_almost_odd`, `young_almost_odd_tiled`, `young_admissible_density` | The divisor estimate gives $Q(4m)$ and $T(8m)$ outside $o(x)$ exceptions in the admissible set. The relative density $11/12$ is proved without an assumption. | [YoungAudit](Package/YoungAudit.lean) |
 
 The signed construction retained from the [finite project](../signed-lemma/README.md)
@@ -50,9 +53,21 @@ paper. The Lean proof chooses the enlarged packet order and proves
 the width, gap, high valuation tail, density and matrix deductions.
 It uses no (G) in this argument.
 
-## Outstanding verification
+## Reading the statements
 
-The joint assembly and the determinant and scaled transfers are
-still being integrated. [The transfer calculation](transfers.md)
-gives the paper proof. The [notes for the writer](draft-notes.md)
-concern the earlier draft.
+`AlmostOdd` counts odd integers in $[1,x]$ for natural $x$.
+`AlmostPrime` counts odd primes in the same interval for real $x$.
+The bounds are relative to $x$ and $x/\log x$, respectively. In
+`signedOrders` the equality $P=2^jm+1$ and oddness of $m$ determine
+$j$ and $m$. In particular $j\ge2$ is the class $P\equiv1\pmod4$.
+
+`Tiled q` indexes each axis by $q$ pairs, so its real order is $2q$.
+The real blocks of `Cells q` have the form
+$\left(\begin{smallmatrix}a&b\\-b&a\end{smallmatrix}\right)$.
+They have determinant $+2$. The proof of `determinantTransfer`
+reverses each output column pair to put the cells of determinant
+$-2$ into this convention. See [transfers.md](transfers.md).
+
+[Quantitative bounds](quantitative.md) records the stronger paper
+estimate. Its statements use [Rates](Package/Rates.lean). The
+[notes for the writer](draft-notes.md) concern the earlier draft.
