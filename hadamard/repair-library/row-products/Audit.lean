@@ -1,6 +1,7 @@
 import RowProducts
 import RowProducts.Concentration
 import RowProducts.Structure
+import RowProducts.Channel
 
 #check RowProducts.coeff_repeated
 #check RowProducts.triple_expansion
@@ -37,3 +38,17 @@ import RowProducts.Structure
 #print axioms RowProducts.independent_bad_blocks
 #print axioms RowProducts.channel_linear_second_moment
 #print axioms RowProducts.decoder_second_moment_bound
+
+#check RowProducts.cellLaw_atom
+#check RowProducts.cellValue_mean
+#check RowProducts.cellValue_second_moment
+#check RowProducts.independent_cells
+#check RowProducts.column_indep_other
+#check RowProducts.lift_column_bound
+
+#print axioms RowProducts.cellLaw_atom
+#print axioms RowProducts.cellValue_mean
+#print axioms RowProducts.cellValue_second_moment
+#print axioms RowProducts.independent_cells
+#print axioms RowProducts.column_indep_other
+#print axioms RowProducts.lift_column_bound

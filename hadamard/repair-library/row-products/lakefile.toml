@@ -1,5 +1,5 @@
 name = "rowProducts"
-defaultTargets = ["RowProducts", "RowProducts.Concentration", "RowProducts.Structure"]
+defaultTargets = ["RowProducts", "RowProducts.Concentration", "RowProducts.Structure", "RowProducts.Channel"]
 
 [leanOptions]
 autoImplicit = false
@@ -29,3 +29,6 @@ roots = ["Identification.Walsh"]
 
 [[lean_lib]]
 name = "RowProducts.Examples"
+
+[[lean_lib]]
+name = "RowProducts.Channel"
