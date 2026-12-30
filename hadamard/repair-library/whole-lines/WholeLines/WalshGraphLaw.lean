@@ -168,7 +168,6 @@ private theorem insertion_mass_eq {r c : ℕ} (hr : r ≤ Fintype.card (@V k l))
       push_cast
       dsimp only [n] at *
       field_simp
-      <;> ring
     · rw [walshOrderedIncidenceMass, walsh_insertion_factor_eq_zero (not_le.mp hcb), mul_zero, zero_mul]
       change orderSum r (fun _ Q => orderSum c (fun _ P => Draw.ind
         (incidence (k := k) (l := l) F Q P))) / _ = _
