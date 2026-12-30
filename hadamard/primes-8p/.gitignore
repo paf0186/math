@@ -1,0 +1,6 @@
+*.olean
+*.olean.*
+*.ilean
+*.aux
+*.log
+*.out
