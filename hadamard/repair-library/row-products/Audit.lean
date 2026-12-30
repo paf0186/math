@@ -13,6 +13,7 @@ import RowProducts.Structure
 #check RowProducts.real_triple_expansion
 #check RowProducts.sign_margin
 #check RowProducts.packed_row_groups
+#check RowProducts.greedy_pack_properties
 #check RowProducts.greedy_row_groups
 #check RowProducts.centered_sum_two_tails
 #check RowProducts.independent_bad_blocks
@@ -30,6 +31,7 @@ import RowProducts.Structure
 #print axioms RowProducts.real_triple_expansion
 #print axioms RowProducts.sign_margin
 #print axioms RowProducts.packed_row_groups
+#print axioms RowProducts.greedy_pack_properties
 #print axioms RowProducts.greedy_row_groups
 #print axioms RowProducts.centered_sum_two_tails
 #print axioms RowProducts.independent_bad_blocks

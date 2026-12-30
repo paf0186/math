@@ -214,10 +214,10 @@ repository's after-Young port at the shared Lean and Mathlib pins.
 Sign entries and their exact coefficients are rational. The audit
 casts them to real numbers for thresholding, the sign margin and
 group selection, where the decoder's estimates may be real. The
-packing bound applies to every selection meeting all groups. A
-separate audited theorem proves that the greedy scan is pairwise
-disjoint, meets all groups and achieves that bound for any order
-of the candidate pairs.
+packing bound applies to every selection meeting all groups. The
+audit lists greedy_pack_properties for disjointness and coverage,
+and greedy_row_groups for the size bound attained by the greedy
+scan in any order of the candidate pairs.
 
 The audit also prints the row expansion, its norm, the structural
 coefficient bounds, the switch on a column, concentration for the
