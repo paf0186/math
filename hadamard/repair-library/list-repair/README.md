@@ -185,9 +185,16 @@ construction, coverage and size of the final erasure mask. The
 simultaneous sampling lemma uses an exponential potential and yields
 the same logarithmic sample length with its own constants.
 
-The assembly of the row records, the running-time count, the published
-prescribed erasure subroutine and the Walsh lower bound remain on
-paper. The script is a small check of the reduction, rather than an
+The Walsh lower bound is proved in `ListRepair/Walsh.lean`.
+`walsh_list_lower` constructs one centre and a finite set of distinct
+targets for every exponent k, with the exact cardinality and distance
+above. The shear of row and column labels fixes the centre and moves
+one rectangular trade to the graph of each binary matrix and its
+annihilator. The proof uses the character square in
+`../Identification/Walsh.lean` and does not assume a trade theorem.
+
+The assembly of the row records, the running-time count and the
+published prescribed erasure subroutine remain on paper. The script is a small check of the reduction, rather than an
 implementation of the large record search.
 
 From this project directory on Sookie, run:
@@ -197,4 +204,6 @@ From this project directory on Sookie, run:
 lake exe cache get Mathlib.Tactic Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.LinearAlgebra.Matrix.Kronecker Mathlib.Algebra.Star.Rat Mathlib.Analysis.Complex.Exponential
 lake build
 lake env lean -j1 Audit.lean
+lake build ListRepair.Walsh
+lake env lean -j1 WalshAudit.lean
 ```

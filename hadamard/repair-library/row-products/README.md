@@ -208,6 +208,8 @@ From this folder, source the repository's tools/lean-env.sh, then run
     lake exe cache get
     lake build
     lake env lean Audit.lean
+    lake build RowProducts.Examples
+    lake env lean ExamplesAudit.lean
 
 The project imports the rational Hadamard definition from the
 repository's after-Young port at the shared Lean and Mathlib pins.
@@ -227,6 +229,14 @@ assembly, including the conditional product law and moment
 calculations for the actual scores, is given in this README.
 That assembly and the algorithm's runtime are still to be
 formalized.
+
+`ExamplesAudit.lean` checks the binary Walsh row product, its exact
+support and the tensor support bound. It also checks the passage from
+distinct to arbitrary triples. `Round` assigns the same four rows and
+field column to every member of a switched block. Empty blocks leave
+the row unchanged. The mixing matrix is orthogonal and has at most
+four nonzero entries in every row and column. `switched_support`
+proves the bound after d rounds for exact support.
 
 The proposal is Section 4 of the repair brainstorm dated December
 29, 2026, written by a Codex agent running gpt-6.3-astra.

@@ -21,3 +21,11 @@ name = "RowProducts.Concentration"
 
 [[lean_lib]]
 name = "RowProducts.Structure"
+
+[[lean_lib]]
+name = "Identification"
+srcDir = ".."
+roots = ["Identification.Walsh"]
+
+[[lean_lib]]
+name = "RowProducts.Examples"
