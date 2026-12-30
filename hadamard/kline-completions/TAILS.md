@@ -6,19 +6,19 @@ holds for any tails and any surplus patterns once the first half-block patterns
 form a full orthogonal basis. Kline's parity test and the core spectrum give a
 smaller lower bound that applies to every appended row.
 
-Write `n` for the base length, which Kline calls `w` in 2612.07897,
+Write `n` for the base length, which Kline calls `w` in Hexagon 2612.07897v1,
 Sections 3 to 5. Thus `n = th + d`, `d = s_0 + s_1`, `t = 4P`, and the seed
 is `A = [S | P_0 (x) v_0 | P_1 (x) v_1]`. Put `lambda_j = n - t s_j` and
 `r = d - 2h`. The core subspace `V` has dimension `2h` and orthonormal basis
 `e_i (x) v_j / sqrt(t)`. A half-block core belongs to `V`. Its coefficient
 vectors `a_j` in the unnormalized basis take values in `{0,1,-1}`, with
 exactly one nonzero coefficient per block. The block Gram identities and the
-integral matrices `T_j` are those in 2612.07897, Sections 2 and 5. In
+integral matrices `T_j` are those in Hexagon 2612.07897v1, Sections 2 and 5. In
 particular, `S` preserves `V` and its orthogonal complement, and its restriction
 to mode `j` is `2 T_j`. Both Gram products of `S` equal
 `n I - t U diag(s_j) U^T`, where `U` is the matrix of this basis. Indeed `S`
 commutes with this Gram matrix and is invertible. This identity also appears
-in 2612.07927, Section 2.
+in Hexagon 2612.07927v1, Section 2.
 
 ## The projected distance
 
@@ -42,7 +42,7 @@ nearest sign vector has image `4` under `P`. Three plus signs and one minus
 sign have image `2`, so the optimal projected distance is zero.
 
 The norm estimate leaves a gap in the rounding argument. Put `N = n/(t+2)` and
-`Delta = n/t^2`, the window parameters from 2612.07897, Section 3. If
+`Delta = n/t^2`, the window parameters from Hexagon 2612.07897v1, Section 3. If
 `u_j = s_j - N`, then
 
 ```
@@ -87,15 +87,16 @@ surplus pattern, its pair with the original has inner product at least `th-d`
 when `th >= d`, since its core inner product is `th`. Repeating `r` distinct
 patterns therefore also yields `2r(th-d)^2` in the ordered new row energy.
 
-The widths in 2612.07897, Section 4, satisfy `0 <= u_j <= Delta/4` and
+The widths in Hexagon 2612.07897v1, Section 4, satisfy `0 <= u_j <= Delta/4` and
 `r = (1+2/t)(u_0+u_1)`. The `s_1` choices have spacing `4tK`, with
 `Delta/(tK)` tending to infinity, so some have `u_1 >= Delta/8`. On those
 choices `r` is of order `Delta` and `r/h` tends to zero. The bound is then
 of order `n^3/t^2`, and is at least of order `n^{7/3}` in Kline's prime
 ranges. This gives an obstruction to improving the exponent by tail choice
 uniformly over Kline's arrays with the prescribed orthogonal first bank. At
-all these widths `s_0 > N` and `s_1 >= N`, so `h < N`. Both `s_1` and
-`h = 2qg^2` are multiples of `g` by 2612.07897, Sections 3 and 4. Hence
+all these widths `s_0 > N` and `s_1 >= N`, so `h < N`. Section 4 gives `g | s_1`. Also
+`h = 2qg^2` by Young (Hexagon 2612.00752v1, Section 6) and Kline
+(Hexagon 2612.07927v1, Section 2). Hence
 `s_1 - h >= g` and the same bound gives at least order `g n^2` even at small
 surplus. How much further rounding can go at those widths with mixed patterns
 remains open.
@@ -103,7 +104,7 @@ remains open.
 ## Parity and separated modes
 
 For one mode write `q = T_j a_j` and `p = P_j y_j`. By the sign and width
-hypotheses in 2612.07897, Section 5, all entries of `p` have the same even
+hypotheses in Hexagon 2612.07897v1, Section 5, all entries of `p` have the same even
 residue modulo four, say `2c`. The mode residual `2q+p` has a forced nonzero
 residue wherever `q_i+c` is odd. Its squared norm is at least four times
 this count, and hence at least four times the Hamming distance of `q mod 2`
@@ -117,7 +118,7 @@ vectors. If the core uses both modes, the support of each `a_j` is mixed.
 Each mode then costs at least four, so `||Az||^2 >= 8t` for every sign tail.
 
 If one mode occupies all blocks, its target norm is `sqrt(h lambda_j)`,
-while `||P_j y_j|| <= s_j`. The Section 5 bounds `h >= 61N/64`,
+while `||P_j y_j|| <= s_j`. The bounds in Hexagon 2612.07897v1, Section 5, `h >= 61N/64`,
 `lambda_j >= 13N/8`, and `s_j <= 35N/32` imply
 `sqrt(h lambda_j) - s_j >= N/8`. The reverse triangle inequality gives
 `||Az||^2 >= t N^2 / 64` for this row. A bank of `2h` such rows therefore
@@ -135,16 +136,17 @@ Such a row costs at least `2n` in the seed response. For `h >= 4` and
 `8t` per row. Every sign completion then has `E >= 16td`, of order `n`.
 The direct parity contribution is bounded above on the scale of `t h d`.
 
-For the Walsh tensor construction of 2612.07897, Section 5, a product
+For the Walsh tensor construction of Hexagon 2612.07897v1, Section 5, a product
 completion has error multiplied by `D^3` when tensored with the Walsh matrix
-of order `D`. The unconditional seed-response lower bound has the same
-scaling: a sign row reshaped as a matrix `Z` contributes
+of order `D`. The lower bound for arbitrary appended rows scales the same way.
+A sign row reshaped as a matrix `Z` contributes
 `D ||A Z||_F^2`, a sum over its `D` sign columns. There are `Dd` appended rows.
 
 ## Lean
 
 `Completions/TailBounds.lean` proves the projected-distance and target-norm
 identities and the rounding upper bound. It also proves the Frobenius lower
-bound for the surplus core block and the per-mode parity estimate. The parity proof imports the residue and mixed
-support lemmas from Kline's `PartialHad.Criterion`. `TailAudit.lean` prints
-the statements and their axioms.
+bound for the surplus core block and the per-mode parity estimate. The parity proof imports the
+residue and mixed support lemmas from Kline's `PartialHad.Criterion`. `TailAudit.lean` prints
+the statements and their axioms. The deductions for arbitrary completed
+arrays from the parity and centered sign estimates are on paper only.

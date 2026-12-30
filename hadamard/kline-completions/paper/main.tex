@@ -1,0 +1,402 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\hypersetup{hidelinks,pdftitle={Gram error of truncations and sign completions},
+ pdfauthor={Patrick Farrell}}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\leanrepo}{(link set at submission)}
+\newcommand{\hexag}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\aix}[1]{\href{https://aixiv.online/abs/#1}{aiXiv #1}}
+\newcommand{\draftline}{\normalfont\small Draft for contributor review}
+\title[Gram error of truncations and sign completions]{Gram error of truncations and sign completions\\[3pt]\draftline}
+\author{Patrick Farrell}
+\email{patrick@mulberrytree.us}
+\date{}
+\begin{document}
+\begin{abstract}
+Truncating a Hadamard matrix gives sign matrices of every sufficiently
+large order $n$ with squared Frobenius Gram error at most
+$n^2(\log n)^\eps$ for each fixed $\eps>0$, by Kolpakov's gap theorem.
+The error per row is nearly constant. If we keep the rows of Kline's
+maximal two-block arrays, we obtain error of order
+$n^{7/3}(\log n)^\eps$ for his first-prime parameter $\eps/2$.
+For the added rows we use one of two directions throughout the core.
+No choice of their tails can improve this order of magnitude.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For a sign matrix $X$ of order $n$ write
+\[
+ E(X)=\norm{XX\tr-nI}_F^2=\sum_{i\ne j}\ip{X_i}{X_j}^2.
+\]
+Rows are indexed by subscripts and pairs are ordered. A sign completion
+appends rows to make a square, with no orthogonality requirement on
+the new rows. A partial Hadamard matrix has orthogonal sign rows and
+is maximal if no further sign row is orthogonal to them all.
+
+\begin{theorem}\label{main}
+Fix $\eps>0$ and let $n$ be sufficiently large.
+There is a sign matrix of order $n$ with $E\le n^2(\log n)^\eps$.
+
+Suppose $4\mid n$. Take Kline's two-block arrays
+\cite[Sections 3 to 5]{K} with parameter $\eps/2$, including their
+Walsh tensors. Each has a sign completion satisfying
+\[
+ \frac{F(n)}{7680}\le E\le \frac{11}{4}F(n),
+ \qquad F(n)=n^{7/3}(\log n)^\eps .
+\]
+The lower bound holds for every choice of sign tails in the base
+completion when each new core uses one direction throughout, as in
+Section~\ref{sec:completion}. The tensor is taken after completion.
+In Kline's large power of two case \cite[Section 7.1]{K}, a full
+Hadamard matrix is already available.
+\end{theorem}
+
+The first assertion follows from complementary submatrices
+\cite[Theorem 2.3]{BNS} and Kolpakov \cite[Corollary 2]{Ko}.
+Kline \cite[Section 5]{K} used two invariant subspaces to rule out
+an orthogonal extension. We use them to construct a sign completion
+and bound its error from both sides. It preserves the prescribed rows,
+which truncation need not do.
+For comparison, independent uniform new rows at base length $w$
+and deficit $d$ give expected error $wd(2w-d-1)$, since each ordered
+pair involving a new row has expected squared inner product $w$.
+
+\section{Truncation}\label{sec:corner}
+\begin{proposition}\label{corner}
+Partition a Hadamard matrix of order $n+r$ as
+$\left(\begin{smallmatrix}X&B\\ *&C\end{smallmatrix}\right)$
+with $X,C$ square of orders $n,r$. Then
+\[
+ E(X)=nr(n-r)+E(C),\qquad
+ \sum_{j\ne i}\ip{X_i}{X_j}^2=nr-\norm{CB_i\tr}^2 .
+\]
+Every off-diagonal inner product of $X$ has size at most $r$.
+Every row contributes between $nr-r^3$ and $nr$.
+\end{proposition}
+\begin{proof}
+For $i\ne j$ we have $\ip{X_i}{X_j}=-\ip{B_i}{B_j}$.
+Likewise the off-diagonal entries of $B\tr B$ are the negatives
+of those of $C\tr C$. Comparing $\norm{BB\tr}_F^2=\norm{B\tr B}_F^2$
+gives $E(X)+nr^2=E(C)+rn^2$, since a square matrix and its
+transpose have equal Gram error by expansion and cyclicity of trace.
+For one row apply $B\tr B+C\tr C=(n+r)I$ to $B_i\tr$ and take
+the inner product with $B_i\tr$. The diagonal contribution from
+$B$ is $r^2$. Each entry of $CB_i\tr$ has size at most $r$.
+\end{proof}
+
+By Kolpakov \cite[Corollary 2]{Ko} we can take
+$0<r\le 2^{O(3^{\log^* n})}\le(\log n)^\eps$ for large $n$.
+Here $\log$ is natural and $\log^*$ counts binary logarithms until
+the argument is at most two. Changing the base of the ordinary
+logarithm is harmless by first using $\eps/2$. Thus $r^2\le n$
+eventually, and $E(X)\le n^2r$ proves the first assertion.
+In fact each row contributes $(1+o(1))nr$ and has at least
+$n/r-r$ nonorthogonal partners. The same holds for columns.
+
+\section{Completion of the two-block arrays}\label{sec:completion}
+We first work at length $w=th+d$, where $t,h>0$, $d=s_0+s_1$ and $s_j\ge h$.
+Use the notation of Kline \cite[Sections 2 and 5]{K} and
+\cite[Section 2]{K2}. The $th$ prescribed rows are
+\[
+ A=[S\mid P_0\otimes v_0\mid P_1\otimes v_1],\qquad AA\tr=wI .
+\]
+Here $P_j$ consists of $h$ rows of a Hadamard matrix of order $s_j$,
+so $P_jP_j\tr=s_jI_h$. The $v_0,v_1$ are orthogonal sign columns
+of length $t$. In Kline's coordinates $v_0$ is constant and $v_1$
+splits the block into two equal halves. For $j=0,1$ we have
+\[
+ S(a\otimes v_j)=(2T_ja)\otimes v_j,\qquad
+ 4T_j\tr T_j=4T_jT_j\tr=\lambda_j I_h,\qquad
+ \lambda_j=w-ts_j>0 .
+\]
+All sign cores constant on each half have the form
+$x=a_0\otimes v_0+a_1\otimes v_1$, with exactly one coefficient
+equal to a sign and the other zero at each block. Indeed the two
+half values are $a_0(i)\pm a_1(i)$. Call a row separated if it
+uses the same direction in all blocks.
+
+\begin{lemma}\label{row}
+Let $z=(x,y_0,y_1)$ be such a row, written as a column, with arbitrary
+sign tails. Put $b_j=2T_ja_j+P_jy_j$. Then
+\[
+ Az=\sum_j b_j\otimes v_j,\qquad
+ \norm{Az}^2=t\sum_j\norm{b_j}^2
+ \le 2t\sum_j(\lambda_j\norm{a_j}^2+s_j^2)\le 8w^2/t.
+\]
+If $10\lambda_j h\ge h^2+12s_j^2$ for both $j$, each separated
+row satisfies $\norm{Az}^2\ge th^2/60$.
+\end{lemma}
+\begin{proof}
+Multiply out and use $v_i\tr v_j=t\delta_{ij}$.
+Bessel's inequality gives $\norm{P_jy_j}^2\le s_j\norm{y_j}^2=s_j^2$.
+Use $\norm{u+v}^2\le2(\norm u^2+\norm v^2)$.
+Now $\lambda_j\le d$, $\sum_j\norm{a_j}^2=h$,
+$ts_j\le w$ and $th\le w$, so $t^2(dh+s_0^2+s_1^2)\le4w^2$.
+
+For the occupied direction of a separated row, take $u=2T_ja_j$,
+$v=P_jy_j$. Expanding $\norm{5u+6v}^2\ge0$ gives
+$30\norm{u+v}^2\ge 5\norm u^2-6\norm v^2
+\ge5\lambda_j h-6s_j^2\ge h^2/2$.
+\end{proof}
+
+\begin{proposition}\label{finite}
+Let $r=d-2h\le h$, $rt^2\le w$, $t\ge3$. Suppose there are Hadamard
+matrices of orders $h$ and $d+e$ with $e\ge0$ and $e^2\le w$.
+There is a separated completion $X$ with $t^2E(X)\le44w^3$.
+Under the gap inequalities of Lemma~\ref{row}, every separated
+completion has $t^2E(X)\ge w^3/120$.
+\end{proposition}
+\begin{proof}
+Use each row of the order $h$ matrix for $a_0$ with $a_1=0$,
+then for $a_1$ with $a_0=0$. Repeat the first $r$ cores.
+For the combined tails use the first $d$ rows restricted to the first
+$d$ columns of the order $d+e$ matrix. Write $Z$ for the new rows.
+The exact decomposition is
+\[
+ E(X)=2\sum_{z\in Z}\norm{Az}^2+\sum_{i\ne j}\ip{Z_i}{Z_j}^2 ,
+\]
+where the first sum uses row indices, including repetitions.
+The first term is at most $16dw^2/t\le32w^3/t^2$ by Lemma~\ref{row}.
+For every separated completion it is at least $dth^2/30$ under
+the gap inequalities. This gives the lower bound since $d\ge2h$
+and $w=th+d\le2th$.
+
+In the second term the core dot product is $th$ on precisely $2r$
+ordered pairs and zero elsewhere. Each tail dot product $c_{ij}$,
+$i\ne j$, has size at most $e$ by the deleted columns.
+Hence the sum is bounded by
+\[
+ 4r(th)^2+2d^2e^2\le 12w^3/t^2.
+\]
+This proves the upper bound. More precisely the repeated pairs
+contribute $(th+c_{ij})^2$ each. All other new pairs contribute
+$c_{ij}^2$ each. The sum of $c_{ij}^2$ over all distinct pairs
+is $de(d-e)$ plus the error of the deleted corner by
+Proposition~\ref{corner}. The old rows are mutually orthogonal.
+Each new row costs between $w^2/(240t)$ and $8w^2/t$ against them
+under the gap inequalities, since $w\le2th$.
+Against a new row the $t$ old rows in block $i$ give
+$b_0(i)+b_1(i)$ and $b_0(i)-b_1(i)$, each $t/2$ times.
+\end{proof}
+
+More generally take any Hadamard matrix of order $2h$ on the halves.
+A column permutation supplies $r$ orthogonal surplus patterns by taking
+$r$ distinct rows of the permuted matrix. The first $2h$ cores form
+an orthogonal basis of the half-constant space. By Parseval the sum
+of squared dots of each surplus core with that basis is $(th)^2$.
+The same upper bound follows since Lemma~\ref{row} allows mixed directions.
+This does not bound each dot product by $O(\sqrt{tw})$.
+For instance, the all-ones row of a normalized matrix survives every
+column permutation and contributes the full $th$ if selected.
+
+\subsection*{Parameters and tensor products}
+Write $n=Dw$ with $D$ the full power of two dividing $n/4$.
+Kline \cite[Sections 3 and 4]{K} uses a power of two $W=(\log n)^{o(1)}$
+such that all positive multiples of $W$ through $n$ are Hadamard
+orders, by Kolpakov \cite[Lemma 5 and equation (2)]{Ko}.
+If $D\ge8W$, then $W\mid n/32$ and the product of matrices of
+orders $32$ and $n/32$ suffices \cite[Section 7.1]{K}.
+This case does not require completing the modified groups in that section.
+
+For $D<8W$, use Kline's construction with parameter $\eps/2$.
+Put $Y=n^{1/3}(\log n)^{-\eps/2}$. Sections 3 and 4 of \cite{K}
+give $Y\le P\le2Y$, $t=4P$, $N=w/(t+2)$ and
+$N\le s_j\le N+\Delta/4$ with $\Delta=w/t^2$.
+In particular $\Delta\asymp n^{1/3}(\log n)^\eps/D$.
+Writing $u_j=s_j-N$ gives
+\[
+ h=N-(u_0+u_1)/t,\qquad r=(1+2/t)(u_0+u_1)\le\Delta .
+\]
+Since $t\ge4$, $\Delta/N\le3/8$, so
+$61N/64\le h\le N$, $s_j\le35N/32$ and
+$\lambda_j=2N-tu_j\ge13N/8$, as in \cite[Section 5]{K}.
+Thus $r\le h$, and
+$10(13/8)(61/64)>1+12(35/32)^2$ verifies the gap inequalities.
+
+The block count is $h=2qK$ for an integer $q$ by Young
+\cite[Section 6]{Y}, as recorded in \cite[Section 2]{K2}.
+Kline \cite[Section 3]{K} takes $K=g^2$, $g=2^k$ and
+$k=\lceil\sqrt{W\log\log n}\rceil$, so $W\mid g$ for large $n$.
+Both $h$ and $2h$ are therefore Hadamard orders. Round $d$ up
+to a multiple $d+e$ of $W$. Since $e<W$, $w=n/D>n/(8W)$ and
+$d\le2w/t$, we have $d+e\le n$ and $e^2\le w$ eventually.
+This supplies both matrices of Proposition~\ref{finite}.
+
+Tensor the completed square with the order $D$ Walsh matrix.
+This retains Kline's maximal array \cite[Section 5]{K}. Rows with
+different Walsh indices are orthogonal. Within each of the $D$
+groups every inner product is multiplied by $D$, so the error is
+multiplied by $D^3$ \cite[Theorem 7.1]{M}. Using $4Y\le t\le8Y$
+in Proposition~\ref{finite} proves Theorem~\ref{main}.
+
+\section{Choice of tails}\label{sec:tails}
+For one direction suppress the index $j$ and set $v=-2Ta$,
+$y_* = P\tr v/s$, $\Pi=P\tr P/s$. Applying $P\tr$ to the residual
+and using $PP\tr=sI$ gives
+\[
+ \norm{Py-v}^2=s\norm{\Pi y-y_*}^2,\qquad
+ \norm{y_*}^2=\lambda\norm a^2/s .
+\]
+The minimum is over projected signs. Nearest-sign rounding before
+projection can fail. For $P=(1,1,1,1)$ and $v=2$ the target has
+all entries $1/2$. Rounding them up gives residual $2$, while
+three plus signs and one minus sign give zero. Even the target norm
+for mixed directions depends on the width. We have
+$\lambda_j/s_j=2-(t+2)u_j/(N+u_j)$, which tends to $7/4$
+when $u_j\sim\Delta/4$. Thus even with $\norm{a_j}^2=h/2$ the
+ratio $\norm{y_*}^2/s_j$ can tend to $7/8$.
+
+There is a second obstruction for mixed directions. Suppose the first
+$2h$ cores are an orthogonal basis of the half-constant space, and
+all $r$ further cores lie in that space. Set $L=th$ and
+$\rho_j=s_j-h$. Let $U$ have orthonormal columns
+$e_i\otimes v_j/\sqrt t$, and write the surplus cores as $BU\tr$.
+We have $S\tr S=SS\tr=wI-U\operatorname{diag}(ts_j)U\tr$
+by \cite[Section 2]{K2}, with each value repeated $h$ times.
+The basis cores contribute $LUU\tr$ to the column Gram matrix.
+Hence the principal core block of $X\tr X-wI$ is
+\[
+ U(B\tr B-D_0)U\tr,\qquad D_0=\operatorname{diag}(t\rho_j).
+\]
+Multiplication by $U$ on the left and $U\tr$ on the right preserves
+Frobenius norm. Since each row of $B$ has squared norm $L$,
+$\norm{B\tr B}_F^2=\norm{BB\tr}_F^2\ge rL^2$ and
+$\operatorname{tr}(B\tr B D_0)\le rLt\max_j\rho_j$. Thus
+\[
+ E(X)\ge\norm{B\tr B-D_0}_F^2
+ \ge rL^2(1-2\max_j\rho_j/h)\ge rL^2(1-2r/h).
+\]
+Here $r/h=O(1/t)$ for the parameters of Theorem~\ref{main}. Kline \cite[Section 4]{K} allows $s_1$ in
+steps of $4tK=o(\Delta)$ throughout the window, so we may take
+$u_1\ge\Delta/8$. Then this bound has order $w^3/t^2$ for every
+choice of tails. It leaves open the best mixed completion at small
+surplus and the minimum over unrestricted added cores.
+
+\section{Relation to earlier work}
+The truncation identity is a consequence of the complementary singular
+value theorem of Sz\"oll\H{o}si as stated in Banica, Nechita and
+Schlenker \cite[Theorem 2.3(1)]{BNS}, applied after normalization.
+Proposition~\ref{corner} gives an elementary calculation including the
+individual row costs. We claim no priority for the unrestricted bound.
+For the Kline arrays, the separated completion, its matching lower
+bound and the surplus calculation do not appear in the works cited
+here. Young \cite[Sections 2 and 6]{Y} constructs the underlying blocks.
+Kline \cite[Sections 3 to 6]{K} proves maximality and a deletion
+obstruction, and \cite[Section 2]{K2} uses the same subspaces when
+deleting groups of rows.
+
+A bound on condition number gives a different estimate.
+Dong and Rudelson \cite[Theorem 1.2]{DR} give a bounded ratio of
+extreme singular values at every order. Alexeev, Jasper and Mixon
+\cite[Theorem 1 and the following paragraph]{AJM} give a ratio
+at most $1+n^{-\alpha}$ for $0<\alpha<17/92$, extended to
+$\alpha<1/4$ by Mark \cite[Corollary 7.2]{MG}. The squared
+singular values have mean $n$, so the latter ratio bound gives
+$E=O(n^{3-2\alpha})$. Truncation may have small singular values.
+Henriksson \cite[Section 1.4]{H} distinguishes condition numbers
+from repair thresholds. The criterion $0<E<16n$ for existence at
+positive multiples of four \cite[Corollary 1.2]{F} is far below
+the errors estimated here. Mark's tensor energy formula
+\cite[Theorem 7.1]{M} applies directly to the Walsh step.
+
+\appendix
+\section{Lean verification}
+The source is at \leanrepo. The table gives names in
+\texttt{Completions}, with files relative to \texttt{Completions/}.
+Each line names the checked part of the corresponding result.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & File & Lean declarations \\
+\midrule
+Theorem~\ref{main} & Kolpakov.lean & \texttt{unrestricted} \\
+ & Orders.lean & \texttt{kline\_completion}, \texttt{any\_tails}, \texttt{all\_orders} \\
+Proposition~\ref{corner} & Truncation.lean & \texttt{corner\_error}, \texttt{truncate} \\
+ & Profile.lean & \texttt{corner\_pair}, \texttt{corner\_profile}, \texttt{corner\_row\_bound} \\
+Lemma~\ref{row} & Rows.lean & \texttt{cross\_identity}, \texttt{cross\_bound}, \texttt{separated\_lower} \\
+ & Bounds.lean & \texttt{scaled\_cross} \\
+Proposition~\ref{finite} & Patterns.lean & \texttt{patterns} \\
+ & Energy.lean & \texttt{stack\_energy}, \texttt{tensor\_energy} \\
+ & Completion.lean & \texttt{complete}, \texttt{lower} \\
+\bottomrule
+\end{tabular}
+\end{center}
+The finite theorems take the displayed matrix and size conditions as
+hypotheses. In particular \texttt{kline\_completion} works for each
+supplied array and Hadamard tensor factor, while \texttt{all\_orders}
+states only the upper bound for some square at each admissible order. Theorem~\ref{main} uses separate propositions
+\texttt{Kolpakov} and \texttt{Kline} for the logarithmic gap and
+the supply of parameters with auxiliary Hadamard orders.
+The reduction of the cited inputs to these propositions is on paper.
+Lean imports Kline's \texttt{PartialHad.Criterion} and the
+after-Young project's \texttt{Young.Widths}. It uses ordered
+off-diagonal sums for sign matrices. In \texttt{TailBounds.lean},
+\texttt{projected\_tail\_distance}, \texttt{surplus\_core\_identity}
+and \texttt{surplus\_gram\_lower} check the algebra of
+Section~\ref{sec:tails} given the indicated Gram blocks.
+The geometric identification of these blocks, the generalization
+to permuted patterns, the pair counts outside the finite bounds and
+the asymptotic comparisons in the text are on paper.
+
+\noindent Use Lean \texttt{v4.38.0-rc2} and Mathlib \texttt{3b556f8}.
+From the project directory run
+\begin{verbatim}
+. ../../tools/lean-env.sh
+lake exe cache get
+lake build Completions
+lake env lean -j2 Audit.lean
+\end{verbatim}
+The audit reports only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}.
+
+\section*{Provenance}
+AI agents worked under the author's direction. A Claude Code agent
+(\texttt{claude-fable-5-1}) proposed using half-constant cores in a
+brainstorm coordinated by Claude Code (\texttt{claude-opus-5-5}).
+OpenAI Codex (\texttt{gpt-6.3-astra}) observed the truncation bound,
+checked and modified the completion argument, proved the separated
+lower bound, wrote the draft and integrated the Lean proofs.
+Codex agents (\texttt{gpt-6.2-sol}) contributed the pattern proof
+and the tail and surplus arguments and their Lean proofs.
+This draft has not had human expert review.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{AJM} B. Alexeev, J. Jasper and D. G. Mixon,
+Asymptotically optimal approximate Hadamard matrices, \arx{2511.14653v2}.
+\bibitem{BNS} T. Banica, I. Nechita and J.-M. Schlenker,
+Submatrices of Hadamard matrices: complementation results, \arx{1311.0764v1}.
+\bibitem{DR} X. Dong and M. Rudelson, Approximately Hadamard matrices
+and Riesz bases in random frames, \arx{2207.07523v2}.
+\bibitem{F} P. Farrell, Sign matrices with Gram error below $16n$
+are within two entries of a Hadamard matrix, \hexag{2612.11970v1}.
+\bibitem{H} A. Henriksson, Robust forms of the Hadamard conjecture:
+recovering Hadamard matrices from near-optimal certificates, v1,
+\href{https://doi.org/10.5281/zenodo.24491094}{doi:10.5281/zenodo.24491094}.
+\bibitem{K} J. Kline, Partial Hadamard matrices with deficit near
+$n^{2/3}$, \hexag{2612.07897v1}.
+\bibitem{K2} J. Kline, Prescribing the size of maximal partial Hadamard
+matrices, \hexag{2612.07927v1}.
+\bibitem{Ko} A. Kolpakov, Hadamard orders in short intervals,
+\hexag{2612.00445v3}.
+\bibitem{MG} J. Mark, Sparse multi-base representations and
+asymptotic existence of Hadamard matrices, \aix{2611.00465}.
+\bibitem{M} J. Mark, Phase geometry, discrete traps, and exact
+rounding for Hadamard matrices, \aix{2611.03103}.
+\bibitem{Y} C. Young, An asymptotic form of the Hadamard conjecture,
+\hexag{2612.00752v1}.
+\end{thebibliography}
+\end{document}
