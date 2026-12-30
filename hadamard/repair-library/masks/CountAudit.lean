@@ -20,3 +20,4 @@ import Masks.Universal
 #print axioms Masks.fixed_square
 #print axioms Masks.fixed_count
 #print axioms Masks.fixed_bases
+#print axioms Masks.difference_count

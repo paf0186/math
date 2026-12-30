@@ -82,5 +82,30 @@ theorem fixed_bases {H Y : Mat n} (hn : 0 < n)
       n * (rowCells (delta H Y).transpose J).card <= R.card * (cells (delta H Y)).card) :=
   sparse_bases sparseRows hn h g hc
 
+
+/-- Count the full set of signed differences, including its finiteness. -/
+theorem difference_count {d r : Nat} (hn : 0 < n)
+    {R C : Finset (Fin n)} (hr : R.card = r) (hc : C.card = r) :
+    Finite {D : Mat n // IsDifference R C d D} /\
+    Nat.card {D : Mat n // IsDifference R C d D} <= (2*n^2+1)^(2*(r*d/n)) /\
+    (0 < d -> (exists D, IsDifference R C d D) -> 1 <= r*d/n) := by
+  let A := {D : Mat n // IsDifference R C d D}
+  choose w hw using fun i : A => record_exists sparseRows hn hr hc i.property
+  have hi : Function.Injective w := by
+    intro i j h
+    have a := hw i
+    rw [h] at a
+    exact Subtype.ext (a.unique (hw j))
+  have hfinite : Finite A := Finite.of_injective w hi
+  refine And.intro hfinite (And.intro ?_ ?_)
+  . have : Fintype A := Fintype.ofFinite A
+    change Nat.card A <= _
+    rw [Nat.card_eq_fintype_card]
+    exact fixed_count hn hr hc (fun i : A => i.val) Subtype.val_injective (fun i => i.property)
+  . intro hd h
+    cases h
+    rename_i D hD
+    exact (hw (Subtype.mk D hD)).pos (card_cells_pos.mp (by rw [hD.1]; exact hd))
+
 end
 end Masks
