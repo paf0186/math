@@ -844,6 +844,51 @@ private theorem rowSum_weight (hx : IsSign X) (i : Fin n) :
       rw [sum_sub_distrib, <- mul_sum]
       simp [weight]
 
+/-- The positive cut has rational rank two, and its four rows form a parity class. -/
+theorem Cut.rank_and_parity (hn : n = 4 + 4*q) (hq : 2 <= q) (hx : IsSign X)
+    (h : Cut X R) :
+    And (defectRank X = 2)
+      (Exists fun p : Int => forall i, Membership.mem R i <-> weight X i % 2 = p) := by
+  have hR := h.card
+  cases card_pos.mp (show 0 < R.card by omega) with | intro i hi
+  have hT : 0 < (compl R).card := by
+    have hc := compl_card hn hR
+    omega
+  cases card_pos.mp hT with | intro j hjT
+  have hj := mem_compl.mp hjT
+  refine And.intro ?_ (Exists.intro (weight X i % 2) ?_)
+  . let D := (defect X).map (fun x : Int => (x : Rat))
+    let small : Matrix (Fin 2) (Fin 2) Rat := !![0, 2; 2, 0]
+    let part (a : Fin n) : Fin 2 := if Membership.mem R a then 0 else 1
+    let rep : Fin 2 -> Fin n := ![i, j]
+    have hD : D = small.submatrix part part := by
+      ext a b
+      by_cases ha : Membership.mem R a <;> by_cases hb : Membership.mem R b <;>
+        simp [D, h.entries, base, small, part, ha, hb]
+    have hrep (a : Fin 2) : part (rep a) = a := by
+      fin_cases a <;> simp [part, rep, hi, hj]
+    have hsmall : D.submatrix rep rep = small := by
+      rw [hD]
+      ext a b
+      simp [Matrix.submatrix_apply, hrep]
+    have hdet : Ne small.det 0 := by norm_num [small, Matrix.det_fin_two]
+    have hrank : small.rank = 2 := by
+      rw [rank_of_det_ne_zero hdet, Fintype.card_fin]
+    change D.rank = 2
+    apply le_antisymm
+    . rw [hD]
+      simpa only [hrank] using rank_submatrix_le_of_finite_width small part part
+    simpa only [hsmall, hrank] using rank_submatrix_le_of_finite_width D rep rep
+  intro a
+  by_cases hia : i = a
+  . subst a
+    simp [hi]
+  have hm := column_mod hx.transpose i a
+  simp only [Matrix.transpose_transpose, Matrix.transpose_apply, rowSum_weight hx] at hm
+  rw [h.dot i a] at hm
+  by_cases ha : Membership.mem R a <;>
+    simp [base, hi, ha, hia] at hm <;> simp [ha] <;> omega
+
 private theorem parity_partition (hn : n = 4 + 4*q) (hq : 2 <= q) (hx : IsSign X)
     (hR : R.card = 4) (p : Int) (hp : forall i, Membership.mem R i <-> weight X i % 2 = p) :
     Partition X R := by
