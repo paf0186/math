@@ -119,3 +119,31 @@ open Completions.TailBounds
 #print axioms mixed_mode_residual_energy
 #check centered_sign_energy
 #print axioms centered_sign_energy
+
+#print KlineSmallBranch
+#print KlineWidths
+#print KlineArray
+#check kolpakov_corollary_two
+#print axioms kolpakov_corollary_two
+#check kolpakov_proved
+#print axioms kolpakov_proved
+#check common_packets
+#print axioms common_packets
+#check hadamard_of_common_width
+#print axioms hadamard_of_common_width
+#check walsh_order
+#print axioms walsh_order
+#check large_power_of_two_order
+#print axioms large_power_of_two_order
+#check width_in_upper_half
+#print axioms width_in_upper_half
+#check width_estimates
+#print axioms width_estimates
+#check KlineArray.isMaximal
+#print axioms KlineArray.isMaximal
+#check parameters_of_kline_array
+#print axioms parameters_of_kline_array
+#check kline_from_source
+#print axioms kline_from_source
+#check maximal_tensor
+#print axioms maximal_tensor
