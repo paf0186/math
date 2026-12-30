@@ -116,20 +116,24 @@ theorem addition_iff (eq : q % 2 = 0) {w : Word q} :
   rw [hd.1]
   exact And.intro (p.unit_sign eq hd.2.2 hd.2.1.2) (p.cross.mp hd.2.2)
 
-theorem orth (eq : q % 2 = 0) (u : p.UnitLine c) (v : p.UnitLine x)
+theorem orth_of_dvd {a : Int} (ha : 0 < a) (hc : dotProduct c c = a)
+    (hx : dotProduct x x = a) (hd : Dvd.dvd a (dotProduct c x))
     (hne : Ne c x) (hneg : Ne c (-x)) : dotProduct c x = 0 := by
   have h1 := dot_pos (sub_ne_zero.mpr hne)
   have h2 := dot_pos (sub_ne_zero.mpr hneg)
   rw [sub_neg_eq_add] at h2
-  rw [sub_dotProduct,dotProduct_sub,dotProduct_sub,u.2,v.2,dotProduct_comm x c] at h1
-  rw [add_dotProduct,dotProduct_add,dotProduct_add,u.2,v.2,dotProduct_comm x c] at h2
-  cases p.integral eq u.1 v.1
+  rw [sub_dotProduct,dotProduct_sub,dotProduct_sub,hc,hx,dotProduct_comm x c] at h1
+  rw [add_dotProduct,dotProduct_add,dotProduct_add,hc,hx,dotProduct_comm x c] at h2
+  cases hd
   rename_i k hk
-  have ha := p.apos
   rcases (show Or (k <= -1) (Or (k = 0) (1 <= k)) by omega) with h|h|h
   . nlinarith
   . rw [hk,h,mul_zero]
   nlinarith
+
+theorem orth (eq : q % 2 = 0) (u : p.UnitLine c) (v : p.UnitLine x)
+    (hne : Ne c x) (hneg : Ne c (-x)) : dotProduct c x = 0 := by
+  exact orth_of_dvd p.apos u.2 v.2 (p.integral eq u.1 v.1) hne hneg
 
 end Pair
 end NearMiss.Levels.Completion
