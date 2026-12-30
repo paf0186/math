@@ -141,6 +141,9 @@ The final translation of these operation and operand bounds to bit
 complexity remains on paper. The audit does not simulate a binary
 machine or charge for allocation, lookup or the ordering of labels.
 
+The proposed decoder using disjoint closed triples in
+[row products](row-products/README.md) is an open question.
+
 ## Completion after loss of whole lines
 
 The [entry](whole-lines/README.md) samples the missing sets uniformly
@@ -218,9 +221,8 @@ incidence matrix with both vertex counts specified. Lean counts
 only disjoint families and proves that the omitted overlap event
 has probability tending to zero. Passing from these masses to
 the distribution of the number of independent sets by truncation
-is on paper. The proposed decoder using disjoint
-closed triples in [row products](row-products/README.md) is an
-open question.
+is on paper. Listing the classes from the visible rectangle alone
+in polynomial time remains open.
 
 ## Computational checks
 
