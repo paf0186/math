@@ -26,13 +26,10 @@ input data, certificate format and generation method.
 | 36 | 18 | 10 | 21402 | [Residues modulo sixteen](odd/) |
 
 In particular the answer is negative for both parities of q.
-The order 32 failure is the first, using exhaustive computations
-through order 24 and the [proof excluding order 28](Ternary.md).
-Lean checks the completing rows for every listed input through order 24.
-It proves the result for every pair at order eight and for all signings
-of the four listed order 24 supports.
-Coverage of the input lists still uses the external searches. The failures
-themselves have full Lean proofs.
+The order 32 failure is the first. [FirstAudit.lean](../FirstAudit.lean)
+checks this statement for all eligible orders without a census
+hypothesis. See [the certificate](wide/Support.md) for the coverage
+proof through order 24 and [the obstruction](Ternary.md) at 28.
 
 ## General results
 
@@ -74,7 +71,9 @@ It also checks that any full choice exhausts the possible added
 lines and that k distinct lines suffice for a partial extension by k rows.
 [SigningAudit.lean](../SigningAudit.lean) checks sign normalization,
 the exhaustive search for orthogonal signings, and its connection to
-the full extensions.
+the full extensions. [PrefixAudit.lean](../PrefixAudit.lean) checks
+the coverage of the unsigned support search, including every row
+and column permutation used to reduce a prefix.
 
 * Orders 8, 12, 16 and 20 use the [full census](../census/).
   There is one matching class at each of the first three orders,
@@ -141,7 +140,7 @@ Mathlib cache before building.
 
 The [audit script](audit.sh) writes a build log and one log for
 each file below in .lake/completion-audits or a directory given
-as its argument. It checks all 118 axiom reports and accepts only
+as its argument. It checks all 136 axiom reports and accepts only
 propext, Classical.choice and Quot.sound. The data checks use
 kernel reduction. Neither search programs nor externally supplied
 lemmas are trusted to prove the two failures.
@@ -159,3 +158,5 @@ lemmas are trusted to prove the two failures.
 | General residue bound, order 36 cover and unconditional Odd.failure | [Odd](../OddAudit.lean) |
 | Small orders, partial extensions and uniqueness | [Small](../SmallAudit.lean) |
 | Independent sign changes and exhaustive signings | [Signing](../SigningAudit.lean) |
+| Coverage of the support search | [Prefix](../PrefixAudit.lean) |
+| First failure and every smaller order | [First](../FirstAudit.lean) |

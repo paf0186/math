@@ -6,7 +6,7 @@ out=${1:-.lake/completion-audits}
 export LEAN_NUM_THREADS=${LEAN_NUM_THREADS:-2}
 mkdir -p "$out"
 lake build Levels.Completion >"$out/build.log" 2>&1
-for audit in Completion Transversal Normal Move Bessel Ternary Parity Bound Witness Failure Odd Small Signing; do
+for audit in Completion Transversal Normal Move Bessel Ternary Parity Bound Witness Failure Odd Small Signing Prefix First; do
     file=${audit}Audit.lean
     log=$out/$audit.log
     lake env lean -j1 -DElab.async=false "$file" >"$log" 2>&1

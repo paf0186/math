@@ -1,11 +1,10 @@
 # The first failure and further examples
 
-Every smaller eligible order admits a completing transversal whenever
-there is a matching input. This uses exhaustive computations through
-order 24 and the [proof excluding order 28](../Ternary.md). At
-order 32 the [counterexample](../certificate/) has a maximum of
-eight additions. The input coverage and mask histograms here are computed outside Lean.
-Lean checks the positive witnesses as described below.
+A matching input with no completing transversal first occurs at
+order 32. [The Lean proof](Support.md) covers all smaller eligible
+orders. At 32 the [counterexample](../certificate/) has a maximum
+of eight additions. Class counts and the mask histograms at and
+above 24 remain separate computations.
 
 ## Exhaustive inputs through order 20
 
@@ -116,9 +115,10 @@ from the scratch file q6 produced below, run
     python3 -B certify.py /path/to/scratch/q6 > /path/to/check.lean
     cmp /path/to/check.lean ../../Levels/Completion/Small/Data.lean
 
-The identification of the census representatives with the packed pairs,
-the coverage of the four unsigned support orbits, and the
-counts of successful masks at 24 still depend on the external programs.
+The Lean proof of [support coverage](Support.md) also checks every
+choice at orders twelve and sixteen independently of the census.
+The counts of inequivalent inputs in the census and the numbers
+of successful masks at 24 still use the external programs.
 
 ## Sampled inputs at orders 32 and 40
 
