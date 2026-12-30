@@ -73,12 +73,19 @@ The paper's appendix maps the numbered results to the original declarations.
   `any_tails` for each supplied set of parameters and tensor factor.
   The theorem `all_orders` assumes `Kline`, the alternative of a full
   Hadamard order or parameters with the required auxiliary orders.
-  [KlineSource](Completions/KlineSource.lean) states the small power of two
-  construction from Kline 2612.07897v1, Sections 3 to 5, as
-  `KlineSmallBranch`. It asks for a successful first prime in each
-  range, the prime congruence modulo 16K and the whole admissible
-  coset of second widths modulo 4tK. This is the remaining construction
-  input. [The residue equations](Completions/KlineSource.lean) in
+  [KlineSource](Completions/KlineSource.lean) defines
+  `KlineSmallBranch` as a supply of abstract `KlineWidths` data.
+  Given a common packet width, it asks for one successful first
+  prime in each range for all sufficiently large orders in the small
+  power of two case. The data include the second prime congruence
+  modulo 16K, the spacing bound 4tK <= Delta/8 and a `KlineArray`
+  for every second width in the specified coset modulo 4tK within
+  the window. The hypothesis omits the abundance of successful primes,
+  the choices and bounds for the multiplicities, and the explicit
+  construction from Paley and Walsh matrices and signed shifts.
+  Showing on paper that Kline (Hexagon 2612.07897v1, Sections 3 to 5)
+  supplies these data also uses the block identities in Hexagon
+  2612.07927v1, Section 2. The residue equations in
   `KlineResidues` imply both p = 3 modulo four and divisibility of
   the second width by g. The first width bound follows from the
   prime interval and spacing. The same file derives the common packet
@@ -89,7 +96,10 @@ The paper's appendix maps the numbered results to the original declarations.
   published Lean proofs of the finite maximality criterion and the
   Bulutoglu and Kaziska tensor lemma. The combined conclusions are
   `unrestricted_proved` with no construction hypothesis and
-  `all_orders_from_source` with only `KlineSmallBranch`.
+  `all_orders_from_source` with only `KlineSmallBranch`. The latter
+  gives the upper bound for some square at each sufficiently large
+  multiple of four. The two-sided result for each supplied array is
+  `kline_completion`.
 * [CompletionDetails](Completions/CompletionDetails.lean) gives the
   separate row cost, the old-row multiplicities and the exact tail
   corner contribution. [RandomCompletion](Completions/RandomCompletion.lean)

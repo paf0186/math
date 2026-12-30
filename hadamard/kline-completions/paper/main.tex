@@ -337,21 +337,60 @@ Proposition~\ref{finite} & Patterns.lean & \texttt{patterns} \\
 \end{tabular}
 \end{center}
 The finite theorems take the displayed matrix and size conditions as
-hypotheses. In particular \texttt{kline\_completion} works for each
-supplied array and Hadamard tensor factor, while \texttt{all\_orders}
-states only the upper bound for some square at each admissible order. Theorem~\ref{main} uses separate propositions
-\texttt{Kolpakov} and \texttt{Kline} for the logarithmic gap and
-the supply of parameters with auxiliary Hadamard orders.
-The reduction of the cited inputs to these propositions is on paper.
-Lean imports Kline's \texttt{PartialHad.Criterion} and the
-after-Young project's \texttt{Young.Widths}. It uses ordered
-off-diagonal sums for sign matrices. In \texttt{TailBounds.lean},
-\texttt{projected\_tail\_distance}, \texttt{surplus\_core\_identity}
-and \texttt{surplus\_gram\_lower} check the algebra of
-Section~\ref{sec:tails} given the indicated Gram blocks.
-The geometric identification of these blocks, the generalization
-to permuted patterns, the pair counts outside the finite bounds and
-the asymptotic comparisons in the text are on paper.
+hypotheses. Lean counts ordered off-diagonal pairs. For each supplied
+array and Hadamard tensor factor, \texttt{kline\_completion} gives the
+two-sided bounds and \texttt{any\_tails} gives the lower bound for
+separated cores with arbitrary tails. The all-order conclusions
+\texttt{all\_orders} and \texttt{all\_orders\_from\_source} assert
+only the upper bound for some square at each sufficiently large
+multiple of four.
+
+For Theorem~\ref{main}(i), \texttt{kolpakov\_proved} proves
+\texttt{Kolpakov}, the natural-logarithm gap bound, using the
+after-Young port and the argument of \cite[Corollary 2]{Ko}.
+Thus \texttt{unrestricted\_proved} has no external hypothesis.
+The theorem \texttt{kolpakov\_truncation\_profiles} gives the uniform
+relative error and the partner bounds for rows and columns.
+
+For Theorem~\ref{main}(ii), \texttt{kline\_from\_source} proves
+\texttt{Kline} from \texttt{KlineSmallBranch}. The large power of two
+case is formal. In the small case, given common packets, the remaining
+hypothesis asks for \texttt{KlineWidths} data with one successful
+first prime in each range, the congruences, the bound
+$4tK\le\Delta/8$ and an array for every width in the specified
+coset modulo $4tK$ within the second window. Showing that Kline's
+construction \cite[Sections 3 to 5]{K} supplies these data, including
+the block identities of \cite[Section 2]{K2}, is on paper. The
+hypothesis omits the abundance of primes, the choices and bounds
+for the multiplicities and the explicit construction from Paley
+and Walsh matrices and signed shifts. Lean converts each supplied
+array to parameters in \texttt{parameters\_of\_kline\_array}.
+
+The separate counts are in \texttt{old\_new\_half\_counts} and
+\texttt{repeated\_pair\_count}. The latter counts the $2r$ ordered
+pairs of repeated labels. The theorem
+\texttt{repeated\_pair\_contribution} gives the squared inner
+product for each pair.
+For any permutation and distinct surplus choices,
+\texttt{permuted\_patterns\_parseval} and
+\texttt{permuted\_completion\_upper} give the Parseval identity and
+the completion bound.
+
+In Section~\ref{sec:tails}, \texttt{projected\_tail\_distance} and
+\texttt{mode\_target\_norm} give the projection and target formulas.
+The theorem \texttt{kline\_seed\_in\_modes} expresses the supplied
+seed Gram matrix in the mode coordinates. The theorem
+\texttt{mixed\_core\_defect} identifies the principal block from
+the prescribed rows and the two groups of new cores.
+The algebraic bounds for this block use
+\texttt{surplus\_core\_identity} and \texttt{surplus\_gram\_lower}
+in \texttt{TailBounds.lean}. Under the stated basis and width hypotheses,
+\texttt{kline\_mixed\_surplus\_lower} gives $E\ge w^3/(64t^2)$
+for every choice of tails. The theorem \texttt{width\_window\_limits}
+proves the limits $7/4$ and $7/8$ as $t\to\infty$ and
+$u_j/(\Delta/4)\to1$ in the stated window. The estimate
+$4tK=o(\Delta)$ and the availability of such widths in the source
+construction remain on paper.
 
 \noindent Use Lean \texttt{v4.38.0-rc2} and Mathlib \texttt{3b556f8}.
 From the project directory run

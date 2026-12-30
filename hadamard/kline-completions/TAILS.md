@@ -144,9 +144,15 @@ A sign row reshaped as a matrix `Z` contributes
 
 ## Lean
 
-`Completions/TailBounds.lean` proves the projected-distance and target-norm
-identities and the rounding upper bound. It also proves the Frobenius lower
-bound for the surplus core block and the per-mode parity estimate. The parity proof imports the
-residue and mixed support lemmas from Kline's `PartialHad.Criterion`. `TailAudit.lean` prints
-the statements and their axioms. The deductions for arbitrary completed
-arrays from the parity and centered sign estimates are on paper only.
+[TailBounds.lean](Completions/TailBounds.lean) proves the projected
+distance identity, the general norm formula `tailLift_norm_div` and
+the rounding upper bound. For the target with `w = -2 T_j a_j`,
+[`mode_target_norm`](Completions/TailSpecialization.lean#L13-L19)
+gives the specialized squared norm `lambda_j ||a_j||^2 / s_j`.
+
+The Frobenius lower bound for the surplus core block and the per-mode
+parity estimate are in `TailBounds.lean`. The parity proof imports the
+residue and mixed support lemmas from Kline's `PartialHad.Criterion`.
+[Audit.lean](Audit.lean) includes both the general and specialized
+identities. The deductions for arbitrary completed arrays from the
+parity and centered sign estimates are on paper only.

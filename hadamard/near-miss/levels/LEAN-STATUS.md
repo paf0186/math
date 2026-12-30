@@ -159,19 +159,32 @@ as an axiom.
 | Kline, Hexagon 2612.07897v1, Sections 3 to 5 and 7.1. Common packet widths, Walsh factor and the large power of two case. | Formal. `common_packets`, `hadamard_of_common_width`, `walsh_order`, `large_power_of_two_order`. This uses the full Hadamard order in the large branch. |
 | Small power of two case. Width choice, conversion of supplied arrays to parameters including the auxiliary orders, finite maximality and its tensor extension, and all sufficiently large eligible orders. | Formal conditional on the indicated data. `KlineResidues.prime_mod_four`, `KlineResidues.width_multiple`, `KlineWidths.firstWidth`, `width_in_upper_half`, `width_estimates`, `KlineArray.isMaximal`, `parameters_of_kline_array`, `kline_from_source`, `maximal_tensor`, `all_orders`, `all_orders_from_source`. The maximality and tensor criteria use [Kline's Lean](https://github.com/jeff-kline/partial-hadamard-two-thirds/tree/42d729495962e2d005167b3faf8e6cb9a8712eeb/lean). |
 | Tail projections, rounding, the width-four calculation, parity, residual energy and centered signs. | Formal. `projected_tail_distance`, `tailLift_norm_div`, `tail_rounding_upper`, `coordinate_rounding_width_four`, `tail_congruence_energy`, `mixed_mode_residual_energy`, `centered_sign_energy`. |
-| Mode target, width ratios, limits 7/4 and 7/8 when the normalized offset tends to one, and the upper half of the second width window. | Formal. `mode_target_norm`, `width_ratio_identity`, `width_ratio_normalized`, `mode_ratio_limits`, `relative_width_estimates`, `width_window_limits`, `surplus_window_scale`. |
+| Mode target, width ratios, limits 7/4 and 7/8 as t grows and the normalized offset tends to one, and the upper half of the second width window. | Formal. `mode_target_norm`, `width_ratio_identity`, `width_ratio_normalized`, `mode_ratio_limits`, `relative_width_estimates`, `width_window_limits`, `surplus_window_scale`. |
 | Mixed cores with a prescribed first basis and sufficiently large surplus. The principal Gram defect gives a lower bound of order w^3/t^2 for all tails under the stated width conditions. | Formal. `gram_defect_swap`, `surplus_core_identity`, `surplus_defect_lower`, `surplus_gram_lower`, `mode_frame_orthonormal`, `kline_seed_in_modes`, `mixed_core_defect`, `surplus_energy_chain`, `kline_mixed_surplus_lower`, `surplus_window_scale`. |
 
-**On paper.** The external input `KlineSmallBranch` records the
-small power of two construction used from Hexagon 2612.07897v1,
-Sections 3 to 5, with the finite block identities of Hexagon
-2612.07927v1, Section 2. The hypothesis requests a successful first
-prime in each range. The prime congruence modulo 16K and the second
-width coset modulo 4tK are stated in `KlineResidues`.
-The available library gives finite criteria.
-It does not construct the primes, the free coset of second widths
-or the corresponding arrays for every sufficiently large order.
-The all-order conclusion for this branch therefore remains conditional.
+**On paper.** Identifying the abstract data required by
+`KlineSmallBranch` with the output of Kline's construction uses Hexagon
+2612.07897v1, Sections 3 to 5, and the finite block identities of
+Hexagon 2612.07927v1, Section 2. Given common packets, the hypothesis
+asks for `KlineWidths` data with one successful first prime in each
+range, the congruences in `KlineResidues`, spacing 4tK <= Delta/8 and
+a `KlineArray` for every second width in the specified coset modulo
+4tK inside the window. It omits the abundance of successful primes,
+the choices and bounds for the multiplicities, and the explicit
+Paley, Walsh and signed shift construction. The implication from this
+supply to `Kline` is formal. The conditional theorem
+`all_orders_from_source` gives an upper bound for some square at each
+sufficiently large multiple of four. The two-sided bounds for each
+supplied array and tensor factor are in `kline_completion`.
+
+The width limits assume the stated convergence of the offset.
+The spacing estimate 4tK = o(Delta) for the source widths and the
+choice of a sequence approaching the end of the window remain on
+paper. So do the small-surplus comparison and the deductions in
+[the tail calculations](../../kline-completions/TAILS.md) from the
+per-mode estimates to the bound for arbitrary appended sign rows
+and its tensor extension.
+
 The unrestricted completion optimum and the mixed case for small
 surplus remain open. The note makes no assertion about completing
 the modified arrays of Section 7.1.
