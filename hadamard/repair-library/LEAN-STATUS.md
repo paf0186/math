@@ -171,6 +171,7 @@ calculation uses `WholeLines.Bernoulli`.
 | Compatibility of two half-lines and simultaneous sign test on the selected blocks | Formal, `corner_sign_iff_not_graphEdge`, `simultaneous_signs_iff_no_graphEdge` | GraphCornerAudit.lean |
 | All completion classes, uniform failure bound and convergence to zero | Formal, `graphRepresentative_completion`, `graph_completion_classes`, `graph_completion_list`, `finite_graph_completion_law`, `graph_completion_law` | GraphListAudit.lean |
 | Walsh determinant criterion, edge probabilities for independent plane parameters and their limit | Formal, `walsh_graphEdge_iff_det_ne_zero`, `walshMarkEvent_iff_graphEdge`, `walsh_mark_probability`, `walsh_mark_probability_tendsto` | WalshMarksAudit.lean |
+| Walsh plane encodings, unique remainder, weighted count and unwanted hits | Formal, `plane_encoding_card`, `closedSets_union_iff`, `removalRemainder_unique`, `removal_encoding_card`, `removal_weighted_count`, `removal_bad_le` | WalshRemovalAudit.lean |
 | Minority parity obstruction with explicit tolerances | Formal, `pair_residual_bounds`, `largest_pair_balances`, `minority_residual_obstruction` | Audit.lean |
 | A deleted closed quadruple gives an inequivalent switch | Formal, `switch_dot_bound`, `mismatch_bound`, `closed_ambiguous` | CompletionAudit.lean |
 | Triple packing, count, avoidance at the falling-factorial mean | Formal, `closed_packing`, `packing_count`, `Draw.exact_avoidance`, `Draw.err_le`, `Draw.err_tendsto` | AvoidAudit.lean |

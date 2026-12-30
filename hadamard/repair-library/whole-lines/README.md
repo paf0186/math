@@ -522,6 +522,11 @@ The proof of the fixed-size law uses the following calculations.
   edge by a binary determinant. For any fixed incidence matrix
   it bounds the error in the product law when the plane parameters
   are sampled independently.
+* [WalshRemovalAudit.lean](WalshRemovalAudit.lean) counts the
+  encodings of each ordered family of disjoint lost planes, with
+  arbitrary weights on the family and the lost set. It bounds
+  the probability of a collision or an additional closed set
+  meeting an inserted plane for each fixed remainder.
 * [RateAudit.lean](RateAudit.lean) combines the Gram means with the
   exceptional count. [AvoidAudit.lean](AvoidAudit.lean) proves the
   fixed-size avoidance estimate directly by conditioning independent
