@@ -212,8 +212,10 @@ axis by `spanConstant K / sqrt x` under the same size hypotheses.
 The corner audit tests adjacency by the row inner products on the
 common submatrix. It takes the descriptions of the basis rows and
 the occurrence of each selected quadruple as hypotheses.
-The class theorem combines both axes, using the original `Agrees`
-and `Equivalent` predicates. For every pair of reference lines it
+The basis classification assumes rc less than n, disjoint lost
+closed sets and the description of all sign lines on that border.
+The class theorem uses these hypotheses on both axes, with the
+original `Agrees` and `Equivalent` predicates. For every pair of reference lines it
 gives a completion for each independent choice and a unique choice
 for each completion up to equivalence. The probability that this
 fails is at most `2 * spanConstant K / sqrt x`.

@@ -504,9 +504,13 @@ The proof of the fixed-size law uses the following calculations.
   into coordinate lines and signed halves. It also bounds the
   probability that the classification or disjointness fails.
 * [GraphBasisAudit.lean](GraphBasisAudit.lean) checks the canonical
-  reflections and proves that every orthogonal change giving a
-  sign border is a signed permutation of the reflections on a
-  unique selection of lost closed quadruples.
+  reflections. For a Hadamard matrix assume $rc<n$, pairwise
+  disjointness of the lost closed quadruples on the row side
+  (`LostClosedDisjoint`) and the classification of sign lines
+  on the surviving border (`SignLineClassification`). Then an
+  orthogonal change of row basis over the rationals gives a sign
+  border if and only if it is a signed permutation of the canonical
+  reflections on a unique selection of lost closed quadruples.
 * [GraphCornerAudit.lean](GraphCornerAudit.lean) checks that a pair
   of signed halves gives a sign exactly when its corner is not
   Hadamard. It applies this test simultaneously to any bases
@@ -514,10 +518,12 @@ The proof of the fixed-size law uses the following calculations.
   [GraphBasisCornerAudit.lean](GraphBasisCornerAudit.lean) applies
   this test to the canonical reflections.
 * [GraphListAudit.lean](GraphListAudit.lean) checks the class
-  bijection. Every independent choice gives a completion. Each
-  completion is equivalent to the representative of a unique
-  choice, for every fixed pair of reference lines. The audit
-  also checks the finite failure bound and its limit.
+  bijection for $rc<n$ under the disjointness and sign-line
+  classification hypotheses on both axes. Every independent
+  choice gives a completion. Each completion is equivalent to
+  the representative of a unique choice, for every fixed pair
+  of reference lines. The audit also checks the finite failure
+  bound and its limit.
 * [WalshMarksAudit.lean](WalshMarksAudit.lean) identifies a Walsh
   edge by a binary determinant. For any fixed incidence matrix
   it bounds the error in the product law when the plane parameters
