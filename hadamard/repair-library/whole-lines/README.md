@@ -454,7 +454,21 @@ A = `Draw.rateConst K`, those bounds are respectively 2S/sqrt(x)
 and 2S/sqrt(x) + 2A/x. The fact that the bounds are independent
 of the input matrix gives uniformity.
 
-The proof uses the following intermediate calculations.
+[PoissonAudit.lean](PoissonAudit.lean) checks the separate independent
+deletion statement. In namespace `WholeLines.Bernoulli`, `mass` sums
+the product weights of the deleted subsets. Theorem `closed_poisson`
+bounds the error for every set of counts against Mathlib's
+`poissonMeasure` with mean Q_r p^4. The bound is
+
+    Q_r (32 n^2 p^7 + 48 n p^6 + 32 n^2 p^8 + p^8).
+
+For n = x^4, x >= 1 and p <= K/x^3, `closed_poisson_rate` bounds this
+error by (32 K^7 + 48 K^6 + 33 K^8)/x. This proof removes intersecting
+quadruples before each step of the count recurrence. It compares one
+step with a Poisson increment using its masses at zero and one.
+It needs no lower bound on the mean.
+
+The proof of the fixed-size law uses the following calculations.
 
 * [CompletionAudit.lean](CompletionAudit.lean) checks rank, the corner
   after simultaneous alignment, and inequivalence of the actual switch.

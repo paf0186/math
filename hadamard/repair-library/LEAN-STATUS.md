@@ -121,6 +121,7 @@ are in `WholeLines`. The normalized counts in `Draw.uniform` and
 | Minority parity obstruction with explicit tolerances | Formal, `pair_residual_bounds`, `largest_pair_balances`, `minority_residual_obstruction` | Audit.lean |
 | A deleted closed quadruple gives an inequivalent switch | Formal, `switch_dot_bound`, `mismatch_bound`, `closed_ambiguous` | CompletionAudit.lean |
 | Triple packing, count, avoidance at the falling-factorial mean | Formal, `closed_packing`, `packing_count`, `Draw.exact_avoidance`, `Draw.err_le`, `Draw.err_tendsto` | AvoidAudit.lean |
+| Independent deletion, count recurrence and comparison with Poisson on every event | Formal, `Bernoulli.hit_mass`, `joint_indep`, `joint_error`, `poisson_distance`, `spill_le`, `closed_poisson`, `closed_poisson_rate`, `poisson_rate_tendsto` | PoissonAudit.lean |
 | Independent axes and comparison of uniqueness and avoidance | Formal, `both_independent`, `discrepancy_le`, `unique_add_discrepancy`, `finite_law` | LawAudit.lean |
 | General uniform law, equivalence of events and limit without closed sets | Formal, `only_original_of_control`, `extra_line_rate`, `finite_completion_law`, `span_limit`, `completion_law`, `no_closed_completion_limit` | CriticalAudit.lean |
 | Walsh count, absence of extra lines and explicit limit | Formal, `walsh_closed_count`, `walsh_prediction_limit`, `lines_of_triples`, `walsh_span`, `walsh_completion_limit` | AvoidAudit.lean, LawAudit.lean, FrameAudit.lean |
@@ -129,9 +130,10 @@ The avoidance proof samples labels with replacement and controls
 collisions before passing to a uniform subset. It uses the uniqueness
 of the fourth partner to bound simultaneous hits on intersecting
 sets of positions. This proves the zero-count estimate directly.
-The stronger total variation assertion for independent Bernoulli
-deletions in the alternative proof remains a citation to Arratia,
-Goldstein and Gordon, Theorem 1, as identified in the entry.
+The independent deletion proof instead compares the count directly
+with Mathlib's Poisson measure. The error bound is uniform over
+events and goes to zero for p at most K/x^3 with n = x^4.
+Neither result needs the binomial sandwich in the exposition.
 
 The intermediate `critical_law` in LawAudit.lean assumes `SpanLimit`
 on each axis. Theorem `span_limit` in CriticalAudit.lean proves that
