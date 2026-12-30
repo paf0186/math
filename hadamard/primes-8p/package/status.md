@@ -1,9 +1,11 @@
 # Lean coverage
 
-The proofs in this package distinguish a count of successful divisors
-from the conversion of a success to a matrix. The count uses the
-dyadic nonvanishing statement (G). The signed fill and the
-three-square theorem have no analytic hypothesis.
+Lean proves the joint prime table and the odd integer orders with
+the quantitative bounds under dyadic nonvanishing (G) alone. The
+separate integer argument without (G) uses Young's published divisor
+estimate as an explicit hypothesis. Its proof is on paper. The
+signed fill, the three-square theorem, the transfers and the
+relative density of the admissible set have no analytic hypothesis.
 
 ## Checked declarations
 
@@ -12,6 +14,11 @@ The new namespace is `Young.SignedOrders`.
 the definitions of their matrix orders, samples, and hypotheses. The
 individual audits below also check the supporting lemmas. They allow only
 `propext`, `Classical.choice` and `Quot.sound`.
+
+At `88d05406918049548942c3ae78df3551ed3f8de2` all 14 audits passed.
+Their 65 reports cover the 46 public theorems in the package and
+10 imported results. [Axioms.txt](Axioms.txt) contains one report
+per distinct declaration. The final audit repeats nine of them.
 
 | File and statement | Scope | Audit |
 | --- | --- | --- |

@@ -6,7 +6,9 @@ predecessor for almost every prime. One exceptional set suffices for
 the prime orders. In particular the real multiplier is $32$ for the
 full sample and $8$ for primes congruent to one modulo four.
 
-* [Lean coverage](status.md) lists the audited results and the remaining inputs.
+* [Lean coverage](status.md) lists the formal statements, their
+  inputs and the arguments on paper. [FinalAudit](Package/FinalAudit.lean)
+  checks the endpoints and prints the definitions used in them.
 * [Counting](counting.md) gives the odd integer and prime counts
   under (G) of Farrell 2612.11821, Section 1.
 * [Transfers](transfers.md) gives the real cells, determinant signs,
@@ -53,7 +55,12 @@ The command `./audit.sh Package/InputsAudit.lean` selects a single
 audit. Each audit runs again with Lean after the build. Its full
 output stays in `.lake/audits/`. The checker requires one report for
 each axiom command and allows only `propext`, `Classical.choice` and
-`Quot.sound`.
+`Quot.sound`. After a full run compare the distinct reports with
+the [saved results](Axioms.txt) as follows.
+
+```sh
+grep -hE "^'.*' (depends on axioms|does not depend on any axioms)" .lake/audits/Package.*Audit.lean.log | LC_ALL=C sort -u | diff -u Axioms.txt -
+```
 
 ## Small checks
 
