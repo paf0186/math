@@ -1,0 +1,682 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,textwidth=6.5in,vmargin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,hyperref}
+\hypersetup{hidelinks}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ph}{\varphi}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\leanrepo}{\href{https://github.com/paf0186/math/tree/74128b7f88637bd38187165238ca05a0ab887439/submitted-lean/young-eight}{\nolinkurl{github.com/paf0186/math}, commit \texttt{74128b7}}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\title[Young's theorem on Hadamard orders in Lean]{A Lean proof of Young's theorem that almost all\\
+multiples of eight are Hadamard orders}
+\author{Patrick Farrell}
+\email{patrick@mulberrytree.us}
+\date{}
+\begin{document}
+\begin{abstract}
+We give a formal proof of Caden Young's theorem on the number of
+multiples of eight that are not real Hadamard orders. The proof in
+Lean follows Young's matrix construction. It counts the exceptions
+by bounding the number of unsuccessful cofactors for each prime
+divisor in a chosen range. This step uses the formal proof of the generalized Riemann
+hypothesis for Dirichlet $L$-functions. Young's own count does not
+require that theorem.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Write $H(v)$ if there is a real sign matrix $A$ of order $v$ with
+$AA\tr=vI$. Put
+\[
+ E_b(X)=\#\{1\le m\le X:H(bm)\text{ fails}\},\qquad
+ D(x)=\#\{1\le v\le x:H(v)\}.
+\]
+The following is the form of Young's result checked in Lean.
+In the eventual inequalities $X$ and $x$ are natural numbers.
+
+\begin{theorem}[Young {\cite[Theorem 1.1]{Y}}]\label{main}
+For each real $\eta>0$, for all sufficiently large $X$,
+\[
+ E_8(X)\le X(\log\log X)^{-1+\eta}.
+\]
+In particular $E_8(X)=o(X)$ and $\liminf_{x\to\infty}D(x)/x\ge1/8$.
+Also $E_{64}(X)=o(X)$.
+\end{theorem}
+
+We have written the estimate $E_8(X)\ll X(\log\log X)^{-1+o(1)}$
+of \cite[Theorem 1.1]{Y} with a separate threshold for each $\eta$.
+
+Young \cite[Theorem 1.1]{Y0} proved $H(64m)$ for a positive lower
+proportion of odd $m$. Farrell \cite[Theorem 3.1]{F} and
+\cite[Theorem 1]{F16} proved the almost all assertions with
+multipliers 64 and 16 respectively. The last assertion of
+Theorem~\ref{main} is included to record the resulting proof of the
+earlier conclusion for 64. We claim no new theorem.
+
+The contribution of this note is the formal verification and an
+account of the changes of proof. Young \cite[Sections 9 to 11]{Y}
+averages over pairs of prime divisors. We bound the number of failures
+for one divisor at a time. This replaces Lemma 9.2, both lemmas of
+Section 10 and the corresponding second moment in Section 11.
+We did not formalize those arguments. We use Alp\"oge's theorem
+on zeros \cite{Alpoge}, proved in the imported library \cite{GRH}. The Lean
+statement of Theorem~\ref{main} has no hypothesis about primes or
+zeros.
+
+\section{The finite construction}\label{matrices}
+
+We give the reduction to the matrix result of
+\cite[Theorem 2.1]{Y} and describe how that result was verified.
+Write $R(t,b)$ for a weighing matrix of weight $t$ and order $tb$
+whose columns have $t$ labels, each occurring on exactly one nonzero
+entry in every row. The column Gram identity gives $b$ columns of
+each label. Lean indexes these columns by the label and a member of
+a set of size $b$. Direct sums add widths at fixed weight. Multiplying
+each class of columns on the right by a Hadamard matrix of order $b$
+gives $H(tb)$, since this replaces one sign per class by $b$ signs
+and multiplies the Gram matrix by $b$ \cite[Lemma 2.1]{Y0}.
+
+\subsection*{Parameters and the second width}
+A packet of length $l$ and order $B$ is a polynomial
+$P(z)=\sum_{i=0}^{l-1}P_i z^i$ with $P(z^{-1})\tr P(z)=2l I_B$.
+Split the indices into two equal colour classes. In each $P_i$
+each row has one sign per column colour and each column has one
+sign per row colour, with zeros elsewhere. By \cite[Lemma A.1]{Y0}
+and direct sums, for large $X$ we can take one $B=2^{k+1}$, $k\ge2$,
+through length $4X$ as in \cite[Section 2.1]{Y}. Put
+\[
+ g=16^{6B},\qquad G=64g,\qquad D=2gG,\qquad M=Dg=2^{7+72B}.
+\]
+Here $D$ without an argument is a parameter.
+Lean obtains $k+1\le4644945\cdot11^{\log^*(8X)}$ by constructing
+packets through $8X$ and restricting the lengths. Here $\log^*$
+counts binary logarithms down to at most two. The larger cutoff
+allows reuse of a logarithm estimate. In particular,
+$M=(\log\log X)^{o(1)}$. As in \cite[Section 2.1]{Y}, apply
+$11^{\log^* y}=o(y)$ after four binary logarithms to bound $\log B$.
+For the little-oh assertion, $11\log_2 y\le y/2$ above a fixed
+threshold, so the ratio decreases geometrically with the number of
+iterations. Substituting the $n$-cycle in a packet of length $n$ gives
+$R(2n,B/2)$. Label each column by its position and colour.
+The cycle visits every coefficient once in each block row.
+
+Let $L=De$ with $e$ positive and odd. Write $n+u=QL\le4X$,
+$Q>0$, $g\mid Q$, $u$ odd and $v=L-u$. Suppose
+\[
+ p=n-u-1\text{ is prime},\qquad
+ \min(u,v)\ge8gG^2,\qquad L\ge100(u+1),\qquad L\ge u\log^3 u.
+\]
+For all sufficiently large $u$, Young's Theorem 2.1 gives
+$R(2n,4d')$ with $d'$ odd and $d'\ll B^2L^{14}$.
+The threshold and the constant in Lean are independent of $X,k$
+and all the arithmetic data. In particular the width implication
+works at any cutoff with the requisite packets.
+
+\subsection*{How the row counts are verified}
+Young \cite[Sections 2 to 7]{Y} starts with weight $n$ and $2n$
+labels. The defect of a set $S$ of labels is the number of rows
+seeing $S$ less the number seeing its complement. At zero defect,
+choose the member of each complementary pair containing one fixed
+label. Equal finite cardinalities give bijections of the two row
+fibres. The sum and difference of paired rows see every label once
+and have weight $2n$. The Lean objects used for correcting the defect
+contain the matrices and their incidences, so subtraction of a formal
+count always requires a realization of its negative.
+
+We made the following choices for the initial matrices.
+
+\begin{itemize}
+\item For \cite[Lemma 3.1]{Y} the matrices of
+Verma \cite[Lemmas 3.1 and 3.2]{V} are tensored with cyclic
+masks. Interchanging the two tensor indices is a simultaneous
+permutation. For an interval of length $2a$, take one column of a
+length $a$ packet. Place its rows of one colour on the first $a$
+positions and the others on the next $a$. Each position carries
+one sign. Translating a row does not change its autocorrelation,
+so their Gram sum is $2aI$ by the diagonal column identity.
+An extra singleton handles odd length. This verifies the scalar
+Gram sum separately on each of the three intervals, as needed when
+only some masks are used. For part (ii) the proof needs only
+$u\ge2gG^2$ and $u+v=L$ with the packet and parity data.
+\item In \cite[Lemma 4.1]{Y}, for a prime power $a$ exactly
+dividing $r$, the odd prime construction has order $a^2+a+1$,
+and the binary construction has order $2a^2-1$. Both are at most
+$\sum_{d\mid a^2}d$. Tensoring gives an odd order at most
+$r^2\sum_{d\mid r^2}1/d\le r^2(1+2\log r)$, enough in place of
+the Euler product estimate. A zero square uses the one by one zero
+matrix.
+\item In \cite[Sections 4.1 to 4.5]{Y} the exceptional labels on
+the two sides are intervals of length $L$ overlapping in $2u$
+places. An ordinary row uses the exceptional interval of its own
+side, including the overlap. The shift of a sparse channel must be
+injective on each support, also for the transposes. Summing the grid
+coordinates modulo the largest factor order does this because only
+one coordinate varies on each tagged support. Applying the same
+permutation to rows and columns aligns the missing dense label
+with the row index.
+\end{itemize}
+
+For \cite[Lemma 5.1]{Y}, a rectangle is a second difference of
+set indicators under two disjoint exchanges. A third difference
+changes the background of a rectangle by one exchange.
+The formal lemma applies to any additive cost bound closed under
+increasing the allowance. Suppose $a\ge3$ and the ground set
+has size at least $a+3$. On $a$-sets the costs for an integral
+vector $f$ of zero point degrees are $3a^2\|f\|_1$ rectangles, or,
+when the pair degrees are even, $34a^3\|f\|_1$ doubled rectangles
+and third differences. Taking cost to count signed generators
+recovers the paper's assertion. In the latter proof the formal
+argument adds a quadratic function of the incidence vector.
+Its coefficients after summation are the pair degrees. Moving
+backgrounds costs at most $11a$ third differences per rectangle,
+and the even coefficients cost at most $a^2\|f\|_1$ doubled
+rectangles. This gives $3\cdot11+1=34$.
+
+For the ordinary groups in \cite[Section 6]{Y}, put
+$a=u+1$, $\ell=L/2$ and $j=\ell-u$. The shifted packet uses
+transposed taps. The product $\ell j$ replaces the least common
+multiple, and widening makes both channel types identical. There
+are $4b$ channels with $b=2B\ell j\le2BL^2$. The first, last and
+middle leaves and the centre receive new labels $4a,8a,12a,16a$.
+Subtracting their old offsets gives distinct nonzero exchange
+positions, since the offsets are below $a$ and $L\ge100a$.
+A global transposition changes the sign of the difference on the
+surviving rows. Rows missing an exchange cancel. This gives actual
+copies for both signs, at costs $3,13,16,13$ for the joint edge,
+the change of marker, the doubled rectangle and the third difference.
+Padding by unchanged groups permits the maximum cost over the
+groups. Summing those costs would introduce a factor depending on $Q$.
+
+For \cite[Section 7.2]{Y} write $n=2h_0+1$. The cyclic proof uses
+both negative colours at position $h_0$ in place of colour zero at
+$h_0$ and $h_0-1$. Together with the positive column at zero the
+new positions are $h_0+1,2h_0,2h_0$, with colours preserved.
+The exclusion in \cite[Section 7.2]{Y} permits the change in one
+copy. The other three copies can stay balanced. Just two rows see
+the first two chosen columns and only the chosen positive row sees
+all three. Thus the two backgrounds differ by one exchange.
+
+We detail the constants for \cite[Sections 4.5, 6.5 and 7.1]{Y}.
+The product $d$ of the four square factor orders is odd and at
+most $L^4$, since each order is at most
+$(u+1)(1+\log(u+1))\le L$ eventually.
+In one ordinary group the two defect arrays count $a$-sets of
+missing labels with a marker on the opposite side. Their combined
+norm is at most $N_0=8dL$. The matrix of point degrees by
+marker on one side is the transpose of that on the other. Its
+row and column sums vanish. Fix a root on each side. Each entry
+outside the root row and column therefore gives
+one rectangle on its row, its column and the two roots, with that
+entry as coefficient. At most $aN_0$ signed joint exchanges clear
+these matrices, at cost $3aN_0$. The norm left on each side is at
+most $(1+4a)N_0\le5aN_0$. Moving rectangles to one marker preserves
+the sum over markers, of norm at most $N_0$, with zero point
+degrees and even pair degrees. Thus the two steps on each side
+cost at most $16\cdot34(5+1)a^3 N_0$ copies.
+
+Orient the exceptional rows at a fixed ordinary label, complementing
+with a minus sign when the label is absent. Every label occurs in half
+the rows and each pair in evenly many, by column orthogonality.
+Thus point degrees vanish, and pair degrees are even by expansion
+modulo two, since the row count is divisible by four. The common
+ordinary side can be dropped, leaving $v$-sets. Their norm is at most
+$8dL$ plus $16bL$ per ordinary copy. Hence we can take
+\[
+ K=8(3+192\cdot34)=52248,\qquad s=KdL^4,\qquad
+ t\le16\cdot34\,v^3(8dL+16bsL).
+\]
+Here $s$ counts ordinary copies and $t$ counts cyclic units.
+Consequently $s\le CdL^4$ and $t\le CdBL^{10}$ for
+$C=K+16\cdot34(8+32K)=909589784$.
+The row correction alone starts at $u=10$. The separate spacing
+condition for the four squares can increase this threshold.
+The row counts $8nd,16nbs,8nBt$ give
+\[
+ d'=d+2bs+Bt\le(1+5C)B^2L^{14}.
+\]
+The evenness of $B$ gives the required parity. The choices above
+are interpretations and changes of construction. We found no
+misprint or gap requiring a correction to Young's theorem.
+
+\section{The prime test}
+
+Take odd $m=rn$ in $[X,2X]$, where $r$ is prime,
+$r\equiv1\bmod M$ and $r\le X$. Let $h$ be a positive integer,
+$z=h\lfloor n/h\rfloor$, and seek primes $p,e$ with
+\begin{equation}\label{test}
+ z-4h\le p<z-3h,\qquad Y<e\le2Y,\qquad Me\mid 2n-1-p.
+\end{equation}
+This is \cite[(8.1)]{Y}. For $n\ge5h+3$, $p>2$ and
+$u=n-1-p$ is odd with $3h\le u\le5h-2$. Since $Me=gL$,
+$n+u=QL$ with $g\mid Q$. Suppose the size conditions of
+Section~\ref{matrices} hold, $e>2$ and
+$(1+5C)B^2L^{14}B/2\le r$. The two widths $B/2,4d'$ generate
+$4r$. Choose $0\le i<B/8$ with $d'i\equiv r\bmod B/8$.
+Then $4r-4d'i$ is a nonnegative multiple of $B/2$. Lean uses
+\code{Young.R.fit}, since the gcd divides four and the product
+is at most $4r$.
+
+As $B\mid M$, the dyadic width at $(r-1)/B$ filled with a Sylvester
+matrix of order $B/2$ gives $H(r-1)$. This avoids a second use of
+the skew construction in \cite[Section 2.2]{Y}. Now
+\cite[Lemma 3.3]{Y0} gives $H(4r)$. Filling the width $4r$ proves
+$H(8m)$.
+
+The theorem \code{Young.Eight.sectionEight} checks this implication
+with the original sizes in \cite[Section 8]{Y}. It takes natural
+$X$ and permits all integer $R$ in the stated range, including all
+powers of two. The same bounded $k$ works for every test at $X$.
+Indeed, take
+\[
+ \exp((\log X)^{9/10})\le R,\quad (2R)^{10}\le X,\quad
+ R<r\le2R,\quad Y^{100}=R,\quad h=\lfloor Y/(\log X)^4\rfloor ,
+\]
+with $Y>0$. Then
+$Y\ge(\log X)^6$ eventually, so $h\ge256\log X$ and $3h$ exceeds
+both the fixed threshold and $8gG^2=256M$. Also $10h\le r\le n$
+and $n+5h\le4X$. The inequality $e>Y\ge h(\log X)^4$ gives both
+lower bounds on $L$ and makes $L-u$ large enough. Each of
+$1+5C,B,D,B/2$ is at most $Y$. Thus the entire width cost is at
+most $Y^{46}\le R$, which suffices without the intermediate
+estimate $d'\ll R^{1/3}$. This separate test does not assert the
+existence of those primes. We count using other sizes below.
+
+\section{The short interval estimate}\label{si}
+
+We give the analytic argument to specify the use of the theorem
+on zeros. For $q$ a power of two with $q\le N$, a reduced class
+$a\bmod q$, and a positive integer $h$ with $100h^2\le N$, let
+$\theta(t,h;q,a)$ sum $\log p$ over primes in $(t,t+h]$ in that
+class. We prove the following discrete estimate, uniformly for all
+sufficiently large integers $N$,
+\begin{equation}\label{slide}
+ \sum_{t=\lfloor N/4\rfloor}^{4N}
+ \left|\theta(t,h;q,a)-h/\ph(q)\right|^2
+ \ll Nh(\log N)^7 .
+\end{equation}
+We use the theorem \code{LFunction_ne_zero_of_half_lt_re}
+of \cite{GRH}, as in \cite[Remark 3.10]{F}. For every character $\chi\bmod q$,
+$L(s,\chi)\ne0$ if $\Re s>1/2$, apart from the principal pole.
+Only dyadic moduli are needed. Young's estimate for a twisted sum
+over primes \cite[Lemma 10.1]{Y} uses a zero-free region near one.
+It does not give the half-plane used here.
+
+Put $Z=\log N$, $\delta=1/Z$, $\sigma=1/2+\delta$,
+$A(s)=-L'(s,\chi)/L(s,\chi)$ and let $b$ indicate the principal
+character. On the line $\Re s=\sigma$, $|\Im s|\le N$, and on
+the horizontal segments to real part 2 at heights $\pm N$, we have
+$|A(s)|\ll Z^3$. Here is a disk proof. The function
+$F(s)=L(s,\chi)((s-1)/(s+1))^b$ is holomorphic and nonzero on
+$\Re s>1/2$. Partial summation of
+$\sum_{n\le y}\chi(n)=b\ph(q)y/q+O(q)$ gives
+$|F(s)|\ll q(3+|\Im s|)$ on the disks of radius $3/2-\delta/4$
+about $2+it$, $|t|\le N$. At the centre $|F|$ is bounded below
+by the absolutely convergent Euler product. Subtract the central
+value of a holomorphic logarithm from that logarithm, obtaining
+$f$ with $\Re f<K\ll Z$. Schwarz's lemma applied to
+$f/(2K-f)$ bounds $|f|$ by $O(Z/\delta)$ on the disk of radius
+$3/2-\delta/2$. Cauchy's estimate on circles of radius $\delta/4$
+gives $|F'/F|\ll Z/\delta^2$. Restoring the pole factor on the
+indicated segments costs $O(1)$. In Lean the disk argument
+handles zeta. The principal character requires removing the
+Euler factor at two when $q>1$. For nonprincipal characters
+Lean uses a local partial fraction estimate.
+
+Write $\psi_\chi(y)=\sum_{n\le y}\chi(n)\Lambda(n)$.
+For integral $y$ between $\lfloor N/4\rfloor$ and $5N$, finite
+Perron inversion and the shift to $\sigma$ give, with $s=\sigma+it$,
+\[
+ \psi_\chi(y)-by=\frac1{2\pi}\int_{-N}^N A(s)y^s\,\frac{dt}{s}
+                  +O(Z^3).
+\]
+Indeed on $c=1+1/\log y$ the truncated step kernel at $w\ne1$
+has error $O(w^c\min(1,1/(N|\log w|)))$, by integration by
+parts in the tails when $N|\log w|>1$. Otherwise pairing
+opposite heights bounds the kernel by a constant times
+$w^c(1+N|\log w|)$, using $|\sin t|\le |t|$. For $w=y/n$
+outside $[1/2,2]$ the total is $O(y^c Z^2/N)$ by summing
+$(\log n)n^{-c}$. Inside, the harmonic sum in $|y-n|$ costs
+$O(Z^2)$, including the $O(Z)$ endpoint adjustment. The horizontal
+integrals are $O(Z^3)$, and only the principal pole contributes.
+
+Set $U=N/h$, $a(t)=A(s)/(2\pi(s+U))$ and
+$W(x)=\int_{-N}^N a(t)x^s\,dt$. Then $\int |a|^2\ll Z^6/U$.
+For $0\le v\le h$, summing over the starts in \eqref{slide},
+\[
+ \sum_n |W(n+v)|^2\ll N^2\int_{-N}^N |a(t)|^2\,dt .
+\]
+To see this, remove the factor $(n+v)^\sigma\ll\sqrt N$
+and use duality. Majorize the indicator of $[-N,N]$ by
+$\exp(1-t^2/N^2)$. The Gaussian integral for the pair $m,n$
+is $O(N\exp(-c_1(m-n)^2))$ for an absolute $c_1>0$, since the
+logarithms are separated by at least $|m-n|/(5N)$.
+The row sums are $O(N)$, which proves the bound by
+$2|u_m u_n|\le |u_m|^2+|u_n|^2$.
+
+The difference of the two Perron integrals is exactly
+\[
+ W(n+h)-W(n)+U\int_0^h W(n+v)\,\frac{dv}{n+v}.
+\]
+This follows by integrating $x^{s-1}$ and using
+$1/s=1/(s+U)+U/(s(s+U))$. Cauchy's inequality and $Uh=N$
+bound the sum of its squares by $O(NhZ^6)$. The endpoint errors
+cost $O(NZ^6)$. Thus uniformly in $q,\chi,h$ in the ranges above,
+\begin{equation}\label{chars}
+ \sum_{n=\lfloor N/4\rfloor}^{4N}
+ |\psi_\chi(n+h)-\psi_\chi(n)-bh|^2\ll Nh(\log N)^6 .
+\end{equation}
+Orthogonality and Cauchy's inequality bound the
+squared error in one reduced class by the average of the squared
+character errors. The total weight of proper prime powers up to
+$5N$ is $O(\sqrt N Z)$, by counting their bases and exponents.
+Each occurs in at most $h$ intervals, each interval carrying at most
+$O(hZ)$ weight. Their contribution to the squared norm is therefore
+$O(NhZ^2)$ since $100h^2\le N$. For the passage to primes the
+formal proof weakens \eqref{chars} to exponent seven before
+combining the two errors. This gives \eqref{slide}.
+
+\section{Counting the exceptions}\label{count}
+
+We now prove Theorem~\ref{main}. Fix $\eta>0$, put
+$T=\log X$, $J=\log T$ and $w=J^{-1+\eta}$.
+Choose the packets through $4X$ as above and put $q=M$.
+Use all primes $r\equiv1\bmod q$ in
+$(\exp(\sqrt T),\sqrt X]$, denoting this set by $P$. Then
+\[
+ \mu=\sum_{r\in P}\frac1r\ge\frac{J}{48q},\qquad \mu w\ge64
+\]
+eventually. Indeed $q=J^{o(1)}$. The progression estimate used in
+\cite[Sections 10.2 and 11]{Y} applies on the whole range since
+$q\le\sqrt T$. Partial summation of
+$\theta(y;q,1)=y/\ph(q)+O(y/\log^2 y)$ against $1/(y\log y)$
+gives $(J/2-\log 2)/\ph(q)+O(1/T)$, which suffices. The Lean
+proof only uses the lower bound.
+
+\subsection*{One cofactor interval}
+For a fixed $r$ put
+\[
+ N=\lceil X/r\rceil,\quad Z=\log N,\quad
+ h=\lceil Z^{200}\rceil,\qquad Y=hZ^4.
+\]
+Thus $q\le Z$, $100h^2\le N$, $10h\le Y\le hZ^5$ and
+$Y^{10}\le N$ uniformly for large $X$. If $X\le rn\le2X$
+then $N\le n\le2N$. For such odd $rn$ the test \eqref{test}
+again suffices. In fact $3h$ exceeds the threshold and $256M$,
+and $5h+3\le n$, $n+5h\le4X$. Since $5h\le N$,
+$hZ^4$ dominates both $500h$ and $5h\log^3(5h)$.
+Finally $h\le Z^{201}$ gives $e\le Z^{206}$ and
+\[
+ (1+5C) B^2(De)^{14} B/2\le Z^{1+2+207\cdot14+1}
+       = Z^{2902}\le T^{4000}\le r .
+\]
+
+For $N\le n\le2N$ write $z=h\lfloor n/h\rfloor$ and
+$I=[z-4h,z-3h)$. Let $\mathcal E$ be the primes in $(Y,2Y]$
+and $\rho=\sum_{e\in\mathcal E}1/e$. Define
+\[
+ f(n)=\frac{\ph(q)}h\sum_{\substack{p\in I\\q\mid 2n-1-p}}\log p,
+ \quad
+ F(n)=\frac{\ph(q)}{h\rho}
+ \sum_{\substack{p\in I\\q\mid 2n-1-p}}\log p
+           \sum_{e\in\mathcal E}\ind_{e\mid 2n-1-p},
+\]
+where $p$ runs over primes. Since $e$ is odd and $q$ dyadic,
+$F(n)>0$ gives \eqref{test}. We show that $O(N/Z)$ cofactors fail.
+
+First take $f(n)<1/2$. The tested class $2n-1\bmod q$ is reduced.
+Put $L_0=\lceil Z^{11}\rceil$. The right-closed window starts just
+after $z-4h-1$. Moving this integer start forward by less than $L_0$
+changes its prime weight by at most
+$L_0\log(4N)\le h/(4\ph(q))$. All these starts occur in
+\eqref{slide}. Each resulting start determines its original block
+since $L_0\le h$, with at most $h$ choices of $n$. Summing
+\eqref{slide} over the classes, the number of such $n$ is at most
+\[
+ \frac{16\ph(q)^2}{h^2 L_0}\,h q K_0 NhZ^7
+ \le 16K_0 N/Z ,
+\]
+where $K_0$ is the constant in \eqref{slide}.
+
+\subsection*{Removing the extra divisor}
+For the other failures $F=0$ and $f\ge1/2$. We use the following
+variant of Young's Lemma 9.1 \cite{Y}. Young credits the fourth
+moment method to \cite[Section 2]{F16}. We need the bound
+\[
+ \sum_{N\le n\le2N}|F(n)-f(n)|^2\le N/Z .
+\]
+Here is a proof with the padding and indexing used in Lean.
+On $\Z/(8h)$ use representatives $0\le i,j<8h$. In block $z=ht$
+put $\lambda_t(i)=\log p$ if $i<h$ and $p=ht-4h+i$ is prime,
+and zero otherwise. Define
+\[
+ K_t(j)=\ind_{q\mid ht+j}\sum_{e\in\mathcal E}
+               (\ind_{e\mid ht+j}-1/e).
+\]
+For $n=ht+u$, $0\le u<h$, the convolution $\lambda_t*K_t$
+at $4h+2u-1$ is $h\rho(F(n)-f(n))/\ph(q)$. Indeed
+$4h+2u-1-i$ is always in the chosen range for $i<h$.
+The output positions in one block are distinct.
+
+Use the unnormalized Fourier transform and
+$B_0=\lfloor 2N/h\rfloor+1$ blocks starting at zero. For a fixed
+frequency each $e$ contributes at most two in absolute value to
+$\widehat K_t$, since $e>8h$. In the fourth power expansion
+there are $O(Y^2)$ tuples without a singleton. For a singleton $e$
+let $d$ be $q$ times the product of the other three primes with
+repetition. Shifting $t$ by $d$ preserves their contributions and
+the class modulo $q$. Over $e$ such shifts the remaining factor
+sums to zero since $(hd,e)=1$. Thus every full period of $ed$
+blocks cancels, also for conjugated factors. The remainder costs
+$O(qY^4)$ per tuple. Consequently at every frequency
+\[
+ \sum_{t<B_0}|\widehat K_t|^4
+      \ll B_0Y^2+qY^8\ll B_0Y^2,
+\]
+using $B_0\ge N/h\ge Y^9$ and $q\le Y$.
+Parseval bounds the squared norm of the convolution in a block
+by $O(hZ^2)\max|\widehat K_t|^2$. By Cauchy's inequality the
+sum of the squared maxima is $O(B_0Y\sqrt h)$, on summing
+the fourth powers over the $8h$ frequencies. The prime number
+theorem on $(Y,2Y]$ gives $\rho\gg1/Z$. After normalization the
+total is
+\[
+ \ll (Z^2/h)^2 hZ^2 B_0Y\sqrt h
+ \ll NZ^6Y/h^{3/2}\le NZ^{11}/\sqrt h=o(N/Z).
+\]
+This proves the required estimate. Each remaining failure costs
+at least $1/4$ in this sum.
+
+\subsection*{Returning to the multipliers}
+Let $E$ consist of the odd integers of $[X,2X]$ with no successful
+choice of divisor and test. For each $r\in P$, division by $r$
+injects its multiples in $E$ into the failed cofactors. Since
+$N\le 2X/r$ and $Z\ge T/2$, there are $O(X/(rT))$ such
+multiples, hence at most $Xw/(4r)$ eventually.
+For $t(m)=\sum_{r\in P}\ind_{r\mid m}$ we have
+\[
+ \sum_{m\le2X}(t(m)-\mu)^2\le 2X\mu+2\mu |P|\le4X\mu.
+\]
+Indeed the first moment is at least $2X\mu-|P|$. In the second
+moment bound the diagonal by $2X\mu$ and each ordered distinct
+pair by $2X/(rs)$. Sum the inequality
+$\mu^2\le(t(m)-\mu)^2+2\mu t(m)$ on $E$ to obtain
+\[
+ |E|\le 4X/\mu+Xw/2\le Xw .
+\]
+
+Finally a success at an odd multiplier persists under doubling.
+Use the odd interval bound at $\min(\eta/2,1/2)$. Odd parts at
+most $\sqrt X$ account for $O(\sqrt X\log X)$ multipliers.
+For each power $2^a$ cover the remaining odd parts up to $X/2^a$
+by intervals $[2^j,2^{j+1}]$ meeting this range. Their lower
+endpoints sum to at most $2X/2^a$ and their double logarithms
+are comparable to $J$. Summing over $a$ and absorbing the fixed
+constant gives the asserted bound. Lean implements these two sums
+by successive halving inequalities for prefix counts.
+Taking $\eta=1/2$ gives the qualitative assertion. Now
+$D(x)\ge\lfloor x/8\rfloor-E_8(\lfloor x/8\rfloor)$ and
+$E_{64}(X)\le E_8(X)$ by three doublings. This completes the
+proof of Theorem~\ref{main}.
+
+\section{Shared formal proofs}
+
+The project for \cite[Sections 2 and 3]{F} supplies the definition
+of $H$, the calculus of widths, the Paley blocks, the packet growth
+argument, the prime estimates at long endpoints and the divisor
+variance. In particular the six product proof of the packet bound
+provides even as well as odd lengths. We use neither the Gowers
+uniformity input of \cite[Section 3.1]{F} nor its almost all
+conclusion. Conversely Theorem~\ref{main} gives that conclusion for
+64 without proving the other assertions of \cite{F}.
+
+The project on orders $4P$ for primes $P\equiv1\pmod8$
+\cite[Theorem 1]{FP} supplies the Lean proof of \eqref{slide},
+the block and class indexing and the cofactor test. Proposition 2 of
+\cite{FP} bounds an integral over real starts. Here we use the sum over integer
+starts in \eqref{slide}. We count all odd multipliers in the interval,
+so a saving of $1/\log N$ suffices after summation over divisors.
+We do not use the conclusion of \cite[Theorem 1]{FP}.
+
+\appendix
+\section{Lean verification}\label{lean}
+
+The standalone project is \code{submitted-lean/young-eight} at \leanrepo.
+In \code{Eight/Statements.lean}, \code{missing8 X} is the set of
+$m$ from 1 through $X$ for which \code{Young.H (8*m)} fails.
+The theorem \code{Young.almostAllEightRate} proves the following
+proposition in namespace \code{Young}.
+\begin{verbatim}
+def AlmostAllEightRate : Prop :=
+  forall eta : Real, 0 < eta -> Filter.Eventually (fun X : Nat =>
+    ((missing8 X).card : Real) <=
+      X * Real.log (Real.log X) ^ (-1 + eta)) atTop
+\end{verbatim}
+Use Lean 4.38.0-rc2 and Mathlib at \code{3b556f8}.
+In the project directory run
+\begin{verbatim}
+./prepare.sh
+lake build
+lake env lean -j1 -DElab.async=false EightAudit.lean
+\end{verbatim}
+The script fetches the Mathlib cache and applies the included
+compatibility patches to the pinned dependencies. The last command
+prints the statements, relevant definitions and axiom lists.
+For each of the 19 results, \texttt{\#print axioms} reports exactly
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+
+Within \code{Young} we write \code{E} for \code{Eight} and
+\code{P} for \code{PrimeOrders}. A file given by its base name
+is in \code{Eight/} and has suffix \code{.lean}.
+The separate test in \code{E.sectionEight} (\code{Results}) uses
+the intervals of \cite[Section 8]{Y} with the domain conventions
+described above. The count \code{E.primeTests} (\code{PrimeTests})
+allows other scales. In particular it does not assert the
+prime-divisor moment of \cite[Section 11]{Y}.
+The explicit row result is \code{E.finishRowsBound}
+(\code{FinishRows}). Width addition uses \code{R.fit} in
+\code{Young/Widths.lean}. Lean checks all results asserted here,
+including Theorem~\ref{main}, \eqref{slide} and \eqref{chars}.
+None of these three statements requires an unproved hypothesis.
+
+The following table covers all numbered theorems and lemmas of
+\cite{Y}. The first two rows give Theorem~\ref{main}
+of this note. The last two rows refer to estimates in this note.
+
+\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.04}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\noindent\begin{tabular}{@{}P{.115\linewidth}P{.408\linewidth}P{.435\linewidth}@{}}
+\toprule
+Result & Declaration and file & Scope of the verification\\
+\midrule
+Thm.\ 1.1 & \code{almostAllEightRate}, \code{densityEight} in \code{Results}
+ & Same rate and lower density, with eventual inequalities.\\
+Corollaries & \code{almostAllEight}, \code{almostAll64_from_eight} in \code{Results}
+ & Qualitative conclusions for 8 and 64, counting odd and even multipliers.\\
+Thm.\ 2.1 & \code{E.otherWidth} in \code{Finite}
+ & Same width, uniform threshold and explicit coefficient in the construction.\\
+Lem.\ 3.1 & \code{E.Packets.skew}, \code{E.Packets.weighted} in \code{TwoSkew}
+ & Both parts. Part (ii) allows the weaker lower bound described above.\\
+Lem.\ 4.1 & \code{E.squareFactors} in \code{SquareFactors}
+ & Same assertion, using a stronger order estimate.\\
+Lem.\ 5.1 & \code{E.Rows.Exchange.rectangles} in \code{Rectangles},
+ \code{E.Rows.Exchange.doubles} in \code{Differences}
+ & Both parts in additive cost form. The two constants are 3 and 34.\\
+Lem.\ 9.1 & \code{P.Removal.replacement_pow}, \code{P.uniformReplacement} in \code{Young91}
+ & Variant on $[N,2N]$. Saving $Z^{-j}$ if $h\ge Z^{2j+23}$ under
+ the stage bounds. We use $j=1$.\\
+Lem.\ 9.2 & No corresponding theorem
+ & The second moment on multiples is bypassed by \eqref{slide}.\\
+Lem.\ 10.1 & No corresponding theorem
+ & No sharp twisted sum over the divisor primes is used.\\
+Lem.\ 10.2 & No corresponding theorem
+ & The proof counts failed cofactors without comparing two scales.\\
+\midrule
+\eqref{slide} & \code{P.package_si} in \code{PrimeOrders/Closed.lean}
+ & Sliding prime count in one reduced class, with exponent seven.\\
+\eqref{chars} & \code{P.characterSix} in \code{CharacterBound}
+ & Character sum before removing prime powers, with exponent six.\\
+\bottomrule
+\end{tabular}
+\endgroup
+\smallskip
+
+\section*{Provenance}
+Young proved the theorem and supplied the construction and original
+count \cite{Y}. Under the author's direction, OpenAI Codex agents
+running \code{gpt-6.3-astra} developed the changes of argument,
+wrote the Lean proofs for this project and drafted this note.
+The agents working on \cite{FP} supplied the interval estimate.
+The earlier Lean development is credited in
+\cite[Lean proofs and use of AI]{F}. Claude Code coordinated the
+work, running \code{claude-opus-5-5} for most of it and
+\code{claude-fable-5-2} for part.
+A separate Codex agent running \code{gpt-6.3-astra} compared the
+formal statements of Theorem~\ref{main} and the prime test,
+including their definitions, with \cite[Theorem 1.1 and Section 8]{Y}.
+Claude Code reran the development audit in a fresh build before the
+separate check of \eqref{chars} was added. Of the 65 declarations,
+two used only \code{propext} and 63 used all three axioms listed
+above. A Codex agent built the standalone project from source with
+the Mathlib cache and ran the audit including \eqref{chars}.
+A second separate Codex agent compared every statement printed by
+that audit, and each row of the table in Section~\ref{lean}, with
+this note and with \cite{Y}. Claude Code checked that the standalone
+sources match the snapshot and reran its audit. All 19 lists contain
+exactly the three axioms above.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Alpoge} L.~Alp\"oge, \emph{Untitled note on the Riemann hypothesis},
+\href{https://alpo.ge/remark.pdf}{alpo.ge/remark.pdf}, 20 November 2026.
+The proof is the Lean development \cite{GRH}.
+\bibitem{GRH} L.~Alp\"oge and Lean community contributors,
+\emph{riemann-hypothesis: a Lean proof of the Riemann hypothesis and
+of GRH for Dirichlet $L$-functions}, revision \code{cd1812347050},
+\href{https://github.com/leanprover-community/riemann-hypothesis/tree/cd181234705059a5719c24808d66945e79a23cab}{leanprover-community/riemann-hypothesis},
+\code{src/Main.lean} and \code{src/Statements.lean}.
+\bibitem{F} P.~Farrell, \emph{Hadamard orders after Young: almost
+all multiples of 64, prime targets, explicit bounds, and a formal
+verification of Young's theorem}, Hexagon 2612.09452v1 (2026).
+\bibitem{F16} P.~Farrell, \emph{Real Hadamard matrices at almost all
+multiples of sixteen}, Hexagon 2612.09468v1 (2026).
+\bibitem{FP} P.~Farrell, \emph{Hadamard orders $4P$ for almost all primes
+$P\equiv 1\pmod 8$ via Young's construction}, Hexagon 2612.11821v1 (2026).
+\bibitem{V} H.~Verma, \emph{Skew and symmetric Hadamard matrices with
+a prescribed odd part}, arXiv:2612.27940v1 (2026).
+\bibitem{Y0} C.~Young, \emph{A positive lower density of real Hadamard
+orders}, Hexagon 2612.08633v1 (2026).
+\bibitem{Y} C.~Young, \emph{Almost all multiples of eight are Hadamard
+orders}, Hexagon 2612.10047v1 (2026).
+\end{thebibliography}
+\end{document}
