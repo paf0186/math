@@ -507,6 +507,10 @@ The proof of the fixed-size law uses the following calculations.
   of signed halves gives a sign exactly when its corner is not
   Hadamard. It applies this test simultaneously to any bases
   described by their coordinate lines and selected quadruples.
+* [WalshMarksAudit.lean](WalshMarksAudit.lean) identifies a Walsh
+  edge by a binary determinant. For any fixed incidence matrix
+  it bounds the error in the product law when the plane parameters
+  are sampled independently.
 * [RateAudit.lean](RateAudit.lean) combines the Gram means with the
   exceptional count. [AvoidAudit.lean](AvoidAudit.lean) proves the
   fixed-size avoidance estimate directly by conditioning independent
