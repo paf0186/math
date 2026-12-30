@@ -71,6 +71,9 @@ space without knowing a target.
 | Common denominators, integer comparisons and operand sizes for every record | Formal, `FractionBound.compare`, `gram_operand`, `prediction_operand`, `draw_operand`, `quantile_operand`, `load_operand`, `load_product`, `load_sum`, `mask_product`, `size_operand` | ArithmeticAudit.lean |
 | Uniform bound for all supplied integer cutoffs up to Dn | Conditional only on `PrescribedErasureListing`, `listing_at_cutoff` | ArithmeticAudit.lean |
 | Rectangular trades for every binary subspace | Formal, `annihilates_iff`, `subspace_diff`, `subspace_hadamard`, `subspace_distance`, `subspace_injective` | WalshAudit.lean |
+| Fresh observations, probability of a tie or win and error on the exact repair list | Formal, `Fresh.pair_tie_or_beat_le`, `Fresh.fresh_failure_le`, `Fresh.fresh_failure_le_inv_sq`, `Fresh.exhaustive_fresh_failure_le_inv_sq` | FreshUpperAudit.lean |
+| Walsh alternatives with noise, second moment and vanishing average success bound | Formal, `Fresh.sample_second_moment`, `Fresh.walsh_average_success_le`, `Fresh.walsh_success_bound_tendsto_zero` | FreshLowerAudit.lean |
+| Walsh graph trade intersections and threshold for missing a trade without flips | Formal, `graphTrade_inter_card`, `graphMap_low_rank_card`, `clean_mean`, `clean_second_moment`, `clean_miss_tendsto_zero`, `clean_miss_tendsto_one` | CleanAudit.lean |
 | Walsh centre and distinct graph trades at distance n | Formal, `graphTrade_hadamard`, `graphTrade_distance`, `graphTrade_injective`, `walsh_list_lower` | WalshAudit.lean |
 
 The probability argument proves existence directly by a finite
@@ -100,8 +103,10 @@ implementing those loops and their data structures.
 The [fresh sample bounds](list-repair/fresh.md) concern a fixed
 target in the list. The noisy lower bound is for estimation, the
 clean lower bound for uniqueness among consistent candidates.
-The channel calculation and Walsh intersection estimates are on
-paper pending separate audits.
+The noisy bound in Lean uses disjoint decision events for fixed
+estimators. Conditioning on an independent random seed gives the
+randomized version on paper. The clean upper limit excludes only
+the graph trades in the displayed family.
 
 ## Recovery from products of rows
 

@@ -23,22 +23,24 @@ flips we give a lower bound for unique consistency.
 
 ## The upper bound
 
-For a fixed competitor at distance $d$ from $H$, write $P,Q$
-for the two probability mass functions on observed arrays. On any
-outcome of positive $P$ mass where the competitor ties or wins,
-$Q\ge P$. Indeed, both candidates face the same erasure pattern
-and each extra disagreement replaces a correct-sign factor by
-the smaller wrong-sign factor. This includes $\rho=1$, when a
-tie requires erasing all differences. Summing $\sqrt{PQ}$ and
-factoring over cells bounds the probability by
+Fix a competitor at distance $d$ from $H$. At a cell where the
+two signs differ, let $W$ be the disagreement score of $H$ minus
+that of the competitor. Thus $W$ is $0$ on erasure, $-1$ on a
+correct observation and $1$ on a flip. The estimate
+$e^t\le1+t+t^2$ for $|t|\le1$ gives
 
 $$
- (1-p+p\sqrt{1-\rho^2})^d\le \exp(-p\rho^2 d/2).
+ E e^{\rho W/2}\le 1+\tfrac\rho2 E W+\tfrac{\rho^2}4 E W^2
+ =1-p\rho^2/4\le e^{-p\rho^2/4}.
 $$
 
-The weaker exponent $-p\rho^2d/4$ also follows from Kline,
-Hexagon 2612.04862, Section 1, Noise remark, and its proof in
-Section 6. Distinct Hadamard matrices have $d\ge n$ by Farrell,
+A tie or win requires the sum of these independent scores to be
+nonnegative. Markov's inequality applied to its exponential gives
+probability at most $\exp(-p\rho^2 d/4)$. This is the noise
+estimate of Kline, Hexagon 2612.04862, Section 1, Noise remark,
+and its proof in Section 6. It includes $\rho=1$.
+
+Distinct Hadamard matrices have $d\ge n$ by Farrell,
 Hexagon 2612.11583, Section 3. The union bound therefore gives
 at most $|L|\exp(-np\rho^2/4)$ even counting ties as failures.
 By [nested completion](nested.md) and the record count,
@@ -86,8 +88,8 @@ $$
 $$
 
 For any estimator let $D_M$ be the event that it returns $H_M$.
-The events are disjoint. Include any independent random seed in
-the experiment, leaving the ratios unchanged. Cauchy-Schwarz in
+The events are disjoint for each fixed random seed. We may
+average the same bound over any independent seed afterwards. Cauchy-Schwarz in
 the sum and expectation gives average success at most
 
 $$

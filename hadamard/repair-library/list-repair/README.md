@@ -190,7 +190,9 @@ at orders 8, 16 and 32, respectively.
 ## Lean and remaining work
 
 The Lean project imports the rational sign and Hadamard predicates
-from the deposited after-Young v2 port. The rational formulation
+from the deposited after-Young v2 port. The fresh observation proof
+also imports `Switch.Bound` from the frozen minimum trade project.
+The rational formulation
 suffices for the real sign matrices in question because every entry,
 Gram and count is rational. `Audit.lean` prints the statements and
 axioms. It covers the two Grams, the cubic decomposition, the edit
@@ -245,6 +247,18 @@ bound from 2612.04791, Proposition 5.6 and Theorem 5.5, enter as
 explicit hypotheses. The final translation from arithmetic and
 operand bounds to a bit cost remains on paper. The script checks the
 reduction at small orders.
+
+[FreshUpperAudit.lean](FreshUpperAudit.lean) checks the product law
+with erasures and sign flips, including ties in the failure event.
+Theorem `Fresh.exhaustive_fresh_failure_le_inv_sq` applies the
+bound to the exact list at real radius Cn.
+[FreshLowerAudit.lean](FreshLowerAudit.lean) bounds average success
+on the Walsh alternatives for any disjoint decision events and
+shows that the bound tends to zero at the stated noise levels.
+[CleanAudit.lean](CleanAudit.lean) checks the graph trade intersection
+size, moments and both limits for missing a whole trade without
+sign flips. The latter limits concern the indicated family of
+trades, which suffices for the lower bound on unique consistency.
 
 [NestedAudit.lean](NestedAudit.lean) checks the pivot coordinates,
 trial count, dimension drop and bound on partial extensions in each
@@ -304,4 +318,7 @@ lake env lean -j1 NestedAudit.lean
 lake env lean -j1 ArithmeticAudit.lean
 lake env lean -j1 TailAudit.lean
 lake env lean -j1 WalshAudit.lean
+lake env lean -j1 FreshUpperAudit.lean
+lake env lean -j1 FreshLowerAudit.lean
+lake env lean -j1 CleanAudit.lean
 ```
