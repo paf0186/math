@@ -14,7 +14,6 @@ roots = ["Young.Widths"]
 [[lean_lib]]
 name = "NearMiss"
 srcDir = "../../../submitted-lean/near-miss-threshold"
-roots = ["NearMiss.Family"]
 
 [[lean_lib]]
 name = "Masks"
@@ -22,4 +21,3 @@ name = "Masks"
 [[lean_lib]]
 name = "Switch"
 srcDir = "../../../submitted-lean/minimum-trades"
-roots = ["Switch.RealBlocks"]
