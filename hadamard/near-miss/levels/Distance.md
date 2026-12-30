@@ -106,6 +106,13 @@ At order 12 each diagonal field block of D is the all-positive
 2 by 2 matrix, by its row sums. Each off-diagonal block has row
 and column sums zero and hence two possible orientations. The
 program enumerates all 4096 orientations and checks both defects.
+[OrientationsAudit.lean](OrientationsAudit.lean) independently checks
+the count and classification. The field sums force the stated block
+forms. Orthogonality of the first row from each field leaves 128
+orientations. Each retained form comes from the displayed example by
+swapping rows and columns within fields, so both defects are correct.
+The proof of `Orientations.one_orbit` starts from arbitrary positive
+Hall cuts and derives the labels and a global sign.
 
 At order 20 we use the three Hadamard classes in Orrick,
 arXiv:math/0507515v4, Section 6, and the three corresponding
@@ -151,7 +158,7 @@ The [Lean audit](DistanceAudit.lean) checks the general bounds
 and repair, the two concrete defect and witness pairs, and the
 order 12 lower bound under the stated column counts. Those
 counts and the exact distance of the displayed order 12
-representative are also checked in Lean. The search for all the orbits runs in C++.
+representative are also checked in Lean. At twenty, C++ supplies the upper bound on the number of orbits.
 [TwentyAudit.lean](TwentyAudit.lean) proves the order 20 distance
 for all inputs satisfying the cuts.
 [HallCensusAudit.lean](HallCensusAudit.lean) verifies that the seven

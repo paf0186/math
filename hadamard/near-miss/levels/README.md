@@ -71,8 +71,10 @@ classes have distance twenty-two. The distance follows for every such
 input from [Twenty](Twenty.md). [HallCensusAudit.lean](HallCensusAudit.lean)
 also verifies seven pairwise inequivalent representatives and the
 real rank of both positive Hall defects. The upper bound on the
-number of classes and coverage
+number of classes at twenty and coverage
 of the census use the external C++ and Python programs.
+[OrientationsAudit.lean](OrientationsAudit.lean) proves that all positive
+Hall inputs at twelve are equivalent and counts the 128 retained forms.
 [CensusAudit.lean](CensusAudit.lean) checks each of the four distant
 examples, as well as the occurrences of distances two and eight on
 the order eight boundary. [HomogeneousAudit.lean](HomogeneousAudit.lean)
@@ -134,9 +136,9 @@ From this directory fetch the Mathlib cache before building.
     ./audit.sh
 
 [Levels.lean](Levels.lean) imports the final modules. The
-[script](audit.sh) saves the build log and thirteen audit logs in
+[script](audit.sh) saves the build log and fourteen audit logs in
 .lake/audits or a directory supplied as its argument. It checks
-all 93 axiom reports against propext, Classical.choice and
+all 101 axiom reports against propext, Classical.choice and
 Quot.sound. These files list the statements to compare with the
 proofs above.
 
@@ -147,4 +149,4 @@ proofs above.
 | Hall form and repair | [Hall](HallAudit.lean), [Distance](DistanceAudit.lean) |
 | Sharp lower bounds and small order | [Lower](LowerAudit.lean), [Exception](ExceptionAudit.lean), [Twelve](TwelveAudit.lean), [Twenty](TwentyAudit.lean) |
 | Census examples and supporting counts | [Census](CensusAudit.lean) |
-| Rank and Hall representatives | [HallCensus](HallCensusAudit.lean) |
+| Rank and Hall representatives | [HallCensus](HallCensusAudit.lean), [Orientations](OrientationsAudit.lean) |
