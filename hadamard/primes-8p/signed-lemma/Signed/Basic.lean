@@ -32,12 +32,12 @@ structure SignedPattern [Fintype I] [DecidableEq I] (n : Nat)
   rotate : forall i j, W (row.perm i) (col.perm j) = row.sign i * col.sign j * W i j
 
 def Realized (n m : Nat) (tau : Equiv.Perm X) (F : Counts X) : Prop :=
-  Exists fun I : Type => Exists fun inst : Fintype I => Exists fun dec : DecidableEq I =>
+  Exists fun I : Type => Exists fun _inst : Fintype I => Exists fun _dec : DecidableEq I =>
     Exists fun f : I -> X -> Prop => Fintype.card I = m /\ defect f = F /\
       Nonempty (SignedPattern n tau f)
 
 def Width (n b : Nat) (tau : Equiv.Perm X) : Prop :=
-  Exists fun I : Type => Exists fun inst : Fintype I => Exists fun dec : DecidableEq I =>
+  Exists fun I : Type => Exists fun _inst : Fintype I => Exists fun _dec : DecidableEq I =>
     Fintype.card I = 2*n*b /\
       Nonempty (SignedPattern (2*n) tau (fun _ : I => fun _ => True))
 

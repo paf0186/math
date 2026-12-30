@@ -5,4 +5,4 @@ cd "$(dirname "$0")"
 ./imports.sh "$1"
 lake exe cache get
 lake build --no-build Mathlib
-lake build Signed.Basic
+lake build Signed.Interface
