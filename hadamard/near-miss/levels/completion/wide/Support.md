@@ -80,6 +80,24 @@ pair against the 74 records with their explicit full extensions.
 Thus an error in the external programs could change an experimental
 count, but could not supply a missing case in the minimality proof.
 
+## Signed equivalence at the first three orders
+
+The same support reductions also give the counts of matching classes.
+[FirstAudit.lean](../../FirstAudit.lean) checks `Small.Orbit.one8`,
+`one12` and `one16`. Each statement exhibits a matching sign square
+and gives signed permutations taking any matching input of that order
+to its entries. This part also uses the order eight support search.
+Each row there selects one unused column, so a single column swap
+at each step suffices.
+
+[Orbit.lean](../../Levels/Completion/Small/Orbit.lean) tracks the
+original square throughout the prefix and signing steps. A sign change
+on just the U part swaps the corresponding two rows or columns.
+Changing both parts negates the two rows or columns.
+[OneClass.lean](../../Levels/Completion/Small/OneClass.lean) checks
+the remaining permutations and signs between the terminal pairs.
+Thus no assumption about completeness of the census is required.
+
 ## Regeneration
 
 From this directory use the same nauty 2.8.9 build as in

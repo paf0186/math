@@ -67,8 +67,9 @@ proof through order 24 and [the obstruction](Ternary.md) at 28.
 [Small orders and samples](wide/) gives algorithms, scripts, all
 counts and row witnesses. The results below are finite computations
 with the specified coverage. The two sharp counterexamples and the general results in the
-preceding sections have Lean proofs. The counts below come from
-the search programs. [SmallAudit.lean](../SmallAudit.lean) checks
+preceding sections have Lean proofs. The search programs also supply the counts below.
+[FirstAudit.lean](../FirstAudit.lean) verifies the matching class
+counts through 16 independently. [SmallAudit.lean](../SmallAudit.lean) checks
 all choices for the displayed representatives at 8, 12 and 16, and
 one successful choice on each of 74 distinct normalized pairs at 24.
 It also checks that any full choice exhausts the possible added
@@ -144,7 +145,7 @@ Mathlib cache before building.
 
 The [audit script](audit.sh) writes a build log and one log for
 each file below in .lake/completion-audits or a directory given
-as its argument. It checks all 137 axiom reports and accepts only
+as its argument. It checks all 146 axiom reports and accepts only
 propext, Classical.choice and Quot.sound. The data checks use
 kernel reduction. Neither search programs nor externally supplied
 lemmas are trusted to prove the two failures.
@@ -163,4 +164,4 @@ lemmas are trusted to prove the two failures.
 | Small orders, partial extensions and uniqueness | [Small](../SmallAudit.lean) |
 | Independent sign changes and exhaustive signings | [Signing](../SigningAudit.lean) |
 | Coverage of the support search | [Prefix](../PrefixAudit.lean) |
-| First failure and every smaller order | [First](../FirstAudit.lean) |
+| First failure, smaller orders and matching classes through 16 | [First](../FirstAudit.lean) |

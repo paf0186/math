@@ -71,15 +71,15 @@ with its negative. The following proofs also cover partial extensions.
 | [Ternary obstruction](completion/Ternary.md) at 20 and 28. At eight every choice works. | Formal. `Ternary.obstruction`, `no_twenty`, `no_twenty_eight`, `Small.all_eight`. | TernaryAudit.lean, SigningAudit.lean |
 | [Small inputs](completion/wide/README.md). The listed representatives have 4, 6 or 8 lines on all 16, 64 or 256 masks respectively. There are 74 distinct normalized pairs at 24 with a successful choice on each. | Certified computation. `Trial.complete`, `all_choices`, `every8`, `every12`, `every16`, `size24`, `distinct24`, `success24`. | SmallAudit.lean |
 | [Coverage](completion/wide/Support.md). Every permissible support reaches the checked lists at 12, 16 and 24. At 24 the four supports give signing counts (36,0), (0,skipped), (2,32) and (1,10). | Certified computation. `Prefix.pick_row`, `move`, `step`, `both`, `Small.normalize_signs`, `transfer`, `covered`, `countsA` through `countsG`, `hits_all`, `supported_success`. Lean checks the permutations on the edges. | PrefixAudit.lean, SigningAudit.lean |
+| [Matching class counts](completion/wide/Support.md). There is exactly one class under independent signed row and column permutations at each of 8, 12 and 16. | Certified computation. `Small.Orbit.one8`, `one12`, `one16` prove existence and carry every original square to the stated representative. | FirstAudit.lean |
 | Every orthogonal selection extends at 8, 12 and 16. Some choice extends on every input at 24. The first failure is at 32. | Certified computation. `Small.every_selection`, `all_twenty_four`, `below32`, `first_failure`. This is an unconditional least-order assertion for multiples of four starting at eight. | FirstAudit.lean |
 | [Order 32](completion/certificate/) and [order 36](completion/odd/). The sharp maxima are eight and ten added rows on the two explicit inputs. | Certified computation. `Pair.short_bound`, `eight_more`, `sharp`, `shortOdd_all`, `Counterexample.failure`, `Pair.residue_bound`, `Odd.complete`, `ten_more`, `Odd.failure`. | BesselAudit.lean, BoundAudit.lean, WitnessAudit.lean, FailureAudit.lean, OddAudit.lean |
 
 The external counts below are separate from the least-order proof.
 
-* **On paper.** [Small orders](completion/wide/README.md) reports one
-  matching class each at 8, 12 and 16. The proof of extension transports
-  choices without counting orbits. The historical prefix counts for the
-  sorted, quota-pruned support search at 24 require checking that pruning
+* **On paper.** The historical prefix counts for the
+  [sorted, quota-pruned support search at 24](completion/wide/README.md)
+  require checking that pruning
   and the distinctness of its representatives. The Lean proof uses
   only weight and even overlap, which gives different prefix counts.
 * **On paper.** At 24 the full-choice counts 548, 654, 690 and 713

@@ -117,8 +117,9 @@ from the scratch file q6 produced below, run
 
 The Lean proof of [support coverage](Support.md) also checks every
 choice at orders twelve and sixteen independently of the census.
-The counts of inequivalent inputs in the census and the numbers
-of successful masks at 24 still use the external programs.
+[FirstAudit.lean](../../FirstAudit.lean) also checks the one-class
+counts at 8, 12 and 16. The numbers of successful masks at 24
+still use the external programs.
 
 ## Sampled inputs at orders 32 and 40
 
