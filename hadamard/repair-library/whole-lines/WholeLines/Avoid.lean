@@ -58,7 +58,7 @@ theorem union_le (P : Ω → Prop) (S : Finset J) (E : J → Ω → Prop)
 
 def avoid (E : J → Ω → Prop) (S : Finset J) (x : Ω) := ∀ j ∈ S, ¬ E j x
 
-theorem drop_neighbors (E : J → Ω → Prop) (S : Finset J) (D : J → Prop) (P : Ω → Prop) :
+theorem drop_neighbors (E : J → Ω → Prop) (S : Finset J) (D : J → Prop) [DecidablePred D] (P : Ω → Prop) :
     prob (fun x => P x ∧ avoid E (S.filter D) x) ≤
       prob (fun x => P x ∧ avoid E S x) +
       ∑ j ∈ S.filter (fun j => ¬D j), prob (fun x => P x ∧ E j x) := by
@@ -74,7 +74,7 @@ theorem drop_neighbors (E : J → Ω → Prop) (S : Finset J) (D : J → Prop) (
     exact ⟨j, mem_filter.mpr ⟨hj, fun hd => hx.1.2 j (mem_filter.mpr ⟨hj,hd⟩) he⟩,
       hx.1.1,he⟩
 
-theorem step_error (E : J → Ω → Prop) (S : Finset J) (D : J → Prop) (i : J)
+theorem step_error (E : J → Ω → Prop) (S : Finset J) (D : J → Prop) [DecidablePred D] (i : J)
     {q : ℝ} (hq : 0 ≤ q) (hi : prob (E i) ≤ q)
     (hj : ∀ j ∈ S, prob (E j) ≤ q)
     (hind : prob (fun x => E i x ∧ avoid E (S.filter D) x) =
@@ -124,7 +124,7 @@ theorem exp_step {p : ℝ} (hp : 0 ≤ p) :
   exact abs_le.mpr ⟨by nlinarith [mul_le_mul_of_nonneg_left he hp], by nlinarith⟩
 
 theorem avoidance_bound [Nonempty Ω] (E : J → Ω → Prop) (S : Finset J)
-    (D : J → J → Prop) {p q : ℝ} (hp : 0 ≤ p) (hpq : p ≤ q)
+    (D : J → J → Prop) [∀ i, DecidablePred (D i)] {p q : ℝ} (hp : 0 ≤ p) (hpq : p ≤ q)
     (hE : ∀ i ∈ S, prob (E i) = p)
     (hind : ∀ i ∈ S, ∀ T ⊆ S, prob (fun x => E i x ∧ avoid E (T.filter (D i)) x) =
       prob (E i) * prob (avoid E (T.filter (D i))))

@@ -1,4 +1,4 @@
-import WholeLines.Avoid
+import WholeLines.Quad
 
 #print WholeLines.Draw.prob
 #print WholeLines.Draw.avoid
@@ -14,3 +14,32 @@ import WholeLines.Avoid
 #print axioms WholeLines.Draw.independent
 #check WholeLines.Draw.fresh
 #print axioms WholeLines.Draw.fresh
+#check WholeLines.Draw.image_count
+#print axioms WholeLines.Draw.image_count
+#check WholeLines.Draw.image_prob
+#print axioms WholeLines.Draw.image_prob
+#check WholeLines.Draw.image_restrict
+#print axioms WholeLines.Draw.image_restrict
+#check WholeLines.Draw.collision
+#print axioms WholeLines.Draw.collision
+#check WholeLines.Draw.uniform_eq_mean
+#print axioms WholeLines.Draw.uniform_eq_mean
+#check WholeLines.Draw.conditioning
+#print axioms WholeLines.Draw.conditioning
+#check WholeLines.Draw.unique_label
+#print axioms WholeLines.Draw.unique_label
+#check WholeLines.Draw.hit_indep
+#print axioms WholeLines.Draw.hit_indep
+#check WholeLines.Draw.two_hits
+#print axioms WholeLines.Draw.two_hits
+#check WholeLines.Draw.neighbors
+#print axioms WholeLines.Draw.neighbors
+#check WholeLines.Draw.avoid_iff
+#print axioms WholeLines.Draw.avoid_iff
+#check WholeLines.Draw.uniform_avoidance
+#print axioms WholeLines.Draw.uniform_avoidance
+#print WholeLines.Draw.Packing
+#print WholeLines.Draw.free
+#print WholeLines.Draw.uniform
+#print WholeLines.Draw.approxMean
+#print WholeLines.Draw.drawError
