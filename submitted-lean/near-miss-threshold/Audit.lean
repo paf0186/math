@@ -28,6 +28,7 @@ open NearMiss
 #print Cutoff.pairSide
 #print Cutoff.doubleCase
 #print Cutoff.MarkFlip
+#print Cutoff.HomogeneousGap
 #print Cutoff.neighbors
 #print Cutoff.active
 #print RowMatching
