@@ -87,7 +87,8 @@ Commits and deposits:
   `Assisted-by: ClaudeCode:claude-opus-5-5`. Never add
   `Co-Authored-By`. Follow your brief on which branch to commit to and
   whether to push.
-- Deposit on Hexagon only when Patrick asks for it.
+- Deposit on Hexagon only when Patrick asks for it. The procedure, with
+  its scripts, is [HEXAGON.md](HEXAGON.md).
 
 ## Lean builds keep their outputs
 
