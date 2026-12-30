@@ -5,6 +5,19 @@ open Matrix PartialHad
 
 variable {n r : Nat}
 
+theorem corner_pair (X : Matrix (Fin n) (Fin n) Int)
+    (B : Matrix (Fin n) (Fin r) Int) (hb : IsSignMat B)
+    (rows : forall i j, Ne i j -> dotProduct (X i) (X j) + dotProduct (B i) (B j) = 0)
+    (i j : Fin n) (hij : Ne i j) :
+    dotProduct (X i) (X j) = -dotProduct (B i) (B j) /\
+    dotProduct (X i) (X j)^2 <= (r:Int)^2 := by
+  have e := eq_neg_of_add_eq_zero_left (rows i j hij)
+  refine And.intro e ?_
+  rw [e, neg_sq]
+  have h : dotProduct (B i) (B j)^2 <= dotProduct (B i) (B i) * dotProduct (B j) (B j) := by
+    simpa [dotProduct, sq] using Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (B i) (B j)
+  simpa only [dot_self_sign_fin (hb i), dot_self_sign_fin (hb j), sq] using h
+
 theorem corner_profile (X : Matrix (Fin n) (Fin n) Int)
     (B : Matrix (Fin n) (Fin r) Int) (C : Matrix (Fin r) (Fin r) Int)
     (hb : IsSignMat B)
