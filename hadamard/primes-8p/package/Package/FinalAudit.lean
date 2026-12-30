@@ -33,7 +33,22 @@ open Young Young.SignedOrders
 #check row16
 #print axioms row16
 
+#print Eight.Packets
+#print Eight.B
+#print Eight.g
+#print Eight.G
+#print Eight.D
+#print Eight.M
 #print YoungPacketSchedule
+#print cofactorStage
+#print PrimeOrders.Primes.standard
+#print PrimeOrders.Primes.stage
+#print PrimeOrders.Primes.InScale
+#print PrimeOrders.Primes.Grid
+#print PrimeOrders.Primes.cutoff
+#print PrimeOrders.Primes.onGridFills
+#print PrimeOrders.Primes.fills
+#print Young.recip
 #print YoungHit
 #print YoungMass
 #print YoungDivisorEstimate

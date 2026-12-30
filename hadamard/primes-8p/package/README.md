@@ -55,6 +55,15 @@ output stays in `.lake/audits/`. The checker requires one report for
 each axiom command and allows only `propext`, `Classical.choice` and
 `Quot.sound`.
 
+## Small checks
+
+[The example script](check_package.py) checks the residue choices,
+the determinant signs for primes $5,13,17$ and the labelled transfer
+at both scales for primes $3,5,7,13,17$. Run it with
+`OPENBLAS_NUM_THREADS=1 python3 check_package.py` and NumPy installed.
+These checks use independently permuted and phased quaternary inputs.
+The Lean proofs do not use the examples.
+
 ## Interface
 
 In namespace `Young.SignedOrders`, [Hits](Package/Hits.lean) records
