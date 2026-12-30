@@ -1,5 +1,9 @@
 import WholeLines.GraphList
 
+#print WholeLines.Agrees
+#print WholeLines.SameBorder
+#print WholeLines.Equivalent
+#print WholeLines.GraphSelection
 #print WholeLines.GraphChoice
 #print WholeLines.graphRepresentative
 #print WholeLines.GraphCompletionList
