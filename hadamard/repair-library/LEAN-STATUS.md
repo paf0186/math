@@ -48,6 +48,9 @@ space without knowing a target.
 | Filtering and deduplication including zero edits and order one, empty list and nearest distance | Formal for any correct solver, `erasedProblem_completes_iff`, `mem_repairList_iff`, `repairList_empty_iff`, `repairList_nearest` | Audit.lean |
 | Choice of solver, integer search bound for real radius and total solver step limits | Conditional on `PrescribedErasureListing`, `repairList_exists`, `repairList_real_radius`, `repairList_erasure_work` | Audit.lean |
 | List size for a correct solver | Conditional on `PrescribedErasureListBound`, `repairList_card_bound` | Audit.lean |
+| Exact list at real radius with an exhaustive finite solver | Formal, `exhaustive_correct`, `exhaustive_list` | SearchAudit.lean |
+| Raw solver output including repetitions and visits to sample, verification and comparison loops | Formal, `output_length_le`, `solver_length`, `sample_tasks_card`, `proposals_le`, `search_work_le` | SearchAudit.lean |
+| One exponent for output and counted search work at every order for fixed C | Conditional only on `PrescribedErasureListing`, `Quasipolynomial.records`, `search_growth`, `listing_quasipolynomial` | SearchAudit.lean |
 | Walsh centre and distinct graph trades at distance n | Formal, `graphTrade_hadamard`, `graphTrade_distance`, `graphTrade_injective`, `walsh_list_lower` | WalshAudit.lean |
 
 The probability argument proves existence directly by a finite

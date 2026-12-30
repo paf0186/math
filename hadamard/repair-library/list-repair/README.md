@@ -217,6 +217,28 @@ explicit hypotheses. The bit cost of computing the rational tests
 and verifying the proposed matrices remains on paper. The script
 checks the reduction at small orders.
 
+[SearchAudit.lean](SearchAudit.lean) checks the combined bound.
+Theorem `exhaustive_list` gives exact output for every real radius
+constant at least one using a finite exhaustive solver. Its correctness
+does not need a published result. The speed guarantee uses the
+published solver. Theorem `listing_quasipolynomial` selects one
+solver and one exponent for all orders and inputs at a fixed radius
+constant. It assumes only `PrescribedErasureListing`. It bounds the
+output cardinality plus `searchWork` by 2^(A L^2) for n at least two,
+where L is `Nat.log2 (2*n) + 1`. This argument needs no separate
+bound on the number of completions.
+
+The work measure counts the sample terms and quantile comparisons
+on both axes, square and cubic loops per record, solver step limits,
+verification of the proposals, and entry comparisons for all ordered
+pairs of proposals. A solver can return repetitions. Theorem
+`output_length_le` bounds the raw length of even such a list in its
+output encoding by the input length plus the step limit times a
+constant of the machine. It counts the maximum number of pushes in
+the finite program for one step. The search bound concerns the sizes
+of the indicated loops and the erasure machine, with the bit cost
+within a loop left to the implementation argument above.
+
 From this project directory on Sookie, run:
 
 ```sh
@@ -224,6 +246,7 @@ From this project directory on Sookie, run:
 lake exe cache get Mathlib.Tactic Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.LinearAlgebra.Matrix.Kronecker Mathlib.Algebra.Star.Rat Mathlib.Analysis.Complex.Exponential Mathlib.Computability.TuringMachine.Computable Mathlib.Analysis.SpecialFunctions.Pow.Real
 lake build
 lake env lean -j1 Audit.lean
+lake env lean -j1 SearchAudit.lean
 lake build ListRepair.Walsh
 lake env lean -j1 WalshAudit.lean
 ```
