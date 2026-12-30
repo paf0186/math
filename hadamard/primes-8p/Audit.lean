@@ -18,6 +18,8 @@ open Young Young.Primes8p
 #print axioms Young.Primes8p.prefixes
 #check Young.Primes8p.smooth
 #print axioms Young.Primes8p.smooth
+#check Young.Primes8p.model
+#print axioms Young.Primes8p.model
 #check Young.Primes8p.primeOfTiling
 #print axioms Young.Primes8p.primeOfTiling
 #check Young.Primes8p.orders
@@ -44,6 +46,7 @@ open Young Young.Primes8p
 #print PrimeOrders.GridSI
 #print PrimeOrders.core
 #print err
+#print ModelSI
 #print Counting
 #print Density
 #print misses

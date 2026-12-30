@@ -26,7 +26,7 @@ def Density (P Q : Nat -> Prop) : Prop :=
 /-- The remaining counting argument, through the arithmetic certificates.
     No matrix existence assertion is included in the two counts. -/
 def Counting : Prop :=
-  PrefixSI -> forall start C : Nat,
+  ModelSI -> forall start C : Nat,
     Density (Cert start C) (fun p => Cert start C ((p-1)/4))
 
 theorem primeOfTiling {p : Nat} (hp : p.Prime) (r : p % 32 = 29)
@@ -40,7 +40,7 @@ theorem orders (si : AllSI) (count : Counting) (width : ShortWidth) :
     Density (fun m => Tiled (4*m)) (fun p => Tiled (p-1) /\ H (8*p)) := by
   refine (ofWidth width).elim fun start h => h.elim fun C tile => ?_
   intro eps pos
-  filter_upwards [count (prefixes si) start C eps pos] with x bounds
+  filter_upwards [count (model si) start C eps pos] with x bounds
   constructor
   . refine le_trans ?_ bounds.1
     apply Nat.cast_le.mpr

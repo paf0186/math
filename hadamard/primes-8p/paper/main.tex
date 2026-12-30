@@ -16,7 +16,12 @@
  $P\equiv29\pmod{32}$}
 \author{Patrick Farrell}
 \email{patrick@mulberrytree.us}
-\date{Draft for contributor review}
+\date{}
+\makeatletter
+\let\originaltitle\@settitle
+\renewcommand{\@settitle}{\originaltitle
+  \par\smallskip\centerline{\normalfont\small Draft for contributor review}}
+\makeatother
 \begin{document}
 \begin{abstract}
 We construct real Hadamard matrices of order $8P$ for almost all
@@ -33,9 +38,10 @@ equal to a sum of two squares.
 Write $H(v)$ for the existence of a sign matrix $A$ of order $v$
 with $AA\tr=vI$. Write $T(v)$ if, in addition, the rows and columns
 can each be partitioned into pairs so that every resulting block
-is Hadamard. We call this a tiling. The product of the four signs
-in each block must be $-1$, which is also sufficient.
-We use the following input.
+is Hadamard. We call this a tiling. For a sign matrix of order two the Hadamard condition is
+that the four entries have product $-1$.
+Our analytic input is the full half-plane statement of Dirichlet
+GRH in \cite[\code{src/Main.lean}]{grh}.
 \begin{itemize}
 \item[(D)] For every positive integer $q$ and every Dirichlet
 character $\chi$ modulo $q$, $L(s,\chi)$ has no zero in $\Re s>1/2$,
@@ -52,7 +58,7 @@ $P\le x$ with $P\equiv29\bmod32$ we have both
 \end{theorem}
 
 Farrell \cite[Theorem~1]{prime} gives $H(16P)$ in this prime class
-using just the power of two moduli in (D). We halve the multiplier
+using just the dyadic moduli in (D). We halve the multiplier
 by retaining a tiling throughout the construction of the predecessor.
 The integers $m=(P-1)/4$ in question form a set of density zero.
 An exceptional set of size $o(x)$ for the first assertion would
@@ -296,8 +302,35 @@ powers in a window, by the derivative of $u^{1/k}$. Removing them
 costs $O(N(1+h/\sqrt N)^2\log^4 N)\ll Nh\log^4 N$ in squared norm.
 \end{proof}
 
+
+For integral $N$ the following form accommodates the varying
+Ramanujan sums. Let $T$ be a finite set of pairs $(q,a)$ with
+$1\le q\le N$, $0\le a<q$ and $(a,q)=1$. Write
+\[
+ E_{q,a}(s,n)=\theta((n-s-1,n-1];q,a)-s/\varphi(q).
+\]
+
+\begin{lemma}\label{model}
+Assume (SI). For sufficiently large integers $N$, $1\le h\le N/12$,
+real weights $w_s$ and real $c_{n,q,a}$ of modulus at most $U$,
+\[
+ \sum_{N/2\le n\le2N}
+ \left|\sum_{(q,a)\in T}c_{n,q,a}\sum_{s=1}^h w_s E_{q,a}(s,n)\right|^2
+ \ll (|T|U)^2\left(\sum_{s=1}^h |w_s|\right)^2 Nh\log^6 N.
+\]
+\end{lemma}
+\begin{proof}
+For integral $s$ the interval count is constant as the start
+moves in a half-open unit interval with integral left endpoint.
+For $1\le s\le h$ the cells starting at $n-s-1$ are disjoint
+as $n$ varies, and lie in $[N/3,3N]$. Thus (SI) bounds the sum
+of squares of $E_{q,a}(s,n)$ over $n$ by $O(Ns\log^6 N)$.
+The triangle inequality in the Euclidean norm gives a factor
+$\sum_s|w_s|$ in norm. Multiplication by $c_{n,q,a}$ costs at
+most $U$ in norm, and summation over the classes costs $|T|$.
+\end{proof}
 \section{A prime with a two-square gap}
-Use the common dyadic packet order $B\ge8$ through length $4X$
+Let $X$ be a large power of two. Use the common dyadic packet order $B\ge8$ through length $4X$
 of Young \cite[Section~2.1]{young}. With $\LL=\log X$ set
 \[
  g=16^{6B},\qquad G=64g,\qquad D=2gG,\qquad
@@ -308,7 +341,7 @@ with $\exp(\LL^{9/10})\le R$ and $2R\le X^{1/10}$, and put
 \[
  N=X/R,\qquad Y=R^{1/100},\qquad H=\lfloor Y/\LL^4\rfloor.
 \]
-Thus $H$ exceeds every fixed power of $\LL$ uniformly on the grid.
+Thus $N$ is integral and $H$ exceeds every fixed power of $\LL$ uniformly on the grid.
 We use $H$ without an argument for this length.
 
 For each $b\bmod M$ with $b\equiv7\bmod8$, fix $y_0$ with
@@ -416,18 +449,14 @@ For $Q=Mq$, $q\le Z$ odd, and a reduced class $a\bmod Q$, put
                    \omega(j/H)\lambda(n-j),\qquad
  \kappa=H^{-1}\sum_{j\ge1}\omega(j/H)=1+O(1/H).
 \]
-For $1\le s\le8H$ the prefix $1\le j\le s$ corresponds to
-$(n-s-1,n-1]$. The interval error at this integer start is constant
-on the whole unit cell of starts to its right, up to endpoints.
-Those cells are disjoint for distinct $n$ and contained in
-$[N/3,3N]$. Thus (SI) bounds the sum of squares of prefix errors
-by $O(Ns\LL^6)$. Summation by parts and the triangle inequality
-in the Euclidean norm give
+Put $w_s=(\omega(s/H)-\omega((s+1)/H))/H$ for $1\le s\le8H$.
+Summation by parts gives
 \[
- \sum_n |W_a(n)-\kappa/\varphi(Q)|^2\ll N\LL^6/H.
+ W_a(n)-\kappa/\varphi(Q)=\sum_{s=1}^{8H}w_s E_{Q,a}(s,n),\qquad
+ \sum_s|w_s|\le H^{-1}\int|\omega'|.
 \]
-Indeed the sum of absolute successive differences of $\omega(j/H)$
-is bounded by $\int|\omega'|$, and $Q,8H\le N$ for large $X$.
+Indeed the prefix $1\le j\le s$ corresponds to $(n-s-1,n-1]$.
+The class $a$ is represented in $[0,Q)$.
 
 Now $n-j\equiv2b-1\bmod M$ on the model support, a reduced class.
 The primes in the sum exceed $Q$. Each reduced $v\bmod q$
@@ -444,6 +473,8 @@ $\kappa\mathfrak S_Z(n)$, where $\mu$ is the M\"obius function and
  \mathfrak S_Z(n)=\sum_{\substack{q\le Z\\q\ {\rm odd}}}
            \frac{\chi_4(q)\mu(q)c_q(n)}{q\varphi(q)}.
 \]
+Apply Lemma~\ref{model} with $h=8H$, $U=M/2$ and these classes
+$(Q,a)$. Its size conditions hold since $MZ,96H\le N$ for large $X$.
 Thus the squared error summed over $n$ is
 $O(M^2Z^4 N\LL^6/H)\ll_{B_1,C}N\LL^{-B_1}$ for each fixed $C$.
 

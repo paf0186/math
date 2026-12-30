@@ -108,4 +108,49 @@ theorem smooth {N q a h : Nat} {B : Real}
         mul_le_mul_of_nonneg_left (per s hs) (abs_nonneg _)) vp
     _ = _ := by rw [<- Finset.sum_mul]; change V * (V * _) = V^2 * _; ring
 
+/-- Allow a different coefficient at every cofactor for every class.
+    A member (q,a) of T specifies a reduced residue class. -/
+def ModelSI : Prop :=
+  Exists fun C : Real => 0 < C /\ Filter.Eventually (fun N : Nat =>
+    forall h : Nat, 12*h <= N ->
+    forall T : Finset (Prod Nat Nat),
+      (forall i, Membership.mem T i ->
+        1 <= i.1 /\ i.1 <= N /\ i.2 < i.1 /\ Nat.Coprime i.2 i.1) ->
+    forall (w : Nat -> Real) (c : Nat -> Prod Nat Nat -> Real) (U : Real),
+      0 <= U -> (forall n i, Membership.mem T i -> |c n i| <= U) ->
+      (Icc ((N+1)/2) (2*N)).sum (fun n =>
+        (T.sum fun i => c n i * (Icc 1 h).sum
+          (fun s => w s * err i.1 i.2 s n))^2) <=
+        (T.card * U)^2 * ((Icc 1 h).sum fun s => |w s|)^2 *
+          (C * Real.log N^6 * N * h)) atTop
+
+theorem model (si : AllSI) : ModelSI := by
+  refine (prefixes si).elim fun C hc => Exists.intro C (And.intro hc.1 ?_)
+  filter_upwards [hc.2, eventually_ge_atTop 12] with N bound big h room T ok w c U pos lim
+  let S := Icc ((N+1)/2) (2*N)
+  let E (i : Prod Nat Nat) (n : Nat) :=
+    (Icc 1 h).sum (fun s => w s * err i.1 i.2 s n)
+  let L := ((Icc 1 h).sum fun s => |w s|)^2 * (C * Real.log N^6 * N * h)
+  have per (i) (hi : Membership.mem T i) :
+      S.sum (fun n => E i n ^ 2) <= L := by
+    have r := ok i hi
+    exact smooth (mul_nonneg hc.1.le (by positivity)) big room r.2.2.1 r.2.2.2
+      (fun s sp sh => bound i.1 r.1 r.2.1 s sp (by omega)) w
+  have point (n : Nat) :
+      (T.sum fun i => c n i * E i n)^2 <=
+        (T.card * U) * (U * T.sum (fun i => E i n ^ 2)) := by
+    apply (weighted T (c n) (fun i => E i n)).trans
+    apply mul_le_mul _ _ (sum_nonneg fun _ _ => by positivity) (by positivity)
+    . simpa using sum_le_sum (s := T) (fun i hi => lim n i hi)
+    . rw [mul_sum]
+      exact sum_le_sum fun i hi => mul_le_mul_of_nonneg_right (lim n i hi) (sq_nonneg _)
+  calc
+    _ <= S.sum (fun n => (T.card * U) * (U * T.sum (fun i => E i n ^ 2))) :=
+      sum_le_sum fun n _ => point n
+    _ = (T.card * U) * (U * T.sum (fun i => S.sum (fun n => E i n ^ 2))) := by
+      rw [<- mul_sum, <- mul_sum, sum_comm]
+    _ <= (T.card * U) * (U * T.sum (fun _ => L)) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (sum_le_sum per) pos) (by positivity)
+    _ = _ := by rw [sum_const, nsmul_eq_mul]; unfold L; ring
+
 end Young.Primes8p

@@ -9,7 +9,9 @@ export LEAN_NUM_THREADS=${LEAN_NUM_THREADS:-6}
 if [ "$#" = 0 ]; then
     ./prepare.sh
     lake build Young.Auxiliary Young.ConferenceBlocks PrimeOrders.Primes.FullSIGrid
-    set -- Primes8p/Basic Primes8p/Fill Primes8p/Mixed Primes8p/Conference Primes8p/Transfer Primes8p/Assembly Primes8p/Lift Primes8p/Analysis Primes8p/Orders Audit
+    set -- Primes8p/Basic Primes8p/Fill Primes8p/Mixed Primes8p/Conference \
+        Primes8p/Transfer Primes8p/Assembly Primes8p/Lift \
+        Primes8p/Analysis Primes8p/Orders Audit
 fi
 lake env bash -ec '
     root=$1
