@@ -45,15 +45,17 @@ result he has chosen are part of that work.
    that they agree; where the Lean is weaker, prefer exporting the
    stronger statement the proof already has. Small fixes can be checked
    by reading the diff instead of a full new check.
-6. **Assessment.** Before a body of results becomes a paper, an Astra
-   assessment asks whether there are obvious extensions or connections
-   worth doing first. Patrick chooses which, if any.
-7. **Paper.** A writer (Sol) drafts it from the write-ups, the
+6. **Paper.** A writer (Sol) drafts it from the write-ups, the
    inventory and the statement check reports. A fresh checker then
    compares every numbered result with the Lean the appendix cites,
    checks each citation against its source, and checks the writing
    rules. Patrick reads it.
-8. **Deposit**, only when Patrick asks ([HEXAGON.md](HEXAGON.md)).
+7. **Deposit**, only when Patrick asks ([HEXAGON.md](HEXAGON.md)).
+
+Patrick may also ask, before a paper is written, for an Astra
+assessment of obvious extensions or connections worth doing first. It
+is not a standing step; run one only when he asks, and he chooses which
+of its suggestions, if any, to pursue.
 
 Patrick does not want a stream of small results. Fold extensions into
 the paper they strengthen, and state the rest as open questions.
