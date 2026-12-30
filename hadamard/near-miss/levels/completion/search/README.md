@@ -33,7 +33,8 @@ of signs in one of the two representatives.
 The results exhaust the masks and moves for records 800000 and
 800001. The table gives the number of starting masks with no
 nondecreasing path and the number that can reach a full mask only
-by losing at least one old addition line on an accepted step.
+by losing at least one old addition line on an accepted step. The
+[CSV](paths.csv) also gives the three edge counts at each exact size.
 
 | Record | Maximum signs per move | No nondecreasing path | Reachable with loss of an old line |
 | --- | ---: | ---: | ---: |
@@ -133,6 +134,7 @@ every full mask at both orders. These counts use the original
 labels and allow arbitrary signed permutations of the recovered
 factor rows, with no column relabelling.
 
+[blocks.csv](blocks.csv) summarizes each variant's results.
 [blocks.json](blocks.json) gives the full counts and the witness
 masks for the maxima. For 800015 it gives 13800, 10104, 6048,
 2672 and 144 choices with respectively zero, one, two, four and
@@ -141,15 +143,35 @@ record. The [separate certificate](../certificate/) supplies a
 short odd vector for each sign choice and gives a second way to
 exclude completion.
 
-[short-odd.json](short-odd.json) gives the histogram of first witnesses of squared norm
-below 112 for every mask of 800015, computed independently of that
-certificate. For each sign choice, try rows z U^T S V with z
+[short-odd.json](short-odd.json) summarizes an independent search
+that gives a squared norm of 56 for every mask of 800015.
+For each sign choice, try rows z U^T S V with z
 supported on at most four coordinates. Reduce each entry to its
 odd representative of smallest absolute value modulo seven.
 The resulting row is in the same lattice because every row of
 U^T S V belongs to it and it contains 7 Z^16. The script checks
-divisibility and the norm directly. The reported norms are for
+divisibility and the norm directly. The reported norm is for
 the first witness found per mask, and the search covers every mask.
+
+## Lean certificate
+
+The theorem `shortOdd_all` checks the compressed odd vector
+certificate for every sign choice, including both global signs.
+It gives an integer vector w with odd coordinates, squared norm 56
+and every entry of U^T S V w divisible by seven. For any collection
+of mutually orthogonal addition lines c, their pairings with w,
+divided by seven, are odd integers. Bessel's inequality bounds the
+sum of their squares by 56/7, so there are at most eight lines.
+
+Each certificate row gives a set of fixed sign coordinates and a
+witness. On all other coordinates Vw vanishes modulo seven, so sign
+changes there do not affect the divisibility. The Lean checker verifies
+this property, the norm and the modular product for each certificate
+row. It separately checks coverage by taking the bitwise union of the
+truth tables for the subcubes and their globally negated versions.
+The complete truth table has one bit set for every sign choice.
+Lean uses kernel reduction for the arithmetic and coverage checks.
+The [audit](../../WitnessAudit.lean) prints the theorem's axioms.
 
 ## Reproduction
 
@@ -164,6 +186,7 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B paths.py > /tmp/levels-paths
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B blocks.py /tmp/levels-blocks > /tmp/levels-blocks.json
 cmp paths.json /tmp/levels-paths.json
 cmp blocks.json /tmp/levels-blocks.json
+python3 -B summaries.py
 ```
 
 The independent short odd search takes about two minutes.
@@ -171,4 +194,15 @@ The independent short odd search takes about two minutes.
 ```sh
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B short_odd.py > /tmp/levels-short-odd.json
 cmp short-odd.json /tmp/levels-short-odd.json
+```
+
+To regenerate the Lean data and audit the theorem, run these from
+this directory after fetching the [levels project cache](../../README.md#lean-checks).
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B generate_witness.py
+cd ../..
+. ../../../tools/lean-env.sh
+lake build Levels.Completion.Witness
+lake env lean WitnessAudit.lean
 ```
