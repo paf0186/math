@@ -159,6 +159,11 @@ theorem row_witness_probability {X H : Matrix I I ℚ}
 abbrev RowDraw (I : Type*) [Fintype I] (q : ℕ) :=
   I × Fin (Fintype.card I + 1) × (Fin q → I)
 
+/-- All records are enumerated, including repeated coordinates and arbitrary recorded loads. -/
+abbrev SampleRecord (I : Type*) [Fintype I] (m q s : ℕ) :=
+  Fin (Fintype.card I ^ 2 + 1) × (Fin m → I × I) ×
+    (Fin s → RowDraw I q) × (Fin s → RowDraw I q)
+
 def drawEstimate (X : Matrix I I ℚ) {q : ℕ} (a : RowDraw I q) (i : I) : ℚ :=
   (∑ l, X i (a.2.2 l) * X a.1 (a.2.2 l)) / q
 
