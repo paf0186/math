@@ -1,0 +1,58 @@
+name = "young"
+defaultTargets = ["Package"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "BombieriVinogradov"
+git = "https://github.com/kimihiro64/bombieri-vinogradov.git"
+rev = "7a1748306e026825ed6a5555516cc2f28989b2ac"
+
+[[require]]
+name = "LeanArchitect"
+git = "https://github.com/hanwenzhu/LeanArchitect.git"
+rev = "v4.38.0-rc2"
+
+[[require]]
+name = "GRH"
+git = "https://github.com/leanprover-community/riemann-hypothesis.git"
+rev = "cd181234705059a5719c24808d66945e79a23cab"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "3b556f815b813d7d43e156c4ffc2c07abb413ce0"
+
+[[lean_lib]]
+name = "ButsonTowers"
+
+[[lean_lib]]
+name = "Young"
+
+[[lean_lib]]
+name = "WithBV"
+srcDir = "BV"
+
+[[lean_lib]]
+name = "OddPart"
+leanOptions = {autoImplicit = true}
+
+[[lean_lib]]
+name = "Eight"
+
+[[lean_lib]]
+name = "PrimeOrders"
+
+[[lean_lib]]
+name = "Signed"
+
+[[lean_lib]]
+name = "Primes8p"
+
+[[lean_lib]]
+name = "ThreeSquaresLib"
+leanOptions = {autoImplicit = true, relaxedAutoImplicit = false}
+
+[[lean_lib]]
+name = "Package"
