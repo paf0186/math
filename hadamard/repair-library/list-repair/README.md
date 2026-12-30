@@ -252,9 +252,11 @@ reduction at small orders.
 with erasures and sign flips, including ties in the failure event.
 Theorem `Fresh.exhaustive_fresh_failure_le_inv_sq` applies the
 bound to the exact list at real radius Cn.
-[FreshLowerAudit.lean](FreshLowerAudit.lean) bounds average success
-on the Walsh alternatives for any disjoint decision events and
-shows that the bound tends to zero at the stated noise levels.
+[FreshLowerAudit.lean](FreshLowerAudit.lean) gives a set of
+$2^{ab}$ Walsh neighbours at distance $n$ on which the average
+success bound holds for any disjoint decision events. The bound
+tends to zero at the stated noise levels. The paper proof in
+[fresh.md](fresh.md) uses the graph trades as explicit witnesses.
 [CleanAudit.lean](CleanAudit.lean) checks the graph trade intersection
 size, moments and both limits for missing a whole trade without
 sign flips. The latter limits concern the indicated family of

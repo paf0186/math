@@ -60,6 +60,18 @@ list member costs one scan of the square.
 
 Put $n=2^k$, $a=\lfloor k/2\rfloor$, $b=k-a$ and take $X$ to
 be the Walsh matrix on $\mathbf F_2^a\times\mathbf F_2^b$.
+Write $N=2^{ab}$. There exists a set $\mathcal F$ of $N$
+distinct Hadamard neighbours of $X$, each at distance $n$, such
+that for $0\le p\le1$ and $0\le\rho<1$ and any disjoint decision
+events $(D_Y)_{Y\in\mathcal F}$, average success under the uniform
+choice of target in $\mathcal F$ is at most
+$$
+ \sqrt{\frac{(1+4p\rho^2/(1-\rho^2))^n}{N}} .
+$$
+All these targets belong to $L$ since $C\ge1$. This existence
+statement is the one in [FreshLowerAudit.lean](FreshLowerAudit.lean).
+
+Here is an explicit choice of witnesses for the paper proof.
 For each binary $b$ by $a$ matrix $M$, negate the entries on
 
 $$
@@ -73,10 +85,10 @@ its annihilator, so the rectangle is positive and has area $n$.
 In an inner product of a changed and an unchanged row the sum
 over the selected columns is zero by character orthogonality.
 Thus each changed square $H_M$ is Hadamard. Its affected rows
-recover $M$, so these are $N=2^{ab}$ distinct members of $L$.
+recover $M$, so we have $N$ distinct neighbours.
 
-For $\rho<1$, let $P_0$ be the law at $X$ and let $L_M$ be the
-likelihood ratio of the law at $H_M$ to $P_0$ on its support.
+Let $P_0$ be the law at $X$. For $Y\in\mathcal F$ let $L_Y$ be
+the likelihood ratio of the law at $Y$ to $P_0$ on its support.
 The laws have the same support, also at $p=0,1$. At a changed
 cell the two nonzero-sign masses $u=p(1+\rho)/2$ and
 $v=p(1-\rho)/2$ exchange places. For $p>0$ the second moment
@@ -84,20 +96,20 @@ factor is $1-p+v^2/u+u^2/v$. Unchanged cells contribute one.
 Consequently, also by direct inspection at $p=0$,
 
 $$
- E_0 L_M^2=(1+4p\rho^2/(1-\rho^2))^n .
+ E_0 L_Y^2=(1+4p\rho^2/(1-\rho^2))^n .
 $$
 
-For any estimator let $D_M$ be the event that it returns $H_M$.
-The events are disjoint for each fixed random seed. We may
-average the same bound over any independent seed afterwards. Cauchy-Schwarz in
-the sum and expectation gives average success at most
+For any estimator let $D_Y$ be the event that it returns $Y$.
+For each fixed random seed these events are disjoint. Summing
+over $Y\in\mathcal F$, Cauchy-Schwarz gives
 
 $$
- \frac1N\sum_M E_0[L_M 1_{D_M}]
- \le \frac1N\sqrt{\sum_M E_0 L_M^2\ \sum_M P_0(D_M)}
+ \frac1N\sum_Y E_0[L_Y 1_{D_Y}]
+ \le \frac1N\sqrt{\sum_Y E_0 L_Y^2\ \sum_Y P_0(D_Y)}
  \le \sqrt{\frac{(1+4p\rho^2/(1-\rho^2))^n}{N}} .
 $$
 
+The same bound holds after averaging over an independent seed.
 Here $\log N=(\log n)^2/(4\log 2)+O(1)$. For instance, if
 $\rho\le\rho_0<1$ and $np\rho^2\le
 (1-\rho_0^2)(\log n)^2/(64\log 2)$, the logarithm of the

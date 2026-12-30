@@ -108,9 +108,11 @@ implementing those loops and their data structures.
 The [fresh sample bounds](list-repair/fresh.md) concern a fixed
 target in the list. The noisy lower bound is for estimation, the
 clean lower bound for uniqueness among consistent candidates.
-The noisy bound in Lean uses disjoint decision events for fixed
-estimators. Conditioning on an independent random seed gives the
-randomized version on paper. The clean upper limit excludes only
+The noisy bound in Lean gives the existence of a family of
+$2^{ab}$ Walsh neighbours for which it holds for every choice of
+disjoint decision events. The paper proof uses the displayed graph
+trades as witnesses. Conditioning on an independent random seed
+gives the randomized version on paper. The clean upper limit excludes only
 the graph trades in the displayed family.
 
 ## Recovery from products of rows
@@ -215,9 +217,10 @@ the occurrence of each selected quadruple as hypotheses.
 The basis classification assumes rc less than n, disjoint lost
 closed sets and the description of all sign lines on that border.
 The class theorem uses these hypotheses on both axes, with the
-original `Agrees` and `Equivalent` predicates. For every pair of reference lines it
-gives a completion for each independent choice and a unique choice
-for each completion up to equivalence. The probability that this
+original `Agrees` and `Equivalent` predicates. For every pair of
+reference lines it gives a completion for each independent choice
+and a unique choice for each completion up to equivalence. The
+probability that this
 fails is at most `2 * spanConstant K / sqrt x`.
 
 The Walsh graph law gives the limiting mass of each ordered
