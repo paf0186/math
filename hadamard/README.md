@@ -20,7 +20,7 @@ papers on Hexagon, and a survey of the literature.
 | Hexagon | Title | Files in this repository |
 |---|---|---|
 | [2612.04489](https://hexagonmath.org/2612.04489v1) | Two pairs of reversal masks for Hadamard matrices of orders 20m and 28m | [paper](two-pair/paper/), [submitted Lean](../submitted-lean/two-pair-masks/) |
-| [2612.09452](https://hexagonmath.org/2612.09452v1) | Hadamard orders after Young | [submitted Lean](../submitted-lean/hadamard-orders-after-young/) |
+| [2612.09452](https://hexagonmath.org/2612.09452v2) | Hadamard orders after Young (version 2; [version 1](https://hexagonmath.org/2612.09452v1)) | submitted Lean for [version 1](../submitted-lean/hadamard-orders-after-young/) and [version 2](../submitted-lean/hadamard-orders-after-young-v2/) |
 | [2612.09468](https://hexagonmath.org/2612.09468v1) | Real Hadamard matrices at almost all multiples of sixteen | none |
 | [2612.10589](https://hexagonmath.org/2612.10589v1) | A Hadamard matrix of order 7924 | [order-7924](order-7924/) |
 | [2612.10590](https://hexagonmath.org/2612.10590v1) | Paired widths at orders four times an odd integer | [paired-widths](paired-widths/) |
