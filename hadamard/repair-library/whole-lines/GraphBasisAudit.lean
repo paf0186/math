@@ -23,3 +23,10 @@ import WholeLines.GraphBasis
 #print axioms WholeLines.graphBasisRestr_mul_border
 #check WholeLines.graphBasisRestr_signs
 #print axioms WholeLines.graphBasisRestr_signs
+#print WholeLines.GraphBasisRelabel
+#check WholeLines.graphBasisRestr_relabel_iff
+#print axioms WholeLines.graphBasisRestr_relabel_iff
+#check WholeLines.GraphBasisRelabel.admissible
+#print axioms WholeLines.GraphBasisRelabel.admissible
+#check WholeLines.graphBasis_classification
+#print axioms WholeLines.graphBasis_classification
