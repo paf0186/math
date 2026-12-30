@@ -1,6 +1,6 @@
 import WholeLines.Conditions
 
-/-! Isolation of the original sign lines from the sampled pair residuals. -/
+/-! Isolation of sign lines from the sampled pair residuals. -/
 
 open Finset Matrix
 
@@ -138,9 +138,10 @@ private theorem pair_energy_le (hh : ButsonTowers.IsHadamard H) (x : I → ℚ)
   linarith [sq_nonneg L]
 
 private theorem minority_of_isolated_four (hh : ButsonTowers.IsHadamard H)
-    (hWitness : Witnesses H R C) (hClosed : Draw.free (closedSets H) R)
+    (hWitness : Witnesses H R C)
     (x : I → ℚ) (hx : ∀ i ∉ R, x i = 0)
     {Q : Finset I} (hQ : Q ∈ sampledExceptional H R)
+    (hClosed : Q ∉ closedSets H)
     (u : Fin 4 → I) (hu : Function.Injective u) (huQ : univ.image u = Q)
     (h0 : 0 < |x (u 1)|) (h1 : |x (u 1)| ≤ |x (u 0)|)
     (h2 : |x (u 2)| ≤ |x (u 1)|) (h3 : |x (u 3)| ≤ |x (u 1)|)
@@ -152,7 +153,7 @@ private theorem minority_of_isolated_four (hh : ButsonTowers.IsHadamard H)
     ∃ j ∉ C, (∑ i, x i * H i j) ≠ 1 ∧ (∑ i, x i * H i j) ≠ -1 := by
   classical
   have hQR := ((mem_sampled_exceptional H R Q).mp hQ).2
-  obtain ⟨j, hj, hp⟩ := hWitness Q hQ (fun hc => hClosed Q hc hQR)
+  obtain ⟨j, hj, hp⟩ := hWitness Q hQ hClosed
   refine ⟨j, hj, ?_⟩
   have split (f : I → ℚ) (hf : ∀ i ∉ R, f i = 0) :
       (∑ i, f i) = (∑ k, f (u k)) + ∑ i ∈ R \ Q, f i := by
@@ -178,18 +179,21 @@ private theorem minority_of_isolated_four (hh : ButsonTowers.IsHadamard H)
   rwa [← split (fun i => (x i)^2) (fun i hi => by simp [hx i hi])]
 
 set_option maxHeartbeats 450000 in
-/-- A sign combination with small sampled pair residuals has exactly one
-nonzero coefficient if the exceptional four-sets are disjoint, have
-surviving minority columns, and none is closed. -/
-theorem isolated_coefficients (hh : ButsonTowers.IsHadamard H)
+/-- With small pair residuals, a sign combination is a signed coordinate
+or has four large coefficients on a lost closed set and a small tail. -/
+theorem isolated_coefficients_or_closed (hh : ButsonTowers.IsHadamard H)
     (hsep : Separated H R) (hWitness : Witnesses H R C)
-    (hClosed : Draw.free (closedSets H) R) {η : ℚ} (hη : 0 ≤ η)
+    {η : ℚ} (hη : 0 ≤ η)
     (hsize : η * ((R.card : ℚ) + 1) * ((sampledExceptional H R).card + 1) ≤
       1 / 10000000)
     (x : I → ℚ) (hx : ∀ i ∉ R, x i = 0)
     (hsign : ∀ j ∉ C, (∑ i, x i * H i j) = 1 ∨ (∑ i, x i * H i j) = -1)
     (hres : SmallResiduals H R x η) :
-    ∃ a ∈ R, (x a = 1 ∨ x a = -1) ∧ ∀ i, i ≠ a → x i = 0 := by
+    (∃ a ∈ R, (x a = 1 ∨ x a = -1) ∧ ∀ i, i ≠ a → x i = 0) ∨
+      ∃ Q ∈ closedSets H, Q ⊆ R ∧
+        (∀ i ∈ Q, 7 / 16 ≤ |x i| ∧ |x i| ≤ 9 / 16) ∧
+        (∏ i ∈ Q, x i) * quartic H Q < 0 ∧
+        (∑ i ∈ R \ Q, |x i|) ≤ 1 / 8 := by
   classical
   let S := R.filter fun i => x i ≠ 0
   have hxzero (i : I) (hi : i ∉ S) : x i = 0 := by
@@ -220,12 +224,11 @@ theorem isolated_coefficients (hh : ButsonTowers.IsHadamard H)
     rw [hE, mul_zero, sum_eq_single a (fun i _ hi => by simp [hz i hi]) (by simp)] at h
     have hn : (x a)^2 - 1 = 0 := (sq_nonpos_iff _).mp h
     have hf : (x a - 1) * (x a + 1) = 0 := by nlinarith only [hn]
-    refine ⟨a, haR, ?_, hz⟩
+    refine Or.inl ⟨a, haR, ?_, hz⟩
     rcases mul_eq_zero.mp hf with hv | hv
     · exact Or.inl (sub_eq_zero.mp hv)
     · exact Or.inr (eq_neg_of_add_eq_zero_left hv)
   obtain ⟨b, hb, hsecond⟩ := exists_max_image (S.erase a) (fun i => |x i|) hS'
-  exfalso
   obtain ⟨hba, hbS⟩ := mem_erase.mp hb
   have hbR := (mem_filter.mp hbS).1
   have hb₀ : 0 < |x b| := abs_pos.mpr (mem_filter.mp hbS).2
@@ -369,12 +372,58 @@ theorem isolated_coefficients (hh : ButsonTowers.IsHadamard H)
         exact mul_le_mul_of_nonneg_right (single_le_sum (fun k _ => abs_nonneg (x k)) hi)
           (abs_nonneg _))
     nlinarith only [h, pow_le_pow_left₀ hT₀ htail 2, sq_nonneg (|x a|)]
-  obtain ⟨j, hj, hpos, hneg⟩ := minority_of_isolated_four hh hWitness hClosed x hx hQ u hu huQ
-    (by simpa [u] using hb₀) (by simpa [u] using hba')
-    (by simpa [u] using hsecond' _ hc₁) (by simpa [u] using hsecond' _ hd₁)
-    (by simpa [u] using hr) (by simpa [u, e] using he)
-    (by simpa [u] using hnorm) (by change T ≤ _; linarith only [htail, hM])
-  exact (hsign j hj).elim hpos hneg
+  have htail' : T ≤ 1 / 8 := by linarith only [htail, hM]
+  by_cases hClosed : Q ∈ closedSets H
+  · have hn : |(|x a|)^2 + (|x b|)^2 + (|x B.val.1|)^2 + (|x B.val.2|)^2 + e - 1|
+        ≤ (|x a|)^2 / 32 := by
+      have hQR := ((mem_sampled_exceptional H R Q).mp hQ).2
+      have hsplit : (∑ i, (x i)^2) = (∑ k, (x (u k))^2) + e := by
+        rw [← sum_subset (subset_univ R) (fun i _ hi => by simp [hx i hi]),
+          ← sum_sdiff hQR, add_comm]
+        change (∑ i ∈ Q, (x i)^2) + e = _ + e
+        rw [← huQ, sum_image hu.injOn]
+      simpa [hsplit, Fin.sum_univ_four, u, sq_abs] using hnorm
+    have hne : x a * x b ≠ 0 := mul_ne_zero (abs_pos.mp ha₀) (abs_pos.mp hb₀)
+    obtain ⟨hpair, hneg⟩ := pair_residual_bounds hne hr
+    obtain ⟨ha₁, ha₂, hb₁, hb₂, hc₁', hc₂', hd₁', hd₂'⟩ := largest_pair_balances
+      hb₀ hba' ⟨abs_nonneg _, hsecond' _ hc₁⟩ ⟨abs_nonneg _, hsecond' _ hd₁⟩
+      (quartic_abs_le_one hh Q) hpair ⟨he₀, he⟩ hn
+    refine Or.inr ⟨Q, hClosed, ((mem_sampled_exceptional H R Q).mp hQ).2, ?_, ?_, htail'⟩
+    · intro i hi
+      obtain ⟨k, _, rfl⟩ := mem_image.mp (huQ.symm ▸ hi : i ∈ univ.image u)
+      fin_cases k
+      · exact ⟨ha₁, ha₂⟩
+      · exact ⟨hb₁, hb₂⟩
+      · exact ⟨hc₁', hc₂'⟩
+      · exact ⟨hd₁', hd₂'⟩
+    · have hprod : (∏ i ∈ Q, x i) = x a * x b * x B.val.1 * x B.val.2 := by
+        rw [← huQ, prod_image hu.injOn, Fin.prod_univ_four]
+        rfl
+      rw [hprod]
+      convert hneg using 1 <;> ring
+  · obtain ⟨j, hj, hpos, hneg⟩ := minority_of_isolated_four hh hWitness x hx hQ hClosed u hu huQ
+      (by simpa [u] using hb₀) (by simpa [u] using hba')
+      (by simpa [u] using hsecond' _ hc₁) (by simpa [u] using hsecond' _ hd₁)
+      (by simpa [u] using hr) (by simpa [u, e] using he)
+      (by simpa [u] using hnorm) htail'
+    exact False.elim ((hsign j hj).elim hpos hneg)
+
+/-- A sign combination with small sampled pair residuals has exactly one
+nonzero coefficient if the exceptional four-sets are disjoint, have
+surviving minority columns, and none is closed. -/
+theorem isolated_coefficients (hh : ButsonTowers.IsHadamard H)
+    (hsep : Separated H R) (hWitness : Witnesses H R C)
+    (hClosed : Draw.free (closedSets H) R) {η : ℚ} (hη : 0 ≤ η)
+    (hsize : η * ((R.card : ℚ) + 1) * ((sampledExceptional H R).card + 1) ≤
+      1 / 10000000)
+    (x : I → ℚ) (hx : ∀ i ∉ R, x i = 0)
+    (hsign : ∀ j ∉ C, (∑ i, x i * H i j) = 1 ∨ (∑ i, x i * H i j) = -1)
+    (hres : SmallResiduals H R x η) :
+    ∃ a ∈ R, (x a = 1 ∨ x a = -1) ∧ ∀ i, i ≠ a → x i = 0 := by
+  rcases isolated_coefficients_or_closed hh hsep hWitness hη hsize x hx hsign hres with h | h
+  · exact h
+  · obtain ⟨Q, hQ, hQR, _⟩ := h
+    exact (hClosed Q hQ hQR).elim
 
 /-- The coefficient statement gives the original sign lines in the
 restricted border whenever the residual estimates hold on all its sign
