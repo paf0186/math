@@ -15,6 +15,7 @@ srcDir = "../../../submitted-lean/hadamard-orders-after-young-v2/after-young"
 
 [[lean_lib]]
 name = "WholeLines"
+globs = ["WholeLines", "WholeLines.+"]
 
 [[lean_lib]]
 name = "Identification"
@@ -24,4 +25,4 @@ roots = ["Identification.Walsh"]
 [[lean_lib]]
 name = "RowProducts"
 srcDir = "../row-products"
-roots = ["RowProducts.Examples"]
+roots = ["RowProducts", "RowProducts.Structure", "RowProducts.Examples"]
