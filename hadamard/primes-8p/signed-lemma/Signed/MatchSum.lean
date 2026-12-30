@@ -1,7 +1,7 @@
 import Signed.Basic
 
-/-! Direct sums respect the label action. Two copies of an ordinary
-pattern give a signed pattern, as in Young 2612.10047, Section 2. -/
+/-! Use the direct sums of Young 2612.10047, Section 2.
+Relabelling one of two copies gives the signed action. -/
 noncomputable section
 namespace Young.Eight.Rows.Signed
 open Matrix Finset OddPart

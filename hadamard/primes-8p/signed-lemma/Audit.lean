@@ -2,6 +2,12 @@ import Signed
 
 open Young.Eight.Rows.Signed
 
+#print Young.Eight.Packets
+#print Young.Eight.Dimensions
+#print ThreeSquares
+#print Rotation
+#print SignedPattern
+#print Free
 #print SignedWidthGoal
 #print Width
 #check signedWidth
