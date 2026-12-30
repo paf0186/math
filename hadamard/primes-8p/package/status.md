@@ -7,8 +7,10 @@ three-square theorem have no analytic hypothesis.
 
 ## Checked declarations
 
-The new namespace is `Young.SignedOrders`. The audit files below
-are in [Package](Package). The integration checks allow only
+The new namespace is `Young.SignedOrders`.
+[FinalAudit](Package/FinalAudit.lean) lists the main theorems with
+the definitions of their matrix orders, samples, and hypotheses. The
+individual audits below also check the supporting lemmas. They allow only
 `propext`, `Classical.choice` and `Quot.sound`.
 
 | File and statement | Scope | Audit |
@@ -21,6 +23,10 @@ are in [Package](Package). The integration checks allow only
 | [Scale](Package/Transfers/Scale.lean), `scaleTransfer`, and [Transfers](Package/Transfers.lean), `tableOfOddPart` | $Q(s(P-1))$ gives $Q(4s^2P)$ at scales one and two. The prime table follows from $Q(4m)$ at the odd part. | [TransfersAudit](Package/TransfersAudit.lean) |
 | [Orders](Package/Orders.lean), `signedPredecessorOrders`, `signedOrders` | Under (G) only, $Q(4m)$ and $T(8m)$ for both samples. One prime exceptional set covers $H(32P)$, the table and, for $j$ at least two, $Q(P-1)$, $T(2(P-1))$ and $H(8P)$. | [OrdersAudit](Package/OrdersAudit.lean) |
 | [Young](Package/Young.lean), `young_almost_odd`, `young_almost_odd_tiled`, `young_admissible_density` | The divisor estimate gives $Q(4m)$ and $T(8m)$ outside $o(x)$ exceptions in the admissible set. The relative density $11/12$ is proved without an assumption. | [YoungAudit](Package/YoungAudit.lean) |
+| [Screen](Package/Screen.lean), `of_class_hits` | The fixed residue tests cover all odd targets. | [ScreenAudit](Package/ScreenAudit.lean) |
+| [Mass](Package/Mass.lean), `rateMass` | Under (G), every fixed filter has the reciprocal sum needed for the exponent $3/16$. | [MassAudit](Package/MassAudit.lean) |
+| [IntegerRate](Package/IntegerRate.lean), `integerRate` | With (G) and the preceding estimate, the signed test misses $O(xf(x))$ odd integers. | [IntegerRateAudit](Package/IntegerRateAudit.lean) |
+| [PrimeRate](Package/PrimeRate.lean), `primeRate` | With the same inputs, the signed test at the odd part misses $O((x/\log x)f(x))$ primes. | [PrimeRateAudit](Package/PrimeRateAudit.lean) |
 
 The signed construction retained from the [finite project](../signed-lemma/README.md)
 is the theorem `Young.Eight.Rows.Signed.quaternary`. Its three-square
@@ -40,6 +46,33 @@ in that sieve gives a denominator at least $\sum_{r\in T}1/(r-1)$.
 The set of possible integers is the whole block in this estimate.
 Neither count requires restricting the sample to a chosen residue
 before sieving.
+
+## Quantitative estimates
+
+In [Rates](Package/Rates.lean), `factorRate` is
+$f(x)=(\log\log x/\log x)^{3/16}$. The upper bounds in `RateOdd`
+and `RatePrime` use the same samples as the qualitative statements.
+The auxiliary `RateMass` estimate is proved for each threshold and
+each residue in `rateMass`. No additional prime distribution
+hypothesis is needed.
+
+The [paper calculation](quantitative.md) adds at least six classes.
+Lean subtracts at most two classes from the eligible sum for
+$1\bmod8$. To bound a removed class it compares its count with the
+count for $1\bmod64$ by `Young.Analytic.bvSingle`, then uses discrete
+partial summation. The error $O(n/\log^2n)$ in the count gives a
+bounded error in the sum of $1/(r-1)$ because the weight drops by
+$1/(n(n-1))$ and, for $n>2$,
+$$
+ \frac{1}{n\log^2n}\le
+ \frac{1}{\log(n-1)}-\frac{1}{\log n}.
+$$
+For odd integers Lean uses the arithmetic large sieve argument
+of [quantitative.md](quantitative.md) at level
+$\lfloor X^{1/10}\rfloor^5$. For primes the frozen upper sieve
+is uniform in the exponent $j$. Lean keeps $2^j\le\sqrt{x}$, then
+sums blocks above $x^{1/4}$. There $f(X)/\log X$ is at most
+$16 f(x)/\log x$ for $X\le x$ and sufficiently large $x$.
 
 ## Young's input
 
@@ -68,6 +101,6 @@ They have determinant $+2$. The proof of `determinantTransfer`
 reverses each output column pair to put the cells of determinant
 $-2$ into this convention. See [transfers.md](transfers.md).
 
-[Quantitative bounds](quantitative.md) records the stronger paper
-estimate. Its statements use [Rates](Package/Rates.lean). The
-[notes for the writer](draft-notes.md) concern the earlier draft.
+The [notes for the writer](draft-notes.md) concern the earlier draft.
+They include the stronger tiled conclusion of the old lift on paper.
+The new package obtains that tiling from a quaternary matrix.
