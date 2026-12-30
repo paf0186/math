@@ -139,26 +139,18 @@ private theorem mainCells (C : PairedConference k p) (J : Seed k)
   have l (x y u v) := (ordinary C J x y u v).2.2.2
   simp only [cell, place, Equiv.coe_fn_mk, a, b, e, l]
   refine And.intro ?same (And.intro ?same' (And.intro ?cross ?other))
-  case same =>
-    by_cases eq : i = j
-    . subst j
-      have w := C.within (some i)
-      simp [spot] at w
-      have s := square (C.sign (.inl (i,true)) (.inl (i,false)) (by simp))
-      cases d <;> cases t <;> simp [sg, C.diag, w, s]
-    . simpa [spot, eq] using C.across (some i) (some j) (by simp [eq])
-  case same' =>
-    by_cases eq : i = j
-    . subst j
-      have w := C.within (some i)
-      simp [spot] at w
-      have s := square (C.sign (.inl (i,true)) (.inl (i,false)) (by simp))
-      cases d <;> cases t <;> simp [sg, C.diag, w, s]
-    . simpa [spot, eq] using C.across (some i) (some j) (by simp [eq])
   case cross =>
     cases d <;> cases t <;> simp [sg] <;> rw [<- tiles j i] <;> ring
   case other =>
     cases d <;> cases t <;> simpa [sg] using tiles i j
+  all_goals
+    by_cases eq : i = j
+    . subst j
+      have w := C.within (some i)
+      simp [spot] at w
+      have s := square (C.sign (.inl (i,true)) (.inl (i,false)) (by simp))
+      cases d <;> cases t <;> simp [sg, C.diag, w, s]
+    . simpa [spot, eq] using C.across (some i) (some j) (by simp [eq])
 
 theorem transfer {r : Nat} (hr : r.Prime) (res : r % 4 = 1)
     (h : Tiled ((r-1)/2)) : Tiled (2*r) := by

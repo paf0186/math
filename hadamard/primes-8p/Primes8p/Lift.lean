@@ -4,7 +4,7 @@ import Young.Auxiliary
 /-!
 Kline, Zenodo 24597897 v0.1.0, Theorem 1 and Definition 3, in the odd
 prime case. The construction follows Burdette and Nicoara,
-arXiv:2612.25699, Section 5, "Lifting the rectangle".
+arXiv:2612.25699v3, Section 5, "Lifting the rectangle".
 -/
 
 open Matrix

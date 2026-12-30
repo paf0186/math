@@ -39,7 +39,7 @@ private def halves {I : Type} : Equiv (Prod I Bool) (Sum I I) where
     cases a with | mk i b => cases b <;> rfl
   right_inv := by intro a; cases a <;> rfl
 
-/-- Young 2612.10047, Section 4.4, with one orbit reserved for the extras. -/
+/-- Young 2612.10047v1, Section 4.4, with one orbit reserved for the extras. -/
 structure PairedConference (k p : Nat) extends Conference (Line k) p where
   across : forall i j : Orbit k, Ne i j ->
     mat (spot (i,false)) (spot (j,false)) * mat (spot (i,false)) (spot (j,true)) *
