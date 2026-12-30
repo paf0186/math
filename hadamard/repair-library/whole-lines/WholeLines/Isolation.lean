@@ -173,6 +173,48 @@ theorem isolated_row_entry_le_half (h : ButsonTowers.IsHadamard H) (R : Finset I
   exact (mem_sdiff.mp hA).2 (mem_biUnion.mpr
     ⟨Q, hQ, (mem_sampled_pairs Q A).mpr (subset_union_left : pairLabels A ⊆ Q)⟩)
 
+theorem mem_isolated_pairs_iff_small (h : ButsonTowers.IsHadamard H)
+    (R : Finset I) (A : PairIndex I) :
+    A ∈ isolatedPairs H R ↔
+      A ∈ sampledPairs R ∧ ∀ B ∈ sampledPairs R, |centeredGram H A B| ≤ (1 / 2 : ℚ) := by
+  classical
+  constructor
+  · intro hA
+    exact ⟨(mem_sdiff.mp hA).1, fun B hB => isolated_row_entry_le_half h R hA hB⟩
+  · rintro ⟨hA, hsmall⟩
+    refine mem_sdiff.mpr ⟨hA, ?_⟩
+    intro hlarge
+    obtain ⟨Q,hQ,hAQ⟩ := mem_biUnion.mp hlarge
+    have hQR := ((mem_sampled_exceptional H R Q).mp hQ).2
+    obtain ⟨hQc,hQe⟩ := (mem_exceptional H Q).mp ((mem_sampled_exceptional H R Q).mp hQ).1
+    have hsub := (mem_sampled_pairs Q A).mp hAQ
+    have hc : (Q \ pairLabels A).card = 2 := by
+      rw [card_sdiff_of_subset hsub, hQc, pair_labels_card]
+    obtain ⟨i,j,hij,he⟩ := card_eq_two.mp hc
+    let B := orderedPair i j hij
+    have hB : pairLabels B = Q \ pairLabels A := (ordered_pair_labels i j hij).trans he.symm
+    have hBS : B ∈ sampledPairs R := by
+      apply (mem_sampled_pairs R B).mpr
+      rw [hB]
+      exact sdiff_subset.trans hQR
+    have hd : Disjoint (pairLabels A) (pairLabels B) := by
+      rw [hB]
+      exact disjoint_sdiff_self_right
+    have hne : A ≠ B := by
+      intro he'
+      rw [← he'] at hd
+      have hh := (disjoint_iff_inter_eq_empty.mp hd)
+      have hn := congrArg Finset.card hh
+      simp at hn
+    have hQeq : pairLabels A ∪ pairLabels B = Q := by
+      rw [hB, union_comm, sdiff_union_of_subset hsub]
+    have hcorr : quartic H Q = centeredGram H A B := by
+      rw [← hQeq, quartic_union_pairs hd]
+      simp [centeredGram, hne]
+    have hc' := hsmall B hBS
+    rw [hcorr] at hQe
+    exact (not_lt_of_ge hc') hQe
+
 theorem isolated_row_max_le (h : ButsonTowers.IsHadamard H) (R : Finset I)
     {A : PairIndex I} (hA : A ∈ isolatedPairs H R) :
     sampledRowMax H R A ≤ (1 / 4 : ℚ) := by
