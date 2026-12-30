@@ -1,0 +1,211 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Patrick Farrell},
+ pdftitle={Hadamard orders 8P for almost all primes congruent to 29 modulo 32}}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\leanrepo}{(link set at submission)}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\title[Hadamard orders $8P$]{Hadamard orders $8P$ for almost all primes\\
+ $P\equiv29\pmod{32}$}
+\author{Patrick Farrell}
+\email{patrick@mulberrytree.us}
+\date{Draft for contributor review}
+\begin{document}
+\begin{abstract}
+We construct real Hadamard matrices of order $8P$ for almost all
+primes $P\equiv29\bmod32$, using Dirichlet nonvanishing to the right
+of the critical line. The construction gives a matrix of order
+$2(P-1)$ with fixed row and column pairs meeting in Hadamard blocks.
+Kline's theorem then gives the required order. To reach the prime
+sample, we estimate the exceptional set for a prime with a gap
+equal to a sum of two squares.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Write $H(v)$ for the existence of a sign matrix $A$ of order $v$
+with $AA\tr=vI$. Write $T(v)$ if, in addition, the rows and columns
+can each be partitioned into pairs so that every resulting block
+is Hadamard. We call this a tiling. The product of the four signs
+in each block must be $-1$, which is also sufficient.
+We use the following input.
+\begin{itemize}
+\item[(D)] For every positive integer $q$ and every Dirichlet
+character $\chi$ modulo $q$, $L(s,\chi)$ has no zero in $\Re s>1/2$,
+with the principal pole at $1$ excluded.
+\end{itemize}
+
+\begin{theorem}\label{main}
+Assume (D). For all but $o(x)$ integers $m\le x$ with
+$m\equiv7\bmod8$ we have $T(8m)$. For all but $o(x/\log x)$ primes
+$P\le x$ with $P\equiv29\bmod32$ we have both
+\[
+                T(2(P-1))\qquad\text{and}\qquad H(8P).
+\]
+\end{theorem}
+
+Farrell \cite[Theorem~1]{prime} gives $H(16P)$ in this prime class
+using just the power of two moduli in (D). We halve the multiplier
+by retaining a tiling throughout the construction of the predecessor.
+The integers $m=(P-1)/4$ in question form a set of density zero.
+An exceptional set of size $o(x)$ for the first assertion would
+therefore not suffice for the second.
+
+\section{Relation to earlier work}
+Young \cite[Theorem~1.1]{young} proves $H(8m)$ for almost every $m$.
+Farrell \cite[Theorem~1]{paired} obtains a labelled weighing matrix
+of half the width used by Young for almost every odd $m$. The
+pairing there concerns the rows before taking sums and differences.
+It does not supply a tiling. We use two copies of the narrower
+matrix and a tiled fill. We show that the prime transfer in
+\cite[Section~8]{prime} preserves tilings at scale one for primes
+congruent to one modulo four. These are the two new finite steps
+relative to those papers.
+
+Our last step is Kline's paired-block construction
+\cite[Theorem~1, Definition~3]{kline}, also described in
+\cite[Section~4]{eklo}. We use the shorter block formula of Burdette
+and Nicoar\u{a} \cite[Section~5]{bn}. Their counterexample at order
+$36$ in \cite[Section~4]{bn} shows why a tiling of a given Hadamard
+matrix needs proof.
+
+The new counting step relative to \cite[Section~3]{paired} is to
+control exceptions for each scale before selecting a prime divisor.
+We vary the dyadic residues of the squares to keep the divisor
+in a single class. The odd denominators of the Fourier approximation
+require additional moduli in the short interval estimate of
+\cite[Proposition~2]{prime}. We give the extension from (D), with
+no priority claim for that estimate.
+
+\section{Tiled matrices}
+
+Let $F=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$.
+Recall from Young \cite[Lemma~2.1]{density} that $R(t,b)$ means the
+existence of a square matrix $W$ of order $tb$ with entries
+$0,\pm1$, row Gram $tI$ and $t$ column labels such that each row
+sees exactly one nonzero of each label. Each label has $b$ columns
+by the column Gram identity. Widths add by direct sum at fixed $t$.
+
+\begin{lemma}\label{fill}
+$H(b)$ implies $T(2b)$. Also $R(t,b)$ and $T(2b)$ imply $T(2tb)$.
+\end{lemma}
+\begin{proof}
+Tensor a Hadamard matrix with $F$ for the first implication.
+For the second, duplicate $W$ by direct sum, using the same labels.
+Within each label put the two copies of each original column next
+to each other. Multiply that group of columns on the right by a
+tiled matrix of order $2b$, with its row pairs in this order.
+Each entry becomes a sign and the row Gram becomes $2btI$.
+Pair corresponding rows in the two copies. In every label they
+select the two members of one row pair of the fill. Use the fixed
+column pairs of the fill inside each label. Each resulting cell is
+a cell of the fill up to row signs.
+\end{proof}
+
+\begin{lemma}\label{transfer}
+If $r$ is prime and $r\equiv1\bmod4$, then $T(r-1)$ implies $T(4r)$.
+\end{lemma}
+\begin{proof}
+We specify the pairs in \cite[Section~8, equation (8)]{prime} at
+scale one. Use the Paley conference matrix $C$ of order $r+1$ with
+the projective pairing of Young \cite[Section~4.4]{young}.
+Here are the properties we need. On the projective line over
+$\mathbb F_r$ take the involution induced by $L(x,y)=(cy,x)$
+for a nonsquare $c$. It has no fixed point since $L^2=cI$.
+Choose a vector $v$ at one point of each orbit and $Lv$ at the
+other. For these representatives put
+$C_{ij}=\chi(\det(v_i,v_j))$ with $\chi$ the quadratic character
+extended by zero. This is symmetric since $\chi(-1)=1$. Its row
+Gram is $rI$. Indeed the norm count omits just the diagonal,
+and for distinct rows sum first over all vectors. The two
+determinant forms are independent, so the sum is zero. Dividing by
+$r-1$ gives the sum on representatives. Between any two different
+orbits a cell has the form
+\[
+ \begin{pmatrix} a&b\\ b&-a\end{pmatrix},\qquad a,b\in\{1,-1\},
+\]
+since $\chi(\det L)=-1$ and $\det(Lv,w)=-\det(v,Lw)$.
+Within one orbit the diagonal is zero and the off-diagonal signs
+are equal.
+
+Reserve an orbit of two extra points, indexed by $i=0,1$.
+The remaining $r-1$ points are ordinary. Write $\tau$ for the
+partner map on the points. Order both axes of a tiled input $J$
+of order $r-1$ by the ordinary orbits, using its row and column
+pairs separately. Form
+\[
+ W=C\oplus C\oplus
+       \begin{pmatrix}J&I\\ I&-J\tr\end{pmatrix}.
+\]
+Its row Gram is $rI$ by multiplication. Name the two copies of
+$C$ sides $0,1$, and number the halves of the last summand in the
+same way. For an ordinary point $i$ on side $s$, group its row
+of $C$ with row $i$ of half $1-s$ in the last summand.
+Group its column with column $i$ of half $s$. For extra point $i$
+group row $i$ on side zero with row $1-i$ on side one, and column
+$i$ on side zero with column $i$ on side one.
+Multiply each group by $F$ on its respective axis. This gives
+row Gram $4rI$ at order $4r$.
+
+Write $d,t$ for the new row and column bits, and put
+$\epsilon=(-1)^d$, $\eta=(-1)^t$. On like ordinary sides the
+entries are $C_{ij}$ off the diagonal and $\epsilon\eta$ on it.
+Across ordinary sides they are entries of $-J\tr$ or $J$
+times $\epsilon\eta$. From ordinary rows to extra columns they
+are $C_{ij}$ on side zero and $\eta C_{ij}$ on side one.
+From extra rows to ordinary columns they are $C_{ij}$ on side
+zero and $\epsilon C_{\tau i,j}$ on side one. On the extra square
+they are $C_{ij}$ if $i\ne j$ and
+$\epsilon\eta C_{\tau i,j}$ otherwise. In particular all are signs.
+
+Pair $(i,d)$ with $(\tau i,1-d)$ in the rows and $(j,t)$ with
+$(\tau j,t)$ in the columns, keeping any ordinary side fixed.
+On different conference orbits the four signs have product $-1$,
+since exchanging the order of a pair or signing a row or column
+preserves this product. On the same ordinary orbit of one side,
+the two diagonal signs are opposite and the two off-diagonal
+signs agree. The same holds on the extra square. Across ordinary
+sides the product is $-1$ by the tiling of $J$.
+\end{proof}
+
+\begin{proposition}[Kline, prime case]\label{lift}
+For any odd prime $P$, $T(2(P-1))$ implies $H(8P)$.
+\end{proposition}
+\begin{proof}
+This is \cite[Theorem~1]{kline} with the Paley conference of order
+$P+1$. For the application $P\equiv1\bmod4$ it is symmetric.
+We recall the proof in \cite[Section~5, Lifting the rectangle]{bn},
+which works for either symmetry type. Put $a=P-1$, take a tiled
+matrix $K$ of order $2a$ with pairs consecutive, and put
+\[
+ E=I_a\otimes F,\qquad K'=-EK\tr E/2,\qquad
+ V=\begin{pmatrix}E&K'\\K&E\end{pmatrix}.
+\]
+For each cell $U$ of $K$, $UF/2$ is a signed permutation, so
+$FU\tr F/2$ is Hadamard. Also $E^2=2I$, so
+$K'K'\tr=2aI$ and $EK\tr+K'E=0$. Hence $VV\tr=2PI$.
+
+Take a conference matrix $N$ of order $P+1$ as in
+\cite[Section~8]{prime}, and let $N'$ interchange its first two
+columns. Set
+\[
+ G=(N\otimes F)\oplus V\oplus(N'\otimes F),\qquad
+ D=F\otimes I_{4P}.
+\]
+Then $DGD$ has row Gram $8PI$. Its quadrants are signed sums of
+the four quadrants of $G$. Superpose the quadrants, dividing both
+axes into lists of $a,2,a$ consecutive pairs. On each outer diagonal
+square $E$ fills the diagonal holes in the corresponding conference
+matrix. On the central square the column interchange makes the
+two supports complementary. Exactly one conference contributes
+between the central and either outer list. The opposite outer
+rectangles contain $K,K'$. Thus at every position exactly one
+quadrant contributes a sign.
+\end{proof}
