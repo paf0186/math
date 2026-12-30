@@ -58,6 +58,12 @@ private theorem direct_hits {A : Matrix I I Real} {B : Matrix J J Real}
 
 variable [DecidableEq I] [DecidableEq J]
 
+theorem dot_of_gram {V : Matrix I I Real} {w : Nat}
+    (gram : V * V^T = (w : Real) .* (1 : Matrix I I Real)) (i j : I) :
+    (univ.sum fun k => V i k * V j k) = if i = j then (w : Real) else 0 := by
+  simpa [Matrix.mul_apply, Matrix.one_apply, apply_ite] using
+    congrArg (fun M : Matrix I I Real => M i j) gram
+
 def SignedPattern.directSum {n : Nat} {tau : Equiv.Perm X}
     {f : I -> X -> Prop} {g : J -> X -> Prop}
     (A : SignedPattern n tau f) (B : SignedPattern n tau g) :
