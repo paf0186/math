@@ -109,15 +109,15 @@ within one group. Theorems `nested_completion_card_le` and
 and the inclusion order of the holes for every record.
 
 In [Listing.lean](ListRepair/Listing.lean), the solver correctness
-step of `mem_repairList_iff` is used only on accepted records.
-One can extend the nested routine by exhaustive search on all
-other inputs to meet the general correctness interface. This
-also gives the conclusions of `repairList_exists`,
-`repairList_real_radius`, `repairList_empty_iff` and
-`repairList_nearest`. Theorem `repairList_nested_card_bound` replaces the general
-count used in `repairList_card_bound` with exponent $16B^2$ in
-place of $2B^2$. It bounds the distinct output by
-$1+N2^{16B^2}$ even at order one, since $N$ is positive.
+step of `mem_repairList_iff` is used only on accepted records. One
+can extend the nested routine by exhaustive search on all other
+inputs to meet the general correctness interface. This also gives
+the conclusions of `repairList_exists`, `repairList_real_radius`,
+`repairList_empty_iff` and `repairList_nearest`. Theorem
+`repairList_nested_card_bound` replaces the general count used in
+`repairList_card_bound` with exponent $16B^2$ in place of $2B^2$. It
+bounds the distinct output by $1+N2^{16B^2}$ even at order one,
+since $N$ is positive.
 
 Theorem `exhaustive_repairList_growth` combines this count with
 the exact membership statement for a finite exhaustive solver.

@@ -171,7 +171,17 @@ The closed quadruples are exactly sets of four distinct labels
 summing to zero, since the dot product is nondegenerate. They
 are affine planes. On either axis intersections of distinct
 lost planes have probability $o(1)$ by the overlap bound in
-the entry. We count the disjoint case directly.
+the entry. Count the disjoint case directly. More precisely, let
+$N_F(R,C)$ count the pairs of orderings of the two complete
+families of lost planes that give $F$. Set it to zero if the
+sizes are wrong or if two planes on the same side intersect.
+The mass to be estimated is
+$$
+ \frac{\sum_{|R|=r,\ |C|=c}N_F(R,C)}
+ {\binom nr\binom nc a! b!}.
+$$
+Its difference from the requested probability is at most the
+probability of an intersection on either side.
 
 On the row side suppose $r\ge4a$. Choose $a$ independent uniform
 triples $(t_i,x_i,y_i)$ of binary vectors and an independent
@@ -197,14 +207,18 @@ $$
 $$
 
 Indeed each ordered family on a given lost set has a unique
-remainder and $24^a$ descriptions, since any ordering of the
-four points determines one triple per plane. Uniform ordering
-of the vertices contributes the factorial. The row factor tends
-to $\alpha^a/a!$ and the column factor to $\beta^b/b!$, using
-falling factorials. If there are too few slots for some positive
-requested count, the disjoint event is empty and the corresponding
-limit is zero along that subsequence. A requested count zero
-uses factor one.
+remainder and $24^a$ descriptions, since any ordering of the four
+points determines one triple per plane. Uniform ordering of the
+vertices contributes the factorial.
+
+For each fixed $j$, if $z/w\to t$ and $w\to\infty$ with $z$ a
+nonnegative integer, then $(z)_j/w^j\to t^j$ by taking the limit of
+each factor. Apply this to $(r)_{4a}$ with $w=n^{1/4}$ and to
+$(n-r+4a)_{4a}$ with $w=n$. The row factor tends to $\alpha^a/a!$
+and the column factor to $\beta^b/b!$. If there are too few slots
+for some positive requested count, the disjoint event is empty and
+the corresponding limit is zero along that subsequence. A requested
+count zero uses factor one.
 
 For fixed $S$, a collision involving a slot costs $1/n$ per
 pair. Any four distinct positions involving a slot, other than
