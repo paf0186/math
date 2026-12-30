@@ -44,7 +44,7 @@ space without knowing a target.
 | Exact Hoeffding bound, union bound and real Euclidean energy estimate | Formal, `single_mgf`, `tuple_mgf`, `uniform_tail`, `cubic_tail`, `cubic_union`, `real_energy` | TailAudit.lean |
 | Complete list for small products of loads with no erasure step | Formal, `cubicList_iff`, `cubicList_card`, `cubic_record_growth` | TailAudit.lean |
 | Gram energy, witness signal and mass, size-biased row draws | Formal, `gramEnergy`, `scoreEnergy_rows`, `witnessSignal`, `witnessMass`, `row_witness_probability` | Audit.lean |
-| Uniform inner draws, passing fractions, quantiles and total load | Formal, `inner_record_tail`, `exists_passing_row_draws`, `quantileLoad_sum`, `exists_row_record` | Audit.lean |
+| Uniform inner draws, passing witnesses meeting both the load floor and true score threshold, false passes, quantiles and total load | Formal, `inner_record_tail`, `exists_passing_row_draws`, `quantileLoad_sum`, `exists_row_record` | Audit.lean |
 | Both axes, predicted mask size and linear erasure budget | Formal, `predicted_size`, `finalMask_size`, `exists_preserving_record`, `acceptedRecord_budget` | Audit.lean |
 | Logarithmic outer lengths, constant inner length, record count and erasure calls | Formal, `cubicLength_bound`, `rowLength_bound`, `innerLength_bound`, `sampleRecord_card`, `repairRecord_card_bound` | Audit.lean |
 | Filtering and deduplication including zero edits and order one, empty list and nearest distance | Formal for any correct solver, `erasedProblem_completes_iff`, `mem_repairList_iff`, `repairList_empty_iff`, `repairList_nearest` | Audit.lean |
@@ -126,7 +126,7 @@ calculation uses `WholeLines.Bernoulli`.
 | Subcritical uniqueness | Formal, `ambiguity_bound`, `subcritical_uniqueness` | FrameAudit.lean |
 | Double mass, row remainder, signed cycle classes and off-diagonal mean | Formal, `sampled_double_mass_mean_le`, `sampled_remainder_sq_le`, `sampled_offdiag_cycle_decomp`, `sampled_offdiag_mean_le` | GramAudit.lean |
 | Exceptional counts, overlaps and squared coupling | Formal, `triple_extension_count`, `sampled_exceptional_count_mean_le`, `sampled_exceptional_overlap_mean_le`, `sampled_coupling_mean_le` | GramAudit.lean |
-| Spectral and kernel estimates, finite failure bounds | Formal, `sampled_spectral_isolation`, `sampled_kernel_residual`, `sampled_gram_failure_le`, `sampled_exceptional_intersection_failure_le` | GramAudit.lean |
+| Spectral and kernel estimates with D_R <= d^2 and the additional kernel condition 0 <= e <= 1/2, finite failure bounds | Formal, `sampled_spectral_isolation`, `sampled_isolated_eigenvalue_lower_bound`, `sampled_kernel_residual`, `sampled_gram_failure_le`, `sampled_exceptional_intersection_failure_le` | GramAudit.lean |
 | Squared sign relation, erased coordinates, large partner and small pair bounds | Formal, `square_error_zero`, `kernel_bound`, `large_residual`, `small_residual`, `residual_estimate` | ResidualAudit.lean |
 | Uniform finite error estimates for the sampled Gram statistics | Formal, `defect_mean_rate`, `exception_mean_rate`, `control_rate`, `event_rate` | RateAudit.lean |
 | Overlap probability, existence of a minority column and probability of losing it | Formal, `uniform_not_separated_le`, `exists_minority_column`, `both_not_witnesses_le` | EventsAudit.lean |

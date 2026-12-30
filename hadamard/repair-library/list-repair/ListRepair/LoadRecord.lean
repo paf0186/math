@@ -214,7 +214,14 @@ theorem exists_row_record {X H : Matrix I I ℚ}
   · intro i hi
     by_cases hsmall : gramLoad C X i < rowLoad (difference X H) i
     · have hr := quantileLoad_dominates record i
-        (rowLoad (difference X H) i / (2 * witnessScale C)) hs hp (hgood i hi hsmall)
+        (rowLoad (difference X H) i / (2 * witnessScale C)) hs hp (by
+          refine (hgood i hi hsmall).trans (Finset.sum_le_sum ?_)
+          intro k _
+          unfold indicator
+          split
+          · rename_i h
+            rw [ite_eq_left (And.intro h.1 h.2.1)]
+          · split <;> norm_num)
       have := (div_le_iff₀ (by positivity : 0 < 2 * witnessScale C)).mp hr
       exact (this.trans_eq (mul_comm ..)).trans (le_max_right ..)
     · exact (le_of_not_gt hsmall).trans (le_max_left ..)

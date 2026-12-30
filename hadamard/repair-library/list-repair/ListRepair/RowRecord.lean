@@ -60,7 +60,8 @@ theorem exists_passing_row_draws {X H : Matrix I I ℚ}
         gramLoad C X i < rowLoad (difference X H) i →
         (s : ℚ) * witnessProbability C / 2 ≤
           ∑ k, indicator (passes C X (record k) i ∧
-            rowLoad (difference X H) i / (2 * witnessScale C) ≤ (record k).2.1.val)) ∧
+            rowLoad (difference X H) i / (2 * witnessScale C) ≤ (record k).2.1.val ∧
+            scoreThreshold C ≤ |normalizedScore X (difference X H) i (record k).1|)) ∧
       (∀ i, (∑ k, indicator (passes C X (record k) i ∧
           |normalizedScore X (difference X H) i (record k).1| < scoreThreshold C / 4)) ≤
             (s : ℚ) * witnessProbability C / 4) := by
@@ -262,9 +263,10 @@ theorem exists_passing_row_draws {X H : Matrix I I ℚ}
       have hb : rowLoad D i / (2 * witnessScale C) ≤ ((record k).forget.2.1.val : ℚ) := by
         rw [hk]
         exact h.1.1
-      have hf := And.intro h.2 hb
-      rw [realIndicator, if_pos h]
-      exact by rw [realIndicator, if_pos hf]
+      have hscore : scoreThreshold C ≤ |normalizedScore X D i (record k).forget.1| :=
+        h.1.2
+      rw [realIndicator, ite_eq_left h, realIndicator,
+        ite_eq_left (And.intro h.2 (And.intro hb hscore))]
     · rw [realIndicator, if_neg h, realIndicator]
       split <;> norm_num
   · intro i

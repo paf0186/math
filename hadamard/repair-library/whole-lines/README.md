@@ -433,14 +433,16 @@ give the finite statements used at the fourth-root scale.
 The equality `isolated_pairs_eq_small_pairs` identifies V with the
 sampled pairs whose centered Gram entries against all sampled pairs
 have magnitude at most one half. The eigenvalue bound uses the equation
-on V for a nonzero real vector
-extended by zero on its complement. It gives a lower bound of 1-t
-when the squared diagonal remainder and squared off-diagonal Frobenius
-norm are bounded by d squared and f squared, respectively, and
-1/4+d+f is at most t squared. At t = 3/4 the kernel bound is
-(4k+10e) times the length of the pair coefficients, with k a bound on
-the Frobenius norm of the coupling and e a bound on the norm of the
-erasure perturbation.
+on V for a nonzero real vector extended by zero on its complement.
+Take nonnegative d, f and t with D_R <= d^2 and the sum of squares
+of the off-diagonal entries of W_R^2 at most f^2. Here D_R is the
+sum of ordered cross terms over all sampled pairs.
+If 1/4+d+f <= t^2, the eigenvalue is at least 1-t.
+
+At t = 3/4 the kernel bound is (4k+10e) times the length of the
+pair coefficients. Here k bounds the Frobenius norm of the coupling
+and e bounds the operator norm of the erasure perturbation.
+The kernel estimate requires 0 <= e <= 1/2.
 
 [CriticalAudit.lean](CriticalAudit.lean) checks the general result.
 The statement `completion_law` concerns arbitrary sequences of finite
