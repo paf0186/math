@@ -1,0 +1,4 @@
+import WholeLines.GraphBasisCorner
+
+#check WholeLines.graphBasis_signs_iff_no_graphEdge
+#print axioms WholeLines.graphBasis_signs_iff_no_graphEdge
