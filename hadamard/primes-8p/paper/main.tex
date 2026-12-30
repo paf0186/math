@@ -209,3 +209,371 @@ between the central and either outer list. The opposite outer
 rectangles contain $K,K'$. Thus at every position exactly one
 quadrant contributes a sign.
 \end{proof}
+
+\section{Short intervals in progressions}
+Let $\lambda(n)=\log n$ for primes and zero otherwise. Write
+$\theta(I;q,a)=\sum_{n\in I,\ n\equiv a\bmod q}\lambda(n)$.
+We use (D) in the form stated by Alp\"oge and contributors
+\cite[\code{src/Main.lean}, \code{src/Statements.lean}]{grh}.
+The theorem there quantifies over all characters of every positive
+modulus. In particular it imposes no primitivity condition.
+
+\begin{proposition}\label{si}
+Assume (D). Uniformly for sufficiently large real $N$, integers
+$1\le q\le N$, $(a,q)=1$ and real $1\le h\le N$,
+\[
+ \int_{N/3}^{3N}
+ \left|\theta((x,x+h];q,a)-h/\varphi(q)\right|^2\,dx
+ \ll Nh\log^6 N .
+ \tag{SI}
+\]
+\end{proposition}
+\begin{proof}
+We give the dependence on the modulus in the argument of
+\cite[Section~4, equations (1) to (3)]{prime}. Let $\chi$ have
+modulus $q$, let $b$ be one for the principal character and zero
+otherwise, and set $\delta=1/\log N$, $\sigma=1/2+\delta$.
+If $c$ is the mean of $\chi$ over a period, partial summation gives
+\[
+ L(s,\chi)=\frac{cs}{s-1}+
+ s\int_1^\infty\left(\sum_{n\le u}\chi(n)-cu\right)u^{-1-s}\,du
+ \qquad(\Re s>0).
+\]
+The discrepancy is $O(q)$ by periodicity. Thus
+$F(s)=L(s,\chi)((s-1)/(s+1))^b$ is holomorphic and, by (D),
+nonzero for $\Re s>1/2$. In the principal case $F(1)=c/2>0$.
+On the disk about $2+it$ of radius $3/2-\delta/4$,
+$|F|\ll q(3+|t|)$. The Euler product at the center gives a
+bounded choice of logarithm there. Continue it over the disk.
+The Borel and Carath\'eodory inequality on the concentric disk of
+radius $3/2-\delta/2$ gives
+$|\log F|\ll\delta^{-1}\log(q(3+|t|))$. Cauchy's estimate with
+radius $\delta/4$ and removal of the rational factor give
+\[
+ |A(s)|\ll\delta^{-2}\log(q(3+|t|)),\qquad A=-L'/L,
+\]
+for $\sigma\le\Re s\le2$, $\Im s=t$, $|s-1|\ge1/4$.
+Only the period bound and (D) have been used about the modulus.
+
+For $y\asymp N$ the sum of $\Lambda(n)\chi(n)$ up to $y$, where
+$\Lambda$ is the von Mangoldt function, equals
+\[
+ b(y+1/2)+\frac{1}{2\pi i}\int_{\Re s=\sigma}
+ A(s)\frac{(y+1)^{s+1}-y^{s+1}}{s(s+1)}\,ds+O(\log N).
+\]
+Indeed on the line $2$ expand the absolutely convergent series
+for $A$. The kernel integrates to
+$(y+1-n)_+-(y-n)_+$ by residues, with at most one partial term.
+Moving the line crosses only the principal pole of residue one.
+The logarithmic derivative bound kills the horizontal edges and
+gives absolute convergence on the new line.
+
+Difference the formula at $x+h$ and $x$. For $|t|\le U=N/h$ the
+kernel difference is
+$\int_0^1\int_0^h(x+v+w)^{s-1}\,dw\,dv$.
+Above $U$ use $\int_0^1((x+h+v)^s-(x+v)^s)/s\,dv$.
+Truncate first at a finite height. Plancherel after the substitution
+$u=\log(x+z)$ bounds the squared norm on $[N/3,3N]$ of
+$\int a(t)(x+z)^{\alpha+it}\,dt$ by
+$O(N^{2\alpha+1}\int |a(t)|^2\,dt)$ for $0\le z\le h+1$
+and $\alpha=\sigma-1,\sigma$. Cauchy's inequality in the shifts
+therefore bounds the two squared norms by constant multiples of
+\[
+ h^2 N^{2\sigma-1}\int_{|t|\le U}|A(\sigma+it)|^2dt,\qquad
+ N^{2\sigma+1}\int_{|t|>U}|A(\sigma+it)/(\sigma+it)|^2dt .
+\]
+These are $O(h^2U\log^6 N)$ and $O(N^2U^{-1}\log^6 N)$,
+respectively, since $q,U\le N$ and the tail on
+$2^jU<|t|\le2^{j+1}U$ costs a factor $O(2^{-j}(1+j)^2)$.
+Pass to the limit by Fatou's lemma. The endpoint errors cost
+$O(N\log^2 N)$ in mean square.
+
+Character orthogonality and Cauchy's inequality now give the
+bound for $\Lambda$ in a reduced class, since the squared error
+is bounded by the average of the character squared errors.
+Each exponent $k\ge2$ contributes at most $O(1+h/\sqrt N)$
+powers in a window, by the derivative of $u^{1/k}$. Removing them
+costs $O(N(1+h/\sqrt N)^2\log^4 N)\ll Nh\log^4 N$ in squared norm.
+\end{proof}
+
+\section{A prime with a two-square gap}
+Use the common dyadic packet order $B\ge8$ through length $4X$
+of Young \cite[Section~2.1]{young}. With $\LL=\log X$ set
+\[
+ g=16^{6B},\qquad G=64g,\qquad D=2gG,\qquad
+ M=Dg=128g^3=(\log\log X)^{o(1)} .
+\]
+The last estimate is from the same section. Take all dyadic $R$
+with $\exp(\LL^{9/10})\le R$ and $2R\le X^{1/10}$, and put
+\[
+ N=X/R,\qquad Y=R^{1/100},\qquad H=\lfloor Y/\LL^4\rfloor.
+\]
+Thus $H$ exceeds every fixed power of $\LL$ uniformly on the grid.
+We use $H$ without an argument for this length.
+
+For each $b\bmod M$ with $b\equiv7\bmod8$, fix $y_0$ with
+$y_0^2\equiv-b\bmod M$. Start with $1$ modulo eight. Given an odd
+root modulo $2^k$ for $k\ge3$, adding $2^{k-1}$ changes its square by
+$2^k$ modulo $2^{k+1}$, proving existence.
+Fix a nonnegative smooth function $\psi$ supported compactly in
+$(1,2)$ with integral one. Independently choose integers $x,y$
+in classes $1,y_0$ modulo $M/2$ with probabilities proportional
+to $\psi(x/\sqrt H),\psi(y/\sqrt H)$. Each normalizing sum is
+$2\sqrt H/M+O(1)$. Write $c(j)$ for the probability of $x^2+y^2=j$.
+Then
+\[
+    2H<j<8H,\qquad j\equiv1-b\bmod M
+\]
+on the support. Write $\mathcal E$ for the primes in $(Y,2Y]$
+and $\rho=\sum_{\ell\in\mathcal E}1/\ell\asymp1/\log Y$
+by the prime number theorem. For $n\equiv b\bmod M$ put
+\[
+ F_R(n)=\frac1{2\rho}\sum_j c(j)\lambda(n-j)
+                   \sum_{\ell\in\mathcal E}\ind_{\ell\mid n+j-1},
+ \qquad f_R(n)=\frac12\sum_j c(j)\lambda(n-j).
+\]
+
+\begin{lemma}\label{gap}
+Assume (SI). For every fixed $A>0$, uniformly in $R,b$,
+\[
+ \#\{N/2\le n\le2N:n\equiv b\bmod M,\ F_R(n)=0\}
+                      \ll_A N\LL^{-A}.
+\]
+\end{lemma}
+\begin{proof}
+We first describe the changes to \cite[Section~3, Lemmas~3 and~4]{paired}.
+Throughout this proof sums of squared errors in $n$ run over the
+range and class in the statement. For any fixed $B_1>0$ we have
+\[
+              \sum_n |F_R(n)-f_R(n)|^2\ll_{B_1}N\LL^{-B_1}.
+\]
+Indeed \cite[Lemma~3]{paired} discards the progression restriction
+and uses only the support and $\max c(j)\le H^{-1+o(1)}$.
+The latter follows from $r_2(j)\le4\tau(j)$, the divisor bound
+and the two normalizing sums. More explicitly, on each block
+$z+[0,H)$, $H\mid z$, the matrix applied to the prime weights has
+entries, apart from $1/(2\rho)$,
+\[
+ c(s-t)\sum_{\ell\in\mathcal E}
+       (\ind_{\ell\mid z+2s-t-1}-1/\ell),\quad
+ 0\le s<H,\quad -8H\le t\le0.
+\]
+The fourth moment there bounds the average trace of the squared
+row Gram by $H^{o(1)}(H^{-1}+Y^{-2}+Y^8H/N)$.
+The three terms come from coincident arguments at the four corners,
+distinct arguments, and incomplete periods. Indeed a coincidence
+leaves $O(H^3)$ choices. Otherwise only repeated primes survive
+complete averaging, with each multiplicity $u\ge2$ contributing
+$O(\ell^{-u})$. At coincidences the fourth moment of the centered
+sum is bounded since the total variance is at most $\rho$ and
+each summand is bounded by one. Each prime tuple has period
+$O(Y^4)$ in $z/H$ since $\ell>H$, and there are $O(Y^4)$ tuples.
+Cauchy's inequality over the blocks gives the claimed bound,
+as the prime weight vector has squared norm $O(H\LL^2)$ per block.
+
+Let $\omega$ be the density of the sum of the squares of two
+independent real variables with density $\psi$. It is smooth,
+supported inside $(2,8)$ and has integral one. With $\chi_4$ the
+nonprincipal character modulo four and $c_q$ the Ramanujan sum,
+put $Z=\LL^C$ and
+\[
+ c_*(j)=\frac MH\ind_{j\equiv1-b\bmod M}\omega(j/H)
+    \sum_{\substack{q\le Z\\ q\ {\rm odd}}}\frac{\chi_4(q)}q c_q(j).
+\]
+For $C$ sufficiently large in terms of $B_1$, the Fourier transforms
+of $c$ and $c_*$ differ uniformly by $O_{B_1}(\LL^{-B_1})$.
+Here are the details of the residue change in
+\cite[Lemma~4]{paired}. The minor arc estimate there imposes each
+progression by additive characters. Their coefficients have unchanged
+absolute values, and each normalized square sum has the same bound
+regardless of the linear phase. For a reduced approximant of denominator
+$h_2 q\le Z$ with $h_2$ dyadic and $q$ odd, the smooth progression
+sums have mesh at most $MZ/\sqrt H$. The integral approximation
+in that proof thus retains error $\LL^{O_C(1)}/\sqrt H$.
+The odd part of the complete mean is the square of the normalized
+quadratic Gauss sum, $\chi_4(q)/q$. For either odd residue $v$ use
+\[
+ (v+(M/2)t)^2=v^2+M(vt+(M/4)t^2).
+\]
+The polynomial in parentheses permutes every dyadic residue ring:
+a difference of values is the input difference times an odd number.
+The dyadic mean therefore vanishes unless $h_2\mid M$, when the
+phase is that of $1-b$ at the dyadic frequency. These are precisely
+the coefficients of the displayed model. The spacing and decay bounds
+for all other harmonics in \cite[Lemma~4]{paired} use only their
+frequencies and absolute coefficients. This proves the stated uniform
+comparison. Consequently, with $f_R^*$ given by replacing $c$ by $c_*$
+in $f_R$, Parseval applied to $\lambda$ on $[N/3,3N]$ gives
+\[
+       \sum_n |f_R(n)-f_R^*(n)|^2\ll_{B_1} N\LL^{-B_1}
+\]
+on increasing $C$ if needed.
+
+We next estimate this model on the full cofactor range.
+For $Q=Mq$, $q\le Z$ odd, and a reduced class $a\bmod Q$, put
+\[
+ W_a(n)=H^{-1}\sum_{\substack{j\ge1\\ n-j\equiv a\bmod Q}}
+                   \omega(j/H)\lambda(n-j),\qquad
+ \kappa=H^{-1}\sum_{j\ge1}\omega(j/H)=1+O(1/H).
+\]
+For $1\le s\le8H$ the prefix $1\le j\le s$ corresponds to
+$(n-s-1,n-1]$. The interval error at this integer start is constant
+on the whole unit cell of starts to its right, up to endpoints.
+Those cells are disjoint for distinct $n$ and contained in
+$[N/3,3N]$. Thus (SI) bounds the sum of squares of prefix errors
+by $O(Ns\LL^6)$. Summation by parts and the triangle inequality
+in the Euclidean norm give
+\[
+ \sum_n |W_a(n)-\kappa/\varphi(Q)|^2\ll N\LL^6/H.
+\]
+Indeed the sum of absolute successive differences of $\omega(j/H)$
+is bounded by $\int|\omega'|$, and $Q,8H\le N$ for large $X$.
+
+Now $n-j\equiv2b-1\bmod M$ on the model support, a reduced class.
+The primes in the sum exceed $Q$. Each reduced $v\bmod q$
+therefore specifies one reduced class $a\bmod Q$ by the Chinese
+remainder theorem. In the $q$ term of $f_R^*$ the weight on $W_a$
+is $M\chi_4(q)c_q(n-v)/(2q)$, of modulus at most $M/2$.
+There are $O(Z^2)$ classes in total. Since $M/2=\varphi(M)$ and
+\[
+ \sum_{v\bmod q}^{*}c_q(n-v)=\mu(q)c_q(n)
+\]
+by expansion in reduced additive characters, the center is
+$\kappa\mathfrak S_Z(n)$, where $\mu$ is the M\"obius function and
+\[
+ \mathfrak S_Z(n)=\sum_{\substack{q\le Z\\q\ {\rm odd}}}
+           \frac{\chi_4(q)\mu(q)c_q(n)}{q\varphi(q)}.
+\]
+Thus the squared error summed over $n$ is
+$O(M^2Z^4 N\LL^6/H)\ll_{B_1,C}N\LL^{-B_1}$ for each fixed $C$.
+
+Finally \cite[Section~3.3]{paired} gives
+\[
+ \mathfrak S(n)=\prod_{\ell>2}
+  \left(1-\frac{\chi_4(\ell)c_\ell(n)}{\ell(\ell-1)}\right)
+ \gg\prod_{\ell\mid n,\ \ell>2}(1-1/\ell)\gg 1/\LL,
+ \qquad
+ \sum_{n\le2N}|\mathfrak S(n)-\mathfrak S_Z(n)|\ll NZ^{-1/2},
+\]
+where products run over primes. For the lower bound, factors away
+from $n$ lose at most $1/(\ell(\ell-1))$, and the reciprocal of
+the remaining lower bound is at most $\zeta(2)\sum_{d\mid n}1/d$.
+For the tail use $|c_q(n)|\le\sum_{d\mid(q,n)}d$ and sum first over
+multiples of $d$, giving $O(N\sum_{q>Z}\tau(q)/(q\varphi(q)))$.
+Take $B_1>A+3$, then $C>2A+4$ large enough for Fourier replacement.
+The first moment tail and the three squared error bounds exclude
+$O_A(N\LL^{-A})$ values at thresholds equal to a sufficiently small
+constant times $1/\LL$. Elsewhere $F_R(n)>0$.
+\end{proof}
+
+\section{Assembly and counting}
+We first spell out the finite implication used at a successful
+cofactor. We can use any dyadic width $2^k$ provided by the packets.
+
+\begin{lemma}\label{join}
+Let $n,r,d$ be positive integers, $r$ prime, $r\equiv1\bmod4$ and
+$d$ odd. Suppose $R(2n,2d)$, $R(2n,2^k)$, $d2^k\le r$ and
+$H((r-1)/2)$. Then $T(8rn)$.
+\end{lemma}
+\begin{proof}
+Choose $0\le i<2^k$ with $di\equiv r\bmod 2^k$.
+Then $2r=2di+j2^k$ for an integer $j\ge0$, so adding widths
+gives $R(2n,2r)$. By Lemmas~\ref{fill} and~\ref{transfer} we
+have $T(r-1)$ and then $T(4r)$. Apply Lemma~\ref{fill} once more.
+\end{proof}
+
+Let $\mathcal P_R$ consist of the primes $r\in(R,2R]$ with
+$r\equiv1\bmod M$, and put $\mathcal P=\bigcup_R\mathcal P_R$.
+For $X\le m<2X$ with $m\equiv7\bmod8$, take $r\in\mathcal P_R$
+dividing $m$, $n=m/r$ and $b=m\bmod M$. Then $n\equiv b\bmod M$
+and $N/2\le n\le2N$.
+
+Suppose $F_R(n)>0$. Choose $j=x^2+y^2$ in its support with
+$p=n-j$ prime and $\ell\in\mathcal E$ dividing $n+j-1$.
+Put
+\[
+ u=j-1,\qquad w=n+u,\qquad L=D\ell,\qquad Q=w/L.
+\]
+Since $j\equiv1-b\bmod M$ and $\ell$ is odd, $M\ell\mid w$.
+Hence $Q$ is a positive multiple of $g$. We have $w\le4X$,
+$u$ positive odd, $p=w-2u-1$, $L/u\ge D\LL^4/8$ and
+$\min(u,L-u)\ge8gG^2$ for large $X$. In particular $L\ge100(u+1)$
+and $L\ge u\log^3u$, and $u$ tends uniformly to infinity.
+Farrell \cite[Lemma~2]{paired} gives $R(2n,2d)$ for an odd
+$d\ll B^2L^{12}$. Write $2^k=B/2$. Then
+$d2^k\ll B^3(2D)^{12} R^{12/100}\le r$ for large $X$.
+The cyclic packet evaluation \cite[Section~2.1]{young} gives
+$R(2n,2^k)$. Finally $g\mid(r-1)/2$, so Young
+\cite[Lemma~3.1(i)]{young} gives a skew conference matrix of
+order $(r-1)/2$. Adding the identity supplies $H((r-1)/2)$.
+Equivalently, $B\mid(r-1)/2$, so one may evaluate the packet
+at length $(r-1)/(2B)$ and fill its width $B/2$ by a Sylvester
+matrix. Lemma~\ref{join} now gives $T(8m)$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We give both divisor counts to specify the effect of the fixed
+class. Write $W(m)=\sum_{r\in\mathcal P}\ind_{r\mid m}$,
+$\mu_1=\sum_{r\in\mathcal P}1/r$ and $S=\sum_{r\in\mathcal P}1/(r-1)$.
+By Siegel and Walfisz \cite[Theorem~3.4]{after} and partial
+summation as in \cite[Section~7, equation (7)]{prime},
+\[
+ S=\mu_1+o(1),\qquad
+ \mu_1=\frac{\tfrac1{10}\log\log X+O(1)}{\varphi(M)}
+       =(\log\log X)^{1-o(1)} .
+\]
+Indeed the full dyadic bands cover an interval with endpoints
+within a factor two of the cutoffs. Integrate $1/(t\log t)$
+between them, using $M\le\log t$ throughout. A weighted prime
+count error $O(t/\log^3 t)$ contributes $o(1/\varphi(M))$.
+The difference of the masses is bounded by the convergent tail
+$\sum_{r\in\mathcal P}1/(r(r-1))$.
+
+On all integers of $[X,2X)$ the mean of $W$ is
+$\mu_1+O(X^{-9/10})$, and its variance is at most $\mu_1+o(1)$.
+Indeed the count of multiples of $d$ is $X/d+O(1)$ for a single
+prime or a product of two distinct primes, with $O(X^{1/5})$
+such counts. Thus $O(X/\mu_1)$ integers have $W=0$, before
+restricting the residue of $m$.
+
+For the prime sample $P=4m+1\equiv29\bmod32$ put
+\[
+ T_0=\frac{\operatorname{Li}(8X+1)-\operatorname{Li}(4X+1)}
+             {\varphi(32)}\sim\frac{X}{4\log X}.
+\]
+For $d=1$, a single divisor prime, or a product of two distinct
+ones, $d\mid m$ selects the additional class $P\equiv1\bmod d$.
+This gives one reduced class modulo $32d$ with totient
+$\varphi(32)\varphi(d)$. Count it as $T_0/\varphi(d)+E_d$.
+All those moduli are distinct for distinct $d$ and at most
+$32X^{1/5}$. At both endpoints the Bombieri and Vinogradov theorem
+\cite[Theorem~4.2]{after} therefore gives
+$\sum_d|E_d|\ll X/\LL^5$, including $O(X^{1/5})$ for endpoint
+conventions. Writing $\Pi$ for the sample size, we get
+\[
+ \begin{aligned}
+ \Pi&=T_0+O(X/\LL^5),\\
+ \sum_P W(m)&=T_0S+O(X/\LL^5),\\
+ \sum_P W(m)^2&=T_0\left(S+S^2-\sum_{r\in\mathcal P}(r-1)^{-2}\right)
+                  +O(X/\LL^5).
+ \end{aligned}
+\]
+The diagonal gives $S$, and each unordered distinct pair occurs
+twice. Hence the mean is $S+O((1+S)/\LL^4)$ and the variance
+is at most $S+o(1)$. Chebyshev's inequality leaves $O(\Pi/S)$
+primes with no eligible divisor.
+
+For both samples together, Lemma~\ref{gap} bounds the number
+of pairs $(m,r)$ with $F_R(m/r)=0$ by
+\[
+ \ll_A M\LL^{-A}\sum_R|\mathcal P_R|X/R
+ \le 2M\LL^{-A}X\mu_1
+\]
+up to the implied constant. Here we summed over all possible
+$b$ and used $r\le2R$. This is $o(X/\log X)$ at $A=4$.
+Every remaining $m$ having an eligible divisor gives $T(8m)$.
+In the prime sample $8m=2(P-1)$, so Proposition~\ref{lift}
+also gives $H(8P)$. The estimates sum over dyadic blocks:
+discard $m\le\sqrt x$, enlarge the last block if necessary and
+use $\log X\asymp\log x$ in the remaining blocks, whose lengths
+sum to $O(x)$. This proves both assertions.
+\end{proof}
