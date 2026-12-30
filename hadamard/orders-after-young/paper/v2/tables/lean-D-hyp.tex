@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Item D, continued: hypotheses of the first four rows of
+Table~\ref{tab:lean-D}.}\label{tab:lean-D-hyp}
+\begin{tabular}{@{}p{0.22\textwidth}p{0.4\textwidth}p{0.32\textwidth}@{}}
+\toprule
+Lean hypothesis & What it states & Source\\
+\midrule
+\RR \lean{BMORTheorem12}
+& \RR For $q\ge3$ and $(a,q)=1$:
+  $|\theta(x;q,a)-x/\varphi(q)|<c\,x/\log x$ for $x\ge t$, with
+  $c\le1/840$ ($q\le10^4$) or $c\le1/160$, and $t\le x_0(q)$
+& \RR BMOR \cite[Thm~1.2]{BMOR}, with (1.10) to (1.12)\\
+\RR \lean{HelfgottWeak} (first row)
+& \RR Theorem~\ref{thm:helf}: for $\log x\ge4000$, $|S|/x\le
+  10^3\log^2(4t)t^{-1/4}+4x^{-1/6}$ for $q\le x^{1/3}/6$, and
+  $|S|/x\le x^{-1/8}$ for larger $q$
+& \RR Follows from Helfgott's published Main Theorem (in Lean) and
+  from the corrected estimate \cite{GoldbachCorrection} (on paper)\\
+\RR \lean{HelfgottMain} (second to fourth rows)
+& \RR Helfgott's bound for smoothed exponential sums over primes, in
+  both ranges of $q$
+& \RR Helfgott \cite[Main Theorem]{Helfgott}, (1.1) to (1.4), as published; one constant there needs correction (see the text)\\
+\bottomrule
+\end{tabular}
+\end{table}

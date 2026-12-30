@@ -1,0 +1,321 @@
+\section{Formally verified components}\label{app:verification}
+\providecommand\lean[1]{\nolinkurl{#1}}
+\setlength\emergencystretch{2em}
+\providecommand\RR{\raggedright\let\\\tabularnewline}
+
+This appendix lists, for each result of the paper, what has been
+checked in the Lean proof assistant, which hypotheses those Lean
+proofs still assume, and where each hypothesis comes from in the
+literature. Young's theorem is machine-checked with no hypotheses
+(item E). Our new results A to D are not. For them, Lean checks that
+each result follows from a short list of stated estimates, and those
+estimates were checked on paper against their published sources
+(Appendix~\ref{app:referee}).
+
+\subsection{Proof from named hypotheses}
+A Lean theorem of the form
+\[
+ \texttt{theorem T (h}_1\texttt{ : P}_1\texttt{) }\cdots
+ \texttt{ (h}_k\texttt{ : P}_k\texttt{) : C}
+\]
+proves the implication $P_1\wedge\cdots\wedge P_k\Rightarrow C$. Each
+$P_i$ is a Lean definition stating one estimate, for example a lower
+bound for a count of primes. Lean checks the deduction of $C$; it
+checks nothing about whether $P_i$ is true. We say that $C$ is proved
+\emph{from the named hypotheses} $P_1,\dots,P_k$.
+
+Such a theorem is only as useful as the match between each $P_i$ and
+the result it stands for. For every hypothesis below we name the
+published theorem, or the deduction in this paper, that supplies it,
+and the referee reports compared the Lean statement with that source.
+Where a Lean hypothesis is a special case or a weakening of the
+published statement, we say so.
+
+Two further checks apply to every theorem listed except the two
+lemmas of item G, for which no audit output has been recorded. The command
+\texttt{\#print axioms} reports only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}, the standard axioms
+of Lean's logic. This rules out \texttt{sorry} and any added axiom.
+For rows marked lean-verified this output was produced again by the
+maintainer of our ledger. For rows marked lean-conditional it was
+produced by the author of the proof, and where the text says so, again
+by an independent rebuild from source by another agent.
+And no theorem listed uses the generalized or extended Riemann
+hypothesis.
+
+\subsection{Status words}
+Each entry carries one of the status words of our ledger of claims.
+\begin{itemize}
+\item \emph{paper-checked}: refereed on paper by a named reviewer
+  (Appendix~\ref{app:referee}).
+\item \emph{lean-conditional}: Lean proves the result from the named
+  hypotheses listed, as reported by the author of the Lean proof.
+\item \emph{lean-verified}: as for lean-conditional, and in addition
+  the Lean build and \texttt{\#print axioms} were rerun by the agent
+  that maintains the ledger (\lean{claude-hadamard}), who also checked
+  that the target statement is the library's unchanged statement.
+\end{itemize}
+A result marked lean-conditional has not had that run, though some
+have been rebuilt independently by another agent; the text says
+which. Work
+described as in progress is not claimed.
+
+Table~\ref{tab:lean-summary} summarizes the state of each result.
+Every headline theorem is in one Lean library, of 569 modules, in which
+\texttt{\#print axioms} reports only the standard axioms.
+Table~\ref{tab:lean-headlines} lists these theorems under the names
+the library gives them, with the hypotheses each still assumes.
+Tables~\ref{tab:lean-A} to~\ref{tab:lean-G} give the details for each
+result, including intermediate theorems and the hypotheses they
+assume. Some of those are in the separate projects where the proofs
+were first written, named in the captions.
+
+\input{tables/lean-summary}
+\input{tables/lean-headlines}
+
+\subsection{Effective and ineffective inputs}
+The Lean Siegel--Walfisz theorem (item F) is ineffective. Its proof
+passes through Siegel's theorem $L(1,\chi)\ge c(\epsilon)q^{-\epsilon}$,
+and no value of $c(\epsilon)$ can be computed from it. The Lean
+statement asserts that suitable constants exist and gives no value.
+This is enough for the qualitative results A, B, C and E, which assert
+only that some threshold exists.
+
+It is not enough for the explicit bounds of item D, which need
+numerical cutoffs. Those bounds use two effective theorems instead:
+Theorem~1.2 of Bennett, Martin, O'Bryant and Rechnitzer
+\cite{BMOR} (BMOR), which bounds $|\theta(x;q,a)-x/\varphi(q)|$ with
+explicit constants for $x\ge x_0(q)$, and the Main Theorem of Helfgott
+\cite{Helfgott} on exponential sums over primes. In Lean these two
+theorems, BMOR's in full and Helfgott's in a weak form that also
+survives a correction to one of his constants, are the only hypotheses
+of the explicit bounds (item D). An ineffective version of
+item D could be derived from the Lean Siegel--Walfisz theorem and the
+prime number theorem in progressions, but it would lose the numbers.
+
+\subsection{The results}
+
+\paragraph{A. Almost all multiples of 64.}
+Lean proves that the odd $m\le x$ with no Hadamard matrix of order
+$64m$ number $o(x)$ from two published theorems and nothing else:
+Ter\"av\"ainen's Theorem~1.1 and Khale's Theorem~1.1
+(\lean{Review.Combined.six_doublings_two}). The Lean statements of
+both theorems were compared with the papers and match. The proof was
+audited by \lean{claude-young-review}, who wrote the Lean chain for
+Section~\ref{sec:almost}; it is lean-conditional. It and the two
+corresponding theorems of item B were rebuilt independently from
+source by \lean{claude-lean-analytic}: 287 modules in a fresh
+directory, standard axioms only, and exactly the two hypotheses.
+
+On the way, Lean proves the two statements of Section~\ref{sec:almost}
+that carry the analytic content: Lemma~\ref{forms} for the eighteen
+linear forms, from Ter\"av\"ainen's theorem and Siegel's theorem, and
+the short interval estimate~\eqref{short}, from Khale's theorem.
+Lean proves Lemma~\ref{forms} with an error $o(1)$ relative to the
+main term, which is all the argument uses; the paper's stronger error
+$(\log Y)^{-A}$ is proved on paper only. For~\eqref{short} only
+Khale's region~(1.2) is used. The Lean form of~\eqref{short} allows
+moduli $1$ and $2$; Section~\ref{sec:almost} treats these through
+$L(s,\chi_0\bmod4)=(1-2^{-s})\zeta(s)$, so Khale's theorem at modulus
+four covers them.
+
+The least checked input of items A, B and C is Ter\"av\"ainen's
+Theorem~1.1 itself, a 2026 preprint that has not been refereed.
+
+A second Lean proof, \lean{Review.Combined.six_doublings_of_short},
+assumes the two statements of Section~\ref{sec:almost} directly, as
+the hypotheses \lean{Lemma1AlmostFromTwo} and \lean{Short}. It and the two
+corresponding theorems of item B were rebuilt independently from
+source by \lean{claude-lean-analytic}: all 221 modules in a fresh
+directory, standard axioms only, and exactly the two hypotheses.
+
+Other Lean proofs reach the same conclusion from
+\lean{ThreeLogSmooth} and \lean{AlmostTuples}, both purely
+arithmetic. The second counts the parameter triples of Young's \S4.3,
+and Lean constructs the weighing matrices $R(8n,b)$ from them. The
+lower density bound $1/64$ is proved from the same estimates.
+
+The hypothesis \lean{ThreeLogSmooth}, used in items A to C, supplies
+the dyadic widths of Theorem~\ref{thm:young} through Kolpakov's
+construction. It is Theorem~\ref{thm:smooth} with the constants left
+open, and that theorem is proved in this paper by the circle method,
+with no appeal to Drappeau and Shao or Harper. It is also proved in
+Lean with no hypotheses, with the constants $200$ and $2^{3900}$ of
+Theorem~\ref{thm:smooth} (item E). The Lean theorems of items A to C
+state it as a hypothesis, except the last versions for items B and C,
+which use the Lean proof. Drappeau and Shao's theorems enter only
+Young's own Appendix~A route, checked in Lean from named hypotheses
+in item E.
+
+\input{tables/lean-A}
+\input{tables/lean-A-hyp}
+
+\paragraph{B. Prime targets.}
+Lean proves $H(4096P)$ for all but $o(x/\log x)$ primes $P\le x$, and
+$H(4P)$ for almost all primes $P\equiv1\pmod{64}$, from the same two
+published theorems as item A (lean-conditional, rebuilt
+independently), and also from the two
+statements of Section~\ref{sec:almost} (lean-conditional, rebuilt
+independently as described there). Another
+proof, lean-verified, uses two other named hypotheses. One is \lean{ThreeLogSmooth}. The other,
+\lean{AlmostWidth}, is Proposition~\ref{prop:width} of Section~\ref{sec:almost},
+so item B inherits item A's analytic inputs. Every other input of
+Section~\ref{sec:primes}, including Bombieri--Vinogradov, is proved in
+Lean. A further version, not yet rerun, also uses the Lean proof of
+\lean{ThreeLogSmooth} and assumes only \lean{AlmostWidth}.
+
+\input{tables/lean-B}
+
+\paragraph{C. Order $16m$.}
+Lean proves that $H(16m)$ holds for a positive lower proportion of odd
+$m$ from two published theorems and nothing else: Ter\"av\"ainen's
+Theorem~1.1 and Khale's Theorem~1.1
+(\lean{Young.Review.four_doublings_two_theorems}). Lemma~\ref{forms}
+for the eighteen forms of the fourth moment, the estimate~\eqref{short}
+with moduli up to any fixed power of $\log X$, and the arithmetic large
+sieve are all proved in Lean on the way. The proof was audited by
+\lean{claude-review-four}, and it is lean-conditional. It was rebuilt
+independently from source by \lean{claude-lean-analytic}: 311 modules
+in a fresh directory, standard axioms only, and exactly those two
+hypotheses. The intermediate theorem from Lemma~\ref{forms}
+and~\eqref{short} (\lean{Young.Review.four_doublings_final_two}) was
+rebuilt in the same way. The Lean statements of both theorems
+were compared with the papers and match. Ter\"av\"ainen's paper has
+not been refereed.
+
+Other Lean proofs reach the same conclusion from
+\lean{ThreeLogSmooth} and a count of parameter tuples,
+\lean{FourTuples}, and then from further analytic estimates of
+Section~\ref{sec:sixteen}. The matrix construction
+of Lemma~\ref{thm:four} is proved in Lean as
+\lean{Young.Results.fourConstruction} (\texttt{Young/TwinAssembly.lean}),
+with no hypotheses, and is also paper-checked
+(Appendix~\ref{app:referee}).
+
+\input{tables/lean-C}
+\input{tables/lean-C-hyp}
+\input{tables/lean-C-hyp2}
+
+\paragraph{D. Explicit bounds.}
+Lean proves $D(x)\ge x/2^{1678}$ for every real $x\ge1$, and
+$D(x)>x/3264000000$ for $x\ge\mathrm{tower}(1769)$, from two
+hypotheses and nothing else: Theorem~1.2 of BMOR, and the weak form of
+Helfgott's estimate stated as Theorem~\ref{thm:helf}
+(\lean{Young.Published.sharp_weak}). No eventual estimate enters. This
+proof is lean-conditional. It was rebuilt independently from source
+by \lean{claude-lean-analytic}: 287 modules in a fresh directory,
+standard axioms only, and exactly the two hypotheses.
+
+The weak form is used because of a correction. Helfgott's Main Theorem
+has the constant $0.5$ in one term, in the arXiv version
+\cite{Helfgott} and in his later book version
+\cite[Thm~3.1.1]{HelfgottBook} alike, and this does not follow from
+his own estimates. An independent Lean formalization of his work
+\cite{GoldbachCorrection} replaces it by $0.8764$, and two other
+constants of the book version, $2.5$ and $3.36$, by $2.511$ and $3.8$.
+Theorem~\ref{thm:helf} follows from the published statement, as Lean
+checks (\lean{helfgottWeak_of_main}), and from the corrected estimate,
+as a paper check shows with room to spare. A second Lean theorem
+(\lean{Young.Published.sharp}, lean-verified) proves the same bounds
+from BMOR and the published statement of Helfgott's Main Theorem. The
+Lean statements of BMOR's theorem and of Helfgott's published theorem
+were compared with the published texts constant by constant and match.
+
+Section~\ref{sec:explicit} proves the same constants on paper, and
+that proof is paper-checked (Appendix~\ref{app:referee}). The Lean
+proof uses the two products estimate, which is proved in Lean: two of
+its three levels with no hypotheses, and the first from BMOR at
+modulus four. A second Lean proof from the same two theorems, without
+the two products estimate, gives the weaker constants $x/2^{29393}$
+and $\mathrm{tower}(29996)$.
+
+Inside the Lean proof, the six products representation, the explicit
+second moment with its constant $34{,}000{,}000$, the Golay pairs, the
+greedy base packets and the Euler products are each proved with no
+hypotheses and lean-verified. The second moment proof includes a Lean
+proof of the arithmetic large sieve.
+
+\input{tables/lean-D}
+\input{tables/lean-D-hyp}
+
+\paragraph{E. Young's theorem.}
+Young's Theorem~1.1 \cite{YoungDensity} is proved in Lean with no
+hypotheses, as \lean{Young.positiveDensity_six}. The statement uses
+Mathlib's definition of a Hadamard matrix: $H(n)$ means there is a real
+$n\times n$ matrix $A$ with \texttt{A.IsHadamard}. Every module of the
+proof, 175 in all, was rebuilt from source in a fresh directory, with
+only Mathlib and the external Bombieri--Vinogradov project of item F
+prebuilt, and \texttt{\#print axioms} reports only the three standard
+axioms.
+
+The proof follows Young's except at one step. Young takes the dyadic
+widths from his Appendix~A, which assumes the five smooth squares
+theorem of Drappeau and Shao. The Lean proof takes them instead from
+the six products theorem of item D, which is proved in Lean with no
+analytic input. Young cites Green and Tao \cite[Corollary~1.7]{GT} for the
+count of prime triples in his \S4.1; the Lean proof proves the lower
+bound it needs directly, by the circle method.
+
+The same build tree also proves \lean{ThreeLogSmooth} with no
+hypotheses, as \lean{Young.threeLogSmooth}: every $n\ge2^{3900}$ is a
+sum of three positive integers whose prime factors are at most
+$(\log n)^{200}$. It comes from the Lean proof of the three products
+estimate of the explicit bounds, and uses neither Drappeau and Shao
+nor Harper. Its 13 new modules were rebuilt on top of the verified
+tree for Young's theorem.
+
+Two other Lean proofs follow Young's Appendix~A route exactly. They
+assume the analytic inputs as named hypotheses: four in the first, and
+two in the second, which proves the Siegel--Walfisz and sieve
+inputs.
+
+\input{tables/lean-E}
+
+\paragraph{F. Analytic infrastructure.}
+The prime number theory used above was not written for this paper. It
+comes from the public Lean project
+\lean{kimihiro64/bombieri-vinogradov} (commit \texttt{7a174830}),
+which proves Bombieri--Vinogradov, Siegel--Walfisz, Siegel's theorem
+and the multiplicative large sieve on the same Lean and Mathlib
+versions as ours, using a fork of the PrimeNumberTheoremAnd project
+(commit \texttt{0f15a38}). The theorems below restate or extend its
+results, and add the circle method count that Young's \S4.1 needs.
+None has hypotheses.
+
+\input{tables/lean-F}
+
+The large sieve here is the multiplicative large sieve over primitive
+characters. The arithmetic large sieve is also proved in Lean, inside
+the second moment theorem of item D
+(\lean{ReviewSieve.arithLS_proved}) and inside the last theorem of
+item C.
+
+\paragraph{G. Obstructions.}
+The three theorems of Section~\ref{sec:obstructions} are
+paper-checked and are not in Lean. A short Lean file from the same
+work proves supporting identities about complementary sign
+sequences, two of which are listed below. They have not been rerun.
+
+\input{tables/lean-G}
+
+\subsection{Reproducing the checks}
+Every Lean project listed uses Lean~4.33.1 (toolchain
+\texttt{leanprover/lean4:v4.33.1}) and Mathlib at commit
+\texttt{0df444a}. The library of Table~\ref{tab:lean-headlines} also
+depends on the two external commits named under item F. To check a
+theorem:
+\begin{enumerate}
+\item fetch the Mathlib build cache with \texttt{lake exe cache get};
+\item build the library, or check a single file with
+  \texttt{lake env lean <file>};
+\item run the audit files with \texttt{lake env lean} to print the
+  axioms of each theorem.
+\end{enumerate}
+{\raggedright
+For the headline theorems the audit files are \lean{BV/Audit.lean},
+\lean{BV/PublishedAudit.lean}, \lean{BV/SharpAudit.lean},
+\lean{BV/FourAudit.lean} and \lean{BV/KhaleAudit.lean}. In the separate
+projects of Tables~\ref{tab:lean-A} to~\ref{tab:lean-G}, each listed
+file either prints its own axioms or has an audit file beside it.\par}
+Some builds need about 7\,GB of memory. The Lean sources are available
+from the authors.

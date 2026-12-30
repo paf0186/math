@@ -1,0 +1,311 @@
+\section{Lean verification}\label{app:verification}
+\providecommand\lean[1]{\nolinkurl{#1}}
+\setlength\emergencystretch{2em}
+\providecommand\RR{\raggedright\let\\\tabularnewline}
+
+The four asymptotic conclusions use one analytic hypothesis,
+\lean{Review.Lemma1.TeravainenThm11}. Young's positive density
+theorem and the smooth summands theorem have none. The explicit
+bounds still take two prime estimates. Table~\ref{tab:lean-headlines}
+lists these deductions. Tables~\ref{tab:lean-summary} and~\ref{tab:lean-later} distinguish
+the numbered results from their special cases and from statements
+used as hypotheses. A proof from hypotheses checks the implication.
+The truth of each hypothesis is a separate question.
+
+All the order counts use real matrices with Mathlib's
+\lean{Matrix.IsHadamard} predicate. The two-sided Gram identities
+in this predicate are equivalent for a square sign matrix of
+positive order. Our four asymptotic statements use integer endpoints.
+Taking integer parts gives the corresponding real endpoint versions.
+
+\input{tables/lean-headlines}
+\input{tables/lean-summary}
+
+\subsection{The two analytic inputs of version 1}
+
+\paragraph{Khale's regions.}
+The nonvanishing theorem \lean{LFunction_ne_zero_of_half_lt_re}
+in \cite{RHLean} applies to every complex Dirichlet character of
+every positive modulus. It excludes zeros at $\Re s>1/2$ except
+that it makes no assertion at $s=1$ for the principal character.
+For $q\ge3$ and $|t|\ge10$, for either pair
+$(a,b)=(10.5,61.5)$ or $(10.1,49.13)$ the denominator
+\[
+ D=a\log q+b(\log |t|)^{2/3}(\log\log |t|)^{1/3}
+\]
+is greater than two, since $\log q>1$ and $\log\log |t|>0$.
+Thus $\sigma\ge1-1/D$ implies $\sigma>1/2$ and
+$\sigma+it\ne1$. This proves both regions in the Lean statement
+of Khale \cite[Theorem~1.1, (1.2) and (1.3)]{Khale}, with threshold
+$10$ in the second. No reduction to primitive characters is needed.
+Theorems whose names end in \lean{_two} in items A and B, and
+\lean{four_doublings_two_theorems} in item C, retain the original
+arguments so they can also be used with a different proof of the regions.
+
+\paragraph{Ter\"av\"ainen's estimate.}
+Theorem~\ref{thm:tera} uses the full interval case. The hypothesis in
+the library covers the range in Table~\ref{tab:lean-C-hyp2}.
+Lean asks for a positive absolute $c_0$ without stating
+uniqueness of the exceptional pair.
+In \lean{teravainen/bridge/TeravainenBridge.lean},
+\lean{TeravainenBridge.theorem11} deduces that hypothesis from
+\lean{Estimates}$(k,e)$ for every integer $k\ge2$ and $0<e<3/16$.
+Table~\ref{tab:estimates} lists its eight fields. The predicates
+are in \lean{TeraPrimes} except for \lean{Teravainen.Malcev.RationalTranslate}. This is a reduction.
+The estimates remain hypotheses, including the quantitative bounds
+when a nilsequence is expressed in the coordinates used in Lean.
+The file \lean{teravainen/plan.md} records the precise normalizations.
+
+The reduction takes the exceptional zero parameter
+$c_0=(\log 2)/4$. For $w\ge2$ a candidate has
+$\beta\ge1-c_0/\log w\ge3/4$. Nonvanishing rules it out, so the
+Siegel model equals the Cram\'er model
+(\lean{Teravainen.siegel_eq} in \lean{Teravainen/NoZero.lean}).
+The same holds for every smaller positive parameter.
+The proof decomposes the von Mangoldt weight, uses the inverse
+theorems to lower the step of a correlating nilsequence and treats
+progressions by the prime estimate from nonvanishing. It then
+compares the models at different cutoffs and assembles the interval
+estimate from blocks. These are the steps corresponding to
+\cite[Lemmas 6.4 and 6.6, Propositions 7.1 and 7.2, proof of
+Theorem~1.1]{Teravainen}.
+
+For these applications only $k=17$ and length exponent
+$5/8+1/8$ are used. Partitioning reduces the margin $1/8$ to
+$1/32$ and rounding endpoints to $1/64$. Thus the four names
+in the first four rows of Table~\ref{tab:lean-headlines} also
+occur in namespace \lean{TeravainenBridge} with the single argument
+\lean{Estimates 17 (1/64)}. This specialization does not imply the
+whole family of estimates.
+\input{tables/lean-estimates}
+
+\subsection{The results and their intermediate forms}
+
+All 79 distinct declarations in the tables of
+\cite[Appendix~A]{FarrellFirst} are present. The directory
+\lean{after-young-restore} contains an inventory giving file and
+line for each. Seven theorem names were recreated. They are the
+last two theorems in Table~\ref{tab:lean-B}, the fifth of
+Table~\ref{tab:lean-C}, the two greedy base theorems of
+Table~\ref{tab:lean-D} and both of Table~\ref{tab:lean-G}.
+The remaining tables describe intermediate implications as well as
+final statements. Their inputs need not be open hypotheses of the
+final result.
+
+\paragraph{A. Almost all multiples of 64.}
+The first row of Table~\ref{tab:lean-headlines} counts odd $m$.
+For fixed $j\ge0$, doubling $j$ times gives the result for
+$m=2^ju$ with $u$ odd. The terms $j\ge J$ cost at most $x/2^J$
+up to $x$, so the count for all multiples and the lower density
+follow on sending $J$ to infinity. These deductions are not part
+of the type of \lean{six_doublings}. The library also gives the
+lower density bound directly from \lean{AlmostCounts}.
+
+For the eighteen forms, \lean{Review.Lemma1.lemma1_weak} gives an
+error $o(Y^7\Delta^{-6})$ at fixed $z$ and cuts off the product at
+$\lfloor(\log Y)/100\rfloor$. The stronger logarithmic saving in
+Lemma~\ref{forms} is proved on paper. An alternate route takes
+\lean{Lemma1AlmostFromTwo}, with the product up to
+$\lfloor(\log Y)^A\rfloor$ and a threshold depending on $z,A$.
+The Lean hypotheses \lean{Short} and \lean{ShortFour} integrate
+to $2X$, whereas Lemma~\ref{lem:short} goes to $2X+1$.
+They allow nonnegative cutoffs with the given support and plateau
+without the bound $b\le1$. The cutoffs used satisfy that bound.
+The first takes integer $X$ and the second real $X$.
+Region (1.2) suffices for \lean{Short}. For moduli one and two
+the identity $L(s,\chi_0\bmod4)=(1-2^{-s})\zeta(s)$ gives the
+required region from modulus four.
+\input{tables/lean-A}
+\input{tables/lean-A-hyp}
+
+\paragraph{B. Prime targets.}
+The general prime count uses the scale $x/\log x$. In the progression
+the denominator in Lean is the number of primes $P\le x$ congruent
+to $1\bmod64$. This is asymptotic to $x/(32\log x)$ by the prime
+number theorem in progressions, giving the formulation in
+Theorem~\ref{thm:primes}. The two restored proofs in
+\lean{PrimesFinal.lean} use the proved smooth sums and take only
+\lean{AlmostWidth}.
+\input{tables/lean-B}
+
+\paragraph{C. Order $16m$.}
+The table in version~1 attributed the compressed matrix to
+\lean{Young.Results.fourConstruction}. That theorem gives the
+paired supports. In the restoration \lean{Restore.fourMatrix}
+applies \lean{Young.R.half} to give $R(4N,4d)$ as in
+Lemma~\ref{thm:four}. The filling step is used inside the proof
+in \lean{Young/Results.lean}. For the fourth moment the proof uses
+\lean{Young.FD.transferHyp_of_tera} and
+\lean{Young.FM.formsHyp_of_transfer}, with $z=(\log X)^{12}$ and
+the product up to $\lfloor Y\rfloor$.
+
+The alternate proofs from the forms estimates and Khale are
+\lean{Young.Headlines.Khale.six_doublings}, \lean{prime_targets}
+and \lean{primes_one_mod_64} in \lean{BV/WithBV/KhaleResults.lean}
+and \lean{Young.Review.four_doublings_of_khale} in
+\lean{BV/WithBV/FourKhale.lean}.
+\input{tables/lean-C}
+\input{tables/lean-C-hyp}
+\input{tables/lean-C-hyp2}
+
+\paragraph{D. Explicit bounds.}
+Theorem~\ref{thm:explicit} needs numerical thresholds. The Lean
+version of Siegel--Walfisz supplies no computable constant.
+The hypothesis from Bennett et al.\ \cite[Theorem~1.2]{BMOR}
+includes $1/840$ for $q\le10^4$, beyond the uniform $1/160$ in
+Theorem~\ref{thm:bmor}. The other input is the weak estimate of
+Theorem~\ref{thm:helf}. The proof of \lean{Young.Published.sharp_weak}
+does not assume the disputed coefficient $0.5$ in
+\cite[Main Theorem]{Helfgott}. The printed theorem implies the
+weak form by \lean{Young.Explicit3.helfgottWeak_of_main}.
+Appendix~\ref{app:referee} discusses the separate correction.
+The weaker density bounds with exponent $29393$ and tower parameter
+$29996$ in the port now follow by weakening the two-product proof.
+
+The greedy base proofs now include the interpretation of packet
+rules by matrices. For the three partial Euler products the original
+theorems give non-strict bounds. In the restoration,
+\lean{ReviewEuler.E26_strict}, \lean{ReviewEuler.E12_strict}
+and \lean{ReviewEuler.H_strict} give the strict inequalities for
+every truncation. The audit also regenerates the numerical mesh
+of Section~\ref{sec:explicit} and compares the source byte for byte.
+\input{tables/lean-D}
+\input{tables/lean-D-hyp}
+
+\paragraph{E. Young's theorem.}
+The proof of \lean{Young.positiveDensity_six} uses the six products
+estimate for dyadic widths. It obtains the count of prime triples
+in \cite[\S4.1]{YoungDensity} by the circle method in place of
+Green and Tao \cite[Corollary~1.7]{GT}. The three products estimate
+also gives Theorem~\ref{thm:smooth}. Neither result needs the five
+smooth squares input of \cite[Appendix~A]{YoungDensity}. The last two
+rows of Table~\ref{tab:lean-E} retain variants of that argument.
+\input{tables/lean-E}
+
+\paragraph{F. Analytic estimates.}
+The port adapts \lean{kimihiro64/bombieri-vinogradov} at
+\texttt{7a174830} and its dependencies to the present toolchain.
+The large sieve in Table~\ref{tab:lean-F} is multiplicative.
+The arithmetic version used in item D is listed separately in
+Table~\ref{tab:lean-summary}.
+
+Version~1 stated the lower bound for $L(1,\chi)$ without the
+primitivity hypothesis of \lean{Young.Analytic.siegelLower}.
+The restoration proves \lean{Young.Analytic.siegelLowerAll} in
+\lean{SiegelAll.lean} for every real nonprincipal character. Apply
+the primitive estimate at the conductor with exponent $\epsilon/2$.
+Each omitted Euler factor at $1$ is at least $1/2$, hence at least
+$p^{-\epsilon/2}$ for $p\ge2^{2/\epsilon}$. Smaller primes cost a
+constant depending only on $\epsilon$. The product of the distinct primes
+divides the modulus, giving the other
+$q^{-\epsilon/2}$.
+\input{tables/lean-F}
+
+\paragraph{G. Restrictions on complementary sequences.}
+The files for the last three rows of Table~\ref{tab:lean-later}
+are in \lean{obstructions/Obstructions/}. All three theorems use
+only Mathlib. For Theorem~\ref{thm:prefix} the Lean statement counts
+prefixes up to any natural $N\le X$. It requires unit vectors only
+at indices below $N$. Take $N=\lfloor X\rfloor$ for an infinite
+word. For a finite word of length $L$, extend it by zero and take
+$N=\min(L,\lfloor X\rfloor)$. No correlation uses the extension.
+
+For Theorem~\ref{thm:rules}, \lean{System.Reach} in \lean{Rules.lean}
+generates vectors by finite derivations. The quadratic determines
+their lengths. The hypothesis \lean{System.Valid} requires these
+lengths to be natural numbers and the length identity to hold on
+every independent choice of reachable inputs. The conclusion counts
+distinct lengths up to a real $X\ge1$ and gives arbitrarily large
+integers missing from the sums of at most $k$ lengths for each $k$.
+
+The Lean proof reduces the rules one input at a time. Call a state
+sparse if it satisfies the counting bound. If there is a nonsparse
+state, choose one minimal among them under reachability by affine
+maps of positive length slope. Every nonsparse predecessor then
+admits a return path. For a nonsparse state $s$ write $a_s<b_s$
+for its two least lengths.
+Every positive slope obtained by freezing the other inputs is at
+least $1/(b_s-a_s)$ by integrality. In this component the common
+centers satisfy $\mu_s\le a_s$. Indeed, at the base state the
+closed path $P$ used to define the center sends every reachable
+vector into the set on which the infimum is taken. Its length map
+is increasing and fixes the infimum. Return paths give the same
+inequality at the other states.
+
+Normalize $n>a_s$ by $(n-\mu_s)/(b_s-\mu_s)$. Replacing such an
+input by $b_s$ leaves the output unchanged at slope zero. At positive
+slope the old normalized output is the new one times the normalized
+input, since the map preserves centers. The new output exceeds its
+minimum since $b_s$ gives more than $a_s$. Thus induction on
+derivations reduces the count to products of factors from seeds and
+rules with nonsparse inputs restricted to $a_s,b_s$. For each
+remaining input the same slope bound applies if its state is
+unbounded. A zero slope permits substitution of the minimum.
+Thus an output $y$ has witnesses with each input $O(1+y)$.
+The remaining inputs range over sparse sets, so the factors are
+sparse. The product estimate gives a contradiction.
+
+For Theorem~\ref{thm:square} the coefficient at $d$ modulo $z^n-1$
+is $\sum_{t\in\mathbb Z/n\mathbb Z}V_{t+d}V_t^{\mathsf T}$.
+Lean rules out the equations giving $nI$ at zero and zero elsewhere.
+The restoration also checks the two divisibility identities in
+Table~\ref{tab:lean-G}.
+\input{tables/lean-G}
+
+\subsection{Reproducing the checks}
+We used Lean \texttt{4.38.0-rc2}, Mathlib \texttt{3b556f8},
+Tau Ceti \texttt{v4.38.0-rc2} and \cite{RHLean} at
+\texttt{cd18123}. Start in
+\lean{submitted-lean/hadamard-orders-after-young-v2/} in a fresh
+checkout at \leanrepo. The following commands prepare the pinned
+packages, build the library and run the audits. The preparation
+script obtains prebuilt Mathlib files. The symbolic links share
+dependencies within this directory.
+{\footnotesize
+\begin{verbatim}
+set -e
+export LEAN_NUM_THREADS=4
+cd after-young
+./prepare.sh
+lake build
+for f in *Audit.lean BV/*Audit.lean; do
+    lake env lean -j1 "$f" || exit 1
+done
+cd ../after-young-restore
+mkdir -p .lake
+ln -s ../../after-young/.lake/packages .lake/packages
+lake env python3 check.py
+cd ../teravainen
+python3 use-port.py ../after-young
+lake env bash check.sh
+lake env bash ../tera-primes/check.sh
+(cd bridge && lake env bash check.sh)
+cd ../obstructions
+mkdir -p .lake
+ln -s ../../after-young/.lake/packages .lake/packages
+lake build
+for f in *Audit.lean; do
+    lake env lean -j2 -DwarningAsError=true "$f" || exit 1
+done
+\end{verbatim}
+}
+The clean main build took 44 minutes 18 seconds with seven workers
+and prebuilt Mathlib, Tau Ceti and GRH dependencies.
+\lean{BV/LibraryAudit.lean} checked 12,390 theorems in 573 project
+modules. The restoration audit checked 95 declarations.
+The ten audits of the reduction gave 332 axiom lists for 329 distinct
+declarations, all with the same three axioms.
+The clean build of \lean{obstructions} took 28 seconds with four
+workers and cached Mathlib. Its six audits gave nine axiom lists
+for seven distinct theorems. The statements for
+Section~\ref{sec:obstructions} are in \lean{obstructions/Audit.lean}.
+\lean{BV/AfterYoungAudit.lean} prints the four conclusions and
+the two nonvanishing results. For each, \texttt{\#print axioms} gives
+exactly \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+No additional axiom comes from \cite{RHLean}. The other audits use
+at most these axioms. Axioms are distinct from the explicit arguments
+listed in the tables. The final statements of the reduction
+and their axiom lists are in \lean{teravainen/bridge/BridgeAudit.lean}.
+The progression proof used there is fetched at a fixed revision and
+checked against its recorded digest by \lean{tera-primes/prepare.sh}.
+\clearpage

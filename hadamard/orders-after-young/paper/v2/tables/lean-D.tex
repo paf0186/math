@@ -1,0 +1,58 @@
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Item D. Explicit bounds with $\mathrm{tower}(N)=2^{2^{2^N}}$.
+Unqualified filenames are in \lean{BV/WithBV/Sharp} except
+\lean{ReviewGreedy.lean}, in the restoration.}\label{tab:lean-D}
+\begin{tabular}{@{}p{0.46\textwidth}p{0.50\textwidth}@{}}
+\toprule
+Statement & Lean theorem, file\\
+\midrule
+\RR $D(x)\ge x/2^{1678}$ for every real $x\ge1$, and
+$D(x)>x/3264000000$ for $x\ge\mathrm{tower}(1769)$
+& \RR \lean{Young.Published.sharp_weak}, \lean{SharpUniform.lean}; from \lean{BMORTheorem12}
+  and \lean{HelfgottWeak}\\
+\RR The same
+& \RR \lean{Young.Published.sharp},
+  \lean{SharpUniform.lean}; from \lean{BMORTheorem12} and
+  \lean{HelfgottMain}\\
+\RR $D(x)\ge x/2^{29393}$ for every real $x\ge1$
+& \RR \lean{ReviewCutoff.uniform_of_published},
+  \texttt{ReviewCutoff.lean}; from \lean{BMORTheorem12} and
+  \lean{HelfgottMain}\\
+\RR $D(x)>x/3264000000$ for $x\ge\mathrm{tower}(29996)$
+& \RR \lean{ReviewCutoff.cutoff_of_published}; from the same two\\
+\RR Every integer in the range of the packet recursion is a sum of six
+products of small factors, with the sizes and counts it needs
+& \RR \lean{Young.Six.six_products}, \texttt{Young/Six/Top.lean};
+  no hypotheses\\
+\RR The explicit second moment: for $Y=e^{\sqrt{\log Z}}$,
+$2^l\approx\sqrt{\log Z}$ and $\log\log Y\ge10^{12}$,
+$\sum_nT(n)^2\le34{,}000{,}000\,\mathcal A^2/Z$ with
+$\mathcal A=ZY/(2^l\log Z(\log Y)^3)$
+& \RR \lean{ReviewMoments.momentHyp}, \texttt{BridgeArithLS.lean};
+  no hypotheses\\
+\RR Binary Golay pairs of length $2^a10^b26^c$ and order two packets
+for $10^b26^c$
+& \RR \lean{ReviewGolay.golay_exists}, \lean{ReviewGolay.lengths_hyp},
+  \texttt{Young/ReviewGolay.lean}\\
+\RR Every $1\le n<2^{3957}$ has an exact packet of cost $377$, and every
+$1\le n<2^{1391}$ one of cost $229$ (greedy base)
+& \RR \lean{ReviewGreedy.greedy_base_3957},
+  \lean{ReviewGreedy.greedy_base_1391}, \texttt{ReviewGreedy.lean}\\
+\RR The Euler products of the moment appendix are at most $16/5$, $131/100$
+and $4$ for every truncation, and the resulting coefficient is below
+$33{,}100{,}000$
+& \RR \lean{ReviewEuler.E26_lt}, \lean{E12_lt}, \lean{H_lt},
+  \lean{appB_coefficient}, \lean{H_euler}, \texttt{ReviewEuler.lean}\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{minipage}{0.96\textwidth}\footnotesize
+In the restoration \lean{PacketChecks.lean} proves
+\lean{ReviewGreedy.Len.packet} and \lean{ReviewGreedy.Pk.packet},
+which interpret the packet rules by matrices, and
+\lean{ReviewGolay.all_lengths} for the full length $2^a10^b26^c$.
+The strict product bounds are in \lean{EulerStrict.lean}.
+\end{minipage}
+\end{table}

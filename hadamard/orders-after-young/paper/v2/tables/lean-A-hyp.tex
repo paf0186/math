@@ -1,0 +1,47 @@
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Item A, continued: hypotheses of the theorems of
+Table~\ref{tab:lean-A}.}\label{tab:lean-A-hyp}
+\begin{tabular}{@{}p{0.26\textwidth}p{0.36\textwidth}p{0.32\textwidth}@{}}
+\toprule
+Lean hypothesis & What it states & Source\\
+\midrule
+\RR \lean{TeravainenThm11}, \lean{KhaleThm11} (first row)
+& \RR As in item C (Table~\ref{tab:lean-C-hyp2})
+& \RR Ter\"av\"ainen \cite[Thm~1.1]{Teravainen}, Khale
+  \cite[Thm~1.1]{Khale}; both compared with the source, match\\
+\RR \lean{Lemma1AlmostFromTwo} (second row)
+& \RR Lemma~\ref{forms} for the 18 forms of Section~\ref{sec:almost}:
+  each of the 256 sums with $\lambda$ or $\mathcal C_z$ on each form equals a
+  common main term times the local Euler product, up to
+  $O(Y^7\Delta^{-6}(\log Y)^{-A})$
+& \RR Lemma~\ref{forms}, deduced from Ter\"av\"ainen
+  \cite[Thm~1.1]{Teravainen}; checked on paper only\\
+\RR \lean{Short} (second row)
+& \RR Equation~\eqref{short}: the mean square over $[X,2X]$ of the
+  error in the short interval count of products $qL$ in a class
+  modulo $d\le(\log X)^2$ is $O_A(Y^2(\log X)^{-A})$, uniformly in the
+  class and the coefficients
+& \RR Lemma~\ref{lem:short}, deduced from Khale \cite[Thm~1.1]{Khale},
+  the classical zero-free region, Siegel's theorem and the mean value
+  theorem for Dirichlet polynomials. Also proved in Lean from Khale's
+  theorem in the form described in item A\\
+\RR \lean{ThreeLogSmooth} (rows three and four)
+& \RR Every $n\ge n_0$ is a sum of three positive integers whose prime
+  factors are at most $(\log n)^\kappa$
+& \RR Theorem~\ref{thm:smooth}; proved in Lean with no hypotheses
+  (item E)\\
+\RR \lean{AlmostTuples} (rows three and four)
+& \RR For each $C$, $\epsilon>0$ and all large $x$, with
+  $k=C\cdot3^{\log^*8x}$: a set of primes $p\le x$,
+  $p\equiv1\pmod{2^{k+1}}$, with $\sum1/p\ge8/\epsilon$; and for each
+  such $p$ at most $(\epsilon/4)x/p$ odd $n$ with $x\le pn\le2x$ that
+  have no valid parameter triple of value $n$ (Young \S4.3) whose
+  width times $2^k$ is at most $8p$. Arithmetic only: no matrix is
+  assumed
+& \RR Section~\ref{sec:almost}, from Ter\"av\"ainen
+  \cite[Thm~1.1]{Teravainen}, Khale \cite[Thm~1.1]{Khale}, Young
+  Lemmas~5.1, 5.2, Siegel's theorem and Siegel--Walfisz\\
+\bottomrule
+\end{tabular}
+\end{table}

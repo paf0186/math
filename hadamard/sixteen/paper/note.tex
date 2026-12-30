@@ -1,0 +1,802 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{formslemma}{Lemma}
+\renewcommand{\theformslemma}{\thetheorem\Alph{formslemma}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\ph}{\varphi}
+\title{Real Hadamard matrices at almost all multiples of sixteen}
+\author{Patrick Farrell}
+\date{}
+\begin{document}
+\begin{abstract}
+We prove that almost every multiple of sixteen is a real Hadamard
+order. We allow a factored symmetric Hadamard input in Farrell's row pairing.
+A fourth moment of a matrix of divisibility conditions removes two
+small prime weights. The factorization then permits a short interval
+inverse theorem for the remaining product. We use the Riemann hypothesis
+for Dirichlet $L$-functions \cite{GRH} in the form recorded in
+\cite[Remark 3.10]{F}.
+\end{abstract}
+\maketitle
+
+Write $H(v)$ for existence of a real Hadamard matrix of order $v$.
+\begin{theorem}\label{main}
+All but $o(x)$ odd $m\le x$ satisfy $H(16m)$. The number of
+Hadamard orders divisible by $16$ up to $x$ is $x/16+o(x)$.
+For each fixed $j\ge1$, all but $o_j(x/\log x)$ primes $P\le x$
+with $\nu_2(P-1)=j$ satisfy
+\[
+ H\big(4\cdot 4^{\max(0,4-j)}P\big).
+\]
+In particular almost all primes satisfy $H(256P)$ and almost all
+primes $P\equiv1\bmod16$ satisfy $H(4P)$.
+\end{theorem}
+
+Farrell \cite[Sections 3 to 5]{F} proves $H(64m)$ for almost all odd
+$m$ and $H(16m)$ for a positive proportion, extending Young \cite{Y}.
+The construction at $16m$ requires an extra prime $p$. Fixing $p$
+in the replacement argument gives a first moment in the target $n$.
+The upper sieve for the second moment does not determine the variance.
+We keep an arbitrary bounded test function of $n$ during replacement.
+In the remaining equation $w+p=2n-1$ we arrange for $w$ to have a
+factor much shorter than the interval in which $w$ varies. This
+permits a Fourier estimate for the weight on $w$ even at interval
+length $X^\theta$ with $\theta$ arbitrarily small and fixed.
+
+We use the generalized Riemann hypothesis (GRH) for Dirichlet
+$L$-functions, now proved by Alp\"oge with a proof in Lean
+\cite{GRH}. We also use the inverse theorem of Matom\"aki,
+Radziwi\l\l, Shao, Tao and Ter\"av\"ainen (MRSTT)
+\cite[Theorem 4.2(iii)]{M}. The linear forms estimate in
+\cite[Lemma 3.7]{F} and its extension below use Theorem~1.1
+of Ter\"av\"ainen's unrefereed preprint \cite{T}.
+There is no Lean formalization of this note.
+
+\section{The width}
+Write $R(t,d)$ if there is a square $\{0,\pm1\}$ matrix $W$ of
+order $td$ with $WW\tr=tI$ and $t$ column labels, each seen on
+exactly one nonzero in each row. A label has $d$ columns by counting
+nonzeros, since $W\tr W=tI$. At fixed $t$ widths add by direct sum.
+Multiplying each class by a Hadamard matrix of order $d$ gives
+only signs and multiplies the Gram matrix by $d$, proving $H(td)$
+\cite[Lemma 2.1]{Y}.
+
+\begin{lemma}\label{mat}
+Let $u,v$ be odd, $v\ge2u>0$, $L=u+v$, $w=(q+1)L$, $n=w-u$.
+Suppose $q\equiv3\bmod4$ and
+\[
+ q,\quad 2u-1,\quad 2v-1,\quad p=w-2u-1
+\]
+are primes. If there is a symmetric Hadamard matrix $J$ of order $L$,
+then $R(4n,4\lcm(u,v))$.
+\end{lemma}
+\begin{proof}
+We detail the change to \cite[Lemma 5.2]{F}. Put $d=\lcm(u,v)$ and
+$a=w-2u\equiv2\bmod4$. Use Young's matrices $X_h,Y_h$ of order $4h$
+from \cite[Lemma 3.2]{Y}. Their blocks are left and right quaternion
+multiplications $L_x,R_x$ respectively, with $x$ symmetric in its two
+block indices and perpendicular to $z=(j-k)/\sqrt2$. This includes
+$X_1$ with $x=1+i+j+k$. Set $S=L_zR_z$, the signed permutation
+taking $(1,i,j,k)$ to $(-1,i,k,j)$. For any two of the block
+quaternions $x,y$, both $xz$ and $\bar y z$ are purely imaginary.
+Thus $L_x S R_y\tr=L_{xz}R_{\bar y z}$ is symmetric since the two
+multiplications are skew and commute. Take
+\[
+ H_L=J\otimes(X_1 S),\quad H_v=Y_v,\quad
+ H_a=W_2\otimes Y_{a/2},\quad H_u=X_u,\qquad
+ K_h=I_{d/h}\otimes H_h\quad(h=u,v),
+\]
+where $W_2$ is the Walsh matrix. We use $p=2(a/2)-1$ for $Y_{a/2}$.
+This choice needs no prime $L-1$.
+
+On block indices $(g,b,i)$ of sizes $q+1,L,d$ take $P$ acting by
+$C\otimes H_L$ at fixed $i$, and $K$ acting by $K_v$ at fixed
+$(g,b)$, with $C$ a skew Paley conference matrix for $q$.
+The supports are disjoint. Each block of $PK\tr$ is
+$C_{gg'}(H_L)_{bb'}(K_v)_{i'i}\tr$. Apart from $C_{gg'}$ this is a
+symmetric block unchanged on interchanging the two index triples.
+Thus $P+K$ has row Gram matrix $4(qL+v)I=4nI$.
+
+Use disjoint point sets $A,B,E,F$ of sizes $a,a,u,u$,
+each point carrying four labels. For one copy of $P+K$ divide
+$A\cup E\cup F$ into $q+1$ groups of size $L$, with $E,F$ in the
+first. List $L$ omissions of size $u$ per group. In the first list
+use $E,F$ each $u$ times, then cyclic intervals on the remaining
+$L-2u\ge u$ points. Elsewhere use all cyclic intervals of length $u$.
+Each point occurs $u$ times. The complements within each group
+decompose into $v$ bijections from positions to points by the
+regular bipartite matching theorem. Label block column $(g,b,i)$
+by the image of $b$ under the bijection indexed by $i$ within its
+copy of $H_v$, appending the inner coordinate. A row sees all
+other groups through $P$ and just the prescribed complement through
+$K$. Repeat with $B$ replacing $A$.
+
+For the remaining rows use
+$\left(\begin{smallmatrix}U&V\\ V\tr&-U\tr\end{smallmatrix}\right)$
+on two copies of block indices of sizes $a,d$, where $U$ acts by
+$H_a$ on the first index and $V$ by $K_u$ on the second. They commute
+by left and right multiplication, so the Gram matrix is $4nI$.
+After deleting the $E,F$ omissions the lists on $A,B$ are
+$u$-regular. Decompose each into $u$ bijections and label the left
+and right halves respectively as above, using the copy positions in
+$K_u$. Top rows see $A$ plus one listed subset of $B$, and bottom
+rows see $B$ plus one listed subset of $A$. Every list position
+has $4d$ rows in each construction. In the direct sum pair each
+such row with its complementary omission on the corresponding large
+side. Pair $E$ omissions with $F$ omissions on opposite sides.
+Paired rows have disjoint support. Sums and differences give
+one sign per label and Gram matrix $8nI$
+on $8d(w+a)=16dn$ rows. Each block of four columns in a row is
+full or zero, and exactly one block per point is full. Multiplying
+successive column pairs in each block by $W_2/2$ and merging their
+labels halves the Gram matrix and leaves one sign per merged label,
+since $(x,y)$ becomes $((x+y)/2,(x-y)/2)$.
+\end{proof}
+
+Fix $0<\theta<1/100$, put $\calL=\log X$, $Y=X^\theta$,
+$Q=X/Y$, and let $D$ be the least power of two at least $\calL$.
+Set $B=(Y/D)^{1/2}$. All implied constants may depend on $\theta$.
+\begin{proposition}\label{width}
+For any fixed $E>0$, all but $O_{\theta,E}(X\calL^{-E})$ odd
+$n\in[X,2X]$ admit an odd $d\le32Y^2$ with $R(4n,4d)$.
+\end{proposition}
+
+Take $L=Dbc$ with $B<b<2B$, $7B<c<8B$. Thus $7Y<L<16Y$.
+Young's symmetric order theorem \cite[Theorem 1.1]{YS} supplies $J$
+since $2^{3\log^*(16Y)+O(1)}=o(D)$ and tensoring with $W_2$
+preserves symmetry. Write
+$\lambda(m)=(\log m)\ind_{m\ {\rm prime}}$ for $m>1$, zero otherwise.
+Choose fixed smooth nonnegative functions $f,g,k$ supported in
+$(1,2),(7,8),(1/100,1)$, respectively, with $f,g$ of positive
+integral and $k=1$ on $[1/20,1/2]$. Give $(b,c,q)$ weight
+\[
+ a(b,c,q)=\lambda(b) f(b/B) g(c/B)\lambda(q)
+ k((q+1)/Q)\ind_{q\equiv3\bmod4}.
+\]
+Set $w=Dbc(q+1)$, $u=w-n$, $v=L-u$, $p=2n-1-w$ and
+$I=[Y/2,2Y]$. Define
+\[
+ T_A(n)=\sum_{b,c,q} a(b,c,q)\lambda(p)\ind_I(u) A_L(u),
+ \qquad A_L(u)=\lambda(2u-1)\lambda(2L-2u-1).
+\]
+For odd $n$ the two parameters $u,v$ are odd. A positive summand
+gives Lemma~\ref{mat}, since $v\ge 2u$ and $uv\le32Y^2$.
+
+\section{Removal of the two small prime weights}
+Let $\calC_z(m)=\prod_{\ell\le z}(1-1/\ell)^{-1}\ind_{\ell\nmid m}$
+over primes and define $A^z$ by replacing both $\lambda$ in $A$ by
+$\calC_z$. In products over $\ell$ we always mean primes.
+
+\begin{formslemma}[Linear forms at a larger cutoff]\label{forms}
+Let $\mathcal P\subset\mathbb R^9$ be a fixed bounded rational
+polytope and $\psi_1,\ldots,\psi_{32}$ fixed integral affine forms
+with nonzero, pairwise nonproportional linear parts. Suppose each
+form is odd on $\mathbb Z^9$ and has values $\asymp Y$ on
+$Y\mathcal P$. Fix $Z,A>0$, put $z=(\log X)^Z$ and take each
+$f_i$ to be $\lambda$ or $\calC_z$. For primes $\ell\le z$ let
+$J_\ell$ contain all indices, and for $\ell>z$ let it contain just
+those with $f_i=\lambda$. Put
+\[
+ \beta_\ell=\E_{t\in\mathbb F_\ell^9}
+ \prod_{i\in J_\ell}\frac{\ind_{\psi_i(t)\ne0}}{1-1/\ell}.
+\]
+Then
+\[
+ \sum_{t\in Y\mathcal P\cap\mathbb Z^9}\prod_{i=1}^{32} f_i(\psi_i(t))
+ =2^{32}\operatorname{vol}(Y\mathcal P)\prod_{\ell>2}\beta_\ell
+ +O_{Z,A}\big(Y^9(\log Y)^{-A}\big).
+\]
+\end{formslemma}
+\begin{proof}
+We extend the cutoff $(\log Y)^{14}$ in \cite[Lemma 3.7]{F}.
+In the notation of that proof take $k=31$ and $D=2$ with all
+residue classes. This modulus is independent of the dyadic factor
+in $L=Dbc$. Replacing $\lambda$ by the von Mangoldt function
+$\Lambda$ costs $O(Y^{9-1/2}(\log Y)^{O(1)})$, since each proper
+prime power occurs at $O(Y^8)$ points on any one form.
+
+Let $b_0$ count the interval conditions defining the polytope
+and its bounding box as in \cite[Lemma 3.7]{F}. Choose
+$B'>A+b_0+40$ and then $C=C(Z,A)$ with
+\[
+ C>\max\{Z+1,A+1,2^{33}(B'+1)\},\qquad R=(\log Y)^C.
+\]
+Since $\log Y=\theta\log X$ with $\theta$ fixed, we have
+$z\le R\le\exp((\log V)^{1/10})$ for $V\asymp Y$ and large $X$.
+Apply \cite[Theorem 1.1]{T} on $(V,2V]$ with $\varepsilon=1/8$.
+GRH excludes an exceptional zero at this level, so for some $c>0$
+\[
+ \|\Lambda-\calC_R\|_{U^{31}(V,2V]}
+ \ll R^{-2^{-33}}+\exp(-(\log V)^c)\ll(\log Y)^{-B'}.
+\]
+The transfer in the proof of \cite[Lemma 3.7]{F} now replaces each
+$\Lambda$ by $\calC_R$. Indeed the Fourier expansion of the region
+costs at most $O((\log Y)^{b_0+9})$ in coefficient mass. The
+31 Cauchy steps bound each phase average by the displayed norm
+times the other 31 supremum bounds, each $O(\log Y)$ by Mertens'
+estimate for the model weights and trivially for $\Lambda$.
+Thus the total error is $O(Y^9(\log Y)^{b_0+40-B'})$.
+
+For $2<\ell\le R$ let $\rho_\ell$ be the fraction of residues on
+which at least one form indexed by $J_\ell$ vanishes. Use the two
+Bonferroni truncations at $K=\lfloor(\log\log Y)^2\rfloor$ and
+$K+1$. Each term has modulus at most $2R^{K+1}=Y^{o(1)}$, and
+there are $Y^{o(1)}$ terms. Counting complete residue boxes by the
+Chinese remainder theorem costs $O(Y^{8+o(1)})$ in total at the
+boundary. Since $\sum_{2<\ell\le R}\rho_\ell=O(\log\log R)$, the
+two truncations of the independent product differ by at most
+\[
+ \frac{\big(\sum_{2<\ell\le R}\rho_\ell\big)^{K+1}}{(K+1)!},
+\]
+which saves every fixed log power even after the normalization
+$O((\log R)^{32})$. At two all forms are odd, giving $2^{32}$.
+At each odd prime the normalized survival factor is $\beta_\ell$.
+For all sufficiently large primes pairwise independence gives
+$\beta_\ell=1+O(\ell^{-2})$ uniformly in the choice of indices.
+The tail beyond $R$ is therefore $1+O(1/R)$, which gives the result.
+\end{proof}
+
+\begin{lemma}\label{replace}
+For any fixed $A_0>0$, some fixed $Z$ and $z=\calL^Z$ give
+\[
+ \sum_{X\le n\le2X}|T_A(n)-T_{A^z}(n)|
+ \ll XY\calL^{-A_0}.
+\]
+\end{lemma}
+\begin{proof}
+Put $D_L(u)=\ind_I(u)(A_L(u)-A^z_L(u))$ and test the difference
+against any real $|F(n)|\le1$ supported on $[X,2X]$.
+Write $G(y)=\lambda(y-1)$ restricted to $[X/2,3X]$. Gather the
+weights $a$ at fixed $L,w$. Their sum of squares is $\ll X\calL^{O(1)}$,
+since there are $O(X/L)$ multiples of each $L$ and a weight is at most
+$O(\calL^2\tau(L))$. Here $\tau$ counts divisors and $\tau_k$
+counts ordered factorizations into $k$ positive factors. We use
+$\sum_{m\le t}\tau(m)^j\ll_j t(1+\log t)^{2^j}$ for fixed positive
+integers $j$, by $\tau^j\le \tau_{2^j}$ and harmonic summation.
+By Cauchy's inequality it suffices to save any prescribed log power in
+\[
+ \sum_{7Y\le L\le16Y}\ \sum_{\substack{X\le w\le3X\\L\mid w}}
+ \left|\sum_u D_L(u)F(w-u)G(w-2u)\right|^2
+ \ll XY^2\calL^{-A_1}.
+\]
+We enlarged the outer sum of squares to all $L$ in range and all
+their multiples $w$, irrespective of the original prime conditions.
+
+Expand with $u,u+h$ and set $r=w-u$, $y=w-2u$.
+The result is a sum over $|h|\le2Y$ of bilinear forms on
+$F(r)F(r-h)$ and $G(y)G(y-2h)$ with matrix
+\[
+ M_h(r,y)=\ind_{[X,3X]}(2r-y)
+ \sum_{\substack{7Y\le L\le16Y\\ L\mid 2r-y}}
+ D_L(r-y)D_L(r-y+h).
+\]
+It suffices, for arbitrarily prescribed $A_2$, to prove
+\begin{equation}\label{trace}
+ \sum_h\Tr((M_h M_h\tr)^2)\ll XY^4\calL^{-A_2}.
+\end{equation}
+Indeed partition the rows into intervals of length $\lceil Y\rceil$.
+Each resulting matrix $M$ uses $O(Y)$ columns. Its contribution is
+$\ll Y\calL^2\Tr((MM\tr)^2)^{1/4}$ by the singular value bound.
+The traces sum to at most the full trace for each $h$, since it sums
+squared row inner products. There are $O(X)$ pieces over all $h$,
+so H\"older bounds the square sum by
+$O(Y\calL^2 X^{3/4}(XY^4\calL^{-A_2})^{1/4})$.
+
+In the trace use rows $r,r+i_0$ and columns $y,y+j_0$.
+Write $u=r-y$, $w=2r-y$. At the four corners $e=(i,j)\in\{0,1\}^2$
+the arguments are $u_e=u+i i_0-j j_0$ and
+$w_e=w+2i i_0-j j_0$. Both differences $i_0,j_0$ are $O(Y)$.
+For fixed $h,i_0,j_0,(L_e)$ the sum over $w$ is independent of $u$.
+It is at most $O(X/m)$ with $m=\lcm_e L_e\le(16Y)^4<X$,
+and vanishes unless the congruences $L_e\mid w_e$ are compatible.
+Thus the left side of \eqref{trace} divided by $XY^4$ is bounded by
+a constant times the normalized sum over these seven parameters
+(each in its indicated range, with $|h|,|i_0|,|j_0|\le 2Y$) of
+\[
+ W|\Gamma|,\qquad W=\frac{Y^4}m\ind_{\rm compatible},\qquad
+ \Gamma=\frac1Y\sum_u\prod_e D_{L_e}(u_e)D_{L_e}(u_e+h).
+\]
+Here normalized means division by $Y^7$.
+
+The normalized $7/6$ moment of $W$ is $\ll\calL^{O(1)}$.
+Indeed put $g_*=\max_{e\ne e'}(L_e,L_{e'})$. Comparing prime
+exponents gives
+$Y^4/m\le\prod_e L_e/m\le\prod_{e<e'}(L_e,L_{e'})\le g_*^6$.
+Compatibility at a maximizing pair forces
+$g_*\mid 2(i-i')i_0-(j-j')j_0$. A coefficient has absolute value
+one or two, saving a factor $O(1/g_*)$ since $g_*\le16Y$.
+This absorbs $(Y^4/m)^{1/6}$. Grouping the four divisors by $m$
+gives the remaining bound
+$\ll\sum_{m\le(16Y)^4}\tau(m)^4/m\ll\calL^{O(1)}$.
+
+The normalized second moment of $\Gamma$ is
+$\ll 1/z+O_A((\log Y)^{-A})$ for every fixed $A$.
+On squaring, use independent $u,u'$ and the eight shifts
+$i i_0-j j_0+\epsilon h$ for $i,j,\epsilon\in\{0,1\}$.
+For each shifted variable $t$ the forms are $2t-1,2L_{ij}-2t-1$.
+These 32 linear parts are pairwise nonproportional, as seen from
+the $u,u'$ coordinates, the $L_{ij}$ coordinates and the shifts.
+The range is a fixed dilated rational polytope in nine variables
+and all values are odd and $\asymp Y$. Apply Lemma~\ref{forms}
+to each term of the expansion with normalization $Y^{-9}$.
+All terms have identical local factors through $z$ and bounded
+products there. Beyond $z$ their products are $1+O(1/z)$ by pairwise
+independence modulo sufficiently large primes. The common term cancels
+by the signs. This proves the moment bound. Since
+$|\Gamma|\ll\calL^{O(1)}$ with absolute exponent, H\"older with
+exponents $7/6,7$ now gives \eqref{trace} on taking $Z,A$ sufficiently
+large. This proves the lemma.
+\end{proof}
+
+\section{Short sums of the factored product}
+Put $H=\lfloor Y/4\rfloor$. We use $\calL^{O(1)}$ for a fixed
+power of $\log X$, with exponents allowed to depend on fixed parameters.
+Let $R(w)$ be the sum of $a(b,c,q)$ at $Dbc(q+1)=w$, possibly
+restricted to specified classes of $b,c,q$ at a common modulus
+$\le\calL^K$. Here and below $K$ is arbitrary and fixed. Set
+\[
+ C_0=\frac1{2D}\int_0^\infty f(t)\frac{dt}t
+                   \int_0^\infty g(t)\frac{dt}t .
+\]
+For local probabilities at a modulus $m$, take $b,c,q$ independently
+modulo $[4,m]$, with $b,q$ uniform among units, $q$ further restricted
+to $3\bmod4$, and $c$ uniform without restriction. Square brackets
+denote least common multiple.
+
+\begin{lemma}\label{twist}
+Let $a_*(r)$ be $R(r)$ or $\lambda(r)$, further restricted to one
+residue class modulo $m\le\calL^K$. In the first case let $\kappa$
+be $C_0$ times the probability of all imposed conditions, including
+that on $Dbc(q+1)$, at a common multiple of the moduli. In the
+second case take $\kappa=1/\ph(m)$ on reduced classes and zero
+otherwise. For any fixed real $T$, $|T|\le X^3$, and any $A>0$,
+outside a set of $x\in[X,2X]$ of measure $\ll X\calL^{-A}$,
+\begin{equation}\label{tw}
+ \sup_{J\subset(x,x+10H]}
+ \left|\sum_{r\in J}a_*(r)r^{-iT}
+          -\kappa\int_J t^{-iT}\,dt\right|\ll H\calL^{-A},
+\end{equation}
+where $J$ ranges over intervals. The exceptional set may depend
+on $T$. The bound for its measure is uniform in $T$.
+\end{lemma}
+\begin{proof}
+For $\lambda$ insert a fixed smooth compact cutoff in $r/X$ equal
+to one on $[0.9,2.2]$ and supported in $(1/2,3)$. For $R$ split
+into classes of $b,c,q$ modulo the common multiple including four,
+of size $\calL^{O(1)}$. Ignore nonunit prime classes, which contribute
+nothing. It suffices to treat a single triple of classes with
+arbitrarily large savings.
+
+Use the signed measure $\mu$ consisting of the weighted atoms minus
+their continuous model. The model replaces a prime weight in a
+specified reduced class modulo $l$ by $dt/\ph(l)$ and the $c$ sum in
+a class by $dt/l$, keeping all cutoffs and taking the image under
+the product map. In the $q$ integral use the variable $q+1$.
+For $0.9X\le r\le2.2X$ the model has density $\kappa$ after summing
+classes. Indeed $k(r/(DbcQ))=1$ there, the Jacobian for $q+1$ is
+$1/(Dbc)$, and the restriction on $q$ modulo four costs $1/2$.
+
+Write $E(\xi)=\int r^{-1-i\xi}\,d\mu(r)$. For $|\xi|\le\calL^M$
+and every fixed $M$ we have $E(\xi)\ll X^{-\theta/10}$ by partial
+summation with the prime number theorem in progressions under GRH
+and ordinary sum to integral comparison for $c$. The shift by one
+in $q$ has no effect on these estimates. We claim for every $A'>0$
+and $U\ge X/H$ that
+\begin{equation}\label{energy}
+ \int_{|\xi-T|\le U}|E(\xi)|^2\,d\xi
+ \ll_{A'} (UH/X)\calL^{-A'} .
+\end{equation}
+
+Here are the details at higher frequencies. For a fixed smooth
+compactly supported $\psi$ on $(0,\infty)$ and $V=B$ or $X$,
+in a reduced class modulo $l\le\calL^{O(1)}$ the sum
+\[
+ \sum_{r\equiv a\bmod l}\lambda(r)\psi(r/V)r^{-1-i\xi}
+ \ll_N (1+|\xi|)^{-N}+V^{-1/2}\calL^{O(1)}
+ \qquad (|\xi|\le X^6)
+\]
+for every fixed $N$. We prove this estimate for both scales and
+the stated frequency range by the method of \cite[Remark 3.10]{F}.
+Prime powers cost $O(V^{-1/2}\calL^2)$.
+For the von Mangoldt sum use character orthogonality and integrate
+$\widehat\psi(s)V^s(-L'/L)(1+i\xi+s,\chi)$ with
+$\widehat\psi(s)=\int_0^\infty\psi(t)t^{s-1}\,dt$.
+Move from $\Re s=1/\calL$ to $-1/2+1/\calL$.
+The principal pole gives the rapidly decreasing term. The local
+partial fraction formula bounds the logarithmic derivative on
+the new line by $O(\calL\log(l(3+|\xi+\Im s|)))$ up to an additional
+$O(\calL^2)$, since the zeros lie at distance at least $1/\calL$.
+Rapid decay justifies the shift.
+
+For the product apply this estimate to $b$. The remaining polynomial
+is supported at scale $X/B$ with coefficients before division by
+the index bounded by $O(\calL\tau(r))$, since $r=Dc(q+1)$.
+The Dirichlet polynomial mean value theorem
+\cite[Theorem 3.5]{F}
+gives squared integral $\ll(1+UB/X)\calL^{O(1)}$ on any interval
+of length $2U$. For $\lambda$ alone use the same argument with
+$V=X$ and remaining polynomial one, of squared integral $2U$.
+The continuous transforms decay rapidly by the smooth factor.
+For $\calL^M<|\xi|\le X^6$ take $M$ sufficiently large for the
+desired saving. For the rapidly decreasing terms integrate
+$(1+|\xi|)^{-2N}$ over $|\xi|>\calL^M$, bounding the other
+polynomial trivially by $\calL^{O(1)}$. The squared power terms cost
+$\ll(B^{-1}+U/X)\calL^{O(1)}$ for the product and
+$\ll (U/X)\calL^{O(1)}$ for $\lambda$, sufficient since
+$U\ge X/H$ and $B,H$ grow faster than every fixed log power.
+The low range was already bounded. For $U>X^5$ the mean value
+theorem on the full polynomial gives
+$\ll(1+U/X)\calL^{O(1)}$ using the divisor moment bound
+(the product has at most $\tau(r)^2$ representations).
+This proves \eqref{energy}.
+
+For clarity, Mellin inversion for
+$\int_{(x,x+h]} r^{-iT}d\mu(r)$, $0\le h\le10H$, has integrand
+\[
+ E(T+t)\frac{(x+h)^{1+it}-x^{1+it}}{1+it}\,\frac{dt}{2\pi}.
+\]
+For $|t|\le X/H$ write the quotient as
+$\int_0^h(x+v)^{it}\,dv$. Plancherel in $\log(x+v)$ and the triangle
+inequality give $L^2(dx)$ norm
+$\ll H\sqrt X\,\calL^{-A'/2}$ by \eqref{energy}. On dyadic bands
+$U<|t|\le2U$ above this cutoff split the two endpoints and use
+Plancherel on each. The bound is
+$\ll X^{3/2}U^{-1}(UH/X)^{1/2}\calL^{-A'/2}$, summable with the same
+total bound. This also gives convergence in $L^2$ of the truncated
+inversion, which agrees almost everywhere with interval counting by
+Perron inversion. Apply Chebyshev on a grid of spacing at most
+$H\calL^{-A-2}$ in $h$, both for $T$ and zero, taking $A'$ sufficiently
+large. Nonnegativity and the untwisted estimates on grid cells control
+the endpoints between grid points. Subtraction gives \eqref{tw}.
+\end{proof}
+
+\begin{lemma}\label{minor}
+Given $A,K>0$, some $C=C(A,K,\theta)$ has the following property.
+Outside a set of $x\in[X,2X]$ of measure $\ll X\calL^{-A}$,
+\[
+ \left|\sum_{x<w\le x+H} R(w)e(\alpha w)\right|
+ \le H\calL^{-A},\qquad e(t)=\exp(2\pi i t),
+\]
+unless $\|\alpha-a/l\|\le\calL^C/H$ for some $1\le l\le\calL^C$.
+\end{lemma}
+\begin{proof}
+We spell out the use of the abelian type II inverse theorem
+\cite[Definition 4.1 and Theorem 4.2(iii)]{M}. The sequence $R$
+is a Dirichlet convolution of the $b$ weight and the weight on
+$Dc(q+1)$. The first is supported on $[B,2B]$, with
+$B\ge X^{\theta/3}$ and $H/(2B)\gg X^{\theta/3}$. Each sequence
+has sums of second and fourth powers through $V$ bounded by
+$V\calL^{O(1)}$ by the divisor moment bound and the support.
+Thus for $\delta=\calL^{-A'}$ with $A'$ sufficiently large they
+meet the theorem's moment requirements with bounds $V/\delta$
+for the second and $V/\delta^2$ for the fourth.
+
+If the assertion fails on measure at least $X\calL^{-A}$, choose
+one offending frequency $\alpha_x$ per interval (one per integer
+part of $x$, since $H$ is integral). Apply that theorem on the
+circle with mean zero function $e(t)$ and phase $\alpha_x w$.
+The ordinary sum is bounded by the maximal sum used there.
+The alternative $H\ll\delta^{-O(1)}2B$ is impossible. Hence
+on a subset of measure at least $X\calL^{-C_1}$ there is a
+\emph{common} $|T|\ll\calL^{C_1}(X/H)^2\le X^3$ such that
+$e(\alpha_x w)w^{-iT}$ has total variation norm at most
+$\calL^{C_1}$ summed over classes of some modulus $q_0\le\calL^{C_1}$.
+The norm includes the supremum on each class. Here $C_1$ is
+independent of our choice of arc cutoff $C$.
+
+Apply Lemma~\ref{twist} with $-T$ and zero on all those classes,
+with savings exceeding $10(C_1+A+1)$, discarding less than half
+this subset. Abel summation in each class modulo $q_0$ requires
+only sums of $R(w)w^{iT}$ over intervals in that class.
+Thus we need no bound for MRSTT's maximal sums over arbitrary
+progressions. Abel summation bounds the offending sum by
+\[
+ O\left(\calL^{C_1}\min(H,X/|T|)+H\calL^{-A-2}\right)
+\]
+by integrating $t^{iT}$, since the class densities are bounded.
+Thus $|T|\ll\calL^{C_1+A+2}X/H$. The variation of $w^{iT}$ on the
+whole interval is then $\ll\calL^{C_1+A+2}$. Consequently $e(\alpha_x w)$
+has variation norm $\ll\calL^{2C_1+A+2}$ summed over the classes.
+On each step $q_0$ its change has size $\gg\|q_0\alpha_x\|$ and there
+are at least $H-q_0$ such steps in total. This contradicts the
+excluded arcs once $C$ is large enough.
+\end{proof}
+
+\section{The local convolution}
+Write $s=2n-1$. For real $x$ put
+\[
+ N_x=(x,x+H],\quad U_x=(x+5H,x+6H],\quad V_x=(x-8H,x-2H].
+\]
+For $n\in N_x$, $w\in U_x$ we have $w-n\in I$ and $s-w\in V_x$
+for large $X$. For an odd squarefree $d\le\calL^K$ and a triple
+$\gamma=(b_0,c_0,q_0)\bmod d$ with $(b_0q_0,d)=1$, let
+$R_\gamma$ impose these classes and put $w_0=Db_0c_0(q_0+1)$.
+Write $c_l(s)=\sum_{a\bmod l,\ (a,l)=1}e(as/l)$ and
+\[
+ \sigma_\ell(s)=1-\frac{c_\ell(s)}{(\ell-1)^2}\quad(\ell>2),
+ \qquad \mathfrak S(s)=2\prod_{\ell>2}\sigma_\ell(s).
+\]
+
+\begin{lemma}\label{conv}
+For fixed $A,K>0$, except for $\ll X\calL^{-A}$ integers
+$n\in[X,2X]$, there is a common $x$ with $n\in N_x$ such that
+simultaneously for all these $d,\gamma$,
+\begin{align}
+ \sum_{w\in U_x} R_\gamma(w)\lambda(s-w)
+ &=HC_0\,\mathfrak S(s)\,
+ \frac{1}{d\ph(d)^2}
+ \prod_{\ell\mid d}
+ \frac{\ind_{\ell\nmid s-w_0}}{(1-1/\ell)\sigma_\ell(s)}
+ +O(H\calL^{-A}).\label{classes}
+\end{align}
+\end{lemma}
+\begin{proof}
+Work on $X+10H\le x\le 2X-10H$. Integrate the Fourier sums of
+$R_\gamma$ on $U_x$ and $\lambda$ on $V_x$, both with positive
+phase, against $e(-s\alpha)$ on the circle. Take major arcs
+$|\alpha-a/l|\le M/H$ at reduced fractions of denominator
+$l\le R_0$, with $R_0=\calL^C$, $M=\calL^{C'}$. Both exponents
+are fixed, with $C'$ chosen last, much larger than $C$. The arcs
+are disjoint for large $X$.
+
+On the complement, Lemma~\ref{minor} with any desired saving $B_1$
+applies on taking $C$ sufficiently large, outside measure
+$\ll X\calL^{-B_1}$. By Parseval the sum over $n\in N_x$ of the
+squared minor arc errors is at most
+\[
+ H^2\calL^{-2B_1}\sum_{p\in V_x}\lambda(p)^2
+ \ll H^3\calL^{2-2B_1}.
+\]
+We may choose $B_1$ after $A,K$ to cover all $\ll\calL^{4K+1}$
+choices of classes, by Chebyshev and the union bound.
+
+On a major arc write $\alpha=a/l+\beta$. For $J=U_x,V_x$ put
+$I_J(\beta)=\int_J e(\beta t)\,dt$. By Lemma~\ref{twist} at zero
+and partial summation the respective sums equal
+\[
+ \frac{C_0}{d\ph(d)^2}\,
+ \E_\gamma e(aDbc(q+1)/l)\ I_{U_x}(\beta),
+ \qquad
+ \frac{\mu(l)}{\ph(l)} I_{V_x}(\beta)
+\]
+up to $O(H\calL^{-B_2})$ for arbitrary $B_2$, with $\mu$ the
+M\"obius function and $\E_\gamma$ conditional on $\gamma$.
+Indeed the sums of the class masses are the displayed coefficients,
+and partial summation costs $O(1+M)$. There are only fixed log powers
+of classes, so we may also prescribe any log saving in the exceptional
+measure in $x$. Choose $B_2$ after $C,C'$ to absorb the total arc
+length $O(R_0^2 M/H)$ and the other factor $O(H)$.
+We can extend the $\beta$ integral in each main term to the real
+line at total cost $O(R_0^2 H/M)$ by the bound
+$|I_J(\beta)|\ll\min(H,1/|\beta|)$. The resulting integral including
+$e(-s\beta)$ is $H$ by real convolution, since $s-U_x\subset V_x$.
+
+The sum over numerators at a squarefree $l$ thus contributes
+\[
+ \frac{\mu(l)}{\ph(l)}\E_\gamma c_l(Dbc(q+1)-s).
+\]
+This is multiplicative in $l$. At two its value is one. At odd
+$\ell\mid d$ it is $-c_\ell(w_0-s)/(\ell-1)$. Otherwise each
+primitive additive character on $Dbc(q+1)$ has mean $1/(\ell-1)$,
+since averaging over $c$ gives zero unless $q=-1$. Thus the term is
+$-c_\ell(s)/(\ell-1)^2$. Including the constant term at each prime
+gives precisely the factors of \eqref{classes}.
+
+To bound the omitted tail, write $l=jk$ with $j\mid2d$, $(k,2d)=1$.
+The factors at $j$ are at most one in absolute value. The absolute
+tail is bounded by
+\[
+ \tau(2d)\sum_{k>R_0/(2d)}\frac{|c_k(s)|}{\ph(k)^2}.
+\]
+The mean of $|c_k(2n-1)|$ over $X\le n\le2X$ is $O(\tau(k))$
+even for $k>X$, by $|c_k(s)|\le\sum_{r\mid(k,s)}r$ and counting
+multiples of $r\le4X$. Since
+$\sum_k k^{1/2}\tau(k)/\ph(k)^2<\infty$, increasing $C$ makes the
+mean tail smaller than any prescribed log power, uniformly using
+$d\le\calL^K$ in this bound. Apply Markov's inequality.
+Finally choose $C'$ large enough for the integral tails.
+The excluded pairs $(x,n)$ with $n\in N_x$ have total measure
+$\ll XH\calL^{-A}$ in Lebesgue times counting measure, after
+increasing the savings above. Apart from $O(H)$ endpoint integers
+each $n$ has $H$ possible measure of $x$. This proves the lemma.
+\end{proof}
+
+\section{Survival of the two small forms}
+For each odd prime $\ell$ use the local distribution of $b,c,q$
+conditioned on $w\ne s\bmod\ell$. Its unconditioned probability
+of passing this test is $(1-1/\ell)\sigma_\ell(s)$, by the same
+character calculation. Hence \eqref{classes} gives, after division
+of its main term by $HC_0\mathfrak S(s)$, exactly the independent
+conditional distribution at the primes of $d$.
+
+Let $\rho_\ell$ denote the conditional probability that either
+$2u-1=2(q+1)L-2n-1$ or $2v-1=2n-2qL-1$ vanishes.
+We have $\rho_\ell<1$. At three choose $q=1$ and $L=0$ if
+$3\mid n$, $L=1$ otherwise. At larger primes take $q=1$ and avoid
+at most three values of $L$, possible since $c$ is unrestricted.
+Also
+\[
+ \rho_\ell\le \frac2\ell+O\left(\frac1{\ell^2}
+                      +\frac{\ind_{\ell\mid 2n+1}}{\ell}\right).
+\]
+Indeed $qL$ is uniform, and $(q+1)L$ is uniform except when $q=-1$.
+The conditioning divides by $1+O(1/\ell)$. In particular
+$\rho_\ell\ll1/\ell$ and $1-\rho_\ell$ is bounded below uniformly.
+Mertens' estimate and the values of $c_\ell(s)$ give
+\begin{equation}\label{local}
+ \mathfrak S(s)\prod_{2<\ell\le z}(1-\rho_\ell)
+ \gg (\log z)^{-2}
+ \exp\left(-C_2\sum_{\substack{\ell>2\\\ell\mid(2n-1)(2n+1)}}1/\ell\right).
+\end{equation}
+
+\begin{proof}[Proof of Proposition~\ref{width}]
+Use Lemma~\ref{replace} with $A_0=E+5$ and fix its $Z$.
+We recall the lower sieve of \cite[Section 5]{F} to specify the
+level needed in Lemma~\ref{conv}. Partition the odd primes up to $z$
+into nonempty bands $(z^{2^{-i-1}},z^{2^{-i}}]$, $i\ge0$.
+In each band $\sum\rho_\ell\le C_3$ and the probability of
+survival is at least $c_3>0$ by Mertens' estimate.
+Let $N_i$ count the failed primes in band $i$, $k_i=2(k_0'+i)$
+with $k_0'$ a large fixed integer, and
+$U_i=\sum_{j=0}^{k_i}(-1)^j\binom{N_i}{j}$.
+The indicator of no failures is bounded below by
+\[
+ \prod_i U_i-\sum_i\binom{N_i}{k_i+1}\prod_{j\ne i} U_j .
+\]
+Indeed $0\le\ind_{N_i=0}\le U_i$ and the difference is at most
+$\binom{N_i}{k_i+1}$ by Bonferroni, so telescope.
+In the independent model $\E U_i\ge c_3$ and the expectation of
+the binomial error is $\le C_3^{k_i+1}/(k_i+1)!$.
+Choose $k_0'$ so these errors sum to at most $c_3/2$.
+The expected lower bound is then at least
+$\frac12\prod_{\ell}(1-\rho_\ell)$ over the sieved primes.
+
+Each squarefree product of primes in the expansion occurs with
+coefficient of modulus at most one, since its band counts identify
+the term. Its size is at most
+$z^{\sum_{i\ge0}(k_i+1)2^{-i}}\le\calL^K$ for fixed $K$.
+Apply \eqref{classes} to all required triples of classes for this
+$K$, with $A>4K+E+20$. The same $x$ works for every term. For odd
+$n$ both forms are odd and their two model normalizations have
+product $\asymp(\log z)^2$. Restricting the nonnegative model sum
+to $U_x$ before applying the lower sieve, we obtain by \eqref{local}
+\[
+ T_{A^z}(n)\ge c_4\frac{Y}{D}\exp\left(
+ -C_2\sum_{\substack{\ell>2\\\ell\mid(2n-1)(2n+1)}}1/\ell\right)
+ -O(Y\calL^{-10})
+\]
+with $c_4>0$. The primes up to $\calL$ contribute at most
+$\log\log\calL+O(1)$ to the reciprocal sum by Mertens' estimate.
+The product $(2n-1)(2n+1)$ has $O(\calL)$ distinct prime factors,
+so those above $\calL$ contribute $O(1)$. Thus the exponential
+is at least $\calL^{-1}$ for all sufficiently large $X$, uniformly
+in $n$. Outside the exceptions in Lemma~\ref{conv} we therefore
+have $T_{A^z}(n)\gg Y\calL^{-2}$. By Lemma~\ref{replace} at most
+$O(X\calL^{-E-3})$ of these odd $n$ have $T_A(n)=0$.
+\end{proof}
+
+\section{Filling the width and passing to primes}
+\begin{proof}[Proof of Theorem~\ref{main}]
+For fixed $\theta$ take primes
+\[
+ \mathcal P=\{x^{3\theta}\le r\le x^{1/10}:\
+       r\equiv1\bmod64,\ H(4r)\}.
+\]
+By \cite[Theorem 4.1]{F}, the prime number theorem in progressions
+and partial summation,
+\[
+ S=\sum_{r\in\mathcal P}\frac1r
+   =\frac{\log(1/(30\theta))}{\ph(64)}+o_\theta(1).
+\]
+Indeed the relative error for the excluded primes is uniformly
+$o(1)$ above the lower endpoint. Since $S$ stays bounded as $x$
+grows at fixed $\theta$, we need a positive relative density of
+primes $r$ with $H(4r)$. Theorem~4.1 of \cite{F} supplies this
+by giving $H(4r)$ for almost all primes $r\equiv1\bmod64$.
+We let $x$ grow first and only then let $\theta$ decrease.
+
+Call an odd $n\le x$ good if $R(4n,4d)$ holds for some odd
+$d\le32x^{2\theta}$. By Proposition~\ref{width} and dyadic summation
+the bad odd $n\le N$ number $O_\theta(N/(\log x)^3)$ uniformly
+for $x^{4/5}\le N\le x$ (take $E=3$ and discard $n\le\sqrt N$ first).
+By \cite[Lemma 2.2]{Y} there is also a dyadic
+width $d_0\le(\log\log(4x))^{o(1)}$ at weight $4n$.
+For every $r\in\mathcal P$ and good $n$ we have $r\ge dd_0$.
+Solve $4di\equiv4r\bmod d_0$ with $0\le i<d_0$, possible since
+$(4d,d_0)\mid4$. Thus $4r$ is a nonnegative combination of the
+two widths. Filling gives $H(16rn)$.
+
+Among odd $m\le x$, $W_m=\sum_{r\in\mathcal P}\ind_{r\mid m}$
+has mean $S+o(1)$ and variance at most $S+o(1)$ by counting single
+and double divisibilities, with total rounding error
+$O(|\mathcal P|^2/x)$ in the second moment. The number of pairs
+$(m,r)$ with $r\mid m$ and $m/r$ bad is
+\begin{equation}\label{badpairs}
+ \ll_\theta\sum_{r\in\mathcal P}\frac{x}{r(\log x)^3}
+ =O_\theta\big(xS/(\log x)^3\big).
+\end{equation}
+By Chebyshev at $S/2$ and counting bad pairs the proportion
+of failures is at most $4/S+o_\theta(1)$. Let $\theta$ tend
+to zero. Doubling handles any fixed valuation of the multiplier,
+and multiples with valuation at least $J$ have proportion $O(2^{-J})$.
+
+For primes we adapt the exceptional cofactor argument of
+\cite[Section 4]{F}, since density one alone does not pass to
+predecessors. Fix $A=2^j$, $j\ge1$, and take primes $P=Am+1\le x$
+with $m$ odd. Divisibility of $m$ by an odd $d$ selects one reduced
+class modulo $2Ad$. For $d=1$, a single $r$ or a product of two
+distinct $r$ in $\mathcal P$, the count is
+$\operatorname{Li}(x)/(\ph(2A)\ph(d))+O_A(\sqrt x\log^2 x)$ by GRH.
+There are $O(x^{1/5})$ such moduli. Hence the mean and variance
+bounds for $W_m$ still hold, with $1/(r-1)$ replacing $1/r$,
+a total change $o_\theta(1)$.
+
+The bound \eqref{badpairs} is $o_{\theta,A}(x/\log x)$ even
+before restricting to prime predecessors. Thus the same argument
+bounds the relative proportion of failures of $H(16m)$ in this
+prime class by $4/S+o_{\theta,A}(1)$. Letting $\theta$ decrease
+proves the desired assertion on predecessors.
+
+For completeness the dyadic extension \cite[Lemma 4.3]{F} of
+\cite[Lemma 3.3]{Y} gives $H(s(P-1))\Rightarrow H(4s^2P)$.
+Indeed let $a=P-1$ and take two point sets $A',B'$ of size $a$
+and two extra points $e,f$. On each side with the extra points take
+$s$ copies of a Paley conference matrix tensored with the Walsh
+matrix $W_s$, labelling by point and inner coordinate. Each omission
+occurs $s^2$ times. For $J$ of order $sa$ use the commuting matrices
+$U=J\otimes I_s$, $V=I_{sa}\otimes W_s$ in
+$\left(\begin{smallmatrix}U&V\\V\tr&-U\tr\end{smallmatrix}\right)$.
+Label column $(z,h,i)$ in either half by $(z,h+i)$ with $z$ on
+its side and $h,i$ binary vectors of length $\log_2 s$.
+Each top row sees its whole side and one point on the other,
+and conversely for bottom rows, each pattern $s^2$ times.
+These rows complement the ordinary omissions, while omissions
+of $e,f$ pair oppositely across sides. Sums and differences give
+$R(2sP,2s)$, which $W_{2s}$ fills.
+Take $s=2^{\max(0,4-j)}$ and double as needed. The primes with
+$j\ge J$ have limiting proportion $1/\ph(2^J)$, so sending $J$
+to infinity proves both prime assertions.
+\end{proof}
+
+\section*{Use of AI}
+AI agents directed by the author did this work. OpenAI Codex
+(gpt-6.3-astra) found the argument and wrote the note. Claude Code
+(Anthropic, Claude Opus 5.5) and a separate Codex session served
+as independent AI referees. Both checked the cited theorems against
+their sources and verified the constructions by computation.
+No human expert has refereed this note.
+
+\begin{thebibliography}{9}
+\bibitem{GRH} L. Alp\"oge and Lean community contributors,
+\emph{Riemann hypothesis and GRH for Dirichlet $L$-functions},
+\href{https://github.com/leanprover-community/riemann-hypothesis/tree/cd181234705059a5719c24808d66945e79a23cab}{Lean development, revision cd18123},
+\texttt{src/Main.lean}.
+\bibitem{F} P. Farrell, \emph{Hadamard orders after Young: almost all
+multiples of 64, prime targets, explicit bounds, and a formal
+verification of Young's theorem}, Hexagon 2612.09452v1,
+\url{https://hexagonmath.org/abs/2612.09452}.
+\bibitem{M} K. Matom\"aki, M. Radziwi\l\l, X. Shao, T. Tao and
+J. Ter\"av\"ainen, \emph{Higher uniformity of arithmetic functions in
+short intervals II. Almost all intervals},
+\href{https://arxiv.org/abs/2411.05770v2}{arXiv:2411.05770v2}.
+\bibitem{T} J. Ter\"av\"ainen, \emph{Quantitative Gowers uniformity of
+the primes in intervals of length $X^{5/8+\varepsilon}$},
+\href{https://arxiv.org/abs/2610.03707v2}{arXiv:2610.03707v2}.
+\bibitem{Y} C. Young, \emph{A Positive Lower Density of Real Hadamard
+Orders}, \href{https://hexagonmath.org/pdf/2612.08633v1}{Hexagon 2612.08633v1}.
+\bibitem{YS} C. Young, \emph{An Iterated Logarithm Bound for Ordinary
+and Symmetric Hadamard Orders},
+\href{https://hexagonmath.org/pdf/2612.06253v1}{Hexagon 2612.06253v1}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,47 @@
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Item C: order $16m$. Project \texttt{young-lean} for the first
+two rows, \texttt{review-base/four} for the fifth, and
+\texttt{review-four/lean2} for the others.}\label{tab:lean-C}
+\begin{tabular}{@{}p{0.36\textwidth}p{0.4\textwidth}p{0.18\textwidth}@{}}
+\multicolumn{3}{@{}l}{\emph{Theorems}}\\
+\toprule
+Statement & Lean theorem, file & Status\\
+\midrule
+\RR There is $\delta>0$ with $\#\{m\le x\text{ odd}:H(16m)\}\ge\delta x$
+for all large $x$
+& \RR \lean{Young.Headlines.four_doublings},
+  \texttt{Young/Headlines.lean}
+& \RR lean-conditional\\
+\RR The matrix construction: each parameter tuple of
+Lemma~\ref{thm:four} gives the weighing matrix it claims
+& \RR \lean{Young.Results.fourConstruction},
+  \texttt{Young/TwinAssembly.lean}; no hypotheses
+& \RR lean-conditional\\
+\RR The first statement, with \lean{FourTuples} reduced to analytic
+estimates
+& \RR \lean{Young.Review.four_doublings_class},
+  \texttt{Young/Review/FourFinal.lean}
+& \RR lean-conditional\\
+\RR The same, with \lean{SecondMoment} split into two estimates
+& \RR \lean{Young.Review.four_doublings_parts},
+  \texttt{Young/Review/FourFinal.lean}
+& \RR lean-conditional\\
+\RR The same, with \lean{ThreeLogSmooth} and \lean{HolderSum} proved:
+from \lean{Replace}, \lean{ClassMass} and \lean{FourLarge} only
+& \RR \lean{Young.Review.four_doublings_52_final},
+  \texttt{FourFinal2.lean}
+& \RR lean-conditional\\
+\RR The first statement, from Lemma~\ref{forms} and~\eqref{short} only
+& \RR \lean{Young.Review.four_doublings_final_two},
+  \texttt{Young/Review/FourHeadline.lean}; from \lean{Young.FM.FormsHyp}
+  and \lean{ShortFour}
+& \RR lean-conditional; rebuilt independently\\
+\RR The first statement, from Ter\"av\"ainen's and Khale's theorems only
+& \RR \lean{Young.Review.four_doublings_two_theorems},
+  \lean{Young/Review/FourPublished.lean}; from
+  \lean{TeravainenThm11} and \lean{KhaleThm11}
+& \RR lean-conditional; rebuilt independently\\
+\bottomrule
+\end{tabular}
+\end{table}

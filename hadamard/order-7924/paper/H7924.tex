@@ -1,0 +1,346 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[letterpaper,margin=1.02in,top=1.02in,bottom=.99in,headheight=15pt]{geometry}
+\usepackage{booktabs,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{RGB}{23,50,75}
+\definecolor{accent}{RGB}{0,104,107}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+pdftitle={A Hadamard matrix of order 7924}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small A Hadamard matrix of order 7924}
+\fancyhead[R]{\color{accent}\small Construction and certificate \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.35em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\J}{\mathbf J}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\ssect}[1]{\subsection*{\color{ink}#1}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{accent}\bfseries COMBINATORICS\quad / \quad CONSTRUCTION AND CERTIFICATE
+\hfill 28 DECEMBER 2026}\par
+\vspace{7pt}\hrule\vspace{14pt}
+\noindent{\LARGE\bfseries\color{ink}A Hadamard matrix of order 7924}\par
+\vspace{9pt}
+\noindent
+We construct a real Hadamard matrix of order $7924=4\cdot 7\cdot 283$.
+This order was listed as open in Table~5 of Egan, Kotsireas, London and \'O Cath\'ain
+\cite{survey} and in the December 2026 Hadamard Matrix Explorer
+\cite{explorer}. We match the zero positions in two weighing matrices
+by using an order-seven action on a Paley conference matrix and a
+Goethals--Seidel array over $\Z/71$. Four words of eleven symbols give
+the complete search certificate. All verifications below are finite.
+
+\sect{Pairing at width two}
+
+A weighing matrix $W(v,k)$ is a $v\times v$ matrix over $\{0,\pm1\}$ with
+row Gram matrix $kI$. A Hadamard matrix of order $v$ is a $W(v,v)$.
+The following matching criterion uses the two matrices and complementary
+row pairing of Young \cite[\S\S2,4]{young}. Exact agreement of the
+omissions makes one copy of each matrix sufficient.
+
+\begin{lemma}\label{matching}
+Let $u>0$, $k=u+1$, $a=m-u>0$ and $w=m+u$.
+Suppose $P$ is a $W(w,m-1)$ whose zero indicator is $Z_A\oplus Z_E$
+with blocks of order $a,2u$, respectively. Assume $Z_E$ has ones on the
+diagonal. Put $S=\J_{2u}-Z_E+I_{2u}$, where $\J$ denotes an all-ones
+matrix. Suppose the rows of $S$ can be matched bijectively to their
+complements among the rows of $S\tr$. Suppose also that $C$ is a
+symmetric conference matrix of order $a$ and that $V,V'$ are
+$W(a,k)$ satisfying
+\begin{equation}\label{conditions}
+      |V'|=Z_A,\qquad |V|=Z_A\tr,\qquad C(V')\tr=VC.
+\end{equation}
+Then there is a Hadamard matrix of order $4m$.
+\end{lemma}
+\begin{proof}
+Take the direct sum of the matrices
+\[
+ W_1=\begin{pmatrix}P&I_w\\ I_w&-P\tr\end{pmatrix},
+ \qquad W_2=\begin{pmatrix}C&V\\ V'&-C\end{pmatrix}.
+\]
+Both have weight $m$, by multiplication and \eqref{conditions}. Label
+the column halves of $W_1$ by $A\cup E,A'\cup E$ and those of $W_2$
+by $A,A'$, with $A,A',E$ disjoint of sizes $a,a,2u$. Thus each of the
+$2m$ labels appears on two columns.
+
+For $i\in A$ the top row at $i$ in $W_1$ sees all of $E$, the labels in
+$A$ outside row $i$ of $Z_A$, and label $i'$ in $A'$. The bottom row
+at $i$ in $W_2$ sees exactly the complementary labels. Pair them.
+Use $Z_A\tr$ to pair the bottom rows at $i$ in $W_1$ with the top
+rows at $i$ in $W_2$. On $E$ the remaining top and bottom rows of $W_1$
+see $A$ and $A'$ respectively, together with the rows of $S$ and $S\tr$.
+The hypothesis pairs these too, without a repeated label.
+
+Apply $\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$ to each
+row pair. Each new row now has one sign per label. Apply the same
+matrix to each pair of like-labelled columns. All entries are signs
+and the Gram matrix has been multiplied by four.
+\end{proof}
+
+\newpage
+\sect{An order-seven action on the Paley matrix}
+Write
+\begin{equation}\label{parameters}
+ p=28h-15,\qquad m=p+8,\qquad w=28h,\qquad a=p+1=14(2h-1).
+\end{equation}
+Here $p$ is an odd prime power, hence $p\equiv1\bmod4$. We use
+$u=7$, $k=8$. Let $D$ be the circulant of order seven with
+\[
+ D_{xy}=\mathbf1_{\{1,2,4\}}(y-x),\qquad
+ Z=(\J_7-D)\otimes\J_2\qquad(x,y\in\Z/7).
+\]
+Thus $D+D\tr=\J_7-I_7$ and $DD\tr=2I_7+\J_7$.
+If $Z_E=Z$, then $S=D\otimes\J_2+I_{14}$. Match $(x,t)$ to
+$(x,1-t)$ for $t\in\{0,1\}$. The two rows of $S$ and $S\tr$ are
+complementary since they see opposite tags at $x$ and opposite
+orientations of the tournament elsewhere.
+
+\begin{lemma}\label{paley}
+The matrices in \eqref{conditions} exist with $Z_A$ the direct sum
+of $2h-1$ copies of $Z$.
+\end{lemma}
+\begin{proof}
+Identify $\F_{p^2}$ with an ordered two-dimensional vector space over
+$\F_p$. Let $g$ be a primitive element and take representatives $v_j=g^j$,
+$0\le j<a$, of the projective points. With $\chi$ the quadratic character
+of $\F_p$, extended by zero, set
+\[
+ C_{ij}=\chi(\det(v_i,v_j)),\qquad
+ T e_j=e_{j+1}\ (j<a-1),\quad T e_{a-1}=-e_0 .
+\]
+This is Paley's symmetric conference matrix \cite{paley}. Indeed,
+$\chi(-1)=1$. The two determinant forms at different points are
+independent, so the sum of the product of their characters over the
+whole vector space is zero. This sum is $p-1$ times the row inner
+product. Each row has just one zero, on the diagonal.
+
+Multiplication by $g$ has determinant $g^{p+1}$, a nonsquare in $\F_p$,
+which also accounts for the minus sign on wrapping. Thus
+$T\tr CT=-C$ and $T^a=-I$. Put
+\[
+ J=T^{a/2},\qquad X=T^{-2a/7},\qquad F=-I+X+X^2+X^4 .
+\]
+Here $J$ is skew and anticommutes with $C$ since $a/2$ is odd.
+The matrix $X$ commutes with $C,J$ and has order seven. The six ordered
+differences of distinct elements of $\{1,2,4\}$ exhaust the nonzero
+residues modulo seven. Since $\{1,2,4\}$ and its negative partition
+these residues, $FF\tr=4I$. Take
+\[
+                         V=(I+J)F,\qquad V'=(I+J)F\tr .
+\]
+Both Gram matrices are $8I$ and $C(V')\tr=CF(I-J)=VC$.
+
+Finally order the indices by triples $(r,x,t)$ using the bijection
+\[
+   (r,x,t)\longmapsto r+(2a/7)x+(a/2)t\pmod a,\quad
+     0\le r<a/14,\quad x\in\Z/7,\quad t=0,1 .
+\]
+Indeed $2a/7$ and $a/2$ generate subgroups of orders seven and two.
+Ignoring signs, $X$ decreases $x$ by one and $J$ switches $t$.
+The eight terms in each row of $V'$ are disjoint, with both tags
+at differences $0,-1,-2,-4$ in column minus row. This gives exactly
+$Z$ in each orbit. The support of $V$ is its transpose.
+\end{proof}
+
+
+\newpage
+\sect{Two autocorrelation conditions for the large block}
+
+For four words $s_0,s_1,s_2,s_3$ of length $h$ over the six letters
+$\pm\mathsf X,\pm\mathsf Y,\pm\mathsf Z$, use either of the substitutions
+\[
+\begin{array}{c|rrr}
+             &\mathsf X&\mathsf Y&\mathsf Z\\ \hline
+ \alpha &1&2&0\\
+ \beta &3&-1&7
+\end{array}
+\]
+extended by sign. Write
+$R_f(t)=\sum_{j=0}^3\sum_{i\bmod h} f(s_j(i))f(s_j(i+t))$.
+
+\begin{theorem}\label{criterion}
+Under \eqref{parameters}, suppose there are four such words with
+exactly two occurrences of $\pm\mathsf X$ in total and
+\begin{equation}\label{acf}
+ R_\alpha(t)=(14h-4)\mathbf1_{t=0},\qquad
+ R_\beta(t)=(28h-8)\mathbf1_{t=0}\qquad(t\in\Z/h).
+\end{equation}
+Then there is a real Hadamard matrix of order $4(28h-7)$.
+\end{theorem}
+\begin{proof}
+Use the four words as the first rows of circulants $A,B,C_0,D_0$,
+with entry $(i,j)$ read at $j-i$. Let $R$ negate the index modulo $h$.
+Form the Goethals--Seidel array \cite{gs}
+\[
+ \begin{pmatrix}
+ A & BR & C_0R & D_0R\\
+ -BR & A & -D_0\tr R & C_0\tr R\\
+ -C_0R & D_0\tr R & A & -B\tr R\\
+ -D_0R & -C_0\tr R & B\tr R & A
+ \end{pmatrix}
+             =\mathsf X M+\mathsf Y N+\mathsf Z L.
+\]
+For any real substitution the array's Gram matrix is block diagonal
+with four copies of $AA\tr+BB\tr+C_0 C_0\tr+D_0D_0\tr$. This follows
+by commuting circulants and using $RB=B\tr R$, and likewise for the
+others. The three coefficient matrices have disjoint supports covering
+all cells. By \eqref{acf}, $M+2N$ and $3M-N+7L$ have scalar Gram
+matrices with scalars $14h-4$ and $28h-8$.
+
+Two occurrences of $\pm\mathsf X$ must be in distinct words. Indeed
+at an offset between two occurrences in one word, the product
+of those entries would be odd. If the offset is not self-inverse this
+contradicts $R_\alpha(t)=0$ modulo two. At a nonzero self-inverse
+offset, all products occur twice and a single odd pair contradicts
+the same equality modulo four. Thus $M$ has weight two and orthogonal
+rows. Its support splits into $2h$ all-ones blocks of order two after
+row and column permutations, since any rows meeting must meet twice.
+
+Take $P=M\otimes D+N\otimes(2D-\J_7)+L\otimes\J_7$.
+On the constant direction in the second factor this acts as $3M-N+7L$.
+On its orthogonal complement it acts as $(M+2N)\otimes D$, with
+$DD\tr=2I$ there. Thus $PP\tr=(28h-8)I$. Its only zeros are the
+holes of $D$ at positions of $M$. Permuting to group the pairs above
+and reading each group by point then tag gives $2h$ copies of $Z$ as
+zero indicator. Reserve the last copy for $E$. Lemmas~\ref{matching}
+and~\ref{paley} finish the proof.
+\end{proof}
+
+\newpage
+\sect{The certificate for order 7924}
+
+Take $h=71$. Then $p=1973$ is prime, $a=1974$, $w=1988$, $m=1981$.
+The intermediate weighing matrices $W_1,W_2$ have orders $3976,3948$
+and common weight $1981$. The following words are specified on zero
+and the ten cosets $7^i\langle 7^{10}\rangle$ in $(\Z/71)^\times$.
+The element $7$ has order $70$. An uppercase letter has positive sign
+and its lowercase counterpart negative sign.
+\begin{center}
+\begin{tabular}{c|c|*{10}{c}}
+\toprule
+& $0$ & \multicolumn{10}{c}{coset exponent $i$}\\
+& &0&1&2&3&4&5&6&7&8&9\\ \midrule
+$s_0$&\texttt{X}&Y&Y&y&y&Y&y&Y&Y&y&y\\
+$s_1$&\texttt{Y}&Z&Y&Y&Y&y&Y&y&y&z&y\\
+$s_2$&\texttt{X}&Y&Y&y&y&y&Y&y&y&y&Y\\
+$s_3$&\texttt{Y}&Y&z&Y&Z&y&y&Y&Y&y&Z\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only five nonzero shifts need checking. Correlation is invariant
+under the subgroup and under negation, which adds five to the coset
+exponent. Here are the individual contributions to \eqref{acf},
+with the first column for shift zero and the others for $7^i$.
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{c|rrrrrr|rrrrrr}
+\toprule
+&\multicolumn{6}{c|}{$\alpha$}&\multicolumn{6}{c}{$\beta$}\\
+$t$&0&1&7&49&59&58&0&1&7&49&59&58\\ \midrule
+$s_0$&281&$-4$&$-40$&28&0&$-4$&79&$-1$&$-17$&7&7&$-1$\\
+$s_1$&228&8&28&$-12$&0&$-40$&743&$-5$&$-21$&$-45$&$-49$&67\\
+$s_2$&281&8&$-4$&32&$-32$&28&79&$-5$&$-1$&15&$-1$&7\\
+$s_3$&200&$-12$&16&$-48$&32&16&1079&11&39&23&43&$-73$\\ \midrule
+sum&990&0&0&0&0&0&1980&0&0&0&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The entries in the last row prove \eqref{acf}. Thus $H(7924)$ follows from Theorem~\ref{criterion}.
+
+\paragraph{Reproduction.}
+The program \texttt{hadamard7924.py} uses the basis $(1,\sqrt2)$
+over $\F_{1973}$ and $g=2+\sqrt2$. It checks directly that
+$g^{1974}=2$ and that its first $1974$ powers, starting at $1$,
+represent distinct lines. These facts suffice in Lemma~\ref{paley}.
+For the paired positions of $M$ take $(b,j),(b+2,-j)$ in that order
+for $b=0,1$ and $0\le j<71$, on both axes. Keep the original row and
+column slots when applying the two-by-two matrices, putting sums
+in the earlier slots in the stated pairings (the $W_1$ slot first
+for pairs between matrices).
+
+As a separate check of the expanded matrix, all $62\,789\,776$
+entries are signs and each of the $31\,390\,926$ unordered pairs of
+distinct rows has Hamming distance $3962$. The SHA-256 digest of
+the row-major signed bytes ($+1$ as \texttt{01}, $-1$ as \texttt{ff}) is
+\begin{center}\small\ttfamily
+554a101157ed2786971c38f15414431237813793ebc473178ee854cd55d237fa
+\end{center}
+
+
+\newpage
+\sect{Finding the words and the scope of the method}
+
+The values in the two substitutions come from the row sum and
+the action on the orthogonal complement of the constants of the
+three order-seven blocks $D,2D-\J_7,\J_7$. This reduces a search
+for a matrix of order $1988$ with prescribed zeros to two simultaneous
+periodic correlation conditions on four words.
+
+Here is one small search that recovers the example up to choices of
+representatives. Fix the letters at zero to $\mathsf X,\mathsf Y,
+\mathsf X,\mathsf Y$ and allow only $\pm\mathsf Y,\pm\mathsf Z$ on
+the ten nonzero cosets. If $y,z$ are the signed counts of
+$\mathsf Y,\mathsf Z$ on these cosets, the two word sums are
+\[
+ (\alpha(s(0))+14y,\ \beta(s(0))-7y+49z).
+\]
+For each substitution the squares of the four sums must add to
+the required weight, by summing \eqref{acf} over all shifts.
+One choice passing these two tests is as follows.
+\begin{center}
+\begin{tabular}{crrr|rr}
+\toprule
+& number of $\pm\mathsf Z$ & $y$ & $z$ & $\alpha$ sum & $\beta$ sum\\\midrule
+$s_0$ &0&0&0&1&3\\
+$s_1$ &2&0&0&2&$-1$\\
+$s_2$ &0&$-2$&0&$-27$&17\\
+$s_3$ &3&1&1&16&41\\\bottomrule
+\end{tabular}
+\end{center}
+For each row list the distinct permutations of the ten coset letters
+with the specified counts. Record the two vectors of correlations
+at the first four nonzero shifts. For words with fixed counts,
+the fifth correlation is determined by the word sum and the
+zero-shift value. Store the vector sums for pairs $(s_0,s_1)$ in
+a dictionary and look up the negatives of sums for $(s_2,s_3)$.
+The two zero-shift totals follow from the counts. The companion script \texttt{find\_words.py} finds 25 matches among
+distinct correlation profiles with these counts, including the one in
+Section~4. No exhaustiveness claim is needed.
+
+The method borrows the complementary pairing in Young's density
+argument but dispenses with adding extra copies to correct the
+omissions. In the smaller case $u=1$, Lemma~\ref{matching}
+includes the conference-based construction at $4(p+2)$ discussed
+in \cite[\S4]{survey}, related to the weighing-matrix formulation
+of Kline \cite{kline}. Here the weight-eight completion comes from
+the action of the cyclic group of order seven. The fixed shift
+$p=m-8$ limits Theorem~\ref{criterion} to a density-zero family
+even if suitable words exist for every eligible $h$. Progress on
+density would require varying the gap or replacing the prime-power
+condition by a substantially more flexible input.
+
+\begin{thebibliography}{9}\small
+\bibitem{survey} R. Egan, I. S. Kotsireas, S. London and P. \'O Cath\'ain,
+\href{https://arxiv.org/abs/2610.27175v3}{Recent progress in the construction of Hadamard matrices},
+arXiv:2610.27175v3, 13 December 2026, Table~5.
+\bibitem{explorer} Hadamard Matrix Explorer, version 78,
+\href{https://www.math74.com/Hadamard/unknown.html}{Unknown orders up to 10000},
+December 2026, consulted 28 December 2026.
+\bibitem{gs} J.-M. Goethals and J. J. Seidel, A skew Hadamard matrix of order 36,
+\emph{J. Austral. Math. Soc.} \textbf{11} (1970), 343--344.
+\bibitem{kline} J. Kline, \href{https://doi.org/10.5281/zenodo.24519197}{Hadamard matrices of orders 5164 and 8332 from real weighing matrices}, Zenodo, 2026.
+\bibitem{paley} R. E. A. C. Paley, On orthogonal matrices,
+\emph{J. Math. Phys.} \textbf{12} (1933), 311--320.
+\bibitem{young} C. Young, \href{https://hexagonmath.org/2612.10047v1}{Almost all multiples of eight are Hadamard orders}, Hexagon 2612.10047v1, 28 December 2026.
+\end{thebibliography}
+\end{document}

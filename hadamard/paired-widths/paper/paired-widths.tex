@@ -1,0 +1,1667 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,margin=1.04in,top=1.07in,bottom=1.03in,headheight=16pt]{geometry}
+\usepackage{xcolor,hyperref,fancyhdr,mathtools,booktabs}
+\definecolor{ink}{RGB}{23,50,75}
+\definecolor{accent}{RGB}{0,104,107}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+pdftitle={Paired widths at orders four times an odd integer}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small Paired widths at orders four times an odd integer}
+\fancyhead[R]{\color{accent}\small Research note \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]\raggedbottom\widowpenalty=6000\clubpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\J}{\mathbf J}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\e}{\mathrm e}
+\newcommand{\wt}{\widetilde}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{accent}\bfseries COMBINATORICS\quad / \quad RESEARCH NOTE
+\hfill 28 DECEMBER 2026}\par
+\vspace{7pt}\hrule\vspace{15pt}
+\noindent{\LARGE\bfseries\color{ink} Paired widths at orders four times an odd integer}\par
+\vspace{9pt}
+\noindent\emph{Partial results on the Hadamard density problem. Draft for review.}
+\par\medskip
+\noindent
+Let $D(X)$ count the orders of real Hadamard matrices up to $X$, and
+write $H(v)$ for existence at order $v$. Every order greater than two is
+a multiple of four. Young \cite{eight} proves that almost every multiple
+of eight is an order. It follows that
+\[
+ D(X)=\frac{X}{8}+
+ \#\{m\le X/4:m\text{ odd and } H(4m)\}+o(X).
+\]
+The sharp target is therefore $D(X)\sim X/4$. Any positive lower
+proportion of successes among odd $m$ would already improve the lower
+bound $1/8$.
+
+\medskip
+\noindent\textbf{Status.} The arguments here do not improve the
+density bound. They separate two matrix problems from the arithmetic
+that supplies their parameters. One of the constructions gives an
+explicit Hadamard matrix of order $7924$ in the companion note
+\cite{cert}.
+
+\subsection*{\color{ink}Where the arguments reach}
+\noindent\textbf{Adding widths \quad\textnormal{Sections 1--3.}}
+For almost every odd $m$ we obtain a labelled weighing matrix
+of order $4m$ with weight $2n$ and width $2r$, where $m=nr$ and
+$r$ is prime (Theorem~\ref{main}). The change to Young's construction
+is to use a sum of two squares in place of four and retain the
+complementary pairs. The count combines Farrell's fourth moment
+\cite{sixteen} with Young's averaging over prime divisors. The matrix
+argument uses the stated results of Young's preprints.
+
+\medskip
+\noindent\textbf{Filling the labels \quad\textnormal{Sections 4--5.}}
+Ordinary filling would require $H(2r)$, impossible for odd $r>1$.
+Proposition~\ref{fill} gives exact compatibility equations for a
+different fill using the retained pairs. Proposition~\ref{finiteprop}
+rules out a universal assertion for this particular fill, by a finite
+calculation at $n=r=3$.
+
+\medskip
+\noindent\textbf{Matching the omissions directly \quad\textnormal{Section 6.}}
+A second approach uses one copy of each of Young's two matrices
+and a variable prime gap $k=m-p$. Theorem~\ref{many} supplies many
+arithmetically admissible gaps for almost every odd $m$.
+Theorem~\ref{positivecandidate} realizes the smaller matrix and
+part of the larger one for a positive proportion of odd $m$.
+The latter result gives the required zeros, both Gram congruences
+and some exact orthogonality relations. The remaining inner products
+must vanish over the integers to obtain a Hadamard matrix.
+
+\medskip
+\noindent\textbf{The finite example.}
+At $m=1981$ and $p=1973$ all the inner products vanish as required.
+The separate proof in \cite{cert} uses neither an asymptotic result
+nor the computer-assisted exclusion in Section~5.
+\clearpage
+
+\sect{What can be halved}
+
+A weighing
+matrix of weight $n$ is a square $0,\pm1$ matrix $W$ with $WW\tr=nI$.
+Following Young, $R(t,b)$ means a weighing matrix of weight $t$ and order
+$tb$ whose columns have $t$ labels, one nonzero of each label per row.
+Each label occurs on $b$ columns.
+
+Call a witness for $R(2n,b)$ \emph{paired} if it comes from a weighing
+matrix $W$ of weight $n$ and order $2nb$ with $2n$ column labels.
+Each row sees $n$ distinct labels and the rows can be matched with rows
+seeing the complementary sets. Replacing each pair by its sum and difference
+gives the witness. Each label occurs on $b$ columns already in $W$.
+We retain $W$ and the matching.
+
+\begin{theorem}\label{main}
+Fix $0<\delta\le 1/10$ and $\varepsilon>0$. For all but
+$O_{\delta,\varepsilon}(X(\log\log X)^{-1+\varepsilon})$ odd
+$m\in[X,2X]$ there is a prime divisor
+\[
+ \exp((\log X)^{9/10})<r\le X^\delta,\qquad n=m/r,
+\]
+such that $R(2n,2r)$ has a paired witness. In fact $n\equiv-1\bmod M$
+for the slowly growing dyadic $M$ in \eqref{powers}, and there is a
+paired witness at width $2d'$ for some odd $d'\le r^{1/3}$.
+\end{theorem}
+
+The resulting order is $4m$. Ordinary filling needs $H(2r)$, which is
+impossible here. A different split, $R(n,4r)$, fails because $W$ of odd
+weight is invertible modulo two, whereas all the different label indicators
+would map to the same all-ones vector. Compare the square-multiplier
+obstruction of Farrell \cite{far}. Indeed, for any nontrivial ordinary
+fill $tb=4m$ with $m$ odd and $t,b>1$, the weight must be even, so $b=2$
+is the only possible Hadamard width. In that case $R(2m,2)$ is already
+equivalent to $H(4m)$ by compressing or expanding consecutive column pairs.
+
+\paragraph{A more general obstruction.}
+In a Hadamard matrix of order $4m$ with $m$ odd, no nonempty proper even
+subset of the columns has constant product across the rows. Normalize
+the first row and column to $+1$ and write $B$ for the binary indicator
+of the negative entries. Over $\mathbb F_2$ the lower right
+$(4m-1)$-square block of $B\tr B$ is $I+J$, with $J$ all ones,
+since distinct nonfirst columns have $m$ common negative entries.
+Thus the kernel of $B$ is spanned by the first coordinate and the
+all-ones vector. Its only even vectors are zero and the all-ones vector.
+The property is invariant under normalization.
+
+In particular, a proper block of $4r$ columns cannot have two nonempty
+groups partitioning the rows with all cross inner products zero on the
+block. Such pairs would have even Hamming distance on that block, forcing
+the product to be constant. This rules out keeping separate direct summands
+mutually orthogonal on each such block, even with more general fills.
+
+\sect{The two-square change to the matrices}
+
+We use Young's notation in \cite[\S\S2--7]{eight}. Take a common dyadic
+packet order $B\ge8$ for lengths through $4X$ as there, and put
+\begin{equation}\label{powers}
+ g=16^{6B},\quad G=64g,\quad D=2gG,\quad M=Dg=(\log\log X)^{o(1)} .
+\end{equation}
+
+\begin{lemma}\label{matrix}
+Use the hypotheses of the width theorem in \cite[\S2]{eight}.
+Thus $L=De$ with $e$ odd, $w=QL\le4X$, $g\mid Q$, $u$ positive odd,
+$n=w-u$, $v=L-u$, $p=w-2u-1$ prime,
+$\min(u,v)\ge8gG^2$, $L\ge100(u+1)$, $L\ge u\log^3u$, and $u$ sufficiently large.
+If $k=u+1=x^2+y^2$ for positive integers $x,y$, then there is a
+paired witness for
+\[
+                      R(2n,2d'),\qquad d'\ \text{odd},\qquad
+                      d'\ll B^2 L^{12}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $a=p+1$, so $w+a=2n$ and $a\equiv2\bmod4$.
+Take symmetric weighing matrices $P_x,P_y$ of weights $x^2,y^2$ and odd orders
+$b_x,b_y$ from Young's square lemma \cite[\S4]{eight}.
+On $d=b_x b_y$ coordinates set
+\[
+ D_0=P_x\otimes I_{b_y},\qquad D_1=I_{b_x}\otimes P_y .
+\]
+These commute, are symmetric, and their squares sum to $kI$.
+Here $d$ is odd and $d\ll L^2$.
+For the symmetric Paley conference $C_p$ of order $a$ and skew signed
+permutation $J$ of \cite[\S4]{eight}, set
+\[
+ U=C_p\otimes I_d,\qquad V=I_a\otimes D_0+J\otimes D_1,\qquad
+ W_2=\begin{pmatrix}U&V\\V&-U\end{pmatrix}.
+\]
+The two terms of $V$ have disjoint supports. We have $VV\tr=kI$
+and $UV\tr=VU$ by $C_pJ=-JC_p$. Thus $W_2$ has weight $p+k=n$
+and order $2ad$. Take $d$ copies of Young's first matrix $W_1$ of order
+$2w$. The initial total order is $2d(w+a)=4nd$.
+
+Use the labelling in \cite[\S4]{eight} without the extra channel bit.
+Explicitly, on a group of $2h$ positions $(s,\eta)$, where $\eta=0,1$
+distinguishes the two ends of a $J$-pair, the channel $(z_x,z_y)$
+assigns the label
+\[
+    \big((s+((z_x+z_y)\bmod b_*))\bmod h,\ \eta\big),
+    \qquad b_*=\max(b_x,b_y)\le h .
+\]
+The first coordinate is read modulo $h$. The two terms of $V$ use
+different tags and only one channel coordinate varies at a given tag.
+The sparse labels are distinct. Each label now occurs on $2d$ columns.
+
+The parity check is essential. Young's first contribution to the degree of
+a pair of points used to have an even multiplicity. Now that $d$ is odd,
+observe that the omission sets of the two rows over a fixed index of
+$T$ coincide, because the local block is $T\otimes\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$.
+The markers may differ, but the pair degree is summed over markers.
+The transposed half works identically. The other contribution is even
+by column orthogonality of $V$. Marker totals and point degrees still
+vanish. The mixed counts agree because $|V|=|V|\tr$ and the omissions in
+the two dense halves are transposes.
+
+Consequently Young's differences and corrections in
+\cite[\S\S5--6]{eight} apply unchanged. They use $O(dL^4)$ copies of width
+$2b$, $b=8B\operatorname{lcm}(L/2,L/2-u)\ll BL^2$.
+For the exceptional group the initial order is still divisible by four,
+each label occurs in half the rows and the pair degrees are even.
+The residual has norm $O(dBL^7)$, so \cite[\S7]{eight} uses
+$O(dBL^{10})$ units of width $4B$. Both increments are divisible by four,
+leaving a width congruent to $2\bmod4$ and bounded by
+$O(dB^2L^{10})$. The corrections end in an actual matching.
+\end{proof}
+
+The congruence condition is real. With $8\mid w$ and $n\equiv3\bmod8$,
+$k=w-n+1\equiv6\bmod8$ cannot be a sum of two squares.
+More generally, if the small block $V$ of weight $k$ has order
+$a$ times an odd integer, that order is $2\bmod4$ and $k$ must be a
+sum of two squares. Indeed a weighing matrix of even order $c$
+gives a rational isometry $I_c\simeq kI_c$. For $c\equiv2\bmod4$,
+equality of Hasse invariants gives
+$(k,k)_\ell^{\binom c2}=(k,-1)_\ell=1$ at every odd prime $\ell$.
+At $\ell\equiv3\bmod4$ this means $v_\ell(k)$ is even, as required
+by the two-square theorem (see \cite[Chs.~III--IV]{serre} for the
+quadratic form facts). We arrange $n\equiv-1\bmod M$
+by choosing the prime divisor after fixing $m\bmod M$.
+
+For odd $n$ Young's cycle in \cite[\S7]{eight} supplies a paired witness
+of width $B$ (one copy before the exchanges). If $d'B\le r$, choose
+$0\le i<B/2$ with $id'\equiv r\bmod B/2$. Then $2r=2id'+jB$
+for some $j\ge0$. Direct sums with the same labels preserve pairing.
+
+
+\sect{A shifted prime with a two-square gap}
+
+Write $\LL=\log X$, $\lambda(p)=\log p$ for primes and $\lambda=0$ elsewhere.
+Let $R$ range over powers of two with $\exp(\LL^{9/10})\le R$ and
+$2R\le X^\delta$. Set
+\[
+ N=N_R=X/R,\qquad Y=Y_R=R^{1/100},\qquad H=H_R=\lfloor Y/\LL^4\rfloor.
+\]
+In formulas involving two scales use the corresponding subscripts.
+Let $\mathcal E$ be the primes in $(Y,2Y]$ and
+$\rho=\sum_{\ell\in\mathcal E}1/\ell\asymp1/\log Y$.
+Take a nonnegative smooth function $\psi$ supported inside $(1,2)$
+with integral one. Define
+\[
+ c(j)=\frac{1}{Z_0^2}
+       \sum_{\substack{x^2+y^2=j\\x,y\equiv1\bmod M/2}}
+            \psi(x/\sqrt H)\psi(y/\sqrt H),\qquad
+ Z_0=\sum_{x\equiv1\bmod M/2}\psi(x/\sqrt H).
+\]
+This is a probability distribution on $2H<j<8H$, $j\equiv2\bmod M$.
+We have $Z_0\sim 2\sqrt H/M$ and
+$\max c(j)\le H^{-1+o(1)}$ by the elementary bound
+$r_2(j)\le4\tau(j)$ for representations by two squares.
+For $n\equiv-1\bmod M$ put
+\begin{align}
+ F_R(n)&=\frac1{2\rho}\sum_j c(j)\lambda(n-j)
+                \sum_{\ell\in\mathcal E}\one_{\ell\mid n+j-1},\label{F}\\
+ f_R(n)&=\frac12\sum_j c(j)\lambda(n-j).\label{f}
+\end{align}
+If $N/2\le n\le2N$ and $F_R(n)>0$, take
+$k=j$, $p=n-j$, $u=j-1$, $w=n+j-1$, $e=\ell$ and $L=D\ell$.
+Then $M\ell\mid w$, $p=w-2u-1$, and all size conditions of
+Lemma~\ref{matrix} hold. Indeed $L/u\gg D\LL^4$ and $H$ exceeds
+every fixed power of $\LL$. In particular
+$d'\ll B^2(2DY)^{12}\le R^{1/3}$ for large $X$.
+We now count such certificates.
+
+\subsection{Removing the divisor with a fourth moment}
+
+\begin{lemma}\label{remove}
+Uniformly in $R$, for any fixed $A>0$,
+\[
+ \sum_{\substack{N/2\le n\le2N\\ n\equiv-1\bmod M}}
+                  |F_R(n)-f_R(n)|^2\ll_A N\LL^{-A}.
+\]
+\end{lemma}
+\begin{proof}
+We use the matrix fourth moment of Farrell \cite[\S2]{sixteen}
+with the periodic averaging of Young \cite[\S9]{eight}.
+Partition $n$ into blocks $z+[0,H)$ with $H\mid z$. Write $n=z+s$,
+$p=z+t$, where $0\le s<H$ and $-8H\le t\le0$. We may discard
+the residue restriction for this upper bound, using the same right sides
+in \eqref{F}--\eqref{f} for all $n$. Put
+\[
+ \Delta_z(v)=\sum_{\ell\in\mathcal E}
+        (\one_{\ell\mid z+v}-1/\ell),\qquad
+ B_z(s,t)=c(s-t)\Delta_z(2s-t-1).
+\]
+The difference vector is $B_z(\lambda(z+t))_t/(2\rho)$.
+Its squared norm is at most
+$O(H\LL^2\rho^{-2})\operatorname{tr}((B_zB_z\tr)^2)^{1/2}$.
+
+Expand the trace on the four corners of two rows and two columns.
+For fixed corners average the four $\Delta$ factors over the consecutive
+values of $z/H$ for the blocks meeting our range. Replacing each prime
+tuple by its complete-period average costs altogether
+$O(Y^8H/N)$ for these corners. Indeed there are $O(Y^4)$ tuples,
+each period is $O(Y^4)$ since the primes exceed $H$, and each term is bounded.
+A prime occurring just once gives zero by the Chinese remainder theorem.
+If the four arguments $2s-t-1$ are distinct, they are distinct modulo every
+$\ell\in\mathcal E$ for large $X$. For a prime occurring $h\ge2$ times
+the centered expectation is then $(1-h)(-1/\ell)^h$, by expansion
+and disjointness of the congruences. Thus the total for two pairs or
+one quadruple is $O(Y^{-2})$. When arguments coincide, the complete
+average is $O(1)$ by the fourth moment of a sum of independent centered
+Bernoulli variables of total variance at most $\rho$.
+There are $O(H^3)$ such corners because each coincidence imposes a
+nontrivial linear equation in the four indices. Using the maximum bound on $c$,
+\[
+ \EE_z\operatorname{tr}((B_zB_z\tr)^2)
+ \ll H^{o(1)}\big(H^{-1}+Y^{-2}+Y^8H/N\big).
+\]
+Cauchy--Schwarz over the blocks proves the lemma.
+\end{proof}
+
+\subsection{The model for the gap distribution}
+
+Put $\e(t)=\exp(2\pi i t)$ and
+$c_q(j)=\sum_{a\bmod q}^{*}\e(aj/q)$, where the star denotes reduced
+residues. Write $\chi$ for the real nonprincipal character modulo four,
+$\mu_0$ for the M\"obius function. Let $\omega$ be the smooth probability
+density of $x^2+y^2$ when $x,y$ are independent with density $\psi$.
+For a cutoff $Z=\LL^C$ define
+\begin{equation}\label{model}
+ c_*(j)=\frac{M}{H}\one_{j\equiv2\bmod M}\,\omega(j/H)
+        \sum_{\substack{q\le Z\\q\ {\rm odd}}}\frac{\chi(q)}q c_q(j).
+\end{equation}
+
+\begin{lemma}\label{fourier}
+For every fixed $A>0$, taking $C$ sufficiently large gives
+\[
+ \sup_{\alpha\in\mathbb R}
+       \bigg|\sum_j(c(j)-c_*(j))\e(\alpha j)\bigg|\ll_A\LL^{-A}.
+\]
+\end{lemma}
+\begin{proof}
+By Dirichlet approximation choose a reduced $a/b$ with
+$b\le H/\LL^C$ and $|\beta|=|\alpha-a/b|\le 2\LL^C/(bH)$,
+also $|\beta|\le b^{-2}$. When $b>Z$ the usual quadratic
+Weyl bound, uniformly in a linear phase, gives for an interval of
+length at most $2\sqrt H$ a bound
+\[
+ O\big((H/b+(\sqrt H+b)\log(2b))^{1/2}\big)
+\]
+for the unnormalized sum. This follows by one differencing and
+summing $\min(2\sqrt H,1/(2\|2h\alpha\|))$ for $1\le h\le2\sqrt H$,
+grouping the $h$ in intervals of length $\max(1,\lfloor b/8\rfloor)$
+on which the distinct frequencies are separated by $\gg1/b$.
+Impose the progression by additive characters and use partial summation
+for $\psi$. After division by $Z_0$ and squaring the result is
+$O(M^2\LL^{1-C})$.
+
+To compare with the model, expand the progression in \eqref{model}
+by characters. The rational harmonics $h/M+v/q$ for $0\le h<M$,
+$(v,q)=1$, $q$ odd, are distinct modulo one. Their denominators are
+at most $MZ$, their coefficients have modulus $1/q$, and the total
+absolute coefficient sum is at most $MZ$. At most one is within
+$1/(3(MZ)^2)$ of $-\alpha$ modulo one. For a frequency $\gamma$ the
+sum $H^{-1}\sum_j\omega(j/H)\e(\gamma j)$ is
+$O_B((1+H\|\gamma\|)^{-B})$ for every fixed $B$, by summation by parts.
+When $b>Z$ a harmonic of denominator $d\le\sqrt Z$ is distinct
+from $-a/b$ and at distance at least $1/(2bd)\ge\sqrt Z/(2H)$
+from $-\alpha$. A harmonic of larger denominator has coefficient
+$\le M/\sqrt Z$. This handles the model when $b>Z$.
+
+For $b\le Z$, write $b=b_2q$ with $b_2$ dyadic and $q$ odd.
+Split $a/b$ modulo one as $a_2/b_2+a_o/q$ with the two fractions reduced.
+Averaging $x,y$ in complete residue classes modulo $\operatorname{lcm}(b,M)$
+in the sum defining $c$ gives the complete mean of $\e(a(x^2+y^2)/b)$
+conditional on $x,y\equiv1\bmod M/2$, times
+$\int\omega(t)\e(\beta H t)\,dt$, with error $O(\LL^{O_C(1)}/\sqrt H)$.
+Indeed on each progression the scaled mesh is at most $bM/\sqrt H$
+and the smooth integrand has derivatives $O(1+H|\beta|)$.
+The odd factor of the mean is
+\[
+ \left(q^{-1}\sum_{v\bmod q}\e(a_o v^2/q)\right)^2
+       =\chi(q)/q
+\]
+by the quadratic Gauss sum evaluation, with value one at $q=1$.
+For the dyadic factor use
+\[
+ (1+(M/2)t)^2=1+M(t+(M/4)t^2).
+\]
+The polynomial $t+(M/4)t^2$ permutes residues modulo every power
+of two, since subtracting two values gives their input difference
+times an odd number. The factor is zero unless $b_2\mid M$,
+and otherwise equals $\e(2a_2/b_2)$.
+These are exactly the coefficients from \eqref{model} at $-a/b$.
+All other harmonics have distance $\gg (MZ)^{-2}$ from $-\alpha$.
+Approximating the smooth sum at the matching frequency by its integral
+finishes the comparison.
+\end{proof}
+
+Let $f_R^*$ be \eqref{f} with $c_*$ in place of $c$.
+By Parseval on $\mathbb Z$ applied to the prime sequence truncated to
+$[N/3,3N]$, Lemma~\ref{fourier} gives, for any prescribed fixed $A$,
+\begin{equation}\label{replace}
+ \sum_{\substack{N/2\le n\le2N\\ n\equiv-1\bmod M}}
+      |f_R(n)-f_R^*(n)|^2\ll_A N\LL^{-A}
+\end{equation}
+with $C$ sufficiently large in terms of $A$. In what follows take
+$A=40$ in \eqref{replace} and fix that $C$ for all scales.
+
+\subsection{Centering and bounds on multiples}
+
+The correct center is
+\[
+ \mathfrak S_Z(n)=\sum_{\substack{q\le Z\\q\ {\rm odd}}}
+                \frac{\chi(q)\mu_0(q)c_q(n)}{q\varphi(q)}.
+\]
+It is common to all factorizations $m=rn$ in our range, since $r>Z$
+and $c_q(rn)=c_q(n)$. To verify this center, fix the residue
+of $n$ modulo $Mq$ in a term of $f_R^*$. The primes $p=n-j$
+are restricted to $p\equiv-3\bmod M$ and the weight contains
+$c_q(n-p)$. Averaging over reduced classes $v\bmod q$ gives
+\[
+ \frac1{\varphi(q)}\sum_{v\bmod q}^{*} c_q(n-v)
+        =\frac{\mu_0(q)c_q(n)}{\varphi(q)}.
+\]
+The factor $M/2$ cancels $\varphi(M)$. This will be used for
+long averages of \emph{smoothed} short sums.
+
+The infinite series has the absolutely convergent product for fixed $m$
+\[
+ \mathfrak S(m)=
+ \prod_{\ell>2}\left(1-\frac{\chi(\ell)c_\ell(m)}{\ell(\ell-1)}\right)
+ \gg \prod_{\substack{\ell\mid m\\\ell>2}} (1-1/\ell)
+\]
+over primes. Its reciprocal has bounded moments of every fixed order in
+the mean over $m\le 2X$. Indeed expand
+$\prod_{\ell\mid m}(1+O_j(1/\ell))$ with nonnegative upper bounds and
+count multiples, giving a convergent product of $1+O_j(1/\ell^2)$.
+Both $\mathfrak S_Z$ and $\mathfrak S$ have bounded second moments,
+also on $m=dk$ with $d=1$ or a prime $>Z$ and $k$ in a dyadic range.
+For the truncated series bound it in absolute value by
+$O(\prod_{\ell\mid m}(1+1/\ell))$ using the full product of absolute
+local terms. Finally
+\begin{equation}\label{tail}
+ \sum_{m\le 2X}|\mathfrak S(m)-\mathfrak S_Z(m)|
+       \ll X\sum_{q>Z}\frac{\tau(q)}{q\varphi(q)}
+       \ll X Z^{-1/2}
+\end{equation}
+since $|c_q(m)|\le\sum_{b\mid(q,m)} b$.
+
+Write $g_R=f_R-\mathfrak S_Z$ and $g_R^*=f_R^*-\mathfrak S_Z$
+on $n\equiv-1\bmod M$, extending both by zero elsewhere.
+
+\begin{lemma}\label{multiples}
+For $d=1$ or a prime $Z<d\le X^{1/10}$, $K\asymp X/(Rd)$,
+\[
+                  \sum_{K\le k\le2K}|g_R(dk)|^2\ll K .
+\]
+\end{lemma}
+\begin{proof}
+It remains to bound the second moment of $f_R$. Drop the progression
+restriction in the nonnegative square and use the formula \eqref{f}.
+The diagonal contributes $O(K\LL^2\max c(j))=o(K)$.
+For $i\ne j$ in the support the two-linear-form upper sieve
+\cite[Lemma 5.1]{positive} gives
+\[
+ \sum_{K\le k\le2K}\lambda(dk-i)\lambda(dk-j)
+     \ll K\prod_{\substack{\ell\mid i-j\\\ell>2}}(1+4/\ell).
+\]
+Here $\log K\asymp\LL$ and the extra prime factor of $d$ costs at most
+a constant. Expand the product over odd squarefree divisors $b$ of $i-j$
+with coefficients $4^{\nu(b)}/b$, where $\nu$ counts distinct primes.
+For $b\le H^{1/3}$ the probability under $c$ of any fixed class
+$j\bmod b$ is $\ll2^{\nu(b)}/b$. Fix $x$, solve for $y\bmod b$
+in at most $2^{\nu(b)}$ ways, and count in the progression
+$y\equiv1\bmod M/2$ using $bM=o(\sqrt H)$.
+The resulting sum is bounded by $\prod_{\ell>2}(1+8/\ell^2)$ up to
+a constant. Larger $b$ contribute $O(H^{-1/3+o(1)})$ pointwise for
+$i\ne j$ by the divisor bound. This proves the claim.
+\end{proof}
+
+\subsection{Separated prime divisors}
+
+For odd $a$ let $\calP_R(a)$ denote primes in $(R,2R]$ congruent to
+$a\bmod M$. We use Young's multiplicative averaging \cite[\S10]{eight}.
+The new feature is that the model has several small moduli.
+
+\begin{lemma}\label{separated}
+If $S\ge R^{300}$, $s\in(S,2S]$, $K=X/(RS)$, then uniformly in $a$,
+\[
+ \sum_{K/4\le k\le2K}
+ \left|\sum_{\substack{r\in\calP_R(a)\\ X\le rsk\le2X}}
+                    g_S(rk)\right|^2\ll KR^2\LL^{-12}.
+\]
+\end{lemma}
+\begin{proof}
+We first replace $g_S$ by $g_S^*$. By Cauchy--Schwarz, the cost in
+squared norm is at most $R$ times a sum of squared errors from
+\eqref{replace} at scale $S$, with multiplicity at most $O(\LL)$
+(the number of prime divisors of any integer in range). This gives
+$O(KR^2\LL^{-39})$ since $N_S=RK$.
+
+Fix an odd $q\le Z$ and fix the residues of $r,k\bmod Mq$.
+Write $b$ for the resulting residue of $rk$ and assume $b\equiv-1\bmod M$.
+With $H=H_S$, the term to average is $G(rk)$, where
+\[
+ G(x)=\one_{[X/s,2X/s]}(x)\frac{\chi(q)}q
+ \left(\frac{M}{2H}\sum_{p\equiv-3\bmod M}
+     \lambda(p)c_q(b-p)\omega((x-p)/H)
+       -\frac{\mu_0(q)c_q(b)}{\varphi(q)}\right).
+\]
+The number of choices of terms and residues is bounded by a fixed
+power of $\LL$. We show an arbitrary logarithmic saving for each.
+For some fixed $F$ depending only on $C$,
+\begin{align}
+ \|G\|_\infty&\ll\LL^F,\qquad
+ \operatorname{Var}_{\mathbb R}G\ll \LL^F N_S/H,\label{var}\\
+ \sup_I\left|\int_I G(x)\,dx\right|&\ll_D N_S\LL^{-D}
+                                  \quad(D>0)\label{primitive}
+\end{align}
+where $I$ runs over intervals. The first line follows by differentiation
+apart from the two endpoints. In the second line integrate the bump
+first, incurring $O(H\LL^F)$ from the ends. Siegel--Walfisz for
+modulus $Mq\le\LL^{C+1}$ and the reduced-class identity above give
+the second line. Every contributing prime exceeds $Mq$.
+
+For clarity, for any fixed $D>0$, and any reduced class $a'\bmod Mq$,
+the estimate used for the smaller primes is
+\begin{equation}\label{twist}
+ \sum_{\substack{R<r\le2R,\ r\ {\rm prime}\\ r\equiv a'\bmod Mq}}
+     r^{i\tau}\ll_D R\LL^{-D}
+ \quad(\LL^{D+12}\le|\tau|\le X^2).
+\end{equation}
+This is the proof of the prime-sum lemma in \cite[\S10]{eight} with
+$Mq$ in place of $M$. Here are the details of uniformity.
+For a character modulo $Mq$, use truncated Perron for
+$-(L'/L)(z-i\tau)$ at half-integers $y\asymp R$ with
+$\Re z=1+1/\log y$ and height $T=\LL^{D+10}$.
+The truncation error is $O(y\LL^2/T)$ by summing with the bound
+$\Lambda(l)\le\log l$ for the von Mangoldt function, splitting at
+$y/2,2y$ and summing the harmonic series near $y$.
+Khale's region \cite[Theorem 1.1]{khale} permits moving to
+$\Re z=1-\eta$, $\eta=c\LL^{-2/3}(\log\LL)^{-1/3}$, since
+$\log(Mq)\ll_C\log\LL$ and the heights have absolute value
+between $|\tau|/2$ and $3X^2$. Taking $c$ small, disks of radius $5\eta$
+centered at $1+2\eta$ at those heights are zero- and pole-free.
+Polynomial growth of $L$, the Euler product at the centers,
+Borel--Carath\'eodory on disks of radius $4\eta$ and Cauchy's estimate
+give $L'/L\ll\LL/\eta\ll\LL^2$ on disks of radius $3\eta$.
+The horizontal integrals are $O(y\LL^2/T)$ and the vertical integral
+is $O(y^{1-\eta}\LL^2\log T)$, which suffices since
+$\eta\log R\gg\LL^{7/30}(\log\LL)^{-1/3}$.
+Average over characters, discard proper prime powers and use partial
+summation to give \eqref{twist}.
+
+Write $\widehat G(\tau)=\int G(x)x^{-i\tau}\,dx/x$ on $(0,\infty)$.
+Equation \eqref{primitive} and partial integration save any log power
+for $|\tau|\le\LL^{D+12}$ for fixed $D$.
+On $|\tau|>X^2$, \eqref{var} gives
+$|\widehat G(\tau)|\ll\LL^F N_S/(H|\tau|)$, with squared tail smaller
+than any negative power of $\LL$. Its total squared integral is
+$O(\LL^{2F})$ by Plancherel. Consequently
+\[
+ \int_0^\infty\left|\sum_{r} G(rx)\right|^2\frac{dx}{x}
+ =\frac{1}{2\pi}\int_{\mathbb R}|\widehat G(\tau)|^2
+                  \left|\sum_r r^{i\tau}\right|^2d\tau
+ \ll_{A} R^2\LL^{-A}
+\]
+for arbitrary $A$, choosing $D$ large in \eqref{twist}. The sums here
+are over the fixed smaller-prime class. To pass to integers, for each $r$
+the sum over $k$ of $\int_k^{k+1}|G(rk)-G(rx)|^2dx$
+is $O(\|G\|_\infty\operatorname{Var}G)$, also when restricted to a
+class of $k$. Cauchy--Schwarz over $r$ costs
+$O(R^2\LL^{2F} N_S/H)$, negligible compared with $KR^2\LL^{-A}$
+since $H\gg R^3/\LL^4$. On the range in question $dx\ll K\,dx/x$.
+Summing the log-power many terms and classes gives the lemma.
+\end{proof}
+
+\subsection{Conclusion of the counting argument}
+
+Fix an odd residue $b\bmod M$, and take $a=-b$.
+For $m\equiv b\bmod M$ and $r\in\calP_R(a)$ dividing $m$, we have
+$m/r\equiv-1\bmod M$. Write
+\[
+ \mu=\sum_R\sum_{r\in\calP_R(a)}\frac1r
+     =\frac{\tfrac1{10}\log\log X+O_\delta(1)}{\varphi(M)}
+     =(\log\log X)^{1-o(1)}
+\]
+by Siegel--Walfisz and partial summation. For this fixed prime set
+the number of its divisors of a random integer in $[X,2X]$ has mean
+$\mu+o(1)$ and variance $O(\mu)$ by counting single and double
+multiples, with $O(X^{2\delta})$ pairs. Thus the count is at least
+$\mu/2$ except on $O(X/\mu)$ integers, before restricting $m\bmod M$.
+
+As in \cite[\S11]{eight},
+\begin{equation}\label{variance}
+ \sum_{X\le m\le2X}
+  \left|\sum_R\sum_{\substack{r\in\calP_R(a)\\r\mid m}}
+                               g_R(m/r)\right|^2\ll X\mu.
+\end{equation}
+Indeed Lemma~\ref{multiples} gives the diagonal bound. For distinct
+$r,s$ at scales $R\le S<R^{300}$, Cauchy--Schwarz and that lemma
+with multipliers $s,r$ give $O(X/(rs))$ per pair. The sum of
+reciprocals of primes from $R$ to $2R^{300}$ is bounded.
+For $S\ge R^{300}$ and fixed $s$ write $m=rsk$ and retain the inner
+sum over $r$ with its signs. Cauchy--Schwarz on $k$ and
+Lemmas~\ref{multiples} and \ref{separated} give
+$O(KR\LL^{-6})$ with $K=X/(RS)$. Summing over $s$ and the
+$O(\LL^2)$ scale pairs proves \eqref{variance}.
+Lemma~\ref{remove} and Cauchy--Schwarz also give
+\[
+ \sum_{\substack{X\le m\le 2X\\m\equiv b\bmod M}}
+       \sum_R\sum_{\substack{r\in\calP_R(a)\\ r\mid m}}
+       |F_R(m/r)-f_R(m/r)|\ll X\mu\LL^{-4}.
+\]
+
+Take $0<\varepsilon<1$ and $\eta_0=(\log\log X)^{-\varepsilon/8}$.
+By \eqref{tail} and the reciprocal moment bound,
+$\mathfrak S_Z(m)\ge\eta_0$ outside $O_\varepsilon(X(\log\log X)^{-2})$
+integers, taking a sufficiently high fixed moment.
+By \eqref{variance}, the sum of the $g_R$ has absolute value at most
+$\eta_0\mu/8$ outside $O(X/(\eta_0^2\mu))$ integers.
+The summed replacement error is at most $\eta_0\mu/8$ outside
+$O(X\LL^{-4}/\eta_0)$ integers in the class.
+On the remaining integers of that class with at least $\mu/2$ eligible
+prime divisors, the sum of $F_R(m/r)$ is at least $\eta_0\mu/4$.
+Summing exceptional counts over $O(M)$ choices of $b$ is harmless since
+$M=(\log\log X)^{o(1)}$. Lemma~\ref{matrix} and the width addition
+following it now prove Theorem~\ref{main}.
+
+
+\sect{An exact filling problem on the retained pairs}
+
+This section gives a sufficient condition for density $1/4$. Theorem~\ref{main}
+supplies its input. It does not settle the compatibility condition below.
+Keep the \emph{unpaired} matrix $W$ and write
+\[
+ W=[W_1\ \cdots\ W_{2n}],\qquad W_\alpha\in
+       \{0,\pm1\}^{4nr\times 2r},
+\]
+grouping by labels. Write $T$ for a skew signed permutation of the rows
+matching complementary patterns. Thus each matched pair has one free
+orientation sign, and $T^2=-I$. Set
+\[
+ K_{\alpha\beta}=W_\alpha\tr T W_\beta,\quad
+ K=W\tr T W,\quad K_{\alpha\alpha}=0,\quad K\tr K=n^2I.
+\]
+The diagonal blocks vanish since paired rows never see the same label.
+For each label choose two sign matrices $U_\alpha,V_\alpha$ of order $2r$.
+Set $G_\alpha=\binom{U_\alpha}{V_\alpha}$.
+
+\begin{proposition}\label{fill}
+The matrix formed from the block columns
+\[
+                 A_\alpha=W_\alpha U_\alpha+T W_\alpha V_\alpha
+\]
+is Hadamard if and only if
+\begin{align}
+  G_\alpha\tr G_\alpha&=4rI \qquad(1\le\alpha\le 2n),\label{local}\\
+ U_\alpha\tr K_{\alpha\beta} V_\beta
+      &=V_\alpha\tr K_{\alpha\beta} U_\beta
+                 \qquad(\alpha\ne\beta).\label{global}
+\end{align}
+\end{proposition}
+\begin{proof}
+In any row and at each label exactly one of the two summands contributes
+a signed row. The diagonal Gram block is $nG_\alpha\tr G_\alpha$ and the
+off-diagonal block is the difference in \eqref{global}, since
+$W_\alpha\tr W_\beta=0$ for distinct labels and $T\tr=-T$.
+\end{proof}
+
+Condition \eqref{local} alone is available for all sufficiently large $r$
+by the partial Hadamard results discussed in \cite{kline}, since one needs
+only half of the columns at length $4r$. For fixed $G_\alpha$,
+\eqref{global} is linear in $T$. Thus one may seek a signed perfect
+matching, allowing all complementary pairs, subject to these linear
+conditions. For a fixed matching without signs the variables are just
+the orientation signs. Taking every $U_\alpha=V_\alpha$ would erase
+\eqref{global} but would require $H(2r)$ in \eqref{local}.
+
+\subsection{A test before searching for sign matrices}
+
+There is a reverse test when the signed matching has been chosen.
+Put $J_2=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$,
+$F_{\alpha\beta}=J_2\otimes K_{\alpha\beta}$ and
+\[
+           P_\alpha=\frac{1}{4r}G_\alpha G_\alpha\tr,\qquad
+           D_\alpha=2P_\alpha-I.
+\]
+Under \eqref{local}, $D_\alpha$ is a symmetric orthogonal involution
+with zero diagonal, and $rD_\alpha$ is integral. In fact
+\eqref{global} is then equivalent to the \emph{linear} test
+\begin{equation}\label{linear}
+          D_\alpha F_{\alpha\beta}+F_{\alpha\beta}D_\beta=0
+                  \qquad\text{for all }\alpha,\beta .
+\end{equation}
+To see this, take $F$ with the displayed blocks. It is symmetric and
+$F^2=n^2I$. If $P$ is the direct sum of the $P_\alpha$,
+\eqref{global} says $PFP=0$. Since $P$ has half rank, $F$ exchanges
+its image and kernel. This is equivalent to $(2P-I)F+F(2P-I)=0$.
+
+\begin{proposition}\label{reject}
+For $r>1$ there is no fill of this form if at even one label $\alpha$
+the matrices
+\[
+                      K_{\alpha\beta}K_{\alpha\beta}\tr
+                           \qquad(\beta\ne\alpha)
+\]
+have only scalar matrices in their common real commutant.
+The same test works with all even closed products of the $K$-blocks
+based at $\alpha$.
+\end{proposition}
+\begin{proof}
+By \eqref{linear} the two-by-two array of $2r$-square blocks of
+$D_\alpha$ commutes with $I_2$ tensored with each displayed product.
+The same holds on following any even closed walk of labels, since
+$J_2^2=-I_2$. If the commutant is scalar, symmetry, the zero diagonal
+and orthogonality force
+$D_\alpha=\left(\begin{smallmatrix}0&\pm I\\\pm I&0\end{smallmatrix}\right)$.
+Its positive eigenspace contains $G_\alpha$, forcing
+$V_\alpha=\pm U_\alpha$ and hence $H(2r)$, impossible.
+\end{proof}
+
+One possible objective in the corrections would be to preserve
+a nontrivial system of invariant subspaces for the even closed products.
+Passing this test alone is insufficient. One would need involutions
+satisfying \eqref{linear} whose positive eigenspaces have orthogonal
+sign bases. Equivalently, one could construct the sign bases first and
+solve the constrained matching problem. Either would have to work for
+enough of the factorizations in Theorem~\ref{main}. The finite test in Section~\ref{finite} shows that
+one cannot assert this for every pair of odd parameters.
+
+
+\subsection{A restriction on any weighing-matrix product}
+
+A possible alternative to \eqref{global} is to multiply the paired
+witness by an arbitrary weighing matrix of weight $2r$. There is a
+restriction even if we abandon the labels for this multiplication.
+Call a square matrix decomposable if independent row and column
+permutations put it in two nonempty diagonal blocks.
+
+\begin{proposition}\label{indecomp}
+Suppose $n>r$ are odd and $H=AB$ is Hadamard of order $4nr$,
+where $A,B$ are weighing matrices of weights $2n,2r$ respectively.
+Then $A$ is indecomposable.
+\end{proposition}
+\begin{proof}
+Otherwise take a diagonal block of $A$ of size $b\le 2nr$, and
+write $H_0,B_0$ for the corresponding rows of $H,B$. Thus
+$H_0\tr H_0=2n B_0\tr B_0$. Its diagonal shows that each column
+of $B_0$ has weight $s=b/(2n)$, with $1\le s\le r$. Any one such
+column meets at most $1+s(2r-1)$ columns, including itself.
+
+Separate the columns of $H_0$ by their sign products.
+If $s$ is odd, columns in the same class have inner product $2\bmod4$.
+A column of the larger class must therefore meet at least $2nr$
+columns in $B_0$. If $s$ is even, both classes occur by the constant
+product obstruction of Section~1 applied to the transpose. Columns
+in opposite classes have inner product $2\bmod4$, so a column of
+the smaller class meets at least $2nr$ columns. Both conclusions
+contradict $1+s(2r-1)<2nr$.
+\end{proof}
+
+In particular, when padding the width one cannot preserve the separate
+summands through row pairing and then use a general weighing matrix
+for the last factor. This does not exclude matchings between summands.
+
+\sect{A finite obstruction for the skew signed matching}\label{finite}
+
+\begin{proposition}[Computer-assisted]\label{finiteprop}
+For $n=r=3$, there is no choice of $W$, labelling, complementary
+matching, orientation signs and $G_\alpha$ in Proposition~\ref{fill}
+that produces a Hadamard matrix.
+\end{proposition}
+
+This concerns only the proposed fill. Hadamard matrices of order $36$
+exist. The small case tests whether pairing itself forces the
+compatibility needed by this particular method.
+
+\begin{proof}
+Every weighing matrix of weight three is equivalent to a direct sum
+of order-four conference matrices. Indeed, start from a row on columns
+$a,b,c$. Every other row meeting it meets it in exactly two places,
+and each of the three columns occurs twice more. Thus there is one row
+each on $abx,acy,bcz$. Pairwise orthogonality forces $x=y=z$,
+closing the four-by-four block. Order the columns as desired and put
+the zeros on the diagonal. Sign changes normalize the first row and
+column, after which the lower three-by-three part is a skew three-cycle
+up to overall reversal. Both orientations are equivalent by sign
+changes, with no further column permutation needed. We use
+\[
+ \begin{pmatrix}
+ 0&1&1&1\\-1&0&1&-1\\-1&-1&0&1\\-1&1&-1&0
+ \end{pmatrix}.
+\]
+Indeed for $W\mapsto RWS$ with signed permutations $R,S$, conjugate
+$T$ by $R$ and compensate the column change by $S\tr$ in the local
+row coordinates of both $U,V$, transporting the labels. Existence
+of a fill is invariant.
+
+Every pair of columns in one block meets, so its four labels must
+be distinct. Specify each of the nine blocks by the pair of omitted
+labels. Each label occurs six times and hence is omitted three times.
+The nine pairs are precisely the data of a loopless cubic multigraph
+on six vertices. Generating nondecreasing edge lists subject to the
+degrees gives $760$ labelled graphs and nine types modulo all $6!$
+permutations of the labels.
+
+For each type the program lists all bijections between complementary
+row patterns, retaining one matching under permutations of repeated
+blocks. In the graph on the nine blocks whose edges are matched rows,
+switching the signs of all rows and columns of one block preserves $W$
+and changes the signs on its incident edges. We can therefore fix all
+orientation signs on a spanning forest. Enumerate every remaining
+sign. The resulting case counts are as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Omitted pairs & Unsigned & Signed & Remaining\\ \midrule
+\texttt{01 01 01 23 23 23 45 45 45} & 251 & 275456 & 0\\
+\texttt{01 01 01 23 23 24 35 45 45} & 224 & 254976 & 0\\
+\texttt{01 01 01 23 24 25 34 35 45} & 216 & 245760 & 0\\
+\texttt{01 01 02 12 23 34 35 45 45} & 192 & 202752 & 0\\
+\texttt{01 01 02 13 23 24 35 45 45} & 288 & 319488 & 0\\
+\texttt{01 01 02 13 24 24 35 35 45} & 224 & 254976 & 0\\
+\texttt{01 01 02 13 24 25 34 35 45} & 288 & 319488 & 0\\
+\texttt{01 02 03 12 14 25 34 35 45} & 384 & 423936 & 0\\
+\texttt{01 02 03 14 15 24 25 34 35} & 512 & 573440 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here is the rejection test. At label $i$ write
+\[
+            3D_i=\begin{pmatrix}A_i&B_i\\B_i\tr&C_i\end{pmatrix}.
+\]
+Off the diagonal its entries are half the inner products of sign
+rows of length six, so they belong to $[-3,3]\cap\mathbb Z$ and
+are odd exactly for equal row products. Each row has squared norm nine
+and the diagonal is zero. In particular $A_i$ cannot vanish, since
+among six rows two have the same product. In the whole matrix each
+of the two product classes has size $h\equiv2\bmod4$, by summing the
+squares in a row of that class, giving $h-1\equiv9\bmod4$.
+A single class of size twelve is thus impossible.
+
+For $A_i$ impose commutation with the even closed products of lengths
+two and four, as in Proposition~\ref{reject}. This is a linear system
+in fifteen variables. Reduce modulo seven. Full rank eliminates the
+case, and for small nullity one can enumerate the nonzero solutions
+and use the unique entrywise lift to $[-3,3]$. Retain only lifts
+admitting the required parity classes and with squared row norms at
+most nine. For all but the first graph in the table this rejects
+every signed matching at some label.
+
+For the first graph, $9200$ cases at label zero have a nonzero
+nullspace and $4288$ survive the parity and norm bounds.
+For each of these cases all the off-diagonal $K_{ij}$ have integer
+inverses, checked by multiplication. From \eqref{linear} we need
+\[
+         A_i K_{ij}=-K_{ij}C_j,\qquad
+         B_i K_{ij}=K_{ij}B_j\tr.
+\]
+Thus $A_0$ determines $C_j$ for $j\ne0$, then the other $A_i$ and
+finally $C_0$. Check all ordered pairs. Enumerate $B_0$ row by row
+with both alignments of the two product classes and require
+\[
+ A_0^2+B_0B_0\tr=C_0^2+B_0\tr B_0=9I,\qquad A_0B_0+B_0C_0=0.
+\]
+For a closed product $L$ at zero of length two or three also impose
+$B_0L=LB_0$ or $B_0L=LB_0\tr$, respectively. These follow by
+\eqref{linear} along the walk. Propagate $B_0$ to the other $B_i$
+and check the displayed transport equations for every ordered pair.
+No candidate survives. The computation uses only necessary conditions,
+so no search for sign bases is required.
+
+The self-contained source \texttt{check36.cpp} uses integer arithmetic
+and assertions. Compile with
+\texttt{c++ -O3 -std=c++17 check36.cpp -o check36} and run
+\texttt{./check36}. It reports $2\,870\,272$ signed cases in total.
+\end{proof}
+
+
+
+\sect{A direct route with a variable gap}\label{direct}
+
+Here the aim is to avoid the extra width altogether. We seek a pairing at width two
+from the outset. For an odd target $m$ take
+\[
+       p=m-k\equiv1\bmod4,\qquad u=k-1,\qquad
+       a=p+1=2b,\qquad w=m+u=a+2u.
+\]
+Assume $p$ is prime and $2\le k\le a$. In particular $b$ is odd.
+The matching lemma in \cite[Lemma~1]{cert} asks for two ingredients.
+
+\begin{enumerate}
+\item A symmetric conference matrix $C$ of order $a$ and two
+weighing matrices $V,V'$ of order $a$, weight $k$, with
+$C(V')\tr=VC$ and $|V'|=|V|\tr$. Write $Z_A=|V'|$.
+\item A weighing matrix $P$ of order $w$, weight $m-1$, with
+zero indicator $Z_A\oplus Z_E$. Here $Z_E$ has order $2u$ and
+ones on its diagonal. The rows of $\J_{2u}-Z_E+I$ must match
+the complements of the rows of its transpose.
+\end{enumerate}
+For instance $Z_E=(I+Q)\otimes\J_2$ works for this last matching
+condition for any regular tournament $Q$ on $u$ vertices. Match the
+two tags at each vertex. Each row sees its own tag and both tags at
+each incoming neighbour. Its partner sees the opposite tag and both
+tags at each outgoing neighbour.
+
+Indeed the direct sum of
+\[
+ \begin{pmatrix}P&I\\I&-P\tr\end{pmatrix},\qquad
+ \begin{pmatrix}C&V\\ V'&-C\end{pmatrix}
+\]
+has weight $m$ and order $4m$. Label the first halves by $A\cup E$
+and $A$ and the second halves by $A'\cup E$ and $A'$, respectively.
+The $Z_A$ condition pairs all rows indexed by $A$ with the opposite
+halves of the other matrix. The $Z_E$ condition handles the rest.
+This gives the paired witness for $R(2m,2)$ and hence $H(4m)$.
+
+The fixed choice $k=8$ gives $H(7924)$ in \cite{cert}. More generally
+no finite list of $k$ can yield positive density by this rule with
+$p$ prime, since each shift of the primes has density zero.
+We give an arithmetic estimate for varying $k$, a construction for
+the first ingredient, and a restriction on the second.
+
+\subsection{How often are there suitable arithmetic candidates?}
+
+\begin{theorem}\label{many}
+Fix $0<\gamma_1<\gamma_2<1/2$ and $A,B>0$.
+For any odd squarefree $d_0\le(\log X)^B$, outside
+$O_{A,B,\gamma_1,\gamma_2}(X(\log X)^{-A})$ odd $m\in[X,2X]$
+there are at least
+\[
+       \gg_{B,\gamma_1,\gamma_2}
+       \frac{X}{(d_0\varphi(d_0))^2(\log X)^3(\log\log X)^2}
+\]
+distinct integers $k\in(\gamma_1 X,\gamma_2 X)$ with $k$ a sum
+of two squares and $p=m-k$ prime, $p\equiv1\bmod4$,
+$d_0\mid (p+1)/2$. One may require $k\equiv 8\bmod32$ when
+$m\equiv1\bmod4$, and $k\equiv2\bmod8$ when $m\equiv3\bmod4$.
+\end{theorem}
+
+\begin{proof}
+Use the gap model of Section~3 at a fixed positive fraction of $X$.
+For $m\equiv1,3\bmod4$ put $d=2,1$ respectively. Take $M=8$
+in the distribution $c$ of Section~3, with $x,y\equiv1\bmod4$,
+and use $k=d^2(x^2+y^2)$. Choose $H\asymp X$ and the support of
+$\psi$ in a small neighbourhood of an interior point of $(1,2)$
+so that $d^2j$ is in the prescribed interval throughout the support.
+This is possible by centering at any interior value of that interval.
+Then $k\equiv2d^2\bmod 8d^2$, so $p$ is automatically $1\bmod4$.
+
+Write $q_0=8d^2$ and let $\lambda_0(p)=\lambda(p)
+\one_{p\equiv-1\bmod d_0}$. Consider
+\[
+            f(m)=\frac{\varphi(d_0)}2\sum_j c(j)\lambda_0(m-d^2j).
+\]
+Lemma~\ref{fourier} applies without change with $H\asymp X$ and
+$M=8$. Dilating by $d^2$ just evaluates the Fourier sums at
+$d^2\alpha$. Thus by Parseval we may replace $c$ by $c_*$ with
+arbitrary log-power mean square saving, even after the prefactor.
+Here and below the exponent $C$ in $Z=(\log X)^C$ may depend
+on the savings and on $B$.
+
+For each odd $q$ the resulting Ramanujan term is
+$c_q((m-p)/d^2)=c_q(m-p)$ since $d$ is dyadic. Use
+Siegel--Walfisz for the modulus $q_0\operatorname{lcm}(d_0,q)$
+with the smooth weight
+$(d^2H)^{-1}\omega((m-p)/(d^2H))$. The integral of this weight
+is one and the contributing $p$ are comparable to $X$.
+The factor $q_0\varphi(d_0)/2$ cancels the density of primes in the
+two prescribed unit classes modulo $q_0$ and $d_0$. The total error
+is smaller than any prescribed negative power of $\LL$ since the
+moduli, number of terms and coefficients are all bounded by fixed
+powers of $\LL$.
+
+The main term is the sum for $q\le Z$ of $\chi(q)/q$ times the
+mean of $c_q(m-p)$ over reduced residues with $p\equiv-1\bmod d_0$.
+This mean is multiplicative in odd $q$. At primes $\ell\nmid d_0$
+it is $-c_\ell(m)/(\ell-1)$ as before, and at $\ell\mid d_0$ it is
+$c_\ell(m+1)$. At powers $\ell^j$ with $j\ge2$ it vanishes, since
+the last base-$\ell$ digit of $p$ is unrestricted, even at primes
+of $d_0$. The full main term is therefore
+\[
+ \mathfrak S^{(d_0)}(m)=
+ \prod_{\substack{\ell>2\\\ell\nmid d_0}}
+       \left(1-\frac{\chi(\ell)c_\ell(m)}{\ell(\ell-1)}\right)
+ \prod_{\ell\mid d_0}
+       \left(1+\frac{\chi(\ell)c_\ell(m+1)}{\ell}\right)
+   \gg \frac{1}{d_0\log\log X}.
+\]
+The second product is at least $1/d_0$. For the first use the same
+bound as for $\mathfrak S$ and the elementary Mertens lower bound for
+$\varphi(m)/m$. The absolute tail beyond $Z$ has sum over $m$
+at most $O(X\tau(d_0)(Z/d_0)^{-1/2})$ by \eqref{tail}, splitting
+off the part of $q$ supported on $d_0$, whose coefficient has
+modulus at most one. Taking $C$ large, Markov's inequality and the
+mean square replacement show $f(m)\gg1/(d_0\log\log X)$ with
+the claimed exceptional count.
+
+Finally $\sum_j c(j)^2\ll (\log X)/X$. To see this, equal sums
+of two squares yield $(x-z)(x+z)=(t-y)(t+y)$, with the four
+factors $O(\sqrt X)$. Zero products cost $O(X)$. For nonzero
+products take the absolute values of the first and third factors
+in ratio $u:v$ in lowest terms. They are $hu,hv$ and the other
+two absolute values are $lv,lu$, with $h,l\ll\sqrt X/\max(u,v)$.
+Summing gives $O(X\log X)$ choices before normalization.
+Cauchy--Schwarz on the contributing $j$, using $\lambda_0\ll\log X$,
+gives the asserted lower bound on the number of distinct gaps.
+\end{proof}
+
+This count imposes only the arithmetic conditions. For example it
+allows a prescribed small odd squarefree divisor of the orbit length
+$b$. It does not produce a single signing of either matrix.
+
+
+
+\subsection{Using a reflection to fill the small block}
+
+In the ring $\mathbb R[z]/(z^b-1)$ write $f^*(z)=f(z^{-1})$.
+Call two polynomials $f,g$ with ternary coefficient vectors of length
+$b$ complementary of weight $k$ if $ff^*+gg^*=k$ in this ring.
+
+\begin{proposition}\label{reflection}
+For $p=2b-1$ prime, $b$ odd, a complementary pair of weight $k$
+supplies the first ingredient in Section~\ref{direct}. If the two
+supports are the same set $D\subset\mathbb Z/b$ with $D=-D$,
+then $Z_A$ is, up to permutations, $D_b\otimes\J_2$, where
+$(D_b)_{xy}=\one_{y-x\in D}$.
+\end{proposition}
+\begin{proof}
+Use the Paley matrix on the projective line over $\mathbb F_p$
+in \cite[\S4]{eight}. For representatives $v_i$ of the lines in
+$\mathbb F_{p^2}$ let $C_{ij}=\chi_p(\det(v_i,v_j))$.
+A linear map $L$ induces a signed permutation sending $e_i$ to
+$\chi_p(c)e_j$ if $Lv_i=cv_j$, where $\chi_p$ is the quadratic
+character. This is a representation, and conjugation of $C$ by the
+permutation multiplies it by $\chi_p(\det L)$.
+
+Use powers of a primitive field element $\theta$ as representatives.
+Let $T$ come from multiplication by $\theta$ and $R$ from Frobenius.
+Thus $T^{2b}=-I$, $T$ anticommutes with $C$, and $R^2=I$,
+$RC=CR$ since the determinant of Frobenius is $-1$, a square.
+Also $RTR=-T^{-1}$, as $\theta^p=\theta^{p+1}/\theta$ and
+the norm is a nonsquare. Put $Y=-T^2$ and $J=TR$. Then
+\[
+ Y^b=I,\quad J^2=-I,\quad JYJ^{-1}=Y^{-1},\quad
+ CY=YC,\quad CJ=-JC.
+\]
+There are two $Y$-cycles, the even and odd projective indices,
+interchanged by $J$. Hence the two terms in each of
+\[
+ V=f(Y)+g(Y)J,\qquad V'=f(Y)\tr+g(Y)J
+\]
+are disjoint and ternary. The second term is skew. The mixed
+products in $VV\tr$ cancel since $J f(Y)\tr=f(Y)J$, and likewise
+for $V'$. The complementary-pair identity gives weight $k$.
+The two conjugation signs with $C$ give $C(V')\tr=VC$, and
+$|V'|=|V|\tr$ follows from disjointness. Index the cycles by
+$Y^x e_0$ and $Y^x J e_0$, ignoring signs. The action of $J$
+switches the cycles and negates the index. Reversing the index
+on the second cycle therefore makes the common symmetric support
+in all four blocks equal to $D_b$.
+\end{proof}
+
+\subsection{Why ordinary consecutive Golay supports fail}
+
+The other ingredient imposes a restriction even before searching
+for signs. All calculations in the next test are over $\mathbb F_2$.
+For a set $D\subset\mathbb Z/b$ also write $D=\sum_{x\in D}z^x$.
+
+\begin{proposition}\label{mask}
+Suppose $w$ is divisible by four, $b$ odd, and the zero indicator
+of a weighing matrix of order $w$ has a diagonal summand
+$D_b\otimes\J_2$. Put $s=|D|$. Then there is $\pi$ supported
+outside $D$ with
+\begin{equation}\label{masktest}
+             \pi D^*+\pi^*D=DD^*+(s\bmod2)
+                   \qquad\bmod (z^b-1).
+\end{equation}
+In particular $D$ cannot be a nonempty interval of even length.
+\end{proposition}
+\begin{proof}
+Use one row out of each pair in this summand. At point $i$ let
+$\pi_i(j)$ be the parity of the number of negative signs in the
+two columns of point $j$, with value zero on holes. Let $e_i$
+be the parity on all outside columns. The outside entries are
+all signs. For distinct $i,l$, half the number of common nonzeros is
+\[
+    (w-2b)/2+b-2s+|(i+D)\cap(l+D)| .
+\]
+Orthogonality says this is the number of disagreements on the common
+support. Modulo two the latter is
+\[
+ e_i+e_l+\sum_{j\notin(i+D)\cup(l+D)}(\pi_i(j)+\pi_l(j)).
+\]
+Fix $l-i\ne0$ and sum over $i$. The $e$ terms cancel. Put
+$\pi(x)=\sum_i\pi_i(i+x)$. Because $\pi$ vanishes on $D$,
+the resulting left side from the internal signs is the coefficient
+at $l-i$ of $\pi D^*+\pi^*D$. The right side is the coefficient
+of $DD^*$ since $b$ is odd and $w/2$ even. The constant coefficient
+on the left is zero. This proves \eqref{masktest}.
+
+Translate an interval to $D=1+z+\cdots+z^{s-1}$ with $s$ even.
+As $D^*=z^{1-s}D$, \eqref{masktest} implies $DF=0$ where
+$F=\pi+z^{s-1}\pi^*+D$. Multiplying by $1+z$ shows that $F$
+is periodic with period $\gcd(b,s)$. It equals one on the whole
+interval, hence everywhere. But at the unique fixed point of
+$x\mapsto s-1-x$ modulo $b$, the two $\pi$ terms cancel and $D$
+is zero, a contradiction.
+\end{proof}
+
+For an ordinary binary Golay pair of even length $s\le b$, the support
+can be translated to a symmetric interval modulo $b$.
+Proposition~\ref{reflection} then produces the desired $V,V'$,
+but Proposition~\ref{mask} rules out the associated $P$.
+Even without assumptions on $V$, the case $u=3$, $k=4$ fails here.
+The internal six-by-six submatrix of $P$ on $E$ has two signs
+per row and column. Its different rows meet evenly since the outside
+length $a$ is even. Its support therefore consists of three disjoint
+two-by-two squares. Choosing one row per square would give three
+mutually orthogonal sign rows on the outside length $a\equiv2\bmod4$,
+which is impossible.
+
+There are nonconsecutive supports passing \eqref{masktest}. For $3\mid b$,
+$b\ge9$, take $D=\{\pm1,\pm2\}$ and the complementary pair
+\[
+   z^{-2}\big((1+z)+z^3(1-z)\big),\qquad
+   z^{-2}\big((1+z)-z^3(1-z)\big).
+\]
+It has weight eight by squaring and adding. The periodic function $F$
+equal to one on nonmultiples of three and zero elsewhere satisfies
+$DF=0$ over $\mathbb F_2$, since $D$ has two points in each nonzero
+class modulo three. Choose $\pi$ on one point of each opposite pair
+where $F+D$ is one, giving $\pi+\pi^*=F+D$. Thus \eqref{masktest}
+holds. That is only a necessary condition. The order-7924 example
+uses a different nonconsecutive support, with an actual signing.
+
+
+\subsection{A stronger test after taking sums and differences}
+
+The preceding example suggests trying the same three residue classes
+with a longer complementary pair. There are two different parity tests
+for this strategy. To describe them, let $U$ be a zero-one matrix of
+order $b+u$ with even row and column sum $t$. We seek a signing $P$
+of $U\otimes\J_2$. Here a point is a group of two rows or two columns.
+
+\begin{lemma}\label{mod4}
+There is a signing with $PP\tr\equiv P\tr P\equiv0\bmod4$ if and
+only if the two systems
+\[
+ \Pi U\tr+U\Pi\tr=UU\tr,\qquad
+ \Lambda U+U\tr\Lambda\tr=U\tr U
+\]
+over $\mathbb F_2$ have solutions supported on $U$ and $U\tr$
+respectively.
+\end{lemma}
+\begin{proof}
+In each pair of rows choose the first. Write $\Pi_{ij}$ for the
+parity of its negative signs in column pair $j$. Orthogonality modulo
+four between two chosen rows says exactly that their number of
+disagreements on common support has parity the number of common
+column pairs. This is the first equation. Its diagonal holds because
+$t$ is even. Using columns gives the second equation. Conversely,
+at $U_{ij}=1$ use the block
+\[
+             \binom{1}{(-1)^{\Lambda_{ji}}}
+                         \begin{pmatrix}1&(-1)^{\Pi_{ij}}\end{pmatrix}.
+\]
+Both rows of the block have parity $\Pi_{ij}$, and both columns
+have parity $\Lambda_{ji}$. This checks all pairs in different
+groups. The inner products in the same group are sums of $t$ terms
+equal to $\pm2$ and hence divisible by four.
+\end{proof}
+
+Now restrict attention to signings in which each nonzero two-by-two
+block has rank one. Write
+\[
+   \mathcal H=I_{b+u}\otimes\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+      \qquad T=\tfrac14\mathcal H P\mathcal H,\qquad M=|T|.
+\]
+At each nonzero point pair, $T$ has a single sign in one of four
+positions. Call its row and column tags $\rho,\pi\in\{0,1\}$. In the
+lemma they are $\Lambda_{ji},\Pi_{ij}$ respectively.
+Conversely $P=\mathcal H T\mathcal H$ recovers a signing.
+The target is now
+\begin{equation}\label{targetT}
+         TT\tr=T\tr T=(t/2)I,\qquad
+         PP\tr=P\tr P=2tI ,
+\end{equation}
+where either pair of equalities implies the other. For $4\mid t$ a
+necessary condition independent of the signs of $T$ is
+\begin{equation}\label{testT}
+                MM\tr=M\tr M=0\quad\text{over }\mathbb F_2 .
+\end{equation}
+This already implies both congruences of Lemma~\ref{mod4} by
+$PP\tr=2\mathcal H TT\tr\mathcal H$ and its transpose counterpart.
+
+\begin{proposition}\label{threefail}
+Let $b=3c$ be odd and $D=\{3i\pm1:i\in I\}$ where $I=-I$ is
+a consecutive interval of length $h$ in $\mathbb Z/c$ with $2\le h<c$
+and $h$ a power of two. Suppose $U=\J_{b+u}-(D_b\oplus Z_0)$
+has common sum $t$ divisible by four. Assume the four tag blocks
+of $M$ on $A$-by-$A$ are circulant, and the two rectangles
+between $A$ and $E$ use only tag zero at the $A$ end.
+Then \eqref{testT} fails, whatever tags are used inside $E$.
+\end{proposition}
+\begin{proof}
+Suppose \eqref{testT} holds. The mask test \eqref{masktest} applies
+to $P$ since its proof uses only the congruences modulo four and
+$w=2(b+u)$ is divisible by four, as $t=b+u-2h$ is even.
+Let $\pi$ be the circulant profile of the column tag on $A$-by-$A$,
+zero on holes. This is exactly the aggregate in that proof since
+$b$ is odd. Hence $D(\pi+\pi^*+D)=0$ over $\mathbb F_2$.
+The gcd of $D$ with $z^b-1$ is $z^3-1$, up to units. Indeed, up
+to a monomial $D$ is $(1+z^2)(1+z^3)^{h-1}$, and $b$ is odd.
+Thus $\pi+\pi^*+D$ has period three. It is symmetric, zero at
+zero and one on $D$, hence indicates the nonmultiples of three.
+The same holds for the row tag $\rho$ by transposition.
+
+Evaluate the four circulants at a primitive cube root $\omega$
+in $\mathbb F_4$ and call the resulting two-by-two matrix $L$.
+The sum of all its entries is zero since $\J_b$ and $D$ both
+vanish at $\omega$. Its tag-one row and column sums are nonzero,
+since $\pi(\omega)+\pi(\omega)^2=1$ and likewise for $\rho$.
+By \eqref{testT} the tag-one row is orthogonal to both rows under
+the Hermitian form (transposition evaluates at $\omega^{-1}$).
+Indeed this row has no entries on $E$. Thus $L$ has rank one.
+An outer product with a nonzero row sum and a nonzero column sum
+has nonzero total sum, a contradiction.
+\end{proof}
+
+The hypothesis on circulants matters here. The proposition rules out
+changing just the overall signs in this class of blocks. It does not
+rule out the entire zero pattern or a higher-rank block signing.
+
+\clearpage
+\subsection{An unbounded family passing the stronger test}
+
+We next use seven instead of three residue classes. Two features of
+the construction are useful. On the seven coordinates the incidence
+matrix of a tournament gives the required products modulo two.
+A separate regular matrix adjusts the integer weights on the two
+tags without affecting those products.
+
+\begin{theorem}\label{positivecandidate}
+For $\gg X$ distinct odd $m\in[X,2X]$ there is a power of two
+$X^{1/4}\le s\le X^{1/3}$ with $p=m-2s$ prime, $p\equiv1\bmod4$,
+for which the following hold at $k=2s$.
+\begin{enumerate}
+\item The first ingredient of Section~\ref{direct} exists.
+\item With that same $Z_A$ there is a signing $P$ with the prescribed
+holes and matching on $E$, with all row and column weights $m-1$.
+In the notation of \eqref{targetT}, $4\mid t$, every row and column
+of $T$ has weight $t/2$, and \eqref{testT} holds. In particular
+$PP\tr\equiv P\tr P\equiv(m-1)I\bmod4$.
+\item The $2u$ rows on $E$ are mutually orthogonal over the integers.
+At each point of $A$, the two rows are orthogonal and their difference
+is orthogonal to every row on $E$. The same statements hold for columns.
+Both off-diagonal tag blocks of $T$ on $A$-by-$A$ are nonempty.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We give the parameters first, construct the ordinary part of $T$,
+and then attach and sign the exceptional part. Take $s=2^j$ with
+$12\mid j$ and $X\le p\le3X/2$ prime of the form
+\begin{equation}\label{prog7}
+ p=14c-1,\quad 39g\mid c,\quad g=127,\qquad
+ c\equiv23\bmod32,\quad c\equiv2\bmod5,\quad c\equiv1\bmod7.
+\end{equation}
+These prescribe one reduced progression for $p$. Put $b=7c$,
+$h=s/2$, $u=2s-1$, $e=c/39$, $m=p+2s$. Thus
+\[
+ t=b+s-1=8l,\qquad 4\cdot273\mid l,\qquad l/s^2\longrightarrow\infty .
+\]
+Indeed $b\equiv1\bmod32$ and $s\equiv1\bmod273$ since
+$273=3\cdot7\cdot13$ divides $2^{12}-1$.
+
+\paragraph{The small block and its support.}
+Take an interval $I=-I$ of length $h$ in $\mathbb Z/(e/g)$.
+A translation makes it symmetric since the modulus is odd.
+Take a binary Golay pair $A,B$ on $I$. Starting at $(1,1)$,
+the operation $(A,B)\mapsto(A+z^d B,A-z^d B)$ at length $d$
+doubles both length and summed squared modulus. Translate both
+words after reaching length $h$. Thus $AA^*+BB^*=2h$ modulo
+$z^{e/g}-1$. Put
+\[
+ f=z^{-c} A(z^{273g})+z^c B(z^{273g}),\qquad
+ g_1=z^{-c} A(z^{273g})-z^c B(z^{273g}).
+\]
+The combined weight is $4h=2s$. The common symmetric support is
+$D=\{273g i\pm c:i\in I\}$ in $\mathbb Z/b$.
+Proposition~\ref{reflection} gives the first ingredient with
+$Z_A=D_b\otimes\J_2$. In the coordinates
+$(i,r)\mapsto7i+cr$ on $\mathbb Z/c\times\mathbb Z/7$ this reads
+\[
+                  D_b=L\otimes\Delta ,
+\]
+where $L$ is the circulant on $39gI$ modulo $c$ and $\Delta$
+that on $\{-1,1\}$ modulo seven. The coordinates are bijective
+by $7\nmid c$.
+
+\paragraph{The support on $E$.}
+Take a regular tournament $Q$ with $Z_0=I_u+Q$ satisfying
+$Z_0 Z_0\tr=Z_0\tr Z_0=(s/2)(I_u+\J_u)$.
+To obtain it, double the skew conference $[0]$ repeatedly by
+$C\mapsto\left(\begin{smallmatrix}C&C+I\\ C-I&-C\end{smallmatrix}\right)$
+to order $2s$. Its first row off the diagonal is all $+1$.
+Its core $K$ has zero row sums and $KK\tr=uI_u-\J_u$.
+Now $Q=(\J_u-I_u+K)/2$ gives the formula.
+Use $Z_E=Z_0\otimes\J_2$ and
+\[
+       U=\J_{b+u}-(D_b\oplus Z_0),\qquad U_E=\J_u-Z_0=Q\tr .
+\]
+This supplies the required matching and the common sum $t$. Write
+$N=\J_b-D_b$ for the ordinary part of $U$.
+
+\paragraph{Choosing both tags on $A$-by-$A$.}
+Work over $\mathbb F_2$ for the support products. Let $F$ be the
+circulant on $\{1,2,4\}$ modulo seven, $R=I_7+F$ and $H=F\Delta$.
+The identities $F+F\tr=\J_7+I_7$ and $FF\tr=\J_7$ give
+\[
+ RR\tr=HH\tr=0,\qquad H+H\tr=\Delta .
+\]
+The profiles of $R,H,R+H$ are respectively
+$\{0,1,2,4\},\{0,1,2,5\},\{4,5\}$. Thus
+\[
+                    Y=\J_c\otimes R+L\otimes H
+\]
+is supported on $N$ and has integer row and column sum $4c-2h$.
+First choose both tags equal to $Y$ on the nonzero positions of $N$.
+With all tag-zero coordinates first, the resulting block of $M$ is
+\[
+                 M_A^0=\begin{pmatrix}N+Y&0\\0&Y\end{pmatrix}.
+\]
+Its two Gram matrices are both $\operatorname{diag}(\J_b,0)$ over
+$\mathbb F_2$. Indeed $L$ has even row and column sums, so the
+cross terms with $\J_c$ vanish. We have $YY\tr=0$,
+$NN\tr=\J_b+LL\tr\otimes\Delta^2$ and
+$NY\tr+YN\tr=LL\tr\otimes\Delta^2$. The transpose calculation
+is identical.
+
+\paragraph{Balancing the tags.}
+We must reduce the tag-one count in every row and column to $4l$.
+At an ordered pair of $c$-coordinates $i,j$ outside $L$ the
+seven-by-seven mask for tag one is $R$. Flipping the tag on this
+whole square changes the count per row and per column from four to
+three. The number of flips needed is
+\[
+        d=4c-2h-4l=(c-3s+1)/2,\qquad 20\mid d
+\]
+by \eqref{prog7} and $s\equiv1\bmod5$. We make different choices
+for the two tags.
+
+Write $i=\alpha+39v$ with $0\le\alpha<39$, $v\in\mathbb Z/e$.
+Let $B_*$ be the order-39 zero-one matrix indicating the negative
+entries in the core of a normalized Hadamard matrix of order 40.
+One may double a Paley matrix of order 20. Thus $B_*$ has row and
+column sum 20 and both Gram matrices vanish modulo two
+(the off-diagonal intersections have size ten).
+
+Let $R_1$ be a circulant of order $e$ on $d/20$ shifts, avoiding
+$g I$ and all shifts $1,3\bmod g$, and including all shifts
+$2\bmod g$. This is possible since $d/(20e)\to39/40$,
+$h=o(e)$ and $1/g<39/40<1-2/g$.
+Obtain $R_2$ by complementing the rectangle on rows
+$v\equiv0,1\bmod g$ and columns $v'\equiv2,3\bmod g$.
+The four subrectangles form a two-by-two identity of constant
+blocks, so this preserves all row and column sums. Put
+\[
+                    W_1=B_*\otimes R_1,\qquad W_2=B_*\otimes R_2 .
+\]
+These are supported outside $L$, and have row and column sums $d$.
+On the support of $N$ choose the row and column tags to be, respectively,
+\[
+              Y+W_1\otimes\J_7,\qquad Y+W_2\otimes\J_7.
+\]
+Thus there are $4l$ occurrences of row tag one at each row point
+and $4l$ of column tag one at each column point. Also the two tags
+differ on the indicated rectangle wherever the $B_*$ entry is one.
+Each such square has both kinds of unequal tags.
+
+\paragraph{Checking the ordinary support after the flips.}
+Call the resulting support on the two tags $M_A$. Each of its four
+blocks differs from the corresponding block of $M_A^0$ by a sum of
+terms of the forms
+\[
+         W_1\otimes\J_7,\qquad
+         (B_*\otimes C)\otimes D_7 ,
+\]
+where $C$ depends only on row and column residues modulo $g$,
+and $D_7$ is a seven-by-seven matrix. Indeed flipping both tags
+according to $W_1$ adds the first term to the two diagonal blocks.
+Changing the column choice to $W_2$ affects just the four subrectangles
+above, on each of which the old and new seven-by-seven masks are
+constant wherever $B_*=1$.
+
+All row and column products of the changes with one another vanish
+over $\mathbb F_2$ because of $B_*$. All products with terms of
+$M_A^0$ containing $\J_c$ vanish by the even degrees of $B_*$.
+For products with $L\otimes\Delta$ or $L\otimes H$, the first
+kind of change vanishes by the even sums of $\Delta,H$.
+The second vanishes because $L$ sums $h$ translates preserving
+$\alpha$ and $v\bmod g$, and $h$ is even. This proves
+\begin{equation}\label{ordinarygram}
+             M_A M_A\tr=M_A\tr M_A=\operatorname{diag}(\J_b,0)
+                    \quad\text{over }\mathbb F_2 .
+\end{equation}
+
+
+\paragraph{Two binary kernels.}
+We need three vectors in each of $\ker U_E$ and $\ker U_E\tr$
+over $\mathbb F_2$ that together cover the $u$ coordinates, meaning
+that at each coordinate some vector has a one.
+Here are explicit choices. Use the order of the doubling above,
+with upper indices $1,\ldots,s-1$ and lower indices $0,\ldots,s-1$.
+Write $e_j$ for the coordinate vector in the relevant half.
+For $\ker U_E$ use
+\[
+        (\one,e_0),\qquad (e_1,\one+e_1),\qquad (e_2,\one+e_2).
+\]
+These are in the row space of $Z_0$ since they are the lower row
+at zero and the sums of the upper and lower rows at $1,2$ respectively.
+Indeed $Z_0U_E\tr=0$ modulo two.
+
+For $\ker U_E\tr$ start at $s=4$ with the first three columns of
+$Z_0$. Directly from the doubling they cover all seven coordinates
+and $U_E\tr Z_0=0$ modulo two. To go from $s/2$ to $s$, keep the
+three previous vectors on the upper coordinates. Extend them on
+the lower coordinates by $\one,0,0$ respectively.
+To check this, $U_E\tr=Q$ has, modulo two, upper left and lower
+left blocks $Q_{\rm old}$ and $\binom{\one\tr}{Q_{\rm old}}$.
+Every vector in $\ker Q_{\rm old}$ has even sum, since the column
+sums of $Q_{\rm old}$ are odd. Also $(0,\one)$ is in $\ker Q$ by
+the same doubling formula. These facts prove the claim by induction.
+
+\paragraph{Connecting the two parts.}
+For each triple of kernel vectors let $v_j\in\mathbb F_2^3$ be its
+three bits at coordinate $j$ of $E$. It is nonzero. Partition the
+ordinary points into eight groups indexed by $x\in\mathbb F_2^3$,
+of size $l$ for each $x\ne0$ and $l-s+1$ for $x=0$. Keep together
+the $273$ points with fixed $v$ (all $\alpha$ and all seven coordinates).
+Both sizes are divisible by $273$. Put all points with
+$v\equiv0,1,2,3\bmod g$ into a single nonzero group, possible since
+$4/g<1/8$ and $l/b\to1/8$.
+
+Form $b$-by-$u$ matrices $B_1,B_2$ from the two triples in the
+order given, with entry $x\cdot v_j$ at an ordinary point of group
+$x$ and exceptional point $j$. Each column has $4l$ ones and
+each row has even weight, since the matrices defining the kernels
+have odd column sums. On $A$-by-$E$ use tag zero at the ordinary
+end and $B_1$ at the exceptional end. On $E$-by-$A$ use $B_2\tr$
+at the exceptional end and zero at the ordinary end. Inside $E$
+use $U_E$ with both tags zero. Thus the complete support, with
+tags ordered $A_0,A_1,E_0,E_1$, is
+\[
+ M=\begin{pmatrix}
+ M_{00}&M_{01}&\J+B_1&B_1\\
+ M_{10}&M_{11}&0&0\\
+ \J+B_2\tr&0&U_E&0\\
+ B_2\tr&0&0&0
+ \end{pmatrix}\quad\text{over }\mathbb F_2,\qquad
+ M_A=(M_{ij})_{0\le i,j\le1}.
+\]
+At each point the tag-one count is $4l$ and hence so is the
+tag-zero count, on both rows and columns.
+
+For the ordinary rows, the extra Gram contribution from $E$ cancels
+\eqref{ordinarygram}, since the agreement of any two rows of $B_1$
+has odd size. For the mixed products we have
+\[
+ M_{00} B_2=M_{10} B_2=0,\qquad
+ M_{00}\one=\one,\quad M_{10}\one=0 .
+\]
+In fact on vectors constant at fixed $v$ all the changes described
+above act as zero by the even degrees of $B_*$. In $M_A^0$, $Y$
+and $L\otimes\Delta$ act as zero by even sums on the seven
+coordinates. This leaves just $\J_b$, and the columns of $B_2$
+are even. Finally $(\J+B_1)U_E\tr=\J$ by the first kernel and
+the odd row sums of $U_E$. These identities give all mixed products
+zero modulo two. The transposed argument uses $B_2 U_E=0$.
+For the remaining Gram blocks we give exact signings.
+
+\paragraph{Exact orthogonality on $E$.}
+Give all entries of $T$ on the support of $U_E$ sign $+1$.
+On $E$-by-$A$ assign the signs in each nonzero group by $u$
+orthogonal sign rows of length $l$, one per point of $E$.
+Use $u$ orthogonal rows of length $l/273$ and repeat each column
+$273$ times, so the signs are constant at fixed $v$ in that group.
+For the zero group use a $u$-by-$(l-s+1)$ sign matrix $R_*$ with
+\[
+        R_*R_*\tr+U_E U_E\tr=l I_u .
+\]
+Indeed $U_E U_E\tr=(s/2)I_u+(s/2-1)\J_u$.
+Concatenate $s/2-1$ copies of the core of a normalized Hadamard
+matrix of order $2s$ with $u$ orthogonal sign rows of length
+$l-s^2+3s/2$. Each core contributes $2s I_u-\J_u$, giving the identity.
+
+The two partial sign matrices used here exist by an elementary
+length addition. In addition to order $2s$, use a Paley Hadamard
+order $3^j+1$ with $j$ the least positive odd integer giving order
+at least $u$. It is $O(s)$ and $4\bmod8$. The gcd of the two orders
+is four, so every multiple of four exceeding their product is a
+nonnegative combination of them. Both required lengths qualify
+since $l/s^2\to\infty$. Take $u$ rows and concatenate.
+
+For a given exceptional point its row tag on $E$-by-$A$ is
+constant in each group. Thus two different exceptional points have
+zero inner product between any two tags on each nonzero group,
+and on the zero group together with the internal entries by the
+identity for $R_*$. The two tags at one point have disjoint supports.
+The same assignment on the transpose, using $B_1$ and $U_E\tr$,
+handles the columns. These two sign choices are independent.
+In particular this completes the proof of \eqref{testT}.
+
+\paragraph{Mixed products involving differences.}
+The support of $M_{10}$ lies in the changed rectangle. For a fixed
+ordinary row and a fixed $v'$ and seven-coordinate of the column,
+either there is no entry or there are exactly twenty entries,
+one at each neighbour in $B_*$. Give ten each sign. On these
+twenty columns every row of $T$ on $E$ is constant, by the choice
+of group and the repetition of its sign columns. Hence the $A_1$
+rows are orthogonal to all rows on $E$ over the integers.
+Use the transposed rule on $M_{01}$ for the columns. The signs
+on $M_{00},M_{11}$ can be arbitrary for the stated conclusions.
+
+In $P=\mathcal H T\mathcal H$ a difference at an ordinary point
+picks out twice the tag-one row followed by the column transform.
+The two tags at the same point in $T$ have equal weight and disjoint
+supports, so the two rows of $P$ there are orthogonal. The assertions
+about $E$, mixed products, and columns follow in the same way.
+
+
+\paragraph{Counting the targets.}
+
+It remains to count distinct targets. Write $s=2^j$ and let
+$R(m)$ count the representations above. There are $\asymp\log X$
+eligible exponents. The prime number theorem
+in the progression \eqref{prog7} gives $\sum R(m)\gg X$,
+and all targets are in $[X,2X]$ for large $X$. We give the
+short second moment argument of Romanoff type.
+Writing $L_0=\lceil\log_2 X\rceil$, the diagonal
+costs $O(X)$. For two exponents differing by $v>0$, the upper
+sieve \cite[Lemma~5.1]{positive} bounds their contribution by
+\[
+             \ll\frac{X}{\log^2 X}
+             \prod_{\ell\mid 2^v-1}(1+4/\ell)
+\]
+over primes $\ell$. The sum of the products for $v\le L_0$ is
+$O(L_0)$. To see this, expand over squarefree $d$ and use that
+$\operatorname{ord}_d(2)\mid v$ for every contributing odd $d>1$.
+For orders in $[2^i,2^{i+1})$ all these $d$ divide
+$N_i=\prod_{v\le2^{i+1}}(2^v-1)$. The total of the coefficients
+$4^{\nu(d)}/d$ there is at most
+$\prod_{\ell\mid N_i}(1+4/\ell)\ll(i+1)^4$ by Mertens,
+since $\log N_i\ll4^i$. Multiplying by $L_0/2^i$ and summing proves
+the bound, with the divisor one handled separately. There are at most
+$2L_0$ ordered exponent pairs per difference, so
+$\sum R(m)^2\ll X$. Cauchy--Schwarz gives the claim.
+\end{proof}
+
+What remains in \eqref{targetT} is exact orthogonality among different
+ordinary points and between the ordinary sums and the exceptional
+part. The freedom to set the two large diagonal tag blocks arbitrarily
+in the proof is only for the partial conclusions. We have no theorem
+lifting these support congruences to an exact weighing matrix. Even
+an exact construction on this progression would leave other residue
+classes to treat.
+
+
+\subsection{A further concrete signing problem}
+
+The order-seven action also gives a different gap. Suppose
+$p=14d-1$ is prime with $d$ odd, and use $k=10$, $u=9$,
+$m=14d+9$. For the signed shift $T$ above use
+$X=T^{-2a/7}$, $J=T^{a/2}$ as in \cite{cert}. On each seven-cycle put
+\[
+  A=X+X^2+X^4,\quad L=I+X+\cdots+X^6,\quad B=2A-L .
+\]
+These matrices commute with one another, their transposes, $C$ and
+$J$. Here $AA\tr=2I+L$, $BB\tr=8I-L$ and $AB\tr=BA\tr$.
+Consequently $V=A+JB$ and $V'=A\tr+JB\tr$ supply the first
+ingredient. If $D_7$ denotes the circulant on $\{1,2,4\}$, the
+resulting $Z_A$ is, after reversing the cyclic coordinate if needed,
+$d$ copies of
+\[
+          \begin{pmatrix}D_7&\J_7\\\J_7&D_7\end{pmatrix}.
+\]
+The second ingredient asks for a weighing matrix of order $14d+18$,
+weight $14d+8$, with these zero blocks and one block
+$(I+Q)\otimes\J_2$ for a regular tournament on nine points.
+For instance one could try $Q$ circulant on $\{1,4,6,7\}$ modulo nine.
+At $d=61$ and $67$ the primes are $853$ and $937$.
+The corresponding signings would give $H(3452)$ and $H(3788)$ respectively.
+These are reductions only. No such signings are asserted.
+
+\clearpage
+\sect{What remains to prove}
+
+The two approaches have different quantifiers. The first needs a
+successful choice of divisor for almost every odd target. The second
+needs a successful choice of prime gap. In each case one successful
+choice per target would suffice.
+
+\paragraph{Using the width.}
+For $m=nr$ in Theorem~\ref{main}, an exact solution of
+\eqref{local} and \eqref{global} would give $H(4m)$ immediately.
+The unresolved requirement is compatibility between distinct labels.
+The involution equations \eqref{linear} give a way to reject a
+proposed matching before looking for sign matrices. Solving those
+linear equations alone does not provide the sign matrices.
+Proposition~\ref{finiteprop} excludes the particular skew matching
+fill at one pair of parameters. It gives no general nonexistence result
+for $H(4m)$.
+
+\paragraph{Using the gap.}
+Theorem~\ref{many} counts gaps without imposing the two matrix
+conditions. The more restrictive family in Theorem~\ref{positivecandidate}
+does give the first matrix and a partial signing of the second.
+In \eqref{targetT} the row equations still needed are the inner products
+between different ordinary points and those of the ordinary tag-zero
+rows with the exceptional rows. Solving all the row equations would
+suffice, since $T$ is square. The proof does not show that the particular
+partially prescribed signs can be retained in an exact solution.
+
+\paragraph{Scope of the construction at $7924$.}
+The instance $1981=1973+8$ illustrates exact matching with a different
+support. It settles the finite existence question at that order.
+With $k=8$ fixed and $p$ restricted to prime powers, the underlying
+set of targets has density zero. This is why the variable gap is
+essential to this version of the density argument.
+
+
+\begin{thebibliography}{9}
+\small
+\bibitem{eight} C. Young,
+\href{https://hexagonmath.org/2612.10047v1}{Almost All Multiples of Eight Are Hadamard Orders},
+Hexagon 2612.10047v1, 2026.
+\bibitem{positive} C. Young,
+\href{https://hexagonmath.org/2612.08633v1}{A Positive Lower Density of Real Hadamard Orders},
+Hexagon 2612.08633v1, 2026.
+\bibitem{far} P. Farrell,
+\href{https://hexagonmath.org/2612.09452v1}{Hadamard orders after Young},
+Hexagon 2612.09452v1, 2026.
+\bibitem{sixteen} P. Farrell,
+\href{https://hexagonmath.org/2612.09468v1}{Real Hadamard matrices at almost all multiples of sixteen},
+Hexagon 2612.09468v1, 2026.
+\bibitem{khale} T. Khale,
+\href{https://doi.org/10.1093/qmath/haae010}{An explicit Vinogradov--Korobov zero-free region for Dirichlet $L$-functions},
+\emph{Q. J. Math.} \textbf{75} (2024), 299--332.
+\bibitem{kline} J. Kline,
+\href{https://hexagonmath.org/2612.07897v1}{Partial Hadamard matrices with deficit near $n^{2/3}$},
+Hexagon 2612.07897v1, 2026.
+\bibitem{serre} J.-P. Serre, \emph{A Course in Arithmetic},
+Graduate Texts in Mathematics 7, Springer, 1973.
+\bibitem{cert} \emph{A Hadamard matrix of order 7924}, companion
+construction and certificate, 28 December 2026.
+\end{thebibliography}
+\end{document}

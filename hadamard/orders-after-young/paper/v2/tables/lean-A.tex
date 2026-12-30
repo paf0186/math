@@ -1,0 +1,31 @@
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Item A. Alternative deductions for odd integers and the density bound.}\label{tab:lean-A}
+\begin{tabular}{@{}p{0.46\textwidth}p{0.50\textwidth}@{}}
+\toprule
+Statement & Lean theorem, file\\
+\midrule
+\RR For each $\epsilon>0$ and all large $x$, at most $\epsilon x$ odd
+$m\le x$ have no $H(64m)$
+& \RR \lean{Review.Combined.six_doublings_two},
+  \lean{BV/WithBV/Published.lean}; from \lean{TeravainenThm11} and
+  \lean{KhaleThm11}\\
+\RR The same
+& \RR \lean{Review.Combined.six_doublings_of_short},
+  \texttt{BV/WithBV/AlmostResults.lean}; from \lean{Lemma1AlmostFromTwo}
+  and \lean{Short}\\
+\RR The same
+& \RR \lean{Young.Headlines.six_doublings},
+  \texttt{Young/Headlines.lean}; from \lean{ThreeLogSmooth} and
+  \lean{AlmostTuples}\\
+\RR The matrix form of the estimates (\lean{AlmostCounts}), with the
+weighing matrices $R(8n,b)$ constructed from the counted parameters
+& \RR \lean{Young.Tuples.almostCounts},
+  \texttt{Young/TupleCounts.lean}; from the same two\\
+\RR For each $\epsilon>0$ and all large $x$, $D(x)\ge(1/64-\epsilon)x$
+& \RR \lean{Young.Almost.density_of_estimates},
+  \texttt{Young/Almost.lean}; from the estimates that the previous row
+  supplies\\
+\bottomrule
+\end{tabular}
+\end{table}

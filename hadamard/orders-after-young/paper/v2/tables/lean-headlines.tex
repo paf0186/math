@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Main deductions. The first four names are in
+\lean{Young.Published}, file \lean{BV/WithBV/AfterYoung.lean}.
+Theorem and file references for the other rows are in
+Tables~\ref{tab:lean-D} and~\ref{tab:lean-E}.}\label{tab:lean-headlines}
+\begin{tabular}{@{}p{0.29\textwidth}p{0.34\textwidth}p{0.31\textwidth}@{}}
+\toprule
+Conclusion & Theorem & Inputs\\
+\midrule
+\RR Almost all odd $m$ give $H(64m)$ &
+\RR \lean{six_doublings} & \RR Ter\"av\"ainen \cite[Theorem~1.1]{Teravainen}\\
+\RR Almost all primes give $H(4096P)$ &
+\RR \lean{prime_targets} & \RR Same\\
+\RR Almost all primes $1\bmod64$ give $H(4P)$ &
+\RR \lean{primes_one_mod_64} & \RR Same\\
+\RR Positive proportion at $16m$ &
+\RR \lean{four_doublings} & \RR Same\\
+\RR Both explicit bounds &
+\RR \lean{Young.Published.sharp_weak} &
+\RR BMOR \cite[Theorem~1.2]{BMOR} and Theorem~\ref{thm:helf}\\
+\RR Young \cite[Theorem~1.1]{YoungDensity} &
+\RR \lean{Young.positiveDensity_six} & \RR None\\
+\RR Three smooth summands &
+\RR \lean{Young.threeLogSmooth} & \RR None\\
+\bottomrule
+\end{tabular}
+\end{table}

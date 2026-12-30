@@ -1,0 +1,50 @@
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Item F: analytic infrastructure. Files are in
+\texttt{Young/Analytic/} of the project \texttt{lean-analytic/lean}, namespace \lean{Young.Analytic} unless another is given.
+No theorem here has hypotheses.}\label{tab:lean-F}
+\begin{tabular}{@{}p{0.5\textwidth}p{0.26\textwidth}p{0.18\textwidth}@{}}
+\toprule
+Statement & Lean theorem, file & Status\\
+\midrule
+\RR Bombieri--Vinogradov: for $\theta<1/2$ and $A\ge1$,
+$\sum_{q\le x^\theta}\max_a|\pi(x;q,a)-\pi(x)/\varphi(q)|\ll
+x/(\log x)^A$
+& \RR \lean{Young.Analytic.bv}, \texttt{BV.lean}
+& \RR lean-verified\\
+\RR Siegel--Walfisz, character form: $|\sum_{n\le x}\Lambda(n)\chi(n)|\ll_A
+x\exp(-a\sqrt{\log x})$ for nonprincipal $\chi$ modulo $N\le(\log
+x)^A$
+& \RR \lean{Young.Analytic.siegelWalfisz}, \texttt{BV.lean}
+& \RR lean-verified\\
+\RR Siegel--Walfisz in residue classes, for $\psi(x;N,a)$
+& \RR \lean{siegelWalfiszAP}, \texttt{SiegelWalfiszAP.lean}
+& \RR lean-verified\\
+\RR Prime number theorem in progressions with main term
+$\mathrm{li}(n)/\varphi(q)$ and error $\ll_A n/(\log n)^A$, uniformly for
+$q^4\le n$
+& \RR \lean{pntAP}, \texttt{PNTAP.lean}
+& \RR lean-verified\\
+\RR Siegel's theorem: $L(1,\chi)\ge c(\epsilon)q^{-\epsilon}$, and no real
+zero above $1-c(\epsilon)q^{-\epsilon}$, for real nonprincipal $\chi$
+& \RR \lean{siegelLower}, \lean{siegelZeroFree}, \texttt{Siegel.lean}
+& \RR lean-verified\\
+\RR Multiplicative large sieve over primitive characters, constant 36
+& \RR \lean{characterLargeSieve}, \texttt{BV.lean}
+& \RR lean-verified\\
+\RR At least $cx/\log x$ primes $P\le x$ with $P\equiv1\pmod{64}$
+& \RR \lean{progressionCount}, \texttt{BV.lean}
+& \RR lean-verified\\
+\RR Vinogradov's minor arc bound for $\sum_{p\le N}\log p\,e(p\alpha)$,
+via Vaughan's identity
+& \RR \lean{RHDirect.Vinogradov.vinogradov_minor_arc_sup_bound}
+& \RR lean-verified (item E build)\\
+\RR The count of Young's \S4.1: for some $a>0$ and all large $s$, at
+least $a4^s/s^3$ odd pairs $(u,v)$ near $2^s$ with $2u-1$, $2v-1$,
+$2(u+2v)-1$ all prime
+& \RR \lean{Young.Linear.linearForms},
+  \lean{Young/Circle/LinMain.lean}
+& \RR lean-verified (item E build)\\
+\bottomrule
+\end{tabular}
+\end{table}

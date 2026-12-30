@@ -1,5 +1,7 @@
 # A Hadamard matrix of order 7924
 
+The [paper](paper/README.md) is Hexagon 2612.10589.
+
 The four eleven-letter words in [hadamard7924.py](hadamard7924.py) specify the construction. Run these commands here with Python 3.10 or later. Only the standard library is needed.
 
 ```sh

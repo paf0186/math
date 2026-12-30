@@ -1,0 +1,1288 @@
+\section{Explicit bounds}\label{sec:explicit}
+\begingroup
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tower}[1]{2^{\,2^{\,2^{#1}}}}
+\begin{theorem}\label{thm:explicit}
+The number of distinct Hadamard orders up to a real number $x$
+satisfies
+\[
+ D(x)\ge 2^{-1678}x\quad(x\ge1),\qquad
+ D(x)>x/3\,264\,000\,000\quad(x\ge\tower{1769}).
+\]
+\end{theorem}
+The prime estimates needed here are Theorems~\ref{thm:bmor}
+and~\ref{thm:helf} below. Appendix~\ref{app:verification} records
+the hypotheses of the formal proof.
+
+The ineffective constants in Section~\ref{sec:almost} do not give a
+numerical threshold. We return to Young's count of distinct products
+$pn$. The main constraint is the power of two needed to construct
+$H(p-1)$. A packet of length $a$ and order $2^w$ gives $H(2^w a)$.
+Up to a bit limit specified below, we can take $w=1677$ for most
+lengths and $w=2091$ for all lengths. Lemma~\ref{lem:good} first
+constructs packets at a power of two times the desired length, using
+sums of two and three products, respectively.
+Proposition~\ref{prop:exact} removes the extra power of two.
+
+At the threshold we take $p\equiv1\bmod 2^{1677}$ and discard the
+primes for which $(p-1)/2^{1677}$ is exceptional. The remaining
+primes have a large reciprocal sum. The uniform bound supplies the
+other packets in the construction. For each retained $p$,
+Section~\ref{sec:ex-primes} counts pairs
+$(u,v)$ for which $2u-1$, $2v-1$ and $2(u+2v)-1$ are prime.
+Section~\ref{sec:ex-moments} adds a prime $q$ and bounds how often
+these choices give the same $n=q(u+2v)+2v$. A final count removes
+repetitions among the products $pn$.
+
+\subsection{Analytic inputs}
+We use the explicit numerator in Theorem~\ref{thm:als} and the
+following estimates for primes. Write $e(v)=\exp(2\pi i v)$ and
+let $\ln$ denote the natural logarithm.
+\begin{theorem}[{Bennett et al.\ \cite[Theorem~1.2]{BMOR}}]\label{thm:bmor}
+For $(a,q)=1$, $q\ge3$,
+\[
+ \left|\sum_{p\le v,\ p\equiv a\bmod q}\ln p
+             -v/\varphi(q)\right|<\frac{v}{160\ln v}
+\]
+if $v\ge8\cdot10^9$ for $q\le10^5$, or
+$\ln v\ge0.03\sqrt q\,(\ln q)^3$ for $q>10^5$.
+\end{theorem}
+
+\begin{theorem}[{Helfgott, weakened form \cite{Helfgott,GoldbachCorrection}}]
+\label{thm:helf}
+Let $z\ge2.16\cdot10^{20}$, $\ln z\ge4000$, $Q=3z^{2/3}/4$.
+Suppose $2\alpha\equiv a/q+\delta/z\pmod1$, where $a,q$ are
+coprime integers, $1\le q\le Q$ and $|\delta|/z\le1/(qQ)$.
+Let $\eta(v)=4\max(\ln2-|\ln(2v)|,0)$ for $v>0$ and
+$S=\sum_{1\le n\le z}\Lambda(n)e(\alpha n)\eta(n/z)$.
+For $\delta_0=\max(2,|\delta|/4)$ and $t=q\delta_0$,
+\[
+ |S|/z
+ \le
+ \begin{cases}
+ 10^3\ln^2(4t)t^{-1/4}+4z^{-1/6},&q\le z^{1/3}/6,\\
+ z^{-1/8},&q>z^{1/3}/6.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Changing $a$ by a multiple of $q$ gives equality in the approximation.
+We use the corrected estimate \cite{GoldbachCorrection}, which we
+found through Michael Bueltmann's fork of that work. To compare it
+with the printed statements, write the bound for $|S|/z$ as
+\[
+ \begin{cases}
+ \displaystyle\frac{R_{z,t}\ln t+c_1}{\sqrt{\delta_0\varphi(q)}}
+ +\frac{c_2}{\sqrt t}+\frac{2L}{t}+c_3z^{-1/6},
+ &q\le z^{1/3}/6,\\[6pt]
+ c_4 z^{-1/6}(\ln z)^{3/2}+c_5 z^{-1/3}\ln z,
+ &q>z^{1/3}/6 .
+ \end{cases}
+\]
+All three versions use $R_{z,t}$ of \cite[(1.3)]{Helfgott}.
+The other terms are as follows, with $L_1=L_{z,\delta_0,q}$ of
+\cite[(1.3)]{Helfgott} and $L_2$ of \cite[(3.3)]{HelfgottBook}.
+\[
+\begin{array}{lcccccc}
+ &c_1&c_2&c_3&c_4&c_5&L\\ \hline
+ \text{Main Theorem \cite{Helfgott}}&0.5&2.5&3.2&0.2727&1218&L_1\\
+ \text{Theorem 3.1.1 \cite{HelfgottBook}}&0.5&2.5&3.36&0.276&1234&L_2\\
+ \text{Correction \cite{GoldbachCorrection}}&0.8764&2.511&3.8&0.276&1234&L_2
+\end{array}
+\]
+The printed $c_1=0.5$ does not follow from
+\cite[(6.63), (6.77)]{HelfgottBook}. Applying the arithmetic mean
+inequality to (6.76) gives the constant term
+\[
+ \frac{\ln2}{2\sqrt\rho}+\frac{\sqrt\rho}{2}\,0.67506
+ =0.81020\ldots\qquad(\rho=3.397962\ldots).
+\]
+Equation (6.77) halves the second summand twice. Allowing also for
+the correction to (5.36), \cite{GoldbachCorrection} uses $0.8764$.
+
+The following calculation works for all three rows.
+Suppose $q\le z^{1/3}/6$. Both $2q$ and
+$q|\delta|/4$ are at most $z^{1/3}/3$, so
+$2\ln(9z^{1/3}/(2.004t))>1$ and $R_{z,t}\le2\ln(4t)$ by
+$\ln(1+x)\le x$. The prime power formula gives
+$\varphi(q)\ge\sqrt{q/2}$. Using the first alternative in the
+minimum defining $L_1$ and
+\[
+ L_2=\frac q{\varphi(q)}\left(\tfrac{13}4\ln t+7.82\right)
+        +13.66\ln t+37.55 ,
+\]
+we obtain
+\[
+ L_1,\ L_2
+ \le\sqrt{2q}\left(\tfrac{13}4\ln t+9\right)
+       +14\ln t+38
+ \le100\sqrt{2q}\ln(4t).
+\]
+Since $\delta_0\varphi(q)\ge\sqrt t$ and $2q\le t$, rounding
+$c_1,c_2,c_3$ up to $1,3,4$ gives
+\[
+ \frac{|S|}{z}\le
+ \frac{2\ln^2(4t)+1}{t^{1/4}}+
+ \frac{3+200\ln(4t)}{\sqrt t}+4z^{-1/6},
+\]
+which suffices since $t\ge2$.
+
+For $q>z^{1/3}/6$ round $c_4,c_5$ up to $1,1300$.
+Multiplying the resulting bound for $|S|/z$ by $z^{1/8}$ and
+writing $v=\ln z$ gives at most
+\[
+ v^{3/2}e^{-v/24}+1300v e^{-5v/24}\le 2e^{-v/48}<1,
+\]
+since $\ln(1300v^{3/2})<v/48$ for $v\ge4000$.
+\end{proof}
+
+\subsection{Packet costs}\label{sec:ex-packets}
+Until we return to the prime count, $\log$ has base two and $\ln$
+has base $\ee$. A packet of length $a$ and cost $w$ is a polynomial
+matrix $V=\sum_{i<a}V_i z^i$ of order $2^w$, with
+$VV^*=2aI$, where $V^*(z)=V(z^{-1})^{\mathsf T}$. The indices have
+two equal color classes, and each of the four color blocks of each
+$V_i$ is a signed permutation. Substitution of the cyclic shift of
+order $a$ gives $R(2a,2^{w-1})$ by labelling each column by shift
+coordinate and color. Hence $H(2^wa)$ by Lemma~\ref{lem:rules}.
+
+We use Kolpakov's packet rules \cite[Lemma~4]{Kolpakov}, also proved
+in \cite[\S2]{YoungPackets} and \cite[Appendix~A]{YoungDensity}.
+Length one costs one. Cost may be
+increased by direct sums. Lengths $a,b$ of costs $w,v$ give $2ab$
+at cost $\max(w,v)$, and insertion gives $2a+b$ at cost $w+v+1$.
+In particular doubling is free. Say $n$ has cost $w$ at excess $e$
+if $2^e n$ has such a packet, and call zero excess exact.
+If $a_i$ has cost $w_i$ at excess $e_i$ for $1\le i\le h$, the
+rules give the following bounds.
+\[
+\begin{array}{c|cc}
+ \text{length}&\text{cost}&\text{excess}\\\hline
+ \prod_i a_i&\max_i w_i&\sum_i e_i+h-1\\
+ \sum_i a_i&\sum_i w_i+h-1&\max_i e_i+1
+\end{array}
+\]
+For the sum, equalize excesses, double the first length and insert
+the others around it successively. Binary expansion also gives an
+exact bound. If the lowest set bit of $n$ is in position $i$,
+write $n=2^i(2m+1)$. Insertion around one costs two above the cost
+of $m$ when $m>0$, so the exact cost is at most twice the number
+of ones minus one.
+
+\subsubsection{A finite calculation with Golay pairs}
+We first prove that every positive integer of at most $1391$ bits
+has exact cost at most $103$, and every one of at most $3900$ bits
+has exact cost at most $181$.
+
+Let $\mathcal D_1$ consist of the lengths $2^i10^a26^b\le 2^{26}$
+with nonnegative integer exponents. Each has a binary Golay pair
+by \cite[Corollary~5.2.1]{Schmidt}. If the two polynomials of a pair
+of length $h$ are $A,B$, write $C^\#(z)=z^{h-1}C(z^{-1})$.
+Then
+\[
+ \begin{pmatrix}A&B\\ -B^\#&A^\#\end{pmatrix}
+\]
+is a packet of order two. The coefficients are sign matrices,
+each coordinate is its own color, and the Gram identity follows from
+$A(z)A(z^{-1})+B(z)B(z^{-1})=2h$.
+Let $\mathcal P$ consist of $\mathcal D_1$ and the integers $2u+v$
+with $u,v\in\mathcal D_1$, retaining only values at most $2^{26}$.
+Starting with $\mathcal P$, form $\mathcal D_3$ by repeatedly
+adjoining $2uv\le 2^{26}$ with $u$ already present and $v\in\mathcal P$
+until the set stops growing. By insertion and multiplication every
+member of $\mathcal D_w$ has exact cost at most $w$, for $w=1,3$.
+
+For each row of the following table, every real $0\le u<2^{d+g}$
+has an approximation
+\begin{equation}\label{eq:digit}
+ z\le u<z+2^g,\qquad z\in\mathcal D_w\cup\{0\}.
+\end{equation}
+The calculation uses only integers. The sets $\mathcal D_1,\mathcal P,
+\mathcal D_3$ have respectively $300$, $35621$ and $345364$ elements.
+Sort the members of $\mathcal D_w$ below $2^{d+g}$ together with
+the endpoints $0,2^{d+g}$. The largest successive difference
+is given in the last column of each block.
+\[
+\begin{array}{rrr|r@{\qquad}rrr|r}
+ w&d&g&\text{gap}&w&d&g&\text{gap}\\\hline
+ 1&1&0&1 &3&2&0&1\\
+ 1&2&3&6 &3&4&1&2\\
+ 1&3&16&55024 &3&6&3&8\\
+ &&&&3&8&5&32\\
+ &&&&3&13&10&992\\
+ &&&&3&14&12&3456
+\end{array}
+\]
+
+Write $(B,v)$ if all positive integers of at most $B$ bits have
+exact cost at most $v$. If $g+1\le B$, apply \eqref{eq:digit} to
+$u=(n-1)/2$ for $1\le n<2^{d+g+1}$. Then
+$1\le n-2z\le 2^{g+1}$, where the upper endpoint has cost one.
+Insert $z$ around $n-2z$ if $z>0$. Thus $(B,v)$ gives
+$(d+g+1,v+w+1)$. Starting at $(1,1)$ and using the rows
+$(w,d)=(1,1),(3,4),(3,8),(3,14)$ gives successively
+$(2,3),(6,7),(14,11),(27,15)$.
+
+To extend farther, fix $w$ and let
+\[
+ C_w(0)=0,\qquad C_w(l)=l+1+\min_{d,g}
+ \{g+C_w(\max(0,l-d))\}\quad(l\ge1),
+\]
+where the minimum runs over the rows for $w$. We claim that
+\begin{equation}\label{eq:ext-range}
+ (B,v),\quad B\ge2,\quad C_w(L)\le B+L-1
+ \quad\Longrightarrow\quad (B+L,v+w+3).
+\end{equation}
+Indeed, $C_w(l)-l$ is nondecreasing by induction, so the inequality
+holds also for every $1\le l\le L$. Take an odd $n$ of $s=B+l$ bits.
+Starting with $P=2^{s-1}$, we reduce the relative remainder
+$x=n/P-1$ from $[0,1)$ to $[0,2^{-l})$ by steps
+\[
+ P\longmapsto P(1+z/2^i),\qquad \text{charge }i+1.
+\]
+The charge counts powers of two used, independently of packet cost.
+For a minimizing row first reach $x<2^{-\max(0,l-d)}$ recursively.
+Set $i=l+g$ and apply \eqref{eq:digit} to $2^ix<2^{d+g}$.
+The new remainder $(2^ix-z)/(2^i+z)$ belongs to $[0,2^{-l})$.
+Thus the total charge is at most $C_w(l)$.
+
+For $k$ steps we have
+\[
+ P/2=2^{s-2-\sum i}\prod(2^i+z),\qquad
+ s-2-\sum i\ge k-1 .
+\]
+Each factor costs at most $w+2$ by insertion around $z$ if $z>0$,
+or by doubling if $z=0$. The product rule gives an exact packet for
+$P/2$ at this cost. In particular $P$ is even and $0<n-P<P2^{-l}<2^B$.
+Insert $P/2$ around $n-P$. Removing powers of two and doubling back
+handles even integers, proving \eqref{eq:ext-range}.
+
+Starting with $(27,15)$, the following increments $L$ give
+$(1430,103)$. Use $w=3$ except for $L=54$, where $w=1$.
+The second row in each block gives $C_w(L)$ for comparison with
+the new bit limit $B+L$ in the third row.
+\[
+\begin{array}{c|rrrrrrrr}
+ L&21&31&41&51&63&75&87&99\\
+ C_w(L)&46&78&118&167&232&308&394&491\\
+ B+L&48&79&120&171&234&309&396&495\\[2pt]
+ L&111&124&54&142&155&168&181\\
+ C_w(L)&598&726&778&923&1079&1248&1428\\
+ B+L&606&730&784&926&1081&1249&1430
+\end{array}
+\]
+For example, the first column uses $(d,g)=(8,5)$ followed by
+$(13,10)$. The charges are $8+5+1=14$ and $21+10+1=32$,
+so $46$ powers of two suffice out of the $47$ available.
+
+Finally start at $(1402,103)$ and restrict the recurrence to the
+single row $(w,d,g)=(3,8,5)$. For each successive increment
+\[
+ L=147,155,162,170,178,185,193,201,209,216,224,232,240
+\]
+the charge $\sum_{0\le j<L/8}(L-8j+6)$ is below $B+L$.
+This gives $(3914,181)$.
+
+\subsection{Representations by products}
+For the initial ranges use the following bit limits $b_j$, costs
+$w_j$ and excess fractions $\delta_j$.
+\[
+\begin{array}{c|rrrr}
+ j&0&1&2&3\\\hline
+ b_j&1391&2^{21}&2^{32000}&2^{\,2^{31990}}\\
+ w_j&103&207&415&831\\
+ \delta_j&0&.003&.006&.009
+\end{array}
+\]
+Call an $s$-bit integer good at level $j$ if it has cost at most
+$w_j$ at excess at most $\delta_j s$.
+\begin{lemma}\label{lem:good}
+For $s\le b_j$ at most $2^s/s^{11}$ integers of $s$ bits fail to
+be good at level $j$. For $1\le j\le3$ every $s$-bit input with
+$s\le b_j$ has cost at most $3w_{j-1}+2$ at excess at most
+$\delta_j s$.
+\end{lemma}
+
+\begin{proof}
+Adding two products of good factors at level $j-1$ costs at most
+$2w_{j-1}+1=w_j$. We need few enough factors to control the excess,
+each short enough for the preceding level to apply.
+
+The finite calculation covers level zero and the first $3900$ bits
+at each positive level, since $181\le w_1$. Fix $1\le j\le3$ and
+assume the previous level. For $3900<s\le b_j$ cover $[2^{s-1},2^s)$
+by at most $16$ successive intervals $[N,1.05N]$ starting at $2^{s-1}$.
+On each interval we bound the number of integers missing from the
+sums of two products. For the assertion about every input $m$ set
+$N=2m/3$ and seek a sum of three products. We give the Fourier
+estimates together, following \cite[\S\S7,8]{YoungPackets}.
+
+We choose a random product and write $U$ for its exponential sum.
+The primes we select as factors are good by construction.
+Restricting the two
+remaining integer factors to good values gives $U_g$. The concentration
+and energy estimates \eqref{eq:exE1} and \eqref{eq:exE5} control the
+tails for both sums. On the central arcs we approximate only $U$ by
+a continuous model, then bound the cost of the restriction.
+For three products we bound each Fourier coefficient of the tail
+in absolute value. For two products we bound their sum of squares
+by Bessel's inequality using the fourth moment \eqref{eq:exE11}.
+
+\subsubsection{Choice of factors}
+Let $X=\sqrt N=2^t$, so $t>1900$. Put
+\[
+ k+1=\left\lfloor\frac{t}{64\log t+1}\right\rfloor,\qquad
+ h=t/(k+1),\qquad r=h-1/2,\qquad P_0=2^r .
+\]
+In particular $k\ge1$, $r\ge64\log t$ and $r>690$. We form $A$ from
+$k$ primes and one integer $F$ whose size adjusts the product to
+the scale $X$. To keep $F<2^{h+1}$, we choose primes on both
+sides of $2^h=\sqrt2 P_0$. Take a short interval in each of
+\[
+ (P_0,11P_0/8],\qquad (3P_0/2,2P_0].
+\]
+We can ensure that each chosen interval has length at most
+$P_0 r/(100t)$ and contains at least $P_0/(202t)$ primes. Indeed
+Theorem~\ref{thm:bmor}
+summed over the two odd classes modulo four gives log-weight
+at least $(3/8-7/(160\ln P_0))P_0$ in each displayed range.
+After division by $\ln(2P_0)$ this exceeds $.49P_0/r$.
+Discard primes that are not good at level $j-1$ before subdividing.
+For $j=1,2,3$ and $1900<t\le b_j$ all the factors below have at
+most $b_{j-1}$ bits. For $t\le2^{21}$ split at $2^{12},2^{16}$.
+The lower bounds on $k+1$ on the three pieces can be taken as $2,5,48$
+(the last floor is at least 63), by monotonicity of $t/(64\log t+1)$. The respective upper bounds
+on $h$ are
+\[
+ \tfrac32(64\cdot12+1),\quad \tfrac65(64\cdot16+1),\quad
+ \tfrac{49}{48}(64\cdot21+1),
+\]
+all below 1389. For $t>2^{21}$ we have $k+1\ge1000$, whence
+$h+2\le65\log t$. Use $65\cdot32000<2^{21}$ and
+$65\cdot2^{31990}<2^{32000}$.
+
+In fact at most $8P_0/r^{11}$ primes are discarded, by summing
+the exceptional bounds over the possible bit lengths in $(P_0,2P_0]$.
+More than $.48P_0/r$ remain per range.
+Divide each range into $\lceil50t/r\rceil$ equal intervals and
+take one with most primes.
+
+Write $\beta_-<2^h<\beta_+$ for the right endpoints. Start with $k$ copies
+of $\beta_-$ and replace them in order by $\beta_+$ as long as their product
+does not exceed $2^{kh}$. Write the resulting values as $\beta_i$ and put
+\[
+ D_0=X/\prod_i \beta_i,\qquad A=F\prod_{i=1}^k p_i.
+\]
+Independently for each $i$ choose $p_i$ uniformly among the retained
+primes in the interval ending at $\beta_i$. In particular
+$\max_p\Prob(p_i=p)\le202t/P_0$, even when several primes are
+chosen from the same interval. The integer $F$ is independently
+uniform on $[D_0/2,D_0]$. Since $\beta_+/\beta_-\le2$ we have
+\[
+ 2^h\le D_0<2^{h+1},\qquad
+ \prod_i(p_i/\beta_i)\ge1-kr/(100t)\ge.99 .
+\]
+Consequently $A\le X$ and every factor has at most $h+2$ bits.
+
+Set $V=\prod_i(p_i/\beta_i)$, so $A/X=VF/D_0$.
+Let $A'$ be an independent copy and $U(\theta)=\E e(\theta AA')$.
+Write $U_g$ for the same sum restricted to good $F,F'$ at level
+$j-1$, without renormalizing. There are at most $8D_0/r^{11}$
+bad integers in the interval by the same bit count. There are none
+if $r\le3897$, by the initial ranges. Thus
+$\|U-U_g\|_\infty\le48r^{-11}$.
+
+For later use we specify what the cubic estimate for $U$ needs.
+With $X=\sqrt N=2^t$, $t>1900$, $r\ge64\log t$ and $P_0=2^r$,
+we use only independence, the uniform law of $F$ above and
+\begin{equation}\label{eq:ex-factors}
+ \begin{aligned}
+ k&\ge1,\qquad P_0\le D_0<4P_0^2,\qquad D_0\prod_i\beta_i=X,\\
+ P_0&<p_i\le\beta_i\le2P_0,\qquad
+ \max_p\Prob(p_i=p)\le202t/P_0,\qquad V\ge.99 .
+ \end{aligned}
+\end{equation}
+In particular $(k+1)r\le t$, so $2^{r/2}<X^{.4}$.
+For $m=3N/2$ integral we will show that
+\begin{equation}\label{eq:ex-cubic}
+ N\int_0^1 U(\theta)^3 e(-m\theta)\,d\theta>0 .
+\end{equation}
+
+For any $m$, the normalized Fourier coefficient
+$N\int_0^1 U_g(\theta)^a e(-m\theta)\,d\theta$ is $N$ times
+the probability that $a$ independent products $AA'$ sum to $m$
+with all factors good. Restricting the integer factors decreases
+their masses and preserves the independent prime laws. In particular
+the restricted masses sum to at most one, which suffices at every
+application of Cauchy--Schwarz.
+
+\subsubsection{Concentration of the factors}
+For integral $d\ge1$, $L\ge1$, $dL\le X^{.9}$ and any interval $J$
+of length $1/L$ we need
+\begin{equation}\label{eq:exE1}
+ \max_a\Prob(A=a)\le X^{-.95},\quad
+ \Prob(A\equiv a\bmod d,\ A/X\in J)\le18(dL)^{-.89}.
+\end{equation}
+For a prefix $B=Fp_1\cdots p_l$ put $B_*=D_0\prod_{i\le l}\beta_i$.
+A given value of $B$ has at most $t$ distinct prime divisors since
+$B\le X=2^t$. There are consequently at most $t^l$ ordered choices
+for its primes, each determining $F$. Thus
+\[
+ \max_z\Prob(B=z)\le \frac3{D_0}(202t^2/P_0)^l
+ \le 3(404t^2)^l/B_*.
+\]
+Since $\log(404t^2)\le.045 r$, $kr\le t$ and $3\le X^{.005}$,
+taking $l=k$ proves the first bound in \eqref{eq:exE1}.
+
+Put $R=dL$ and choose the least $l\ge0$ for which $B_*\ge R$. This is possible since
+$D_0\prod_{i\le k}\beta_i=X$. For $l>0$ minimality and $D_0\ge P_0$ imply $P_0^l\le
+D_0\prod_{i<l}\beta_i<R$. In all cases $(404t^2)^l\le R^{.045}$. Hold $W=p_{l+1}\cdots
+p_k$ fixed and put $g=(W,d)$. Since $W\ge.99 X/B_*$, the interval allows a range of
+length at most $2B_*/L$ for $B$, in at most one class modulo $d/g$. This gives at most
+$3B_* g/R$ choices. The conditional probability is therefore at most
+$\min(1,9gR^{-.955})$.
+
+Each remaining prime contributes at most its $.94$ power to
+$g^{.94}$ when dividing $d$ and one otherwise. At most $t/r$
+primes above $P_0$ divide $d$, so
+$\Prob(p_i\mid d)\le(t/r)(202t/P_0)$. There are at most $t/r$
+positions. Independence and $1+x\le\exp(x)$ give
+\[
+ \E g^{.94}\le
+ \exp\big((t/r)^2(202t/P_0)(2P_0)^{.94}\big)
+ \le\exp(404 t^{-.84}/r^2)<2.
+\]
+Raising $9gR^{-.955}$ to the power $.94$ and averaging proves \eqref{eq:exE1}.
+
+Put $Q=X^{.4}$. Use disjoint arcs about reduced $a/d$ with $d\le Q$, including $0/1$,
+of radius $2Q/N$. They are disjoint since $4Q^3<N$. On them put $u=N(\theta-a/d)$,
+$L=1+|u|$, $R=dL$. Then $R\le3X^{.8}<X^{.9}$.
+
+\subsubsection{Decay on the arcs}
+We claim
+\begin{equation}\label{eq:exE3}
+ |U(a/d+u/N)|\le 2^{12}(dL)^{-.39}.
+\end{equation}
+For each residue $z$ let $\mu_z$ be the law of $A/X$ restricted to $A\equiv z\bmod d$,
+without renormalizing. The kernel of the bilinear expression for $U$ is
+$e(azz'/d)e(uvw)$ with $v,w$ the two scaled variables. Following
+\cite[\S7]{YoungPackets}, let $\rho$ be the uniform density on $[-1/(10L),1/(10L)]$
+and $h(v)=\int\rho(y)e(uvy)\,dy$. Then $h\ge1/2$ on $[-2,2]$ by the sinc formula. In
+the bilinear integral replace the two measures by the densities
+\[
+ f_z=(\rho*\mu_z)/h,\qquad g_{z'}=\rho*(\mu_{z'}/h)
+\]
+on $[-2,2]$, zero elsewhere. Integrating first in $w$ introduces $h(v)$ and then in
+$v$ introduces $h(w)$, so both divisors cancel exactly. Both families have total $L^1$
+norm at most two each. Each smoothing window has length $1/(5L)\le 1/L$. By
+\eqref{eq:exE1} each supremum is at most $180L R^{-.89}$, giving squared $L^2$ norms
+summed over residues at most $360L R^{-.89}$ per family. The finite Fourier matrix has
+norm $\sqrt d$. The integral operator on $[-2,2]$ has norm at most $6/\sqrt L$, by the
+trivial bound four for $|u|\le1$ and Plancherel otherwise. Multiplying gives
+\eqref{eq:exE3}.
+
+\subsubsection{Energy of a partial product}
+Group both fillers and $l$ of the $2k$ primes in $AA'$ into a product $B$, and denote
+the remaining product by $W$. Let $B_*$ be $D_0^2$ times the product of the $l$
+selected upper endpoints. Then $B,W$ are independent and $.98N/B_*\le W\le N/B_*$. Put
+$f(\theta)=\E e(B\theta)$. We have
+\begin{equation}\label{eq:exE5}
+ B_*\int_0^1 |f|^2\le162(1+\ln D_0)(808t^2/r)^l,\qquad
+ 808t^2/r\le P_0^{.032}.
+\end{equation}
+Indeed at most $2D_0^2(1+\ln D_0)$ positive quadruples through $D_0$ satisfy $ab=cd$,
+by writing $a/c=i/j$ reduced and summing $\lfloor D_0/\max(i,j)\rfloor^2$. The maximum
+mass of each filler is at most $3/D_0$, so $\sum_n\Prob(FF'=n)^2\le162(1+\ln
+D_0)/D_0^2$. At each $n\le N$ there are at most $(2t/r)^l$ ordered prime tuples in
+$B=n$ by counting prime divisors at least $P_0$. Cauchy--Schwarz over tuples costs
+that factor. Summing over $n$ for each fixed tuple preserves the squared mass of the
+filler product by dilation. The sum of squared tuple probabilities is at most their
+maximum $(202t/P_0)^l$. Apply Parseval, multiply by $B_*$ and use $\beta_i\le2P_0$.
+The last bound follows from $r\ge64\log t>690$ and $808/r\le t^{.048}$.
+
+\subsubsection{Away from the arcs}
+Dirichlet approximation with parameter $\lfloor N/Q\rfloor$ gives a reduced fraction
+of denominator $Q<d\le N/Q$ within $1/d^2$ of $\theta$. Write $p_n=\Prob(A=n)$. As in
+\cite[Lemma~7.2]{YoungPackets}, Cauchy--Schwarz over the first variable, expansion of
+the square over the second, and $\sum_n p_np_{n+h}\le X^{-.95}$ give
+\begin{align*}
+ |U|^2&\le X^{-1.90}\left(X+2\sum_{1\le h\le X}
+ \min(X,\|h\theta\|^{-1})\right)\\
+ &\le 10^3 X^{-1.90}(1+X/d)(X+d\log(2d))\le X^{-.27}.
+\end{align*}
+Here $\|\cdot\|$ denotes distance to the nearest integer. In a block of $\lfloor
+d/2\rfloor$ consecutive indices the points are spaced by at least $1/(2d)$, giving
+block sum at most $20(X+d\log(2d))$. The final bound uses $10^4t<2^{.03t}$.
+
+With $l=2k$, \eqref{eq:exE5} gives $N\int |U|^2\le162(1+\ln D_0)X^{.064}$ since
+$P_0^k\le X$. Thus the contribution off the arcs to the cubic coefficient, multiplied
+by $N$, is at most $162(1+\ln D_0)X^{-.071}<2^{-100}$.
+
+\subsubsection{Averaging over the arcs}
+Take $T=2^{r/2}$ or $2^{.48r}$. Where $d(1+|u|)>T$, split into boxes
+\[
+ D\le d<2D,\qquad L_0\le1+|u|<2L_0,\qquad R_0=DL_0>T/4
+\]
+with $D,L_0$ powers of two. Integrate in $du=N\,d\theta$ and sum over all reduced
+centers in each box. Denote this measure by $\nu$. We claim
+\begin{equation}\label{eq:exE6}
+ \int_{\rm box}|U|^2d\nu\le2^{16}(1+\log R_0)R_0^{.114}.
+\end{equation}
+Choose the least $l$ with $B_*\ge D^2L_0$, possible since $D^2L_0\le3Q^3<N$. For
+$l>0$, $P_0^l$ is at most the preceding upper size and hence less than $D^2L_0\le
+R_0^2$. Thus the last factor of \eqref{eq:exE5} is at most $R_0^{.064}$, also when
+$l=0$.
+
+At a center of denominator $d$ group by $g=(W,d)$. For fixed $g$ put
+$\eta_g=\Prob(g\mid W)$. There are at most $(2D)^{1/r}$ possible gcds since the part
+of $d$ supported on primes at least $P_0$ has at most $\log(2D)/r$ prime factors with
+multiplicity. Cauchy--Schwarz over these gcds and then over $W$ gives
+\[
+ |U(\theta)|^2\le(2D)^{1/r}\sum_{g\mid d}
+ \eta_g\,\E_W[{\bf1}_{(W,d)=g}|f(W\theta)|^2].
+\]
+If $g$ has $a$ prime factors with multiplicity and $\eta_g>0$, assign these factors to
+distinct positions in $W$. Since $g\le(2P_0)^a$,
+\[
+ g\eta_g\le (808t^2/r)^a\le g^{.032}.
+\]
+
+Hold $W$ and a divisor $g$ of $W$ fixed. Among $d$ with $(W,d)=g$, the image centers
+$Wa/d$ modulo one have reduced denominator $d/g$. Each image occurs at most $g$ times
+since $W/g$ is a unit modulo $d/g$. Distinct images have spacing at least $1/(4D^2)$.
+Under $\theta'=W(a/d+u/N)$ the radii are at most $2L_0/B_*\le2/D^2$, giving overlap at
+most $17g$ on the circle, counting periodic copies. The Jacobian $N/W$ is at most
+$2B_*$. Thus the integral for this $W,g$ including the indicator is at most
+$40gB_*\int_0^1|f|^2$.
+
+The number of divisors of $W$ up to $2D$ is at most
+$(2t/r+1)^{\lfloor\log(2D)/r\rfloor}\le(2D)^{1/64}$ by listing prime indices and
+padding with blanks. Combining with \eqref{eq:exE5} gives the bound
+\[
+ 40(2D)^{1/r+.032+1/64}\cdot162(1+\ln D_0)R_0^{.064}.
+\]
+This implies \eqref{eq:exE6} since $1/r+.032+1/64<.05$ and $\log D_0<2r+2<5\log R_0$.
+
+For $T=2^{r/2}$, multiplying \eqref{eq:exE6} by \eqref{eq:exE3} and summing over $\log
+R_0=j$ bounds the normalized cubic tail by
+\[
+ \sum_{j\ge340}2^{28}(1+j)^2\,2^{-.276j}<2^{-44}.
+\]
+There are at most $j+1$ boxes per $j$, and successive terms have ratio below $.84$.
+
+\subsubsection{Small denominators and frequencies}
+Take $T=2^{r/2}$ for now. Let $F_0$ be real uniform on $[1/2,1]$, independent of $V$,
+and $A_0=VF_0$. Use a prime on a variable to denote an independent copy. Put $I(u)=\E
+e(u A_0 A'_0)$. Where $R\le T$, each $p_i>d$ since $r>690$, and
+\begin{equation}\label{eq:exE4}
+ \left|U(a/d+u/N)-d^{-1}I(u)\right|\le 2^{10} R/D_0.
+\end{equation}
+To see this, fix the two prime products. Replace each pair $(F\bmod d,F/D_0)$ by an
+independent uniform residue and a continuous uniform variable. Partition the integer
+interval into full consecutive blocks of $d$ and a remainder. Equivalently, partition
+the real interval $[D_0/2,D_0]$ at multiples of $d$, discarding at most two boundary
+blocks. The probabilities discarded in either law are at most $10d/D_0$. The full
+blocks have uniform index under both laws, and on each one we couple equal residues
+with scaled coordinates at distance at most $d/D_0$. The continuous phase changes by
+at most $4\pi |u|d/D_0$ for the two replacements. Multiplying a uniform residue by the
+fixed prime product permutes residues. The average of $e(azz'/d)$ over independent
+uniform $z,z'$ is $1/d$, proving \eqref{eq:exE4}.
+
+In the integrals multiplied by $N$ the measure for each center is $du$. The whole
+region $R\le T$ has measure at most $2T^2$ summing over centers, and lies inside the
+chosen arcs since $Q>T$. The $L^3$ norm of the replacement error is at most
+\[
+ (2T^2)^{1/3}2^{10}T/D_0 \le 2^{11-r/6}<2^{-100}.
+\]
+Integrating in $F_0$ first gives $|I(u)|\le4/(1+|u|)$ since $VA'_0\ge.99^2/2$. Hence
+the model $d^{-1}I(u)$ has $L^3$ norm below ten over all centers and the line, and the
+change in the integral of cubes is below $2^{-90}$ by H\"older. Extending the model to
+every reduced center and the whole line costs at most $2^{10}/T$ in the normalized
+integral. Indeed the absolute integrals are bounded by $64\sum_d
+d^{-2}\min(1,(d/T)^2)$ on the omitted region.
+
+The resulting normalized main term factors as
+\[
+ \left(\sum_{d\ge1}d^{-3}\sum_{a\bmod d}^{*}e(-am/d)\right)
+ \int_{\mathbb R} I(u)^3 e(-3u/2)\,du .
+\]
+The star restricts the inner sum to reduced residues. The first factor is real and
+exceeds $1-\sum_{d\ge2}d^{-2}>.25$ by integral comparison. By Fourier inversion the
+second is the density at $3/2$ of the sum of three independent products $A_0 A'_0$.
+Conditional on $w=VV'\in[.98,1]$ a product has density
+\[
+ \frac4w \ln\min(4z/w,w/z)\quad (w/4\le z\le w).
+\]
+This follows by integrating $4/(wv)$ over $v\in[1/2,1]$ with $z/(wv)\in[1/2,1]$. It
+exceeds one on $[.35,.65]$. Restrict the first two products to $[.47,.53]$. The
+remaining argument lies in $[.35,.65]$, so the integral is at least $.06^2>.003$. This
+exceeds the combined errors even after multiplication by $.25$,
+proving \eqref{eq:ex-cubic}.
+
+This positivity persists for $U_g$. The tail bounds just proved apply
+unchanged outside $R\le2^{r/2}$. Inside, both squared integrals
+with respect to $d\nu=N\,d\theta$ are at most $324r$. Indeed, fix the
+product $W$ of all primes in $AA'$. For $d\le T=2^{r/2}$ the centers
+$Wa/d$ are permuted within each denominator and separated by $T^{-2}$.
+The image radii are at most $T/D_0^2$, with $2T^3<D_0^2$.
+The Jacobian $N/W\le2D_0^2$, so Jensen and \eqref{eq:exE5} with $l=0$ give the
+claim. The normalized integral of $|U_g^3-U^3|$ on this region is
+therefore at most $48r^{-11}\cdot3\cdot324r<10^{-6}$.
+Thus every target in the cubic argument is a sum of three products
+of good factors.
+
+\subsubsection{Two products outside a small exceptional set}
+Keep the same rational centers and write $d\nu=N\,d\theta$,
+which equals $du$ near each center.
+Put $T=2^{.48r}$, $R=d(1+|u|)$ and
+\[
+ \mathcal C=\{R\le T\},\qquad
+ \mathcal B=\{d\le T,\ |u|\le T\}.
+\]
+These regions lie in the disjoint arcs because $Q=X^{.4}>T$.
+For the model $J(a/d+u/N)=I(u)/d$, equation \eqref{eq:exE4} gives
+\[
+ \|U-J\|_{L^2(\mathcal C,d\nu)}
+ \le 2^{11}T^2/D_0\le2^{11-.04r}
+\]
+by the measure bound $2T^2$. We need one further estimate.
+\begin{equation}\label{eq:exE10}
+ \|U-U_g\|_{L^2(\mathcal B,d\nu)}\le 43 r^{-3/2}.
+\end{equation}
+
+To prove it let $f$ be the Fourier transform of the distribution
+of $FF'$ restricted to the event that at least one factor is bad.
+Write $E$ for the bad subset of $[D_0/2,D_0]$ and $\tau$ for the
+divisor function. For restriction to the first factor alone, the
+squared $\ell^2$ mass is at most
+\[
+ \frac{81}{D_0^4}\sum_{a\in E,\ b\le D_0}\tau(ab)
+ \le\frac{81}{D_0^4}
+ \bigg(|E|\sum_{a\le D_0}\tau(a)^2\bigg)^{1/2}
+ \sum_{b\le D_0}\tau(b).
+\]
+Indeed each pair has at most $\tau(ab)$ partners and each filler
+atom is at most $3/D_0$. Use $\tau^2\le\tau_4$ prime by prime,
+where $\tau_4$ counts ordered factorizations into four factors,
+and $\sum_{n\le D_0}\tau_k(n)\le D_0(1+\ln D_0)^{k-1}$ by harmonic
+summation. Split the union into $F$ bad and
+$F$ good with $F'$ bad. The second piece is dominated in mass
+at every product value by the full restriction to $F'$ bad.
+Using $1+\ln D_0<r$, the triangle inequality and Parseval give
+\[
+ D_0^2\int_0^1 |f(\alpha)|^2\,d\alpha
+ \le324\sqrt 8\,r^{-3}.
+\]
+For any fixed product $W$ of all $2k$ primes, the centers
+$Wa/d$ with $d\le T$ are permuted within each denominator.
+They are separated by $1/T^2$. The image intervals have radii
+at most $T/D_0^2$, so are disjoint since $2T^3<D_0^2$.
+The change of variable $\alpha=W\theta$ costs $N/W\le2D_0^2$.
+Apply Jensen to $U-U_g=\E_W f(W\theta)$ to prove \eqref{eq:exE10}.
+
+\subsubsection{Central contribution}
+On the rectangle $\mathcal B$ we have $\|J\|_2\le1.5\sqrt r$.
+Indeed integration in the continuous filler gives
+$|I(u)|\le\min(1,1.4/|u|)$, so its squared integral is at most
+$5.6$, and $\sum_{d\le T}\varphi(d)/d^2\le1+\ln T$.
+Thus the change from $J^2$ to $U_g^2$ on $\mathcal C$ in any
+normalized Fourier coefficient is at most
+\[
+ \epsilon(3\sqrt r+\epsilon)<.04,\qquad
+ \epsilon=2^{11-.04r}+43r^{-3/2}\ind_{r>3897}.
+\]
+Here we used \eqref{eq:exE10}, the coupling and Cauchy--Schwarz.
+
+For each integer $m\in[N,1.05N]$ the normalized coefficient of
+$J^2$ over $\mathcal B$ equals
+\[
+ \left(\sum_{d\le T}\frac{c_d(m)}{d^2}\right)
+ \int_{-T}^T I(u)^2e(-mu/N)\,du ,
+\]
+where $c_d$ is the Ramanujan sum. The first factor is at least
+$1/4$, since
+\[
+ \sum_{d\le T}\frac{c_d(m)}{d^2}
+ =\sum_{\substack{a\mid m\\ a\le T}}\frac1a
+       \sum_{l\le T/a}\frac{\mu(l)}{l^2},
+ \qquad 1-\sum_{l\ge2} l^{-2}>1/4 .
+\]
+The second factor is at least $.25-4/T$ by Fourier inversion.
+Indeed each product density exceeds one on $[.35,.65]$ by the density formula above,
+and the overlap of this interval with its reflection about
+$m/(2N)$ has length at least $.25$. The tail costs at most
+$2(1.4)^2/T$. The rectangular coefficient is therefore above $.06$.
+
+\subsubsection{Exceptional integers}
+For $U_g$ we claim the fourth moment estimate
+\begin{equation}\label{eq:exE11}
+ \int_{(\mathbb R/\mathbb Z)\setminus\mathcal C}|U_g|^4\,d\nu
+ \le 2^{58} t^{-20}.
+\end{equation}
+Off the rational arcs the bound above is at most
+$162(1+\ln D_0)X^{-.206}<t^{-20}$ by squaring the pointwise
+estimate and using \eqref{eq:exE5} with all primes. On the remaining arcs
+use \eqref{eq:exE6} and two copies of \eqref{eq:exE3}. In the notation there,
+$\log R_0=l>.48r-2$, so $\log D_0<5\log R_0$ still holds.
+The sum is at most
+\[
+ \sum_{l>.48r-2}2^{40}(1+l)^2\,2^{-.666l}
+ \le 3\cdot2^{40}(.5r)^2 2^{-.666(.48r-2)}
+ \le 2^{57}t^{-20}.
+\]
+The ratio is below $2/3$. For the last comparison use
+$r^2\le2^{16+.00718r}$ for $r\ge690$ and $r\ge64\log t$.
+
+The corresponding fourth moment of $J$ on
+$\mathcal B\setminus\mathcal C$ is at most $2^{12}/T^2$.
+Indeed use $|I(u)|\le4/(1+|u|)$ and sum
+$2\cdot4^4\sum_{d\le T} d^{-3}(d/T)^3$.
+Consequently the function
+\[
+ L=U_g^2\ind_{\mathcal C^c}-J^2\ind_{\mathcal B\setminus\mathcal C}
+\]
+has squared $L^2(d\nu)$ norm at most $2^{60}t^{-20}$.
+If $m$ is not a sum of two such products of good factors,
+the full coefficient of $U_g^2$ vanishes. The central estimate then forces
+$|\int L(\theta)e(-m\theta)\,d\nu|>.01$.
+Bessel bounds the number of such $m$ by $10^4 N\,2^{60}t^{-20}$,
+since the exponentials have squared norm $N$ under $d\nu$.
+Summing the 16 intervals gives at most $2^s/s^{11}$ exceptions,
+using $s\le 2.01t$ and $t>1900$.
+
+Each of the two products uses $a=2(k+1)$ good factors. Their
+bit lengths sum to at most $s+a$ in each product. The sum costs
+$2w_{j-1}+1=w_j$, at excess at most
+$\delta_{j-1}s+1.01a<\delta_j s$ since $a=2t/h<s/690$. The
+cubic case has the same excess bound. Its cost is $3w_{j-1}+2$.
+\end{proof}
+
+\subsection{Three smooth summands}\label{sec:ex-smooth}
+\begin{proof}[Proof of Theorem~\ref{thm:smooth}]
+We apply \eqref{eq:ex-cubic} to the unrestricted sum $U$.
+A single prime interval suffices because we can now allow a
+larger integer factor $F$. We count the primes needed for
+\eqref{eq:ex-factors} by an elementary argument.
+
+Take $m=n\ge2^{3900}$, $N=2m/3$ and $X=\sqrt N=2^t$. Thus
+$t>1900$. Set $r=\lceil64\log t\rceil$ and $P_0=2^r$.
+We claim that $(P_0,2P_0]$ contains at least $P_0/(2r)$ primes.
+First, $\prod_{p\le a}p\le4^a$ for positive integers $a$, by
+induction. The case $a=1$ is immediate. For $a=2b$ the primes
+in $(b,a]$ divide $\binom{2b}b\le 2^{2b}$. For $a=2b+1$ those
+in $(b+1,a]$ divide $\binom{2b+1}b\le 2^{2b}$, since the two
+central coefficients are equal.
+
+Each prime contributes a power at most $2P_0$ to
+$\binom{2P_0}{P_0}$, since each prime power contributes at most one
+to the valuation in Legendre's formula. Primes above $\sqrt{2P_0}$
+occur at most once, and those in $(2P_0/3,P_0]$ do not occur.
+Writing $J$ for the count in question gives
+\[
+ \frac{4^{P_0}}{2P_0+1}\le\binom{2P_0}{P_0}
+ \le (2P_0)^{\sqrt{2P_0}}4^{2P_0/3}(2P_0)^J.
+\]
+Taking binary logarithms gives the claim since
+$(r+1)\sqrt{2P_0}+r+2<P_0/10$ for $r>690$.
+
+Divide the prime interval into $\lceil100t/r\rceil$ equal parts.
+One contains at least $P_0/(202t)$ primes. Let $b$ be its right
+endpoint and set
+\[
+ k=\lfloor t/\log b\rfloor-1,\qquad
+ D_0=X/b^k,\qquad A=F p_1\cdots p_k .
+\]
+Choose the primes independently and uniformly in that part, and
+$F$ independently and uniformly among the integers of $[D_0/2,D_0]$.
+Since $r+1\le t/2$, we have $k\ge1$. Also $kr\le t$,
+$b\le D_0<b^2$ and $\prod_i(p_i/b)\ge1-kr/(100t)\ge.99$.
+
+Thus \eqref{eq:ex-factors} holds with every $\beta_i=b$,
+since $b^2\le4P_0^2$ and each prime has mass at most $202t/P_0$.
+By \eqref{eq:ex-cubic}, $m$ is a sum of three positive products
+$AA'$. Every factor is at most
+\[
+ (2P_0)^2=2^{2r+2}\le16t^{128}\le(\ln n)^{200},
+\]
+since $t=\ln(2n/3)/(2\ln2)<\ln n$. The same bound holds for
+every prime divisor of each product.
+\end{proof}
+
+\subsection{Removing the excess}
+\begin{proposition}\label{prop:exact}
+Every positive integer of at most $b_3$ bits has exact cost at most
+$2091$. The exact cost is at most $1677$ below $10^5$ bits, and
+for $10^5\le s\le b_3$ at most $2^9\,2^s/s^{11}$ integers of $s$
+bits fail this last bound.
+\end{proposition}
+\begin{proof}
+For $1\le R\le b_3$ and odd $q$ there is an odd $B$ with
+\begin{equation}\label{eq:exE7}
+ B\equiv q\bmod 2^R,\qquad 0<B<2^{2R},\qquad
+ \text{cost}\le w_3,\qquad \text{excess}\le R/25.
+\end{equation}
+For $R\le3900$ take the least positive representative exactly.
+For larger $R$ at most $2^R/8$ positive integers below $2^R$ fail
+to be good at level three. Indeed there is no failure at one bit,
+and $\sum_{s=2}^R2^s/s^{11}<2^R/8$.
+As $a$ runs through the odd residues, $q/a$ permutes the same set.
+At most $2^R/4$ choices have a bad least positive representative
+for $a$ or $q/a$. Take the product $B$ of two good representatives
+from the remaining choices. Its excess is at most $.018R+1<R/25$.
+
+Suppose an odd product $P$ already agrees with $q$ in $a$ low bits
+and we want $d>a$ bits. If needed write the least positive residue
+of $q/P$ modulo $2^d$ as $1+2^i u$ with $a\le i<d$ and $u$ odd.
+Given a representative $U$ for $u$ on $d-i$ bits with excess at
+most $i-1$, the factor $1+2^iU$ is exact at a cost two higher.
+Multiplying it into $P$ costs only one extra unit of excess and
+gives the desired agreement. Skip the factor if the residue is one.
+If $U<2^{H(d-i)}$ for integer $H\ge1$, the factor is strictly
+below $2^{i+H(d-i)}\le2^{a+H(d-a)}$.
+
+Start at $P=1,a=1$ and take $d=\min(R,2a)$ repeatedly, using
+\eqref{eq:exE7}. Its integral excess is at most $\lfloor a/25\rfloor\le i-1$.
+As the starting values $a$ sum to less than $2R$, we obtain for
+every $R\le b_3$ an odd representative below $2^{4R}$ of cost
+$w_3+2$ and excess at most $\lceil\log R\rceil$.
+
+Start afresh at $a=\min(R,3900)$ with the exact least positive
+representative. Now take $d=\min(R,a+2^{a-1})$ repeatedly, using
+the preceding paragraph. Its excess is at most
+$\lceil\log(d-i)\rceil\le a-1$. Before truncation the endpoints
+at least double. After two untruncated steps the endpoint is at
+least $2^{2^{3899}-1}>2^{31990}+1$, so three steps suffice for
+$R\le b_3$. Including the initial factor, the log size is below
+$3900+2R+4(R-3900)$ when $R>3900$. We have proved
+\begin{equation}\label{eq:exE9}
+ P\equiv q\bmod 2^R,\quad 0<P<2^{6R},\quad
+ \text{cost}\le w_3+4=835,\quad \text{excess}\le3.
+\end{equation}
+
+For any odd $q$ of $3900<v\le b_3$ bits take $R=\lfloor v/16\rfloor$
+in \eqref{eq:exE9}. Then $P<q$ and $m=(q-P)/2^R$ has cost $3w_2+2$ at
+excess at most $.009v<R-1$ by the cubic case. Double to length
+$4(q-P)$ and insert around $8P$. This gives $8q$ at cost
+$(3w_2+2)+835+1$. Even $q$ follow by doubling and smaller $q$
+by the finite calculation. For an odd target $n=16q+y$ with
+$1\le y<16$, insert $8q$ around $y$ if $q>0$. Since $y$ costs at
+most seven, every input of at most $b_3$ bits has exact cost at most
+\[
+ G_3=(3w_2+2)+835+9=2091.
+\]
+For inputs of fewer than $10^5$ bits we can use the cubic case at
+level one for $m$, since $10^5<b_1$. This replaces $3w_2+2$
+by $3w_0+2$, giving exact cost at most $311+835+9<1677$.
+
+For $10^5\le s\le b_3$ at most $2^9\,2^s/s^{11}$ integers of
+$s$ bits fail to have exact cost at most
+\begin{equation}\label{eq:exE12}
+ w_3+835+11=1677.
+\end{equation}
+Write $z=16q+y$ with $q$ odd and $1\le y\le32$, choosing the
+unique such $y$. Put $R=\lfloor s/16\rfloor$. For each odd
+class modulo $2^R$ fix a single representative $P$ as in
+\eqref{eq:exE9}. For the class of $q$ define $m=(q-P)/2^R$.
+Since $2^{s-6}\le q<2^{s-4}$ and $P<2^{6R}$, this is positive
+and has between $.9s$ and $s-R-4$ bits. If $m$ is good at level
+three, its excess is below $R-1$, so insert $4(q-P)$ around
+$8P$ and then $8q$ around $y$. The exact cost of $y$
+is at most nine by binary expansion, including $32$ by doubling. This proves
+\eqref{eq:exE12} except when $m$ is bad.
+For fixed $y$ and fixed class of $q$ the map to $m$ is injective.
+Allowing $2^R$ classes for an upper bound and summing over possible
+bit lengths bounds the exceptions by
+\[
+ 32\cdot 2^R\sum_{.9s\le v\le s-R-4}2^v/(.9s)^{11}
+ \le 2^9\,2^s/s^{11},
+\]
+as claimed.
+\end{proof}
+
+\subsubsection{Larger bit lengths}
+For $j\ge3$ put
+\[
+ b_{j+1}=2^{\lfloor b_j/130\rfloor},\qquad G_{j+1}=7G_j+8.
+\]
+We claim that $G_j$ suffices for exact lengths of at most $b_j$ bits.
+Suppose this holds at level $j$. For $b_j<s\le b_{j+1}$ use the
+cubic construction with all factors permitted. Each factor has at
+most $65\log s\le b_j$ bits. Hence with $W=3G_j+2$ every input
+of $v\le b_{j+1}$ bits costs at most $W$ with excess at most $v/50$,
+using exact packets for $v\le b_j$.
+
+Here is the low bit adjustment of \cite[Appendix~A]{YoungDensity}.
+An odd $h$ of $v\le b_{j+1}$ bits can be realized with excess at most $\lceil\log
+v\rceil$ and cost at most $2W+3$. Below 128 bits use binary expansion. Otherwise put
+$R$ the greatest power of two at most $v/4$, so $v/8<R\le v/4$. Start with $P=1$. For
+$a=1,2,4,\ldots,R/2$, choose $0\le d_a<2^a$ with $hP^{-1}\equiv1+2^a d_a\bmod 2^{2a}$
+and replace $P$ by $P(1+2^a d_a)$. The invariant before the step is $P\equiv h\bmod
+2^a$. For $d_a>0$ the preceding bound supplies excess below $a$, so double up to
+length $2^{a-1}d_a$ and insert around one. Thus each factor is exact at cost at most
+$W+2$. Their product costs at most $W+2$ with excess $e\le\log R$ and has $\log
+P<2R<v-1$, so $P<h$. The integer $(h-P)/2^R$ has excess at most $v/50<R-1$. Realize it
+at excess $e+R-1$ and insert around $2^eP$, giving $2^e h$ as claimed.
+
+Now take an odd $n$ of $b_{j}<s\le b_{j+1}$ bits. Put $b=n\bmod 2^{1+\lceil\log
+s\rceil}$. This is positive and has at most $b_{j}$ bits. If $n>b$, write $n-b=2^a h$
+with $h$ odd. Since $a-1\ge\lceil\log s\rceil$, the previous paragraph gives length
+$2^{a-1}h$. Insert around the exact packet for $b$ to get $n$ at cost at most
+$2W+4+G_j=G_{j+1}$. Double for even targets. This proves the induction.
+
+\subsection{Scales for the count}
+From here to the end of the section logarithms are natural unless
+marked otherwise. Fix $x\ge\tower{1769}$ and $x/2000\le y\le x$.
+Put $H_y=\log\log y$, $\rho=\log_2 H_y$ and
+$s_y=\lceil\log_2(100y)\rceil$. Then $\rho>1767$.
+For each of the following primes set $Z=y/(1088p)$ and
+$Y=\exp(\sqrt{\log Z})$. We require
+\[
+ \exp(10\sqrt{\log y})\le p\le y^{1/10},\qquad
+ p\equiv1\bmod M.
+\]
+Let $\Delta$ be the least dyadic integer at least $\sqrt{\log Z}$.
+Here $Z\ge y^{.89}$ and $\log\log Y>10^{12}$.
+
+If $s_y\le b_3$ take $M=2^{1677}$ and keep only primes for which
+$(p-1)/M$ has exact cost at most $1677$. Every other required packet
+length is covered by cost $G_3=2091$. If $s_y>b_3$, let $j$ be least
+with $s_y\le b_j$. Then $G_j\le.98\rho$. Indeed
+$\log_2\log_2 s_y\le1+\rho$ since $s_y\le2\ln y$.
+For $j=4$ we have $\rho>31990-1$ and $G_4=14645$.
+Thereafter $\log_2\log_2 b_j-1\ge\log_2 b_{j-1}-10$
+exceeds eight times $\log_2\log_2 b_{j-1}-1$, whereas
+$G_{j+1}<8G_j$. In this case use the least dyadic $M\ge H_y^{.98}$
+and keep all primes in the progression.
+
+In either case $H(p-1)$ follows by conversion at the indicated cost.
+All other required lengths are below $100y$ and their packet widths
+are bounded by $K=\max(2^{2091},H_y^{.98})$. In particular
+$K<2\Delta$ and $48Y^2K<8p$, since
+$\log(6K)<8\sqrt{\log y}$. This supplies both the dyadic width at
+weight $8n$ and $H(n-u)$ whenever $2\Delta\mid n-u$.
+
+\subsubsection{Primes in progressions}
+For $V\ge\exp(10^{12})$, $4\le k\le5\sqrt{\log V}$ and any reduced
+class modulo $k$, Theorem~\ref{thm:bmor} gives at least
+$.99V/(\varphi(k)\log V)$ primes in $(V,2V]$. Indeed the endpoint
+threshold holds since $.03\sqrt{k}(\log k)^3<\log V$ in this range.
+Subtracting the estimates costs at most $3V/(160\log V)$ in
+logarithmic weight, then divide by $\log(2V)$. This covers
+$V=Z/Y$, $k=2\Delta$, and every full dyadic interval in the range
+of $p$ with $k=M$.
+
+In the case $s_y\le b_3$ let $V=2^i$ and $s=1+\log_2(V/M)$.
+The integers $(p-1)/M$ in this block have $s$ bits with
+$10^5\le s\le b_3$ and $\ln V<2s$. By \eqref{eq:exE12} the number discarded
+is at most $2^{10}V/(Ms^{11})<.001V/(M\ln V)$.
+Thus in both cases each full block contributes at least
+$.49/(Mi\ln2)$ to $S=\sum_p1/p$. Summing $1/i$ from the first
+allowed power to the last full block gives at least $.4H_y$ by
+integral comparison, since the endpoints are within two of
+$10\sqrt{\ln y}/\ln2$ and $.1\ln y/\ln2$. Hence
+\[
+ S\ge .1H_y/M>10^{26} .
+\]
+For $s_y\le b_3$ use $H_y/M>2^{1767-1677}=2^{90}$.
+Otherwise $\rho>31989$ gives $.05 H_y^{.02}>10^{26}$.
+The size of $S$ enters only in the final variance estimate.
+
+\subsection{Three simultaneous primes}\label{sec:ex-primes}
+Put $l=\log Y$, so $\log l\ge10^{12}$. We show that at least $2.20Y^2/l^3$ pairs of
+odd integers $u\in[Y,2Y],v\in[2Y,3Y]$ give three primes $2u-1,2v-1,2u+4v-1$. Write
+$a=2u-1$, $b=2v-1$ and $c=a+2b+2$. For
+$I_1=[2Y-1,4Y-1]$, $I_2=[4Y-1,6Y-1]$ put
+\[
+ A_j(\alpha)=\sum_{\substack{p\in I_j\\p\equiv1\bmod4}}
+             (\log p)e(\alpha p),\qquad
+ C(\alpha)=\sum_p (\log p)w(p)e(\alpha p),
+\]
+where $A=A_1$, $B=A_2$ and, with $\eta$ as in Theorem~\ref{thm:helf},
+\[
+ w(t)=\frac{\eta(t/(16Y))+\eta(t/(32Y))}{4\log2}.
+\]
+The weight is supported in $[4Y,32Y]$, lies between zero and one and equals one on
+$[8Y,16Y]$. Thus the weighted count is precisely
+\[
+ \int_0^1 A(\alpha)B(2\alpha) C(-\alpha)e(2\alpha)\,d\alpha .
+\]
+For $T\ge1$ write $\mathcal A(T)$ for the union about reduced fractions with
+denominator at most $T$ of arcs of radius $T/Y$. Set $R=l^{.02}, P=l^{30}$.
+
+\subsubsection{The central arcs}
+The arcs in $\mathcal A(P)$ are disjoint since $2P^3<Y$.
+Write $\alpha=h/d+\beta\in\mathcal A(R)$ and $m=[4,d]$. Put
+\[
+ b_d(h)=\frac1{\varphi(m)}
+ \sum_{\substack{v\bmod m\\(v,m)=1\\v\equiv1\bmod4}}e(hv/d),
+ \qquad
+ \gamma_d(h)=\frac1{\varphi(m)}
+ \sum_{\substack{v\bmod m\\(v,m)=1}}e(hv/d).
+\]
+Replace the three sums $A(\alpha),B(2\alpha),C(-\alpha)$ in order by
+\[
+ b_d(h)\int_{I_1} e(\beta v)\,dv,\qquad
+ b_d(2h)\int_{I_2}e(2\beta v)\,dv,\qquad
+ \gamma_d(-h)\int_{\mathbb R}w(v)e(-\beta v)\,dv .
+\]
+Each replacement costs at most $10^6YR^2/l$.
+Indeed Theorem~\ref{thm:bmor} bounds the error per progression in the weighted prime
+count at any endpoint by $32Y/l$, since $[4,d]\le4R$ and $\log
+Y>0.03\sqrt{4R}\log^3(4R)$. The oscillation is at most $64Y/l$ per class and the
+variation plus endpoints in partial summation is below $200R$. Each sum and
+replacement is bounded by $100Y$ by Theorem~\ref{thm:bmor} at modulus four. The total
+error over length at most $4R^3/Y$ is below $.001Y^2$.
+
+For $4\mid d$ we have $\gamma_d(-h)=\mu(d)/\varphi(d)=0$.
+For odd $d$, the three coefficients are
+$\mu(d)/\varphi(d)$ times $1/2,1/2,1$ by the Chinese remainder
+theorem. For $d=2k$ with $k$ odd, they are $\mu(k)/\varphi(k)$
+times $-1/2,1/2,-1$ since $h$ and the units $v$ are odd.
+Summing the remaining phase $e(2h/d)$ over reduced $h$ gives
+$\mu(k)$ for both $d=k$ and $d=2k$. Each of these denominators
+therefore contributes the coefficient $\mu(k)^4/(4\varphi(k)^3)$.
+All coefficients are nonnegative, and $d=1,2,3,6$ alone give $9/16$.
+All arcs have the same continuous integral. Fourier inversion gives $4Y^2$ on
+extending $\beta$ to the line, because $w(a+2b+2)=1$ on the box. The omitted tail is
+at most $10Y^2/R^2$. Indeed the two interval
+transforms are bounded by $1/(\pi|\beta|)$ and $1/(2\pi|\beta|)$,
+and variation two gives $1/(\pi|\beta|)$ for the transform of $w$.
+Integrate their product over $|\beta|>R/Y$. The central contribution therefore exceeds $2.248Y^2$.
+
+\subsubsection{Outside the central arcs}
+For $T=R,P$ we have
+\[
+ \sup_{\alpha\notin\mathcal A(T)}|C(-\alpha)|\le 10^8 Y T^{-1/5}.
+\]
+For $z=16Y,32Y$ take a Dirichlet approximation
+$-2\alpha=h/q+\delta/z$ as in Theorem~\ref{thm:helf}. Its parameter
+$t=q\max(2,|\delta|/4)$ exceeds $T/2$. Otherwise $2q\le T$ and
+$|\alpha+h/(2q)|\le T/(qz)$ would place $\alpha$ in $\mathcal A(T)$.
+For $q\le z^{1/3}/6$ use $\ln^2(4t)t^{-.05}<300$ for $t\ge1$,
+whose left side is maximal at $\ln(4t)=40$.
+
+For $q>z^{1/3}/6$ the second case gives $|S|/z\le z^{-1/8}$
+since $\ln z\ge l>4000$.
+Removing higher prime powers costs at most $10\sqrt z\ln^2 z$
+before division, by summing over exponents $2\le j\le\log_2 z$.
+As $T\le l^{30}$, each resulting prime sum is at most
+$3.5\cdot10^5 zT^{-1/5}$. Adding the two bounds and dividing by
+$4\ln2$ proves the asserted estimate for $C$.
+
+By Parseval the full squared norms of $A(\alpha),B(2\alpha)$ are each at most $100Yl$
+(Theorem~\ref{thm:bmor} modulo four). Thus outside $\mathcal A(P)$ the integral in
+absolute value is below $.001Y^2$. In the intervening region we use the following
+sharper estimate for each $F\in\{A,B\}$.
+\[
+ \int_{\mathcal A(2P)} |F(\alpha)|^2d\alpha
+ \le 10^5 Y(1+\log(2P))^3.
+\]
+This also bounds the integral of $|B(2\alpha)|^2$ on $\mathcal A(P)$ by changing
+variables on the circle. Cauchy--Schwarz and the preceding supremum at $T=R$ then
+bound the intervening contribution by $.001Y^2$. Removing the logarithmic weights
+costs at most $(l+\log32)^3$, proving the claim.
+
+\subsubsection{Proof of the sharper estimate}
+Translate the arcs by every reduced $a/r$ for squarefree $r\le Y^{1/5}$ with all prime
+factors greater than $2P$, including $r=1$. All translated intervals are disjoint on
+the circle. The denominator of a translated center splits uniquely into the old
+denominator and $r$, and the center determines both fractions modulo one. The spacing
+is at least $(2PY^{1/5})^{-2}$. Since the primes in the sums exceed $r$, summing the
+translates of $F$ over $a$ gives $\mu(r)F$ by the Ramanujan sum. Cauchy--Schwarz
+therefore saves the factor $\sum_r 1/\varphi(r)$ against Parseval.
+Grouping the harmonic sum up to $Y^{1/5}$ by the radical of its part supported above
+$2P$ shows this factor is at least
+\[
+ \frac{l}{5}\prod_{p\le 2P}(1-1/p)\ge
+ \frac{l}{5(1+\log(2P))^3}.
+\]
+Indeed with $s=1+1/\log(2P)$ we have
+\[
+ \log\prod_{p\le 2P}(1-1/p)^{-1}\le\ee\sum_{p\le 2P}p^{-s}+1
+ \le\ee\log(1+\log(2P))+1,
+\]
+using $\sum_{n\ge2}1/(n(n-1))=1$. This is below $3\log(1+\log(2P))$.
+
+\subsection{Counting the intermediate integers}\label{sec:ex-moments}
+For each pair $(u,v)$ just counted put $L=u+2v$. Take primes
+$q\in(Z/Y,2Z/Y]$ with $q\equiv2uL^{-1}-1\pmod{2\Delta}$.
+Since $L$ is odd, the inverse exists and the class is reduced.
+Let $T(n)$ count the resulting triples with $n=qL+2v$. Then
+$5Z\le n\le17Z$ and $n-u=(q+1)L-2u$ is divisible by $2\Delta$.
+With $A=ZY/(\Delta\log Z\,(\log Y)^3)$ we claim
+\begin{equation}\label{eq:ex-moments}
+ \sum_n T(n)\ge2.15 A,\qquad
+ \sum_n T(n)^2\le34\,000\,000 A^2/Z .
+\end{equation}
+By the progression estimate each pair has at least
+$.99 Z/(Y\Delta\log Z)$ choices of $q$ since
+$\varphi(2\Delta)=\Delta$. Multiplying by the pair count in
+Section~\ref{sec:ex-primes} gives the first bound as $2.20\cdot.99>2.15$.
+The second bound requires upper estimates for simultaneous primes.
+
+\subsubsection{An explicit sieve bound}
+Put $f_p=p/(p-1)$ and $F(k)=\prod_{p\mid k,\ p\ge5}f_p$ for $k\ne0$. Use $j=1,2$
+linear forms with $K$ as in Theorem~\ref{thm:sieves} (slope for one form, product of
+slopes and determinant for two). On an interval of length $M$ with $\log M\ge10^8$
+count only simultaneous prime values exceeding $\sqrt M$. The count is at most
+\begin{equation}\label{eq:exB1}
+ c_j\frac{M}{(\log M)^j} F(K)^j.
+\end{equation}
+Here $c_1=6.1$ and $c_2=73$. To see this, sieve at primes $p\ge5$ not dividing $K$ up
+to $Q=\sqrt M/\log M$. There are $j$ excluded classes. Theorem~\ref{thm:als} gives
+numerator $M+2+10Q^2\log(2Q)$ and denominator
+\[
+ J=\sum_{\substack{d\le Q\ {\rm squarefree}\\(d,6K)=1}}\prod_{p\mid d}\frac{j}{p-j}.
+\]
+To bound $J$, start with the sum of $1/(a_1\cdots a_j)$ over positive tuples of
+product at most $Q$. It is at least $(\log Q)^j/j!$ by integration over the same
+region in $[1,\infty)^j$ and rounding down. Removing prime factors of $6K$ from the
+entries costs at most $\prod_{p\mid6K}f_p^j=3^jF(K)^j$, by summing their parts without
+a cutoff. Group the remaining tuples by the radical of their product. For a prime in
+the radical the unrestricted local weight is $f_p^j-1\le j/(p-j)$. Thus the restricted
+harmonic sum is at most $J$, proving \eqref{eq:exB1} since $\log Q\ge.4999\log M$ and
+the numerator is at most $1.0001M$.
+
+\subsubsection{Weighted progressions}
+For an interval of length $B=Y$ or $2Y$, with $|x|,|z|\le 30Y$, take $x$ in one class
+modulo $m\le Y^{0.015}$. Require all $j$ prime values to be at least $Y/2$. For
+$(j,r)=(2,6),(1,2),(2,0)$ the bound used below is
+\begin{equation}\label{eq:exB2}
+ \sum_x F(x-z)^r
+ \le C_j E_{jr}\frac{B}{m(\log Y)^j}F(K)^j F(m)^{j+r},
+ \quad C_1=7,\quad C_2=80,
+\end{equation}
+where for $r=0$ the weight is one everywhere, for $r>0$ we omit $x=z$, and
+\[
+ E_{jr}=\prod_{p\ge5}\left(1+\frac{(f_p^r-1)f_p^j}{p}\right).
+\]
+Expand the weight over squarefree divisors $e$ of $x-z$ with primes at least five,
+using coefficients $\prod_{p\mid e}(f_p^r-1)$. For $e>Y^{0.01}$ the contribution per
+point is at most $Y^{-0.01}(1+c_r)^{\omega(|x-z|)}\le Y^{-.009}$, since $f_p^r-1\le
+c_r/p$. Here $\omega$ counts distinct prime factors. Indeed $p(f_p^6-1)<99$ for
+$p\ge5$. For $0<|k|\le Y^{10}$,
+$100^{\omega(|k|)}\le Y^{.001}$ by counting at most $2^{200000}$
+primes below $2^{200000}$ and at most $10\log_2 Y/200000$ above.
+There are at most $2B/m$ candidates.
+
+For smaller $e$ the combined step is $\ell=[m,e]$ if compatible. Apply \eqref{eq:exB1}
+to the progression index with $M=B/\ell$, so $\log M\ge0.97\log Y$ and $\sqrt M<Y/2$.
+The new $F(K)$ is at most $F(K)F(m)\prod_{p\mid e,\ p\nmid m} f_p$. Using
+$m/\ell=(m,e)/e$ gives factor $f_p^r$ on primes dividing $m$ and the factors of
+$E_{jr}$ elsewhere. Now $6.1/.97<6.4$ and $73/.97^2<78$, leaving room for the tail.
+
+The second moment also involves the sum over odd common divisors
+\[
+ H_0=\sum_{\substack{h\ge1\\h\ {\rm odd}}}\frac{F(h)^{16}}{h^2}
+ =\frac98\prod_{p\ge5}\left(1+\frac{f_p^{16}}{p^2-1}\right).
+\]
+The factor $9/8$ comes from the powers of three. We use
+\begin{equation}\label{eq:ex-euler}
+ E_{26}<3.2,\qquad E_{12}<1.31,\qquad H_0<4 .
+\end{equation}
+For a finite check multiply over $5\le p\le1000$ using rational
+arithmetic, including $9/8$ in the last product. Above $1000$ each
+factor is at most $1+k/p^2$ with $k=7,3,2$, respectively, since
+$f_p^r-1\le rf_p^{r+1}/p$. Hence each tail is at most
+$\exp(k/1000)\le(1-k/1000)^{-1}$. Multiplying the finite products
+by these last rational bounds gives values below $3.172$, $1.303$
+and $3.811$, respectively.
+
+\subsubsection{Second moment}
+For two triples with the same $n$, $v=v'$ forces $q=q'$ and $L=L'$
+by unique factorization, since $q,q'>8Y$. This costs at most
+$20ZY<A^2/Z$. Otherwise $h=(L,L')$ is odd.
+We have $h\mid v-v'$ and $u\equiv u'\pmod{2\Delta}$, since
+$n-u,n-u'$ are multiples of $2\Delta$. Hence
+$u\equiv u'\pmod{2h\Delta}$. The two progressions for $n$ have
+steps $2\Delta L,2\Delta L'$, so their intersection, if nonempty,
+has step $2\Delta LL'/h$. The prime forms $q,q'$ in the progression
+index have slopes $2\Delta L'/h,2\Delta L/h$ and determinant of
+absolute value $4\Delta|v-v'|/h$.
+On $[5Z,17Z]$ its index interval has length $M=6Zh/(\Delta LL')$, with $\log
+M\ge.99\log Z$. Both primes exceed $\sqrt M$. By \eqref{eq:exB1} and $73/.99^2<80$ the
+count is at most
+\[
+ \frac{80\cdot 6Zh}{25\Delta Y^2(\log Z)^2}
+ F(L)^2 F(L')^2 F(v-v')^2.
+\]
+Here $L,L'\ge5Y$. For $h>Y^{.01}$ use the unsplit weight
+$F(K)^2\le F(LL'(v-v'))^2\le Y^{.001}$.
+There are at most $10^5Y^4/h^3$ quadruples for each $h\le8Y$ by
+counting $L,L'$ divisible by $h$ and $u,u'$ congruent modulo $h$.
+Thus the weighted total including $h$ is at most
+$2\cdot10^5Y^{4-.009}$. Its contribution is below $A^2/Z$ since
+$4\cdot10^6\Delta(\log Y)^6<Y^{.009}$.
+
+For smaller $h$, relax equality of the gcd to divisibility. Bound the weight by the
+average of $F(L)^6,F(L')^6,F(v-v')^6$. For fixed $u,u'$ sum over $L,L'$ in their
+respective intervals of length $2Y$, each an odd multiple of $h$. Their forms are
+$2L-1,L-u-1$ and the primed versions. Thus $F(K)=F(2u+1)$ on the first side. Apply
+\eqref{eq:exB2} with $m=2h$, once weighted and once unweighted. For the difference
+term first fix $L'$ and use $z=L'+u-u'$ since $L-z=2(v-v')$. Each of the three sums is
+at most
+\[
+ \frac{80^2 E_{26}Y^2}{h^2(\log Y)^4} F(h)^{10} F(2u+1)^2 F(2u'+1)^2.
+\]
+There are $h\Delta$ odd common classes for $u,u'$ modulo $2h\Delta$. In each class use
+\eqref{eq:exB2} twice with $x=2u+1$, form $x-2$, $z=0$, $B=2Y$ and $m=4h\Delta$. Here
+$4h\Delta\le Y^{.015}$. This contributes at most
+\[
+ h\Delta\left(\frac{7 E_{12}Y}{2h\Delta\log Y} F(h)^3\right)^2.
+\]
+Combining these estimates, retaining the factor $h$ from the large
+primes and using \eqref{eq:ex-euler}, gives
+\[
+ \sum T(n)^2\le
+ \left(\frac{80\cdot6}{25}\frac{80^2\,7^2}{4} E_{26}E_{12}^2 H_0+2\right)
+ \frac{A^2}{Z}
+ \le 34{,}000{,}000\frac{A^2}{Z}.
+\]
+
+\subsection{Distinct orders}
+By Cauchy--Schwarz and \eqref{eq:ex-moments}, each retained $p$
+gives at least $2.15^2 Z/34\,000\,000$ distinct odd $n$.
+Each supplies $R(8n,b)$ with $b=8[u,v]\le48Y^2$
+by Theorem~\ref{thm:young}. The packet for $4n$ supplies a dyadic
+width at most $K$. Since $H(p-1)$ gives $H(8p)$,
+\eqref{eq:combine} yields $H(64pn)$.
+Let $A_m$ count representations $m=pn$ using these distinct $n$
+for each retained $p$, and let $W_m$ count the retained primes
+dividing $m$. Thus $A_m\le W_m$. For $N=\lfloor y/64\rfloor$,
+\[
+ \sum_{m\le N} A_m\ge \frac{2.15^2 yS}{34{,}000{,}000\cdot1088},
+ \quad \sum_{m\le N}(W_m-S)^2\le NS+2Sy^{.1}\le yS.
+\]
+Indeed $\sum W_m\ge NS-\#\{p\}$ and $\sum W_m^2\le N(S^2+S)$ by counting multiples of
+individual primes and of pairs. If $R$ is the support of $A_m$, then $\sum
+A_m\le\sum_{m\in R}W_m\le S|R|+\sqrt{NyS}$ by Cauchy--Schwarz. Thus the support size
+is at least
+\[
+ y\left(\frac{2.15^2}{34\,000\,000\cdot1088}-5\cdot10^{-12}\right)
+\]
+since $S^{-1/2}<5\cdot10^{-12}$. Each member gives an order
+$64m\in[5y/17,y]$ with $m$ odd. Take $y=x(.29)^i/2^j$,
+$0\le i<4$, $0\le j<6$, and double $j$ times. The intervals for
+distinct $i$ are disjoint since $.29<5/17$, and distinct $j$ give
+different valuations. Thus
+\begin{align*}
+ \frac{D(x)}x&\ge
+ \left(\frac{2.15^2}{34\,000\,000\cdot1088}-5\cdot10^{-12}\right)
+ \sum_{i=0}^3\sum_{j=0}^5\frac{.29^i}{2^j}
+ \\
+ &>3.30\cdot10^{-10}>\frac1{3\,264\,000\,000}.
+\end{align*}
+For $1\le x<\tower{1769}$ put $z=\lfloor x/2^{1677}\rfloor$.
+If $z>0$ it has $R\le b_3$ bits. By Proposition~\ref{prop:exact}
+at most $2^R/8$ lengths below $2^R$ fail to have exact cost
+at most $1677$, since $2^9/s^{11}<1/16$ for $s\ge10^5$.
+As $z\ge2^{R-1}$, at least $z/2$ lengths $n\le z$ therefore
+give distinct orders $2^{1677}n$. Including order one we get
+$D(x)\ge 1+z/2>x/2^{1678}$, also when $z=0$.
+The large-$x$ estimate covers the remaining range and completes
+the proof of Theorem~\ref{thm:explicit}.
+\endgroup

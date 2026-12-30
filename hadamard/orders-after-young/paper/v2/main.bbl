@@ -1,0 +1,139 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{Alpoge}
+Levent Alp{\"o}ge, \emph{Untitled note on the {Riemann} hypothesis},
+  \href{https://alpo.ge/remark.pdf}{alpo.ge/remark.pdf}, 20 November 2026,
+  2026, The proof is the Lean development \cite{RHLean}.
+
+\bibitem{RHLean}
+Levent Alp{\"o}ge and {Lean community contributors}, \emph{riemann-hypothesis:
+  a {Lean} proof of the {Riemann} hypothesis and of {GRH} for {Dirichlet}
+  {$L$}-functions},
+  \href{https://github.com/leanprover-community/riemann-hypothesis/tree/cd181234705059a5719c24808d66945e79a23cab}{github.com/leanprover-community/riemann-hypothesis},
+  revision cd18123, 2026, Theorems
+  \texttt{LFunction\_ne\_zero\_of\_half\_lt\_re} and
+  \texttt{LFunction\_eq\_zero\_re} in \texttt{src/Main.lean}; statements in
+  \texttt{src/Statements.lean}.
+
+\bibitem{BMOR}
+Michael~A. Bennett, Greg Martin, Kevin O'Bryant, and Andrew Rechnitzer,
+  \emph{Explicit bounds for primes in arithmetic progressions}, Illinois J.
+  Math. \textbf{62} (2018), 427--532, cited version
+  \href{https://arxiv.org/abs/1802.00085v3}{arXiv:1802.00085v3}.
+
+\bibitem{GoldbachCorrection}
+{calr3 and contributors}, \emph{Lean formalization of the ternary {Goldbach}
+  conjecture},
+  \href{https://github.com/calr3/ternary-goldbach/blob/330a61c74684d9da2950697ff068a9965592f3ac/TernaryGoldbach/MinorArcs/PointwiseBound.lean}{MinorArcs/PointwiseBound.lean},
+  revision 330a61c, 2026, Corrected Theorem 3.1.1.
+
+\bibitem{Davenport}
+Harold Davenport, \emph{Multiplicative number theory}, 3rd ed., Springer, 2000,
+  Revised by Hugh L. Montgomery.
+
+\bibitem{deLauneyGordon}
+Warwick de~Launey and Daniel~M. Gordon, \emph{On the density of the set of
+  known {Hadamard} orders}, Cryptogr. Commun. \textbf{2} (2010), 233--246,
+  cited version \href{https://arxiv.org/abs/1004.4872v1}{arXiv:1004.4872v1}.
+
+\bibitem{Djokovic}
+Dragomir~{\v Z}. Djokovi{\'c}, \emph{On the base sequence conjecture}, Discrete
+  Math. \textbf{310} (2010), 1956--1964,
+  \href{https://arxiv.org/abs/1003.1454v1}{arXiv:1003.1454v1}.
+
+\bibitem{DS}
+Sary Drappeau and Xuancheng Shao, \emph{Weyl sums, mean value estimates, and
+  {Waring}'s problem with friable numbers}, Acta Arith. \textbf{176} (2016),
+  249--299, cited version
+  \href{https://arxiv.org/abs/1602.07885v1}{arXiv:1602.07885v1}.
+
+\bibitem{PrimeOrders}
+Patrick Farrell, \emph{{Hadamard} orders {$4P$} for almost all primes
+  {$P\equiv1\pmod8$} via {Young}'s construction},
+  \href{https://hexagonmath.org/pdf/2612.11821v1}{Hexagon 2612.11821v1}, 2026.
+
+\bibitem{FarrellFirst}
+\bysame, \emph{Hadamard orders after {Young}: almost all multiples of 64, prime
+  targets, explicit bounds, and a formal verification of {Young}'s theorem},
+  \href{https://hexagonmath.org/pdf/2612.09452v1}{Hexagon 2612.09452v1}, 2026.
+
+\bibitem{FarrellSixteen}
+\bysame, \emph{Real {Hadamard} matrices at almost all multiples of sixteen},
+  \href{https://hexagonmath.org/pdf/2612.09468v1}{Hexagon 2612.09468v1}, 2026.
+
+\bibitem{GT}
+Ben Green and Terence Tao, \emph{Linear equations in primes}, Ann. of Math. (2)
+  \textbf{171} (2010), 1753--1850, cited version
+  \href{https://arxiv.org/abs/math/0606088v2}{arXiv:math/0606088v2}.
+
+\bibitem{Helfgott}
+Harald~A. Helfgott, \emph{Minor arcs for {Goldbach}'s problem},
+  \href{https://arxiv.org/abs/1205.5252v4}{arXiv:1205.5252v4}, 2013.
+
+\bibitem{HelfgottBook}
+\bysame, \emph{The ternary {Goldbach} problem},
+  \href{https://arxiv.org/abs/1501.05438v2}{arXiv:1501.05438v2}, 2015.
+
+\bibitem{Khale}
+Tanmay Khale, \emph{An explicit {Vinogradov--Korobov} zero-free region for
+  {Dirichlet} {$L$}-functions}, Q. J. Math. \textbf{75} (2024), 299--332, cited
+  version \href{https://arxiv.org/abs/2210.06457v1}{arXiv:2210.06457v1}.
+
+\bibitem{Kolpakov}
+Alexander Kolpakov, \emph{{Hadamard} orders in short intervals},
+  \href{https://hexagonmath.org/pdf/2612.00445v3}{Hexagon 2612.00445v3}, 2026.
+
+\bibitem{Leng}
+James Leng, \emph{Efficient equidistribution of nilsequences},
+  \href{https://arxiv.org/abs/2312.10772v5}{arXiv:2312.10772v5}, 2024.
+
+\bibitem{LSS}
+James Leng, Ashwin Sah, and Mehtaab Sawhney, \emph{Quasipolynomial bounds on
+  the inverse theorem for the {Gowers} {$U^{s+1}[N]$}-norm},
+  \href{https://arxiv.org/abs/2402.17994v3}{arXiv:2402.17994v3}, 2024.
+
+\bibitem{MSTT}
+Kaisa Matom{\"a}ki, Xuancheng Shao, Terence Tao, and Joni Ter{\"a}v{\"a}inen,
+  \emph{Higher uniformity of arithmetic functions in short intervals {I}. {All}
+  intervals}, \href{https://arxiv.org/abs/2204.03754v4}{arXiv:2204.03754v4},
+  2024.
+
+\bibitem{MV}
+Hugh~L. Montgomery and Robert~C. Vaughan, \emph{Hilbert's inequality}, J.
+  London Math. Soc. (2) \textbf{8} (1974), 73--82.
+
+\bibitem{Schmidt}
+Kai-Uwe Schmidt, \emph{Sequences with small correlation}, Des. Codes Cryptogr.
+  \textbf{78} (2016), 237--267.
+
+\bibitem{TaoSieve}
+Terence Tao, \emph{254{A}, notes 4: Some sieve theory},
+  \href{https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/}{Lecture
+  notes, 21 January 2015}, 2015.
+
+\bibitem{Teravainen}
+Joni Ter{\"a}v{\"a}inen, \emph{Quantitative {Gowers} uniformity of the primes
+  in intervals of length {$X^{5/8+\varepsilon}$}},
+  \href{https://arxiv.org/abs/2610.03707v2}{arXiv:2610.03707v2}, 2026.
+
+\bibitem{YoungEight}
+Caden Young, \emph{Almost all multiples of eight are {Hadamard} orders},
+  \href{https://hexagonmath.org/pdf/2612.10047v1}{Hexagon 2612.10047v1}, 2026.
+
+\bibitem{YoungPackets}
+\bysame, \emph{An iterated logarithm bound for ordinary and symmetric
+  {Hadamard} orders}, \href{https://hexagonmath.org/pdf/2612.06253v1}{Hexagon
+  2612.06253v1}, 2026.
+
+\bibitem{YoungDensity}
+\bysame, \emph{A positive lower density of real {Hadamard} orders},
+  \href{https://hexagonmath.org/pdf/2612.08633v1}{Hexagon 2612.08633v1}, 2026.
+
+\end{thebibliography}

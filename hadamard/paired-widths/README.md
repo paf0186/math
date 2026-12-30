@@ -1,5 +1,7 @@
 # Paired widths at orders four times an odd integer
 
+The [paper](paper/README.md) is Hexagon 2612.10590.
+
 [check36.cpp](check36.cpp) reproduces the exhaustive calculation for Proposition 10 in Section 5. From this directory, run
 
 ```sh

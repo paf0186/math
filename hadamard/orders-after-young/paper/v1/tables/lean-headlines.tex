@@ -1,0 +1,54 @@
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{The headline theorems in the Lean library, with the
+hypotheses each still assumes. Files are in its \texttt{BV} package
+(\texttt{BV/WithBV/}) unless they start with \texttt{Young/}.}
+\label{tab:lean-headlines}
+\begin{tabular}{@{}p{0.25\textwidth}p{0.3\textwidth}p{0.2\textwidth}p{0.14\textwidth}@{}}
+\toprule
+Result & Lean theorem, file & Hypotheses & Status\\
+\midrule
+\RR Young's Theorem~1.1 (item E)
+& \RR \lean{Young.positiveDensity_six}, \lean{Density.lean}
+& \RR none & \RR lean-verified\\
+\RR $D(x)\ge x/2^{1678}$ for $x\ge1$; $D(x)>x/3264000000$ for
+$x\ge\mathrm{tower}(1769)$ (item D)
+& \RR \lean{Young.Published.sharp_weak}, \lean{Sharp/SharpUniform.lean}
+& \RR BMOR Thm~1.2, Theorem~\ref{thm:helf} & \RR lean-conditional\\
+\RR The same (item D)
+& \RR \lean{Young.Published.sharp}, \lean{Sharp/SharpUniform.lean}
+& \RR BMOR Thm~1.2, Helfgott's Main Theorem as published (see item D) & \RR lean-verified\\
+\RR Theorem~\ref{thm:smooth} with $\kappa=200$, $n_0=2^{3900}$
+& \RR \lean{Young.threeLogSmooth}, \lean{Young/Three/Top.lean}
+& \RR none & \RR lean-verified\\
+\RR $H(64m)$ for all but $o(x)$ odd $m\le x$ (item A)
+& \RR \lean{Review.Combined.six_doublings_two}, \lean{Published.lean}
+& \RR Ter\"av\"ainen Thm~1.1, Khale Thm~1.1 & \RR lean-conditional; rebuilt independently\\
+\RR $H(4096P)$ for all but $o(x/\log x)$ primes $P\le x$ (item B)
+& \RR \lean{Review.Combined.prime_targets_two}, \lean{Published.lean}
+& \RR the same two & \RR lean-conditional; rebuilt independently\\
+\RR $H(4P)$ for almost all primes $P\equiv1\pmod{64}$ (item B)
+& \RR \lean{Review.Combined.primes_one_mod_64_two}, \lean{Published.lean}
+& \RR the same two & \RR lean-conditional; rebuilt independently\\
+\RR $H(16m)$ for a positive lower proportion of odd $m$ (item C)
+& \RR \lean{Young.Review.four_doublings_two_theorems},
+  \lean{Four/FourPublished.lean}
+& \RR the same two & \RR lean-conditional; rebuilt independently\\
+\RR The three results of items A and B
+& \RR \lean{Young.Headlines.Khale.six_doublings}, \lean{prime_targets},
+  \lean{primes_one_mod_64}, \lean{KhaleResults.lean}
+& \RR Lemma~\ref{forms}, Khale Thm~1.1
+& \RR lean-conditional\\
+\RR The result of item C
+& \RR \lean{Young.Review.four_doublings_of_khale},
+  \lean{Four/FourPublished.lean}
+& \RR Lemma~\ref{forms}, Khale Thm~1.1
+& \RR lean-conditional\\
+\RR The result of item C
+& \RR \lean{Young.Review.four_doublings_final_two},
+  \lean{Four/FourHeadline.lean}
+& \RR Lemma~\ref{forms}, \eqref{short} & \RR lean-conditional; rebuilt
+  independently\\
+\bottomrule
+\end{tabular}
+\end{table}

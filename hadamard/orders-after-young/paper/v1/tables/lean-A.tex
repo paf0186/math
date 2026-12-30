@@ -1,0 +1,38 @@
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Item A: almost all multiples of 64. Project \texttt{young-lean};
+the first two rows are in its \texttt{BV} package.}\label{tab:lean-A}
+\begin{tabular}{@{}p{0.36\textwidth}p{0.36\textwidth}p{0.22\textwidth}@{}}
+\multicolumn{3}{@{}l}{\emph{Theorems}}\\
+\toprule
+Statement & Lean theorem, file & Status\\
+\midrule
+\RR For each $\epsilon>0$ and all large $x$, at most $\epsilon x$ odd
+$m\le x$ have no $H(64m)$
+& \RR \lean{Review.Combined.six_doublings_two},
+  \lean{WithBV/Published.lean}; from \lean{TeravainenThm11} and
+  \lean{KhaleThm11}
+& \RR lean-conditional; rebuilt independently\\
+\RR The same
+& \RR \lean{Review.Combined.six_doublings_of_short},
+  \texttt{WithBV/AlmostResults.lean}; from \lean{Lemma1AlmostFromTwo}
+  and \lean{Short}
+& \RR lean-conditional; rebuilt independently\\
+\RR The same
+& \RR \lean{Young.Headlines.six_doublings},
+  \texttt{Young/Headlines.lean}; from \lean{ThreeLogSmooth} and
+  \lean{AlmostTuples}
+& \RR lean-conditional\\
+\RR The matrix form of the estimates (\lean{AlmostCounts}), with the
+weighing matrices $R(8n,b)$ constructed from the counted parameters
+& \RR \lean{Young.Tuples.almostCounts},
+  \texttt{Young/TupleCounts.lean}; from the same two
+& \RR lean-conditional\\
+\RR For each $\epsilon>0$ and all large $x$, $D(x)\ge(1/64-\epsilon)x$
+& \RR \lean{Young.Almost.density_of_estimates},
+  \texttt{Young/Almost.lean}; from the estimates that the previous row
+  supplies
+& \RR lean-conditional\\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,37 @@
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Item C. Alternative deductions for order $16m$.
+\lean{FourFinal2.lean} belongs to the restoration.}\label{tab:lean-C}
+\begin{tabular}{@{}p{0.46\textwidth}p{0.50\textwidth}@{}}
+\toprule
+Statement & Lean theorem, file\\
+\midrule
+\RR There is $\delta>0$ with $\#\{m\le x\text{ odd}:H(16m)\}\ge\delta x$
+for all large $x$
+& \RR \lean{Young.Headlines.four_doublings},
+  \texttt{Young/Headlines.lean} from \lean{ThreeLogSmooth} and \lean{FourTuples}\\
+\RR Paired supports before compression in Lemma~\ref{thm:four}
+& \RR \lean{Young.Results.fourConstruction},
+  \texttt{Young/TwinAssembly.lean}; no hypotheses\\
+\RR The first statement, with \lean{FourTuples} reduced to analytic
+estimates
+& \RR \lean{Young.Review.four_doublings_class},
+  \texttt{BV/WithBV/Four/FourFinal.lean}\\
+\RR The same, with \lean{SecondMoment} split into two estimates
+& \RR \lean{Young.Review.four_doublings_parts},
+  \texttt{BV/WithBV/Four/FourFinal.lean}\\
+\RR The first statement,
+from \lean{Replace}, \lean{ClassMass} and \lean{FourLarge} only
+& \RR \lean{Young.Review.four_doublings_52_final},
+  \texttt{FourFinal2.lean}\\
+\RR The first statement, from Lemma~\ref{forms} and~\eqref{short} only
+& \RR \lean{Young.Review.four_doublings_final_two},
+  \texttt{BV/WithBV/Four/FourHeadline.lean}; from \lean{Young.FM.FormsHyp}
+  and \lean{ShortFour}\\
+\RR The first statement, from Ter\"av\"ainen's and Khale's theorems only
+& \RR \lean{Young.Review.four_doublings_two_theorems},
+  \lean{BV/WithBV/Four/FourPublished.lean}; from
+  \lean{TeravainenThm11} and \lean{KhaleThm11}\\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,31 @@
+\begin{table}[ht]
+\centering\small
+\caption{State of each result. ``Paper'' is the referee verdict,
+``Lean'' the status of the main Lean theorem.}\label{tab:lean-summary}
+\begin{tabular}{@{}p{0.07\textwidth}p{0.38\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
+\toprule
+Item & Result & Paper & Lean\\
+\midrule
+\RR A & \RR $H(64m)$ for all but $o(x)$ odd $m\le x$; lower density of
+  Hadamard orders at least $1/64$ (Theorem~\ref{thm:almost})
+  & \RR paper-checked & \RR lean-conditional, from Ter\"av\"ainen's and Khale's theorems only\\
+\RR B & \RR $H(4096P)$ for all but $o(x/\log x)$ primes $P\le x$; $H(4P)$ for
+  almost all primes $P\equiv1\pmod{64}$ (Theorem~\ref{thm:primes})
+  & \RR paper-checked & \RR lean-conditional, from Ter\"av\"ainen's and
+  Khale's theorems only; lean-verified from \lean{ThreeLogSmooth} and
+  \lean{AlmostWidth}\\
+\RR C & \RR $H(16m)$ for a positive lower proportion of odd $m$
+  & \RR paper-checked & \RR lean-conditional, from Ter\"av\"ainen's and Khale's theorems only\\
+\RR D & \RR Explicit bounds for $D(x)$
+  & \RR paper-checked & \RR lean-conditional, at $x/2^{1678}$ and $\mathrm{tower}(1769)$,
+  from BMOR and the weak form of Helfgott's estimate only (item D)\\
+\RR E & \RR Young's Theorem~1.1
+  & \RR paper-checked & \RR lean-verified, no hypotheses; also \lean{ThreeLogSmooth}\\
+\RR F & \RR Bombieri--Vinogradov, Siegel--Walfisz, PNT in progressions,
+  Siegel's theorem, large sieve
+  & \RR not applicable & \RR lean-verified\\
+\RR G & \RR Obstructions to some constructions
+  & \RR paper-checked & \RR not in Lean\\
+\bottomrule
+\end{tabular}
+\end{table}

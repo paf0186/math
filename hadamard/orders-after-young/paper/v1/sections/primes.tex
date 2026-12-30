@@ -1,0 +1,152 @@
+\section{Prescribed prime odd parts}\label{sec:primes}
+
+\begin{theorem}\label{thm:primes}
+All but $o(x/\log x)$ primes $P\le x$ satisfy $H(4096P)$.
+Among the primes $P\equiv1\pmod{64}$, all but $o(x/\log x)$
+up to $x$ satisfy $H(4P)$.
+\end{theorem}
+
+We use Proposition~\ref{prop:width}, Young's matrix constructions
+(Theorem~\ref{thm:young} with the input of Theorem~\ref{thm:smooth}),
+Young's sieve estimates (Theorem~\ref{thm:sieves}) and
+Siegel--Walfisz (Theorem~\ref{thm:sw}). We also need the following
+average over progressions.
+
+\begin{theorem}[{Bombieri--Vinogradov \cite{Davenport}}]\label{thm:bv}
+For each $C>0$ there is $B>0$ such that
+\[
+ \sum_{d\le x^{1/2}(\log x)^{-B}}\max_{(a,d)=1}
+ \left|\pi(x;d,a)-\frac{\operatorname{Li}(x)}{\varphi(d)}\right|
+ \ll_C x(\log x)^{-C},
+\]
+where $\pi(x;d,a)$ counts primes in the class $a\bmod d$ up to $x$.
+\end{theorem}
+
+\subsection{Divisors of the predecessor}
+Fix $j\ge1$, put $A=2^j$ and consider primes $P=Am+1\le x$ with
+$m$ odd. Our aim is to obtain $H(64m)$ for almost all these primes.
+Lemma~\ref{lem:prime-fill} will then give an order with odd part $P$.
+This family itself has size $o(x)$, so Theorem~\ref{thm:almost}
+alone gives no useful bound on its exceptions. We return to the
+factorizations $m=rn$.
+
+Take $r$ from the same set $\mathcal P(x)$ of Lemma~\ref{lem:aux}
+for every $P$. Thus $S=\sum_{r\in\mathcal P}1/r\to\infty$ and
+$H(8r)$ holds. Keep $D$ for the power of two in that lemma.
+We first count how many $r$ divide a typical $m$. We will then
+count how often the cofactor $n$ can be exceptional.
+
+By Theorem~\ref{thm:sw} the number of primes under consideration is
+$\Pi_j=L_j+O_A(x/\log^4 x)$ with $L_j=\operatorname{Li}(x)/\varphi(2A)$.
+Let $d$ be one prime in $\mathcal P$ or the product of two
+distinct primes in $\mathcal P$. The condition $d\mid m$ selects
+one reduced class modulo $2Ad$, since it imposes $P\equiv1\pmod d$
+and $P\equiv A+1\pmod{2A}$. Its count is $L_j/\varphi(d)+E_d$.
+Each modulus occurs once for unordered pairs, and $2Ad\le2Ax^{1/5}$,
+so Theorem~\ref{thm:bv} gives $\sum_d|E_d|\ll_A x/\log^4 x$.
+With $W_m=\sum_{r\in\mathcal P}\mathbf1_{r\mid m}$ and
+$S'=\sum_{r\in\mathcal P}1/(r-1)=S+o(1)$ this gives
+\begin{align*}
+ \sum_P W_m &= L_j S'+O_A(x/\log^4 x),\\
+ \sum_P W_m^2 &\le L_j(S'+(S')^2)+O_A(x/\log^4 x).
+\end{align*}
+The terms in $(S')^2$ cancel on centering, so
+\[
+ \sum_P (W_m-S')^2\le L_jS'+O_A((1+S')^2x/\log^4 x)
+ \ll_A \Pi_j S'
+\]
+since $S'\ll\log\log x$. Thus $W_m\ge S/2$ except for $o_A(\Pi_j)$
+primes in this class.
+
+\subsection{Exceptional cofactors}
+Divide $\mathcal P$ into blocks $[R,2R)$ starting at the lower
+endpoint and truncate the last block. Set $N=x/(AR)$.
+By Proposition~\ref{prop:width} and dyadic summation, outside a set
+$E_R$ of $o(N)$ odd integers $n\le N$ there is a width
+\[
+ R(8n,b),\qquad \nu_2(b)=3,\qquad
+ b\le200\exp(2(\log N)^{9/10}).
+\]
+The relative error tends to zero uniformly since $N\ge x^{9/10}/A$.
+Include $n\le\sqrt N$ in $E_R$. For the dyadic width $d_0$ at weight
+$8n$ we have
+\[
+ bd_0\le200\exp(2(\log x)^{9/10})(\log\log(10x))^{o(1)}<8r.
+\]
+Hence \eqref{eq:combine} gives $H(64rn)$ for each good cofactor.
+
+We must bound pairs with $n\in E_R$ and $Arn+1$ prime. Let $b_R(n)$
+count the primes $r$ in the block with this property. We claim
+\begin{equation}\label{eq:prime-second}
+ \sum_{n\le N}b_R(n)^2
+ \ll_A N\left(\frac{R}{D\log R\log x}\right)^2 .
+\end{equation}
+The terms $n\le\sqrt N$ contribute at most $4R^2\sqrt N$, which
+suffices since $\sqrt N\ge x^{.45}/\sqrt A>(D\log R\log x)^2$
+for large $x$. Above $\sqrt N$, apply Theorem~\ref{thm:sieves} to $Arn+1,Ar'n+1$ for
+$r\ne r'$. Both prime values exceed $N^{1/100}$ and
+$K=A^3rr'(r-r')$. Since $G(A)G(r)G(r')\ll1$, we get
+$O_A(NG(r-r')/\log^2 x)$ simultaneous primes. The weighted part of
+Theorem~\ref{thm:sieves}, with $D\le R^{1/5}$ dyadic, gives
+\[
+ \sum_{r'\ne r}G(r-r')\ll R/(D\log R)
+\]
+over this block, and the unweighted version bounds the count of $r$
+by the same quantity. The diagonal costs $O(NR/(D\log R))$, which
+is negligible since $R$ exceeds every fixed power of $\log x$.
+This proves \eqref{eq:prime-second}.
+
+By Cauchy--Schwarz the exceptional pairs in this block number at most
+\[
+ |E_R|^{1/2}\left(\sum_{n\le N}b_R(n)^2\right)^{1/2}
+ =o_A\left(\frac{x}{D\log R\log x}\right).
+\]
+Since $\sum_R1/\log R\ll\log\log x$ and
+$S\asymp(\log\log x)/D$, their total is $o_A(\Pi_j S)$.
+A failure of $H(64m)$ with $W_m\ge S/2$ accounts for at least
+$S/2$ such pairs. This proves $H(64m)$ with $o_A(\Pi_j)$ exceptions.
+
+\subsection{Returning to the prime}
+The following pairing extends Young's Lemma~3.3 to a dyadic multiplier.
+\begin{lemma}\label{lem:prime-fill}
+For an odd prime $P$ and dyadic $s$, $H(s(P-1))$ implies $H(4s^2P)$.
+\end{lemma}
+\begin{proof}
+Put $a=P-1$, let $\mathcal A,\mathcal B$ be disjoint sets of $a$
+points each and $e,f$ two further points. Each point carries $s$ labels indexed by
+$G_0=\mathbb F_2^{\log_2 s}$. Tensor a Paley conference matrix of
+order $P+1$ \cite[\S3]{YoungDensity} with the Walsh matrix $W_s$.
+Take $s$ copies on $\mathcal A\cup\{e,f\}$ and $s$ on $\mathcal B\cup\{e,f\}$.
+Label columns by point and inner index. Each row omits one point
+on its side, and each omission occurs $s^2$ times.
+
+For a Hadamard matrix $J_0$ of order $sa$ put
+\[
+ U=J_0\otimes I_s,\qquad V=I_{sa}\otimes W_s,\qquad
+ Z=\begin{pmatrix}U&V\\V^{\mathsf T}&-U^{\mathsf T}\end{pmatrix}.
+\]
+Since $U,V$ commute, $ZZ^{\mathsf T}=sP I$.
+Label column $(z,h,i)$ by $(z,h+i)$ with $z$ in $\mathcal A$ on the
+left, $\mathcal B$ on the right and $h,i\in G_0$. The $U$ blocks vary $h$ for fixed
+$i$ at each point. The $V$ blocks vary $i$ for fixed $h$ at one
+point. Top rows thus see all of $\mathcal A$ and one point of
+$\mathcal B$, bottom rows all of $\mathcal B$ and one point
+of $\mathcal A$, with every corresponding label once. Each pattern occurs $s^2$ times.
+
+In the direct sum pair each omission of $z\in\mathcal A$ with
+a row seeing $\mathcal B\cup\{z\}$, and conversely. Pair omissions
+of $e$ on each side with omissions of $f$ on the opposite side. The order is
+$2s^2(P+1)+2s^2a=4s^2P$. Lemma~\ref{lem:rules} gives $R(2sP,2s)$
+and filling with $W_{2s}$ finishes the proof.
+\end{proof}
+
+Take $s=2^{\max(0,6-j)}$. Doubling from $H(64m)$ gives
+$H(s(P-1))$, so Lemma~\ref{lem:prime-fill} gives $H(4s^2P)$.
+The largest $s$ occurs at $j=1$, giving $4s^2=4\cdot32^2=4096$.
+For smaller $s$ we reach $H(4096P)$ by doubling. If $j\ge6$
+then $s=1$, so the lemma already gives $H(4P)$.
+For fixed $J$ the finitely many $j<J$ cost $o_J(x/\log x)$
+exceptions. Those with $j\ge J$ have limiting proportion
+$1/\varphi(2^J)$ by Theorem~\ref{thm:sw}. Let $J$ tend to infinity.
+The same theorem gives positive relative density to the class
+$1\bmod64$, completing the proof of Theorem~\ref{thm:primes}.

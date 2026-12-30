@@ -1,0 +1,622 @@
+\section{Four doublings}\label{sec:sixteen}
+\begingroup
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\pr}{\lambda}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\Delta}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\C}{\mathcal C}
+\newcommand{\tr}{^{\mathsf T}}
+
+\begin{theorem}\label{thm:sixteen}
+For all sufficiently large $x$,
+\[
+ \#\{m\le x:m\ {\rm odd},\ H(16m)\}\gg x .
+\]
+\end{theorem}
+
+We use Young's dyadic width from Theorem~\ref{thm:young} and the
+analytic inputs of Theorems~\ref{thm:smooth}, \ref{thm:sieves}, \ref{thm:als},
+\ref{thm:tera}, \ref{thm:khale}, \ref{thm:sw} and \ref{thm:mv}.
+Lemmas~\ref{forms} and \ref{lem:short} give the linear forms and
+short interval estimates we need.
+As written, the proof uses Siegel's theorem, so its threshold is
+ineffective. With the generalized Riemann hypothesis,
+now a theorem, it is effective by Remark~\ref{rem:grh}.
+
+\subsection{Row pairing and compression}
+Young takes $c=u$, $r=2v$ and $\ell=c+r$, giving width
+$4[c,r]=8[u,v]$. We take $r=v$ and move the order two Walsh
+factor from $H_r$ to $H_\ell$. Now $d=[c,r]$ is odd and
+$N=q\ell+v$. Before the signed permutation below, the blocks
+commute as in \cite[Lemma~3.1]{YoungDensity}, giving width $4d$
+at weight $8N$. The permutation and a skew conference matrix let
+us add two summands on the same rows, halving this width to $2d$.
+
+Since $2d\equiv2\pmod4$ and $d>1$, this width cannot itself be
+filled. We compress pairs of columns to halve the weight and
+double the width. We can then add widths at weight $4N$ and
+fill with a Hadamard matrix of order $4p$.
+
+\begin{lemma}\label{thm:four}
+Let $u,v$ be positive odd integers with $v\ge2u$ and $u\equiv v\bmod 4$.
+Put $c=u$, $r=v$, $\ell=u+v$, $d=[u,v]$ and
+\[
+ t=(q+1)\ell,\qquad a=t-2u,\qquad N=t-u=q\ell+v.
+\]
+Suppose $q$ is a prime congruent to $3\bmod 4$ and all four numbers
+\[
+  2u-1,\quad 2v-1,\quad \ell-1,\quad
+  a-1=(q-1)u+(q+1)v-1
+\]
+are prime. Then $R(4N,4d)$ holds, with both $N$ and $d$ odd.
+If $R(4N,d_0)$ holds for a power of two $d_0$, then for each odd $p$
+with $p\ge dd_0$ and $H(4p)$ we have $H(16Np)$.
+\end{lemma}
+
+\begin{proof}
+We first obtain $R(8N,2d)$, then compress each pair of columns.
+\par\smallskip\noindent\emph{A quaternion identity.}
+
+Let $L(x)$ and $R_{\rm q}(x)$ denote left and right multiplication by
+a real quaternion $x$ in the basis $1,i,j,k$. In the construction of
+\cite[Lemma~3.2]{YoungDensity}, the blocks of $X_w$ are $L(x_{\alpha\beta})$ and
+those of $Y_w$ are $R_{\rm q}(x_{\alpha\beta})$, with
+\[
+ x_{\alpha\beta}=(A_0+I)_{\alpha\beta}
+       +(A_0-I)_{\alpha\beta}i+(B_0)_{\alpha\beta}(j+k).
+\]
+Here $A_0,B_0$ are symmetric, $A_0$ has zero diagonal and signs
+elsewhere, and $B_0$ is full of signs, as in
+\cite[(3.3)]{YoungDensity}.
+In particular $x_{\alpha\beta}=x_{\beta\alpha}$ as quaternions, and
+each $x_{\alpha\beta}$ is perpendicular in $\mathbb R^4$ to
+$z=(j-k)/\sqrt2$. Both properties persist when the matrix is tensored
+on the outside with a symmetric Walsh matrix and when diagonal copies
+are taken, with zero quaternion at the zero blocks.
+
+Put $S=L(z)R_{\rm q}(z)$. This is a signed permutation taking
+$(1,i,j,k)$ to $(-1,i,k,j)$. For any two of the indicated quaternions
+$x,y$ we have
+\[
+ L(x)S R_{\rm q}(y)\tr=L(xz)R_{\rm q}(\overline y z).
+\]
+Both $xz$ and $\overline y z$ have real part zero. The corresponding
+left and right multiplications are skew-symmetric and commute with
+each other. Their product is therefore symmetric.
+
+\par\smallskip\noindent\emph{The large matrices.}
+
+Take $s=4$ and a skew Paley conference matrix $C$ of order $q+1$,
+so $CC\tr=qI$ and $C\tr=-C$. Use opposite signs in the last row and
+column of the bordered quadratic character matrix.
+Define the Hadamard matrices
+\[
+ H_\ell=(W_2\otimes X_{\ell/2})(I_\ell\otimes S),\qquad
+ H_r=Y_v,\qquad
+ H_a=W_2\otimes Y_{a/2},\qquad H_c=X_c ,
+\]
+where $W_2=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$.
+The hypotheses make $\ell/2$ and $a/2$ odd. Since $\ell-1,a-1$ are prime, all
+four inputs are available. Let $K_j=I_{d/j}\otimes H_j$ for $j=r,c$.
+
+Use block indices $(g,b,i)$, where $g$ runs over the $q+1$ groups,
+$b$ runs from $1$ to $\ell$, and $i$ from $1$ to $d$. The blocks
+have side $s$. Define
+\begin{align*}
+ P_{(g,b,i),(g',b',i')}&=C_{gg'}\delta_{ii'}(H_\ell)_{bb'},\\
+ K_{(g,b,i),(g',b',i')}&=\delta_{gg'}\delta_{bb'}(K_r)_{ii'} .
+\end{align*}
+These matrices have disjoint support since $C$ has zero diagonal.
+The $(g,b,i),(g',b',i')$ block of $PK\tr$ is
+\[
+ C_{gg'}(H_\ell)_{bb'}(K_r)_{i'i}\tr.
+\]
+Apart from $C_{gg'}$ the displayed product is a symmetric block by
+the quaternion identity. That block is unchanged on interchanging
+$b,b'$ and $i,i'$ by the symmetry of the quaternion arrays.
+Consequently $PK\tr=-KP\tr$. Thus $P+K$ is a weighing matrix
+of order $std$ and weight $s(q\ell+r)=sN$. This replaces the large
+matrix of order $2std$ in Young's Lemma 3.1.
+
+\par\smallskip\noindent\emph{Labels, smaller matrix and pairing.}
+
+Use disjoint base point sets $A,B,E,F$ of sizes $a,a,c,c$. Each base
+point gives $s$ labels indexed by the last coordinate within a block.
+For the first large matrix split $A\cup E\cup F$ into $q+1$ groups of
+size $\ell$, with $E,F$ in the first. At the $\ell$ positions in that
+group list $E$ and $F$ each $c$ times and list the cyclic intervals of
+size $c$ on the remaining $\ell-2c$ points. This is possible since
+$\ell\ge3c$. In every other group list the cyclic intervals of size $c$.
+Every point occurs $c$ times. Make the same lists for a second large
+matrix with $B$ replacing $A$.
+
+Within each group the complements of the listed sets form an
+$r$-regular bipartite incidence graph between positions and points.
+Its edges partition into $r$ perfect matchings by Hall's theorem.
+Choose the matching indexed by the position of $i$ within its copy
+of $H_r$ in $K_r$. The base label of column $(g,b,i)$ is the image of
+position $b$ under that matching in group $g$. For each row of $P+K$,
+$P$ sees all points outside the row group since $i$ is fixed, and $K$
+sees exactly the complement of the listed set inside it. Each point
+seen supplies all $s$ labels once. The omission at each list position
+occurs $sd$ times.
+
+After deleting the $2c$ exceptional positions for $E,F$, the lists
+on $A,B$ give $c$-regular incidence graphs. This time partition the
+listed sets themselves into $c$ matchings on each side. Use one copy of
+\[
+ \begin{pmatrix}\widehat H_a&\widehat K_c\\
+             \widehat K_c\tr&-\widehat H_a\tr\end{pmatrix},
+\]
+where on block indices $(b,i)$ the first matrix acts on $b$ holding
+$i$ fixed, and the second acts on $i$ holding $b$ fixed. The blocks of
+$H_a$ are right quaternion multiplications and those of $K_c$ are left
+multiplications. Thus the lifted matrices commute, giving order $2sad$
+and weight $s(a+c)=sN$. Label the left half by $A$ and right half by
+$B$, choosing the matching by position within a copy of $H_c$.
+Top rows see all of $A$ plus a listed subset of $B$, and bottom rows
+all of $B$ plus a listed subset of $A$. Each pattern occurs $sd$ times
+per list position.
+
+In the direct sum pair a row missing a subset of $A$ with a row seeing
+that subset and $B$, and conversely for $B$. Pair omissions of $E$
+on each large side with omissions of $F$ on the other. All counts
+match. Each pair sees every label exactly once. The total order is
+$2sd(t+a)=4sdN$. Taking the sum and difference of each pair doubles
+the weight to $2sN$, proving $R(2sN,2d)$ by Lemma~\ref{lem:rules}.
+
+\par\smallskip\noindent\emph{Compression of the column pairs.}
+
+In the resulting matrix $W$ each column lies in a block of four
+columns labelled
+$(x,1),(x,2),(x,3),(x,4)$ for one base point $x$. Before row pairing,
+each such block in a row is either full of signs or identically zero.
+Indeed, all the input blocks are full or zero, and in a large matrix
+the two summands have disjoint block supports. Each row pair has
+complementary sets of labels, so its sum and difference retain this
+property. For each $x$ and row, precisely one block belonging to $x$
+is full since the row sees each label once.
+
+Within each block right multiply column pairs $(1,2)$ and $(3,4)$
+separately by $W_2/2$. On a pair of signs the operation is
+\[
+ (\alpha,\beta)\ \longmapsto\
+ ((\alpha+\beta)/2,(\alpha-\beta)/2).
+\]
+It produces one sign and one zero, and preserves a pair of zeros.
+The new row Gram matrix is $WW\tr/2=4NI$. Merge labels $(x,1),(x,2)$
+and separately $(x,3),(x,4)$. Each merged label occurs once on the
+nonzero entries of every row, and its class size is $4d$. This gives
+$R(4N,4d)$.
+
+If $p\ge dd_0$, then $4p\ge(4d)d_0$, so \eqref{eq:combine}
+gives the last assertion.
+\end{proof}
+
+For example, take $u=3$, $v=15$ and $q=7$. Then $\ell=18$,
+$a=138$, $N=141$ and $d=15$. The four required primes are
+$5,29,17,137$. Pairing the rows gives $R(1128,30)$ and compressing
+the columns gives $R(564,60)$ on the same $33\,840$ rows.
+Here we can fill directly. For the skew Paley conference matrix
+$C$ from the prime $59$, $(I+C)(I+C)\tr=60I$. Thus filling the
+classes of size $60$ gives $H(33\,840)$.
+
+\subsection{Counting the extra prime}
+Let $X$ tend to infinity. Put $Y=\exp((\log X)^{9/10})$, $Q=X/Y$.
+Use integer parameters in the ranges
+\[
+ 7Y\le L\le 7.01Y,\qquad 5Y\le v\le 5.2Y,\qquad Q/10\le q\le Q/3.
+\]
+Take $L\equiv2\bmod4$, $v$ odd and $q\equiv3\bmod4$ and put
+\[
+ u=L-v,\qquad n=qL+v,\qquad p=n-u-1=(q-1)L+2v-1 .
+\]
+We have $0<2u\le v$, $u$ odd and $u\equiv v\bmod4$. The five numbers required to be
+prime are $L-1,2v-1,2u-1,q,p$. Let $\pr(m)=(\log m)\ind_{m\ {\rm prime}}$
+for positive integers. With $A(L,v)=\pr(2v-1)\pr(2L-2v-1)$ put
+\[
+ T(n)=\sum_{qL+v=n}\pr(L-1)\pr(q)\pr(p)A(L,v).
+\]
+For any $n$ counted, Lemma \ref{thm:four} above gives
+$R(4n,b)$ with $b=4\operatorname{lcm}(u,v)\le 44Y^2$ and $\nu_2(b)=2$.
+We prove
+\begin{equation}\label{eq:moments}
+ \sum_n T(n)\gg XY,\qquad \sum_n T(n)^2\ll XY^2 .
+\end{equation}
+Cauchy--Schwarz will give $\gg X$ distinct such $n$, all at most $4X$.
+
+The new primality condition is on $p=n-u-1$. To keep its weight
+out of the mean square, we count representations of $p$ first.
+For this lower bound restrict to $q\equiv3,L\equiv2\bmod8$.
+Reorganize the sum by the extra prime $p$, and write
+\[
+ F_A(p)=\sum_{(q-1)L+2v-1=p}\pr(q)\pr(L-1)A(L,v)
+\]
+with these stronger congruences and the original intervals, requiring $v\equiv1\bmod4$.
+The definition is for every integer $p$, irrespective of primality.
+
+Summing the error against $\pr(p)$ costs a factor $(\log X)^{1/2}$
+by Cauchy--Schwarz. To absorb this loss in the estimate corresponding
+to \eqref{replace}, we let $z$ grow with $X$, taking
+$z=(\log X)^{12}=(\log Y)^{40/3}\le(\log Y)^{14}$.
+Use the same $\C_z$ as in Section~\ref{sec:almost} and put
+\[
+ A_z(L,v)=\C_z(2v-1)\C_z(2L-2v-1).
+\]
+We will show
+\begin{align}
+ \sum_{p\in\mathbb Z}|F_A(p)-F_{A_z}(p)|^2
+ &\ll XY^2(\log X)^{-3},\label{four:replace}\\
+ \sum_{\substack{X\le p\le1.01X\\p\equiv5\bmod8}}\pr(p)F_{A_z}(p)
+ &\gg XY.\label{four:model}
+\end{align}
+By Cauchy--Schwarz and $\sum_{p\le 2X}\pr(p)^2\ll X\log X$
+the replacement costs $O(XY/\log X)$, proving the first estimate
+in \eqref{eq:moments}.
+
+\subsection{Replacing the two small prime weights}
+Write $D_z=A-A_z$. On expanding the square over all integers $p$ in
+\eqref{four:replace}, let $h=v'-v$. The matching condition is
+\[
+ qL-q'L'=k,\qquad k=L-L'+2h,\qquad g=(L,L')\mid 2h .
+\]
+For $k=0$ we have $q=q'$ and $L=L'$ since the primes exceed the entire
+$L$ range. Then $h=0$ and the contribution is $O(XY(\log X)^8)$
+by trivial bounds on the weights, negligible in \eqref{four:replace}.
+
+For $k\ne0$ put
+\[
+ \Gamma_z(L,L',h)=\frac1Y
+ \sum_{\substack{v,v+h\ {\rm in\ range}\\v,v+h\equiv1\bmod4}}
+ D_z(L,v)D_z(L',v+h).
+\]
+This sum is independent of $q,q'$ because the original square was summed
+over all $p$. For each fixed $L,L',h$ the sum of $\pr(q)\pr(q')$
+over matching pairs is
+\[
+ \ll \frac{Xg}{Y^2}G(LL'k).
+\]
+Indeed we may drop the classes of $q,q'$ modulo eight for this upper
+bound. The solutions form a progression with slopes $L'/g,L/g$,
+whose determinant up to sign is $k/g$. Enlarge the index interval to
+length $\asymp Xg/Y^2=X^{1-o(1)}$. Apply Theorem~\ref{thm:sieves} and cancel
+the two logarithms with the weights.
+
+Use the measure
+\[
+ \int f\,d\mu=Y^{-3}\sum_{L,L',h}
+ \pr(L-1)\pr(L'-1)f(L,L',h)
+\]
+on $L,L'$ in range and congruent to two modulo eight, $|h|\le Y/5$,
+$k\ne0$. After division by $XY^2$, the absolute off-diagonal
+contribution is bounded by a constant times
+\[
+ \int g\ind_{g\mid 2h}G(LL'k)|\Gamma_z|\,d\mu .
+\]
+We claim
+\begin{equation}\label{four:holder}
+ \int(g\ind_{g\mid 2h}G(LL'k))^{4/3}\,d\mu\ll1,\qquad
+ \int |\Gamma_z|^4\,d\mu\ll z^{-1}.
+\end{equation}
+These imply \eqref{four:replace} by H\"older and $z^{-1/4}=(\log X)^{-3}$.
+
+For the first estimate use $G(LL'k)\le G(L)G(L')G(k)$.
+For $g>Y^{1/10}$ require only that $g$ divide $L,L',2h$ and
+use $G(j)=Y^{o(1)}$ for nonzero $|j|\ll Y$. There are $O((Y/g)^3)$
+triples, since $h$ runs over multiples of $g/(2,g)$. This costs
+$Y^{o(1)}\sum_{g>Y^{1/10}}g^{4/3-3}=o(1)$.
+For $g\le Y^{1/10}$ require only divisibility again. At fixed
+$L,L'$ the nonzero $k$ are distinct multiples of $g$ of size $O(Y)$.
+Thus the $h$ sum of $G(k)^{4/3}$ is $\ll YG(g)^{4/3}/g$,
+since $\sum_{1\le j\le U}G(j)^2\ll U$ by divisor expansion.
+Bound $G(L)^{4/3}\le G(L)^2$ and apply Theorem~\ref{thm:sieves}
+with $J=2$ and modulus $[8,g]\le8g\le Y^{1/5}$. Since
+$G([8,g])\ll G(g)$, the $L$ sum with weight $\pr(L-1)G(L)^{4/3}$
+is $\ll YG(g)^{O(1)}/g$. The same holds for $L'$. The normalized
+bound follows from $\sum_g G(g)^{O(1)}g^{-5/3}<\infty$.
+
+For the second estimate we may restore $k=0$ in this nonnegative
+fourth moment. Expand with independent $v_1,\ldots,v_4$.
+The fixed forms in the seven variables are $L-1,L'-1$ and, for each $i$,
+\[
+ 2v_i-1,\quad 2L-2v_i-1,\quad 2(v_i+h)-1,\quad
+ 2L'-2(v_i+h)-1 .
+\]
+All eighteen have pairwise nonproportional linear parts. Their values
+are odd and $\asymp Y$. The factor $Y^{-7}$ cancels the volume scale.
+Apply Lemma~\ref{forms} to the $2^8$ terms with error
+$O((\log Y)^{-20})$ after normalization. As in \eqref{holder},
+the common product through $z$ is bounded and the products beyond
+$z$ are $1+O(1/z)$. The signs sum to zero. Since
+$(\log Y)^{-20}=o(1/z)$ this proves \eqref{four:holder}.
+
+\subsection{A lower bound for the model}
+Fix a nonnegative smooth $\phi\le1$ supported inside $(-3.24,-3.12)$
+with positive integral, and choose $0\le b\le1$ as in \eqref{short}.
+For $L,q$ in their intervals, $X\le p\le 1.01X$, and
+$L\equiv2,q\equiv3,p\equiv5\bmod8$, give the triple mass
+\[
+ \pr(L-1)\pr(q)\pr(p)b(q/Q)
+ \int_p^{p+1}\phi\left(Q\log\frac{qL}{t}\right)\,dt .
+\]
+Denote the resulting measure by $\sigma$. For any triple of positive mass,
+$v=(p+1-(q-1)L)/2$ is an integer equal to one modulo four. For a point
+$t$ in the integral with $s=Q\log(qL/t)$ in the support,
+\[
+ \frac{2v}Y=\frac LY-\frac pX s+O(1/Y+1/Q).
+\]
+The right side lies strictly between $10$ and $10.4$ for all large $X$.
+Thus the left side of \eqref{four:model} is at least the $\sigma$-integral
+of $A_z(L,v)$, because the smoothing factors are at most one.
+
+\subsubsection{Mass in residue classes}
+For any fixed $B_1,A_1>0$ let $d\le(\log X)^{B_1}$ be odd and squarefree.
+In each class $(L,q,p)$ modulo $d$ satisfying
+$(pq(L-1),d)=1$ the mass equals
+\begin{equation}\label{eq:class}
+ \frac{M_0}{\varphi(d)^3}+O_{A_1,B_1}(XY(\log X)^{-A_1}),
+ \qquad M_0\asymp XY
+\end{equation}
+with $M_0$ independent of $d$ and the class. Other classes have zero mass
+for large $X$ since the three primes exceed $d$.
+
+Indeed, combine the classes with those modulo eight. Apply \eqref{short}
+at modulus $8d$ with $I=[7,7.01]$ and $a_L=\pr(L-1)$ on the specified
+class and interval and zero elsewhere. Its error after integrating
+against the prime weights on $[p,p+1]$ is at most
+\[
+ \left(\sum_{p\le2X}\pr(p)^2\right)^{1/2}
+ \left(\int_X^{2X}|E(t)|^2\,dt\right)^{1/2}
+ \ll_A XY(\log X)^{(1-A)/2}.
+\]
+In this bound the first sum may run over all positive integers and
+$A$ can be taken arbitrarily large. By Siegel--Walfisz and partial
+summation in the indicated reduced classes,
+\begin{align*}
+ \sum_L a_L/L
+   &=\frac{\log(7.01/7)}{\varphi(8d)}+O_C((\log X)^{-C}),\\
+ \sum_{p}\pr(p)\int_p^{p+1}t\,dt
+   &=\frac{(1.01^2-1)X^2}{2\varphi(8d)}+O_C(X^2(\log X)^{-C}),
+\end{align*}
+where the latter sum is restricted to the indicated $p$ interval and
+class. Here $\log Y=(\log X)^{9/10}$ so every required logarithmic saving
+at scale $X$ is obtained by taking a larger fixed exponent at scale $Y$.
+This proves \eqref{eq:class} with
+\[
+ M_0=\frac{(1.01^2-1)X^2\log(7.01/7)}
+ {2Q\varphi(8)^3}\int\phi(s)e^{s/Q}\,ds .
+\]
+
+\subsubsection{Two local exclusions}
+For an odd prime $\ell\le z$ let $\rho_\ell$ be the fraction of
+triples modulo $\ell$ with $pq(L-1)\ne0$ for which at least one of
+\[
+ 2v-1=p-(q-1)L,\qquad
+ 2u-1=(q+1)L-p-2
+\]
+vanishes modulo $\ell$. The fraction is relative to the $(\ell-1)^3$
+allowed triples. It is less than one, since $(L,q,p)=(0,1,-1)$ works
+at every odd prime. Also
+\[
+ \rho_\ell=2/\ell+O(1/\ell^2).
+\]
+For each allowed $(L,q)$ the two forbidden values of $p$ are distinct
+since equality would force $L=1$, excluded by $(L-1,\ell)=1$. The first is zero only if $L=0$
+or $q=1$, and the second only if $(q+1)L=2$. There are $O(\ell)$
+exceptional pairs. Thus the independent survival probability satisfies
+\begin{equation}\label{eq:survive}
+ \prod_{3\le\ell\le z}(1-\rho_\ell)\asymp(\log z)^{-2}
+\end{equation}
+by Mertens, with products here and below over primes.
+
+\subsubsection{A lower sieve at polylogarithmic level}
+For completeness we explain how \eqref{eq:class} gives at least a fixed
+fraction of the independent prediction. Group the odd primes up to $z$
+into nonempty bands $(z^{2^{-i-1}},z^{2^{-i}}]$ for $i\ge0$.
+In each band the sum of $\rho_\ell$ is bounded by an absolute constant $C$
+by Mertens, and the survival probability is at least some $c>0$.
+For each triple let $N_i$ count its failed primes in band $i$.
+For an integer $K$ to be fixed put $k_i=2(K+i)$ and
+\[
+ U_i=\sum_{j=0}^{k_i}(-1)^j\binom{N_i}{j},\qquad
+ V_i=U_i-\binom{N_i}{k_i+1},\qquad I_i=\ind_{N_i=0}.
+\]
+Then $0\le I_i\le U_i$ and $I_i\ge V_i$. Telescoping gives
+\[
+ \prod_i I_i\ge
+ \prod_i U_i-\sum_i(U_i-V_i)\prod_{j\ne i}U_j .
+\]
+In the independent model with failure probabilities $\rho_\ell$,
+$\E U_i\ge c$ and $\E(U_i-V_i)\le C^{k_i+1}/(k_i+1)!$.
+Choose $K$ so large that the sum of the latter bounds over all $i\ge0$
+is at most $c/2$. By independence across bands the expectation of the
+right hand side is at least $\tfrac12\prod_i\E U_i$, hence at least half
+the product in \eqref{eq:survive}.
+
+Expanding the right hand side uses only products of failure indicators
+at distinct primes with product
+\[
+ d\le z^{\sum_{i\ge0}(k_i+1)2^{-i}}=z^{O(K+1)}.
+\]
+Each squarefree $d$ occurs with coefficient of absolute value at most
+one, since the band counts identify the term. The Chinese remainder
+theorem and \eqref{eq:class} give the same expectation times $M_0$,
+up to a negligible error. Indeed there are at most $(\log X)^{O_K(1)}$
+moduli and at most $d^3$ classes for each, and $A_1$
+can be chosen after $K$. Thus
+\[
+ \int \prod_i I_i\,d\sigma\gg XY/(\log z)^2 .
+\]
+Since the two forms are odd and their Cram\'er normalizing factors
+together are $\asymp(\log z)^2$, this proves \eqref{four:model}.
+
+\subsection{The second moment of the five prime weights}
+We prove, with $T$ weighted by all five prime logarithms,
+\begin{equation}\label{eq:four-second}
+ \sum_n T(n)^2\ll XY^2 .
+\end{equation}
+All possible $n$ are in $[0,4X]$. Throughout this estimate one may discard
+the condition $q\equiv3\pmod4$ for upper bounds.
+
+Consider two representations, with parameters $(L,v,q)$ and
+$(L',v',q')$. Write $u=L-v$, $u'=L'-v'$ and $g=(L,L')$.
+For fixed $L,L',v,v'$ the two congruences for $n$ are
+\[
+ n\equiv v\pmod L,\qquad n\equiv v'\pmod {L'}.
+\]
+Compatibility requires $g\mid v-v'$. The combined
+step is $LL'/g$. There are $O(Xg/Y^2)$ candidate values of $n$,
+each determining $q,q'$ uniquely.
+
+First discard all pairs with $v=v'$ or $u=u'$. For fixed $g$ there
+are $O((Y/g)^2)$ choices of $L,L'$ and then $O(Y)$ choices of
+$v,v'$ under either equality. Bounding every logarithm by $O(\log X)$,
+their total contribution is
+\[
+ \ll (\log X)^{10}\sum_{g\le 8Y}
+ \frac{Y^2}{g^2}\,Y\,\frac{Xg}{Y^2}
+ \ll XY(\log X)^{10}\log Y=o(XY^2).
+\]
+In the remaining pairs the four integers
+\[
+ r_1=v,\qquad r_2=v',\qquad r_3=u+1,\qquad r_4=u'+1
+\]
+are distinct. Indeed the first two are at least $5Y$ and the last
+two are at most $2.01Y+1$. Put
+\[
+ \mathfrak D=LL'\prod_{i<j}(r_i-r_j).
+\]
+The four large prime values as functions of $n$ are
+\[
+ (n-r_1)/L,\qquad (n-r_2)/L',\qquad n-r_3,\qquad n-r_4 .
+\]
+In the progression index they are integral linear forms. At every
+prime $\ell\ge7$ not dividing $\mathfrak D$ they exclude four distinct classes,
+since the progression step and both denominators are invertible modulo
+$\ell$. We claim that the number of candidates passing these four
+primality tests, with the original size restrictions, is
+\begin{equation}\label{eq:four-large}
+ \ll \frac{Xg}{Y^2(\log X)^4}G(\mathfrak D)^2.
+\end{equation}
+
+For completeness take an index interval of length
+$M\asymp Xg/Y^2=X^{1-o(1)}$ containing all candidates. Each required
+prime exceeds $M^{1/100}$. Apply Theorem~\ref{thm:als} as in
+\cite[Lemma~5.1]{YoungDensity}, using the primes just specified up to $M^{1/100}$
+and the squarefree denominator cutoff $\sqrt M$. The numerator is
+$O(M)$. Before the cutoff, the denominator is
+\[
+ \prod_{\substack{7\le\ell\le M^{1/100}\\
+                 \ell\ {\rm prime},\ \ell\nmid\mathfrak D}}(1-4/\ell)^{-1}
+ \gg (\log M)^4/G(\mathfrak D)^2,
+\]
+by Mertens' theorem. Indeed, for $\ell\ge7$ the cost of omitting
+a prime dividing $\mathfrak D$ is at most $(1+4/\ell)^2$, since
+$(1-t)(1+t)^2=1+t(1-t-t^2)\ge1$ for $0\le t\le4/7$.
+In the expansion over squarefree $e$, a fraction $4/\ell$
+of the unrestricted weight contains $\ell$. Thus the weighted mean of
+$\log e$ is at most $4\sum_{\ell\le M^{1/100}}\log(\ell)/\ell
+=(0.04+o(1))\log M$, summing over primes. Hence at most a fraction
+$0.08+o(1)$ of the weight has $e>\sqrt M$ by Markov's inequality.
+This proves \eqref{eq:four-large}.
+
+\subsubsection{Averaging the remaining factors}
+Put
+\[
+ w(L,v)=\pr(2v-1)\pr(L-1)\pr(2L-2v-1).
+\]
+Give each quadruple in the remaining ranges, with $\mathfrak D\ne0$ but without
+the compatibility constraint, mass
+$Y^{-4}w(L,v)w(L',v')$, and call this measure $\mu$.
+The four large logarithms cancel the logarithmic denominator in
+\eqref{eq:four-large}. It therefore suffices to prove
+\[
+ \int g{\bf1}_{g\mid v-v'}G(\mathfrak D)^2\,d\mu\ll1.
+\]
+By H\"older it is enough to bound
+\begin{equation}\label{eq:four-holder}
+ \int g^{3/2}{\bf1}_{g\mid v-v'}\,d\mu\ll1,
+ \qquad
+ \int G(\mathfrak D)^6\,d\mu\ll1.
+\end{equation}
+
+We record the two applications of Theorem~\ref{thm:sieves} used here.
+Uniformly for $m\le Y^{1/10}$, any class $a\bmod m$, any fixed
+$J\ge0$ and any shift $|z|\le 40Y$, one has
+\begin{align}
+ \sum_{\substack{L\equiv a\bmod m\\L\ne z}}
+ \pr(L-1)\pr(2L-2v-1)G(L-z)^J
+ &\ll_J \frac{Y}{m}G(m)^{O_J(1)}G(2v-1),\label{eq:four-L}\\
+ \sum_{\substack{v\equiv a\bmod m\\v\ne z}}
+ \pr(2v-1)G(v-z)^J
+ &\ll_J \frac{Y}{m}G(m)^{O_J(1)}.\label{eq:four-v}
+\end{align}
+The sums are restricted to the original intervals. For $J=0$ one
+may include the omitted point. For \eqref{eq:four-L} the determinant
+of the two forms is $1-2v$, so the product of slopes and determinant
+has prime divisors only from $2(2v-1)$. On the support of
+$\pr(2v-1)$ the factor $G(2v-1)$ is bounded by an absolute constant.
+In both bounds the prime values are $\asymp Y$, and the logarithmic
+weights cancel the sieve losses.
+
+For the first integral of \eqref{eq:four-holder}, fix
+$g\le Y^{1/10}$ and relax the gcd condition to $g\mid L,L'$.
+For each common class $a$ of $v,v'$ modulo $g$,
+\eqref{eq:four-L} with $J=0$ followed by \eqref{eq:four-v} with
+$J=0$ gives
+\[
+ \sum_{\substack{L\equiv0\bmod g\\v\equiv a\bmod g}}w(L,v)
+ \ll (Y/g)^2G(g)^{O(1)} .
+\]
+After squaring and summing over classes the normalized contribution is
+\[
+ \ll \sum_g g^{-3/2}G(g)^{O(1)}<\infty .
+\]
+For $g>Y^{1/10}$ there are $O(Y^4/g^3)$ quadruples at each $g$
+since $L,L'$ are multiples of $g$ and $v\equiv v'\bmod g$.
+These terms contribute
+\[
+ O\left((\log Y)^6\sum_{g>Y^{1/10}}g^{-3/2}\right)=o(1).
+\]
+
+For the second integral, submultiplicativity and the arithmetic-geometric
+mean inequality bound $G(\mathfrak D)^6$ by the average of $G(f)^{48}$ over
+the eight factors $f=L,L',r_i-r_j$ of $\mathfrak D$. With the exception of
+$r_1-r_2=v-v'$, each factor has coefficient $1$ or $-1$ in
+$L$ or $L'$. Sum first over that variable in \eqref{eq:four-L}
+with $m=1$, $J=48$ and the resulting shift, then use the unweighted
+version in the other variable. This costs $O(Y^2)$ on the support
+of the $v,v'$ weights. The $v,v'$ sums now cost $O(Y^2)$
+by \eqref{eq:four-v}. For the exceptional factor use both unweighted
+$L$ estimates first, then \eqref{eq:four-v} at $J=48$ and shift $v'$
+and finally the unweighted $v'$ estimate. The normalization by $Y^4$
+proves the second bound in \eqref{eq:four-holder}, completing
+\eqref{eq:four-second}.
+
+\subsection{Counting the odd parts}
+By \eqref{eq:moments} and Cauchy--Schwarz at every sufficiently
+large scale $X$ there are at least $cX$ usable odd $n\le4X$ for
+an absolute $c>0$. Use the primes $P\in\cP$ of
+Lemma~\ref{lem:aux}, for which $H(4P)$ holds and
+$S=\sum_{P\in\cP}1/P\to\infty$. For each $P$ take $X=x/(4P)$
+and $Y=\exp((\log X)^{9/10})$. The bounds apply uniformly since
+$X\ge x^{9/10}/4$. For each usable $n$, Theorem~\ref{thm:young}
+with argument $2n$ and $U=4x$ gives $R(4n,d_0)$ for a dyadic
+$d_0\le(\log\log(4x))^{o(1)}$. Thus $[u,v]d_0\le11Y^2d_0\le P$.
+Lemma~\ref{thm:four} gives $H(16Pn)$ and $Pn\le x$.
+
+Count each usable $n$ at most once per $P$, and let $B_m$ count the
+pairs giving $m=Pn$. We have
+\[
+ \sum_{m\le x} B_m\ge cxS/4,\qquad
+ \sum_{m\le x} B_m^2\le
+ \sum_{m\le x}\left(\sum_{\substack{P\in\cP\\P\mid m}}1\right)^2
+ \le x(S+S^2)
+\]
+by counting multiples of single primes and of pairs of distinct primes.
+Thus $\gg x$ distinct odd $m$ occur by Cauchy--Schwarz. This proves
+Theorem \ref{thm:sixteen}.
+
+\endgroup

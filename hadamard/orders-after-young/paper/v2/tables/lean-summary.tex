@@ -1,0 +1,87 @@
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Scope of the audits by result. Files in \lean{BV/WithBV/}
+are relative to that directory. A named part or variant covers only
+the assertion specified here. The remaining assertions in that row
+are on paper.}\label{tab:lean-summary}
+\begin{tabular}{@{}p{0.11\textwidth}p{0.85\textwidth}@{}}
+\toprule
+Result & Corresponding Lean statements and scope\\
+\midrule
+\ref{lem:rules} & Filling and pairing are \lean{Young.R.fill} in
+\lean{Young/Widths.lean} and \lean{Young.Pairs.combine} in
+\lean{Young/Pairing.lean}. Addition is used internally.\\
+\ref{thm:young} & \lean{Young.widths_of_smooth} in \lean{Young/Smooth.lean}
+gives the width scale from smooth sums. See \lean{Young.auxiliaryPrime}
+in \lean{Young/Auxiliary.lean} and \lean{Young.Tuples.width_of_valid}
+in \lean{Young/TupleCounts.lean} for the prime and tuple constructions.\\
+\ref{thm:smooth} & \lean{Young.threeLogSmooth} in \lean{Young/Three/Top.lean},
+with no hypotheses.\\
+\ref{thm:sieves} & Special cases \lean{Young.PrimesReview.youngLemma51}
+and \lean{youngLemma52} in \lean{PrimesSieve.lean}.\\
+\ref{thm:als} & Integer interval variant \lean{ReviewSieve.arithLS_proved}
+in \lean{Sharp/BridgeArithLS.lean}, with numerator
+$N+5Q^2(\lfloor\log_2 Q\rfloor+2)$.\\
+\midrule
+\ref{thm:almost} & Odd case \lean{Young.Published.six_doublings} in
+\lean{AfterYoung.lean}. See item A for the consequences.\\
+\ref{thm:tera} & Full interval case of the input \lean{Review.Lemma1.TeravainenThm11}
+in \lean{Review/Lemma1/Tera.lean}. See Table~\ref{tab:estimates}.\\
+\ref{thm:khale} & \lean{ShortKhale.khaleThm11} in \lean{ShortKhale/GRH.lean},
+with no hypotheses.\\
+\ref{thm:sw} & See the variants of Siegel's theorem and Siegel--Walfisz in
+Table~\ref{tab:lean-F}. No single audit of the collection.\\
+\ref{thm:mv} & Paper input. No separate claim for the displayed general bound.\\
+\ref{prop:width} & \lean{Review.Combined.width_of_two} in \lean{Published.lean}
+gives triples. \lean{Review.Almost.IntermediateWidth.almostWidth} in
+\lean{Intermediate.lean} uses the smooth sums to give widths.\\
+\ref{forms} & Specializations in items A and C, including
+\lean{Review.Lemma1.lemma1_weak} in \lean{Review/Lemma1/Weak.lean}.
+The full error estimate is on paper.\\
+\ref{lem:short} & Variant \lean{ShortKhale.short_of_khaleRegion12}
+in \lean{ShortKhale/Final.lean}. See item A.\\
+\ref{lem:aux} & The full asymptotic for the reciprocal sum is on paper.\\
+\ref{rem:grh} & Nonvanishing in \cite{RHLean}, \lean{src/Main.lean}.
+The effective thresholds and shorter ranges are on paper.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Scope of the audits for Sections~\ref{sec:primes}
+to~\ref{sec:obstructions}. Paths follow Table~\ref{tab:lean-summary}.}
+\label{tab:lean-later}
+\begin{tabular}{@{}p{0.11\textwidth}p{0.85\textwidth}@{}}
+\toprule
+Result & Corresponding Lean statements and scope\\
+\midrule
+\ref{thm:primes} & \lean{Young.Published.prime_targets} and
+\lean{Young.Published.primes_one_mod_64} in \lean{AfterYoung.lean}.\\
+\ref{thm:bv} & Fixed exponent variant \lean{Young.Analytic.bv} in
+\lean{BV.lean}, with $\pi(x)$ in the main term.\\
+\ref{lem:prime-fill} & \lean{Young.primeFill} in \lean{Young/PrimeFill.lean}
+takes $s>0$ and $H(s)$, available for dyadic $s$.\\
+\ref{thm:sixteen} & \lean{Young.Published.four_doublings} in \lean{AfterYoung.lean}.\\
+\ref{thm:four} & \lean{Restore.fourMatrix} in \lean{RestoreStatements.lean}
+in the restoration gives $R(4N,4d)$. See item C for filling.\\
+\midrule
+\ref{thm:explicit} & \lean{Young.Published.sharp_weak} in \lean{Sharp/SharpUniform.lean}.\\
+\ref{thm:bmor} & Consequence of the input \lean{ReviewCutoff.BMORTheorem12}
+in \lean{Sharp/PublishedBMOR.lean}.\\
+\ref{thm:helf} & Input \lean{Young.Explicit3.HelfgottWeak} in \lean{Explicit3/SupC.lean}.\\
+\ref{lem:good} & Level bounds \lean{Young.Published.middle}, \lean{few}
+and \lean{weak} in \lean{Sharp/SharpLevels.lean}.\\
+\ref{prop:exact} & \lean{Young.Published.packets} in the same file gives cost
+$2091$. \lean{Young.Published.block} in \lean{Sharp/SharpUniform.lean}
+uses the exceptional count internally.\\
+\midrule
+\ref{thm:prefix} & \lean{Obstructions.prefix_bound_real} in
+\lean{Horizon.lean}, from \lean{prefix_bound} in \lean{Prefix.lean}.\\
+\ref{thm:rules} & \lean{Obstructions.finite_rules} in
+\lean{FiniteRules.lean} gives both conclusions.\\
+\ref{thm:square} & \lean{Obstructions.square_obstruction} in
+\lean{Square.lean} uses the cyclic coefficients.\\
+\bottomrule
+\end{tabular}
+\end{table}

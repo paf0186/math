@@ -1,0 +1,120 @@
+\section{Introduction}
+
+A real Hadamard matrix of order $v$ is a matrix
+$J\in\{-1,1\}^{v\times v}$ with $JJ^{\mathsf T}=vI$.
+Write $H(v)$ for its existence and count the distinct orders by
+\[
+ D(x)=\#\{1\le v\le x:H(v)\}.
+\]
+For $v>2$ we must have $4\mid v$. After making the first row
+positive by column sign changes, the four sign pairs in rows two
+and three occur equally often by orthogonality. The Hadamard
+conjecture asserts that $4\mid v$ suffices.
+
+Using Paley matrices, de Launey and Gordon
+\cite[abstract and proof of Theorem~1.3]{deLauneyGordon} obtained
+$D(x)\ge(x/\log x)\exp((C+o(1))(\log\log\log x)^2)$
+with $C=0.8178\ldots$.
+Young \cite[Corollary~1.2]{YoungPackets} proved
+$D(x)\gg x/8^{\log^* x}$ even for symmetric matrices, where
+$\log^* x$ counts binary logarithms down to at most two.
+He then proved positive lower density by constructing $H(64m)$
+for a positive lower proportion of odd integers $m$
+\cite[Theorem~1.1]{YoungDensity}.
+
+Theorem~\ref{thm:almost} shows that $H(64m)$ holds for almost
+every odd $m$. By doubling, almost every multiple of $64$ is a
+Hadamard order. In particular
+\[
+ \liminf_{x\to\infty}\frac{D(x)}x\ge\frac1{64}.
+\]
+
+Young uses square matrices $W$ with entries in $\{0,1,-1\}$ and
+$WW^{\mathsf T}=tI$. The weight is $t$. The columns fall into $t$
+classes of a common size called the width, with one nonzero entry
+per class in each row. At fixed weight the widths add under direct
+sums. For weight $8n$ Young obtains a dyadic width $d$ for every
+$n$ and a width $8b$ with $b$ odd for many odd $n$.
+Since $\gcd(d,8b)\mid8$, these widths generate $8p$ for $p\ge bd$.
+We choose primes $p$ with $H(p-1)$, so Young's construction
+and doubling give $H(8p)$. Filling the classes with this matrix
+gives $H(64pn)$.
+
+We obtain the second width for almost every odd $n$ by writing
+$n=qL+2v$ with $q,2L-1,2v-1,2L-4v-1$ prime. Averaging over $n$
+lets us replace the two conditions involving $v$ by congruences
+and count $qL$ in a short interval. The sum of reciprocals of
+the available primes $p$ tends to infinity. Counting divisors $p$
+and the exceptional cofactors $m/p$ gives a factorization $m=pn$ with both widths
+and $p\ge bd$ for almost every odd $m$.
+
+A set of density zero could contain every prime. In
+Theorem~\ref{thm:primes} we factor the predecessor of a prime $P$
+and count the exceptional cofactors with their multiplicities.
+This gives $H(4096P)$ with $o(x/\log x)$ exceptions up to $x$. In the
+progression $P\equiv1\pmod{64}$ we get $H(4P)$ with the same
+exceptional set bound.
+
+Theorem~\ref{thm:sixteen} gives $H(16m)$ for a positive lower
+proportion of odd $m$. A skew conference matrix lets us superpose two
+blocks in Young's construction. We then compress pairs of columns
+with equal supports. The construction requires one more prime.
+We count representations of this prime first, then bound the number
+of representations of the same odd part.
+
+Theorems~\ref{thm:almost}, \ref{thm:primes} and \ref{thm:sixteen}
+use the unrefereed preprint of
+Ter\"av\"ainen \cite[Theorem~1.1]{Teravainen} to count linear
+forms in primes, and Khale's zero-free region
+\cite[Theorem~1.1]{Khale} to count products in short intervals.
+The prime case also uses Bombieri--Vinogradov. As written, the
+proofs use Siegel's theorem, so their thresholds are ineffective.
+The generalized Riemann hypothesis for Dirichlet $L$-functions is
+now proved, by Alp\"oge \cite{Alpoge}, with a proof in Lean
+\cite{RHLean}. With it the
+thresholds of Theorems~\ref{thm:almost}, \ref{thm:primes} and
+\ref{thm:sixteen} are effective (Remark~\ref{rem:grh}). We have not
+computed them.
+
+For the dyadic widths we prove that every $n\ge2^{3900}$ is a
+sum of three positive integers with no prime factor exceeding
+$(\log n)^{200}$ (Theorem~\ref{thm:smooth}).
+Theorem~\ref{thm:explicit} makes Young's density argument effective
+using Bennett et al.~\cite{BMOR} and a weak form of Helfgott's
+minor arc estimate with corrected constants
+\cite{Helfgott,HelfgottBook,GoldbachCorrection}.
+We obtain $D(x)\ge 2^{-1678}x$ for $x\ge1$ and
+$D(x)>x/3\,264\,000\,000$ for $x\ge2^{2^{2^{1769}}}$. Below this threshold we construct
+$H(2^{1677}n)$ for at least half the integers $1\le n\le x/2^{1677}$.
+The same count, applied to $n=(p-1)/2^{1677}$, supplies primes
+with $H(p-1)$ at the threshold.
+
+Section~\ref{sec:obstructions} bounds the lengths attainable by
+several constructions of complementary sequences. For instance,
+a fixed word of unit vectors in $\mathbb R^r$ has only
+$O(r\log X)$ complementary prefixes of length at most $X$.
+Whether a fixed number of doublings suffices for every odd part
+remains open here.
+
+\paragraph{Formal verification.}
+Young's positive density theorem is proved in Lean~4 with Mathlib,
+with no hypotheses. Each of our main results is proved in Lean from
+the published theorems it cites (Ter\"av\"ainen \cite{Teravainen}, Khale \cite{Khale}, Bennett et al.\
+\cite{BMOR} and a weak form of Helfgott's estimate \cite{Helfgott}), which enter the Lean proofs
+as explicit hypotheses; Table~\ref{tab:lean-headlines} lists them.
+The Lean code is public (see the section on Lean proofs before the
+appendices) and Appendix~\ref{app:verification} describes what it
+checks.
+
+AI agents (OpenAI Codex and Anthropic Claude) produced the new
+results and proofs in this paper using Young's framework.
+Appendix~\ref{app:referee} reports the independent checks of the
+arguments and numerical calculations.
+The proofs of the main results do not use the generalized Riemann
+hypothesis. Remark~\ref{rem:grh} uses it, as a theorem, for the
+effective thresholds and for shorter intervals in
+Proposition~\ref{prop:width}.
+
+In divisibility formulas $[a,b]$ denotes the least common multiple,
+$(a,b)$ the greatest common divisor and $\nu_2(a)$ the exponent of
+two in $a$. Logarithms are natural unless otherwise indicated.

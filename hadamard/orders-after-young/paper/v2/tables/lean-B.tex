@@ -1,0 +1,61 @@
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Item B. Alternative deductions for primes. In \lean{BV/WithBV}
+the first three pairs of rows use \lean{Published.lean},
+\lean{AlmostResults.lean} and \lean{PrimesClosed.lean}, respectively.
+The last pair is in \lean{PrimesFinal.lean} in the restoration.}\label{tab:lean-B}
+\begin{tabular}{@{}p{0.46\textwidth}p{0.50\textwidth}@{}}
+\toprule
+Statement & Lean theorem\\
+\midrule
+\RR For each $\epsilon>0$ and all large $x$, at most
+$\epsilon x/\log x$ primes $P\le x$ have no $H(4096P)$
+& \RR \lean{Review.Combined.prime_targets_two}; from
+  \lean{TeravainenThm11} and \lean{KhaleThm11}\\
+\RR For each $\epsilon>0$ and all large $x$, at most an $\epsilon$
+fraction of the primes $P\le x$, $P\equiv1\pmod{64}$, have no $H(4P)$
+& \RR \lean{Review.Combined.primes_one_mod_64_two}; from the same two\\
+\RR The first statement
+& \RR \lean{Review.Combined.prime_targets_of_short}; from
+  \lean{Lemma1AlmostFromTwo} and \lean{Short}\\
+\RR The second statement
+& \RR \lean{Review.Combined.primes_one_mod_64_of_short}; from the same
+  two\\
+\RR The first statement
+& \RR \lean{Young.PrimesReview.prime_targets_closed} from \lean{ThreeLogSmooth} and \lean{AlmostWidth}\\
+\RR The second statement
+& \RR \lean{Young.PrimesReview.primes_one_mod_64_closed} from the same two\\
+\RR The first statement, from \lean{AlmostWidth} only
+& \RR \lean{Young.PrimesReview.prime_targets_final}\\
+\RR The second statement, from \lean{AlmostWidth} only
+& \RR \lean{Young.PrimesReview.primes_one_mod_64_final}\\
+\bottomrule
+\end{tabular}
+
+\bigskip
+\begin{tabular}{@{}p{0.27\textwidth}p{0.37\textwidth}p{0.3\textwidth}@{}}
+\multicolumn{3}{@{}l}{\emph{Hypotheses}}\\
+\toprule
+Lean hypothesis & What it states & Source\\
+\midrule
+\RR \lean{ThreeLogSmooth} (fifth and sixth rows) & \RR As in item A & \RR Theorem~\ref{thm:smooth}; proved in Lean (item E)\\
+\RR \lean{TeravainenThm11}, \lean{KhaleThm11} (first two rows)
+& \RR As in item C & \RR As in item C\\
+\RR \lean{Lemma1AlmostFromTwo}, \lean{Short} (third and fourth rows)
+& \RR As in item A & \RR As in item A\\
+\RR \lean{AlmostWidth} (last four rows)
+& \RR All but $\epsilon X$ odd $n\in[X,2X]$ have $R(8n,b)$ with
+  $8\,\|\,b$ and $b\le 200\exp(2(\log X)^{9/10})$
+& \RR Proposition~\ref{prop:width} (item A)\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{minipage}{0.96\textwidth}\footnotesize
+The other inputs of Section~\ref{sec:primes} are proved in Lean and
+are not hypotheses. Bombieri--Vinogradov, Siegel--Walfisz and the prime
+number theorem in the class $1\bmod64$ come from item F. Young's
+Lemmas~5.1 and 5.2, in the special cases used, are proved from
+elementary sieve bounds in the library.
+\end{minipage}
+\end{table}

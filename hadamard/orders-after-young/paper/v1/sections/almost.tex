@@ -1,0 +1,672 @@
+\section{Almost all multiples of 64}\label{sec:almost}
+\begingroup
+\newcommand{\pr}{\lambda}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\Delta}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\C}{\mathcal C}
+
+\begin{theorem}\label{thm:almost}
+All but $o(x)$ odd integers $m\le x$ satisfy $H(64m)$. In particular
+$\#\{v\le x:64\mid v,\ H(v)\}=x/64+o(x)$ and
+$\liminf_{x\to\infty} D(x)/x\ge1/64$.
+\end{theorem}
+
+\subsection{Analytic inputs}
+We use Young's matrix and sieve results (Theorems~\ref{thm:young}
+and \ref{thm:sieves}), with the dyadic width supplied by
+Theorem~\ref{thm:smooth} and Kolpakov's construction. We also
+need the estimates below. Write $\Lambda$
+for the von Mangoldt function and
+\[
+ \pr(m)=(\log m)\ind_{m\ {\rm prime}},\qquad
+ \C_z(m)=\prod_{p\le z}\left((1-1/p)^{-1}\ind_{p\nmid m}\right).
+\]
+For a finite interval $I$ of integers we normalize the cube norm by
+\[
+ \|f\|_{U^k(I)}^{2^k}
+ =\frac{1}{|\mathcal Q_k(I)|}
+ \sum_{(y,h)\in\mathcal Q_k(I)}
+ \prod_{\omega\in\{0,1\}^k}
+ \operatorname{conj}^{|\omega|}f(y+\omega\cdot h),
+\]
+where $\mathcal Q_k(I)$ consists of the integer tuples $(y,h_1,\ldots,h_k)$
+with all vertices $y+\omega\cdot h$ in $I$. Here $\operatorname{conj}$
+denotes complex conjugation. On a finite group the average is over all
+tuples in the group.
+
+\begin{theorem}[{Ter\"av\"ainen \cite[Theorem~1.1]{Teravainen}, full interval case}]
+\label{thm:tera}
+For fixed $k\ge2$, $2\le w\le\exp((\log V)^{1/10})$ and some $c_k>0$,
+\[
+ \|\Lambda-\widetilde\Lambda_w\|_{U^k(V,2V]}
+ \ll_k w^{-2^{-k-2}}+\exp(-(\log V)^{c_k}).
+\]
+Here $\widetilde\Lambda_w=\C_w$, multiplied by
+$1-\chi(n)n^{\beta-1}$ if there is an exceptional real primitive
+character of conductor at most $w$ with real zero
+$\beta\ge1-c_0/\log w$ as in \cite{Teravainen}.
+\end{theorem}
+
+\begin{theorem}[{Khale \cite[Theorem~1.1]{Khale}}]\label{thm:khale}
+For every character modulo $d\ge3$ and $|\tau|\ge10$,
+$L(\sigma+i\tau,\chi)\ne0$ if
+\[
+ 1-\sigma\le
+ \big(10.5\log d+61.5(\log|\tau|)^{2/3}
+                    (\log\log|\tau|)^{1/3}\big)^{-1}.
+\]
+\end{theorem}
+
+\begin{theorem}[{Classical prime estimates \cite{Davenport}}]\label{thm:sw}
+At heights $|\tau|\le10$ the region
+$1-\sigma<c/\log(2d)$ is zero-free apart from a possible real
+exceptional zero, which satisfies $1-\beta\gg_\epsilon d^{-\epsilon}$
+for every $\epsilon>0$ (Siegel). For any fixed $A,B>0$,
+$d\le(\log V)^B$ and $(r,d)=1$, Siegel--Walfisz gives
+\[
+ \sum_{n\le V,\ n\equiv r\bmod d}\pr(n)
+ =V/\varphi(d)+O_{A,B}(V(\log V)^{-A}).
+\]
+We also use Mertens' estimates
+\[
+ \prod_{p\le y}(1-1/p)^{-1}\sim e^\gamma\log y,\qquad
+ \sum_{p\le y}(\log p)/p=\log y+O(1).
+\]
+\end{theorem}
+
+\begin{theorem}[{Dirichlet polynomial mean value \cite{MV}}]\label{thm:mv}
+For arbitrary complex $c_n$,
+$\int_{-U}^U|\sum_{n\le N}c_n n^{it}|^2\,dt
+\ll(U+N)\sum_{n\le N}|c_n|^2$.
+\end{theorem}
+
+\subsection{The intermediate width}
+\begin{proposition}\label{prop:width}
+Let $Y=\exp((\log X)^{9/10})$. For all but $o(X)$ odd $n\in[X,2X]$
+there is $b\le200Y^2$ with $\nu_2(b)=3$ and $R(8n,b)$.
+\end{proposition}
+We will write $m=pn$ and fill at weight $8n$ with width $8p$.
+Since $Y=X^{o(1)}$, we can take $p$ much larger than $Y^2$ and
+still have a divergent sum of reciprocals over the available primes
+(Lemma~\ref{lem:aux}). We also need $\log Y$ large enough for the
+short interval estimate of Lemma~\ref{lem:short}.
+
+Write $Q=X/Y$ and choose $\dd$ to be the smallest power of two at least
+$\log\log X$. Use
+\[
+ 7Y\le L\le 7.1Y,\qquad 2.5Y\le v\le 2.6Y,\qquad Q/10\le q\le Q/3.
+\]
+Take $L$ odd, $v\equiv L\bmod\dd$, $q\equiv-3\bmod 2\dd$. Put
+\[
+ n=qL+2v,\qquad u=L-2v,\qquad a=(q+1)L-2u.
+\]
+Then $u,v$ are odd, $0<u\le v$, $n\equiv-L\bmod 2\dd$, and $2\dd\mid a$.
+For $n\in[X,2X]$ we have $0.13Q<q<0.30Q$, and $a=n-u$ has
+a Hadamard matrix by \eqref{eq:dyadic} at $U=3X$. If
+\[
+ q,\quad 2L-1,\quad 2v-1,\quad 2L-4v-1
+\]
+are prime, Theorem~\ref{thm:young} gives the required $b=8[u,v]$.
+
+For $z$ fixed put
+\[
+ B(L,v)=\pr(2v-1)\pr(2L-4v-1),\quad
+ B_z(L,v)=\C_z(2v-1)\C_z(2L-4v-1).
+\]
+For either weight define
+\[
+ F_B(n)=\sum_{qL+2v=n}\pr(q)\pr(2L-1)B(L,v),
+\]
+including all interval and congruence constraints above. For fixed odd $n$,
+the condition $qL+2v=n$ places $qL$ in an interval of length $Y/5$.
+The congruences fix one class each for $q$ and $L$ modulo $2\dd$,
+so we normalize the count by $M=Y/\dd^2$. We prove
+\begin{align}
+ \lim_{z\to\infty}\limsup_{X\to\infty}
+ \frac1{XM^2}\sum_{X\le n\le2X}|F_B(n)-F_{B_z}(n)|^2&=0,\label{replace}\\
+ \lim_{\epsilon\downarrow0}\limsup_{z\to\infty}\limsup_{X\to\infty}
+ \frac1X\#\{X\le n\le2X:n\ {\rm odd},\ F_{B_z}(n)<\epsilon M\}&=0.\label{model}
+\end{align}
+Indeed $F_B(n)=0$ implies $F_{B_z}(n)<\epsilon M$ or a difference
+of at least $\epsilon M$. For fixed $\epsilon$ apply Chebyshev and
+take upper limits first in $X$, then in $z$. Letting $\epsilon$ tend
+to zero proves Proposition~\ref{prop:width}, since any positive
+summand supplies a width.
+
+\subsection{Linear forms with local weights}
+The deduction of Lemma~\ref{forms} from Theorem~\ref{thm:tera}
+has received the least scrutiny in the proofs of
+Theorems~\ref{thm:almost} and \ref{thm:primes}. The preprint
+of Ter\"av\"ainen has not been refereed, and our preliminary draft
+gave only a sketch of this deduction. We give the details here,
+allowing $z$ to grow as required for Theorem~\ref{thm:sixteen}.
+Appendix~\ref{app:referee} describes the checks on this proof.
+\begin{lemma}\label{forms}
+In a fixed bounded rational polytope dilated by $Y$ in $r$ variables, let
+$\psi_1,\ldots,\psi_j$ be fixed integral affine forms of pairwise nonproportional
+nonzero linear parts with values $\asymp Y$ on the region. Restrict the variables
+to any union of residue classes modulo a power of two $2\le D\le(\log Y)^2$
+on which all forms are odd. Attach to each form either $\pr$ or $\C_z$,
+with $2\le z\le(\log Y)^{14}$. Let $J_p$ consist of all indices for
+$p\le z$ and only those carrying $\pr$ for $p>z$. Set
+\[
+ \beta_p=\E_{x\in\mathbb F_p^r}
+ \prod_{i\in J_p}\frac{\ind_{\psi_i(x)\ne0}}{1-1/p}.
+\]
+If the dilated region has volume $\mathcal V$ and the selected classes have
+density $\delta$ modulo $D$, the sum of the product of the weights is
+\[
+ 2^j\delta\mathcal V\prod_{p>2}\beta_p+O_A(Y^r(\log Y)^{-A})
+\]
+for any fixed $A$, uniformly in the residue classes, $D$ and $z$.
+\end{lemma}
+\begin{proof}
+We replace the prime weights one at a time, then count the remaining
+congruence conditions by inclusion-exclusion. Fix $k=\max(2,j-1)$.
+
+\smallskip\noindent\emph{The norm of the difference.}
+Replace $\pr$ by $\Lambda$ on each prime-weighted form.
+Its range contains $O(\sqrt Y\log Y)$ proper prime powers and
+each value occurs at $O(Y^{r-1})$ points. This costs
+$O(Y^{r-1/2}(\log Y)^{O(1)})$ in total.
+Next replace $\Lambda$ by $\C_R$ with $R=(\log Y)^C$ for a
+sufficiently large fixed $C>14$. Specifically,
+Theorem~\ref{thm:tera} on $(V,2V]$ with $V\asymp Y$ gives
+$\|\Lambda-\C_R\|_{U^k(V,2V]}\ll(\log Y)^{-B}$ for any fixed $B>0$
+if $C>2^{k+2}(B+1)$. Indeed $R$ is in the permitted range, and
+any exceptional conductor $q\le R$ is at least three, since zeta
+has no real zero near one and there is no primitive character modulo
+two. Theorem~\ref{thm:sw} with exponent $1/(2C)$ therefore gives
+$1-\beta\gg_C R^{-1/(2C)}=(\log Y)^{-1/2}$. By Mertens the
+exceptional correction is
+$O_C((\log R)\exp(-c_C\sqrt{\log Y}))$ in supremum norm,
+which bounds the normalized cube norm.
+This use of Siegel's theorem makes the implied constant ineffective.
+With the generalized Riemann hypothesis there is no exceptional
+zero at this level and the constant is effective
+(Remark~\ref{rem:grh}).
+
+Cover the values of each form by a bounded number of adjacent intervals
+$I=(V,2V]$, $V\asymp Y$. Use centered representatives in $\mathbb F_P$
+for a prime $P\asymp Y$ chosen by Bertrand's postulate so large that
+all forms on a bounding box, including the linear forms defining
+its intersection with the polytope, take values in $(-P/2,P/2)$.
+Require also
+$P>4(k+2)V$ for every interval. For a function $f_I$ extended by zero
+from one interval we then have
+\[
+ \|f_I\|_{U^k(\mathbb F_P)}^{2^k}
+ =\frac{|\mathcal Q_k(I)|}{P^{k+1}}\|f_I\|_{U^k(I)}^{2^k}.
+\]
+Indeed the base point and its $k$ neighbors determine integer steps of
+magnitude at most $V$. Adding any subset of the steps to the base
+point stays in $(-P/2,P/2)$, so every group cube in $I$ lifts uniquely.
+The ratio is at most one. Extend the weights by zero outside the
+union of the intervals for their form. The triangle inequality
+gives $\|f\|_{U^k(\mathbb F_P)}\ll(\log Y)^{-B}$ for the resulting
+difference $f=\Lambda-\C_R$.
+
+\smallskip\noindent\emph{Transfer to the forms.}
+Write $e(t)=\exp(2\pi i t)$ and let $\bar u$ be the centered lift
+of $u\in\mathbb F_P$. For an interval $I$ in the window of lifts
+and a real $\alpha$, the Fourier coefficient of
+$\ind_I(\bar u)e(\alpha\bar u)$ at $\xi$ has modulus
+\[
+ \frac1P\left|\sum_{n\in I}e((\alpha-\xi/P)n)\right|
+ \ll\frac1{1+P\|\alpha-\xi/P\|},
+\]
+by the geometric sum formula, with $\|\cdot\|$ denoting distance
+to the nearest integer.
+The points $\xi/P$ are spaced $1/P$ apart, so the Fourier
+$\ell^1$ norm is $O(\log P)$ uniformly in $\alpha$.
+
+Write the box and the polytope as $b$ interval conditions on
+integral linear forms. The coordinate conditions confine the lifts
+to the box, where each form agrees with the centered lift of its
+residue modulo $P$. Expand the residue
+condition on the lifts into at most $D^r$ characters modulo $D$,
+each with coefficient of modulus at most one. Each character
+costs $O((\log P)^r)$ in Fourier $\ell^1$ norm on $\mathbb F_P^r$
+by the preceding bound in each coordinate. Including the interval
+conditions, the expansion into linear phases thus has total
+coefficient mass $O(D^r(\log P)^{b+r})$.
+
+In each telescoping term relabel the forms so that $\psi_1$
+carries the difference $f$. Divide the other weights by their
+supremum bounds $O(\log Y)$, obtaining functions $g_i$ bounded
+by one in modulus. For any linear phase we claim
+\[
+ \left|\E_{x\in\mathbb F_P^r} e(\xi\cdot x/P)
+ f(\psi_1(x))\prod_{i=2}^j g_i(\psi_i(x))\right|
+ \le\|f\|_{U^k(\mathbb F_P)} .
+\]
+Write $\ell_i$ for the linear part of $\psi_i$. For $1\le i<j$
+choose $e_i$ with $\ell_{i+1}(e_i)=0$ and $\ell_1(e_i)=1$.
+These choices exist for all large $P$ by nonproportionality.
+At step $i$ average over a translation $t e_i$, then apply
+Cauchy--Schwarz in the base point and
+all earlier increments. The factors from $\psi_{i+1}$, including
+its earlier translates, are independent of $t$ and drop out. Expanding
+the square and translating back replaces each remaining factor $g(x)$
+by $g(x)\overline{g(x+h_i e_i)}$ with $h_i$ uniform. The linear phase
+becomes constant in $x$ after the first step and disappears after the
+second. Repeat with extra directions of target value one if needed
+to reach $k$ steps. Since $y=\psi_1(x)$ is uniform, the
+resulting bound for the $2^k$-th power of the modulus is
+\[
+ \mathbb E_{y,h_1,\ldots,h_k\in\mathbb F_P}
+ \prod_{\omega\in\{0,1\}^k}\operatorname{conj}^{|\omega|}
+ f(y+\omega\cdot h)=\|f\|_{U^k(\mathbb F_P)}^{2^k}.
+\]
+This is the bounded-function argument of
+\cite[Proposition~7.1 and Appendix~C]{GT}.
+Restoring the supremum bounds and the factor $P^r$ for the
+unnormalized sum bounds each telescoping term by
+\[
+ O\big(Y^r D^r(\log Y)^{b+r+j-1-B}\big).
+\]
+Since $D\le(\log Y)^2$, take $B>A+b+3r+j$ and then choose $C$.
+
+\smallskip\noindent\emph{The model count.}
+For each odd prime $p$ let $E_p$ be the union of the sets
+$\psi_i=0\bmod p$ for $i\in J_p$, of density $\rho_p$.
+On the selected classes the product of the model weights equals
+\[
+ 2^j\prod_{2<p\le R}(1-1/p)^{-|J_p|}
+ \prod_{2<p\le R}(1-\ind_{E_p}(x)).
+\]
+We sieve all the odd primes together, since even the modulus
+$\prod_{p\le z}p$ may be too large to count by complete periods.
+We have $\rho_p=O_j(1/p)$ outside a fixed set of primes.
+Apply the two Bonferroni bounds to the last product through consecutive orders
+$K,K+1$ with $K=\lfloor(\log\log Y)^2\rfloor$. For each product $e$
+of selected primes the modulus is $m=De\le DR^{K+1}=Y^{o(1)}$.
+For the term indexed by $e$ we require $x\in E_p$ for every
+$p\mid e$ as well as the original classes modulo $D$. Each complete
+cube of side $m$ has the predicted proportion
+$\delta\prod_{p\mid e}\rho_p$ by the Chinese remainder theorem.
+Only $O((1+Y/m)^{r-1})$ cubes meet the boundary, each contributing
+error at most $m^r$. This costs $O(Y^{r-1+o(1)})$ per term, with
+$Y^{o(1)}$ terms. In the product $\prod_{2<p\le R}(1-\rho_p)$
+the two truncations differ by at most
+\[
+ \frac{(\sum_{2<p\le R}\rho_p)^{K+1}}{(K+1)!}
+ \le\left(\frac{C_1\log\log R}{K+1}\right)^{K+1}
+ \ll_A(\log Y)^{-A}
+\]
+for some fixed $C_1$ and every fixed $A$, by Mertens and the
+choice of $K$. Use this with $A+1$ to absorb the normalization
+factor $O_j((\log R)^j)$ from Mertens' estimate. Since
+$(1-\rho_p)(1-1/p)^{-|J_p|}=\beta_p$, this gives the stated
+main term with the product stopped at $R$.
+For every sufficiently large $p$ the linear parts are pairwise
+independent modulo $p$. The union bound and the first pair
+correction give $\rho_p=|J_p|/p+O_j(1/p^2)$, so
+$\beta_p=1+O_j(1/p^2)$. The partial products are therefore
+bounded uniformly in $z$, and the
+tail is $1+O_j(1/R)$. Taking $C>A$ as well proves the lemma.
+\end{proof}
+
+\subsection{Removal of the two small prime weights}
+Write $D_z=B-B_z$. Extend the left hand sum of squares in \eqref{replace}
+to all integers before expanding, so the $q$ ranges do not depend on $v$.
+For two representations of the same $n$ put $h=v'-v$. The equation
+$qL-q'L'=2h$ leaves $v$ free once $L,L',h$ are fixed. We will sieve
+the pair $q,q'$ and use cancellation in the average over $v$.
+
+The diagonal $h=0$ has
+$q=q'$, $L=L'$ by unique factorization since both primes exceed all possible
+$L$. Its total is $O_z(XY(\log X)^8)=o(XM^2)$.
+
+For $h\ne0$ we have
+\[
+ qL-q'L'=2h,\quad L\equiv L'\pmod{2\dd},\quad
+ \dd\mid h,\quad g=(L,L')\mid h .
+\]
+For each $L,L',h$ put
+\[
+ \Gamma_z(L,L',h)=\frac{\dd}{Y}
+ \sum_{\substack{v,v+h\ {\rm in\ range}\\v\equiv L\bmod\dd}}
+ D_z(L,v)D_z(L',v+h).
+\]
+This factor separates from $q,q'$. The sum of $\pr(q)\pr(q')$ for these
+parameters is
+\[
+ \ll \frac{Xg}{\dd Y^2} G(LL'h).
+\]
+Indeed the progression of $q$ has step $2\dd L'/g$ if compatible, and the
+two prime forms have slopes $2\dd L'/g,2\dd L/g$ with nonzero determinant
+of absolute value $4\dd|h|/g$. Its index interval can be enlarged
+to length $\asymp Xg/(\dd Y^2)=X^{1-o(1)}$. Apply Theorem~\ref{thm:sieves} and
+cancel the logarithms with the weights.
+
+Use the measure
+\[
+ \int f\,d\mu=\frac{\dd^2}{Y^3}
+ \sum_{L,L',h}\pr(2L-1)\pr(2L'-1)f(L,L',h)
+\]
+on odd $L,L'$ in range with $L\equiv L'\bmod2\dd$,
+$0<|h|\le Y/10$, $\dd\mid h$. The preceding display bounds the normalized
+off-diagonal contribution by a constant times
+\[
+ \int g\ind_{g\mid h}G(LL'h)|\Gamma_z|\,d\mu .
+\]
+We claim
+\begin{equation}\label{holder}
+ \int(g\ind_{g\mid h}G(LL'h))^{4/3}\,d\mu\ll1,\qquad
+ \lim_{z\to\infty}\limsup_{X\to\infty}\int |\Gamma_z|^4\,d\mu=0.
+\end{equation}
+These imply \eqref{replace} by H\"older.
+
+For the first estimate use $G(LL'h)\le G(L)G(L')G(h)$.
+For $g>Y^{1/10}$ drop the parity and congruence restrictions except $g\mid
+L,L',h$, and use $G(k)\ll |k|^{o(1)}$ for $k=Y^{O(1)}$. The cost
+is at most $Y^{o(1)}\sum_{g>Y^{1/10}}g^{4/3-3}=o(1)$.
+For an odd $g\le Y^{1/10}$ require only divisibility and sum over the
+$\dd$ odd common classes of $L,L'$ modulo $2\dd$. Bound
+$G(L)^{4/3}\le G(L)^2$ and apply Theorem~\ref{thm:sieves}
+with $J=2$ at step $2\dd g$. The $L$ sum with weight
+$\pr(2L-1)G(L)^{4/3}$ is then $\ll YG(g)^{O(1)}/(g\dd)$,
+and likewise for $L'$. The $h$ sum is
+$\ll YG(g)^{4/3}/(g\dd)$ by writing $h=g\dd k$ and using
+$\sum_{1\le k\le U}G(k)^2\ll U$ by divisor expansion. The normalized
+bound follows from $\sum_g G(g)^{O(1)}g^{-5/3}<\infty$.
+
+For the second estimate expand with independent $v_1,\ldots,v_4$.
+We may include $h=0$ in this nonnegative fourth moment.
+The fixed forms in the seven variables are $2L-1,2L'-1$ and, for each $i$,
+\[
+ 2v_i-1,\quad 2L-4v_i-1,\quad 2(v_i+h)-1,\quad
+ 2L'-4(v_i+h)-1 .
+\]
+All eighteen have pairwise nonproportional linear parts. The congruence
+conditions are modulo $2\dd$ with fraction $O(\dd^{-6})$, cancelling
+the normalization $\dd^6/Y^7$ after the volume factor. All forms are odd.
+Each of the eight differences contributes either $B$ or $-B_z$.
+By Lemma~\ref{forms} the local factors through $z$ are identical in
+all $2^8$ terms, and their product is bounded independently of $z$.
+Beyond $z$ each product is $1+O(1/z)$ by the $1+O(1/p^2)$ estimate.
+Since the signs sum to $(1-1)^8$, the fourth moment is
+$O(1/z)+O_A(\dd^6(\log Y)^{-A})$. This proves \eqref{holder}
+since $\dd\asymp\log\log X$. In fact we first let $X$ tend to
+infinity with $z$ fixed. Thus an error $o_z(Y^7/\dd^6)$ in
+each of the $2^8$ sums before normalization would suffice here.
+
+\subsection{Products in short intervals}
+We need a mean square estimate for products of a small factor and a
+large prime. We keep the notation $Y=\exp((\log X)^{9/10})$, $Q=X/Y$.
+
+\begin{lemma}\label{lem:short}
+Fix an interval $I\subset[7,7.1]$ of positive length,
+and a smooth function $0\le b\le1$ supported in $(1/10,1/3)$ with
+$b=1$ on $[0.13,0.30]$. Take coefficients $0\le a_L\le\log^2 X$
+supported on $L/Y\in I$. Let $1\le d\le(\log X)^{B_*}$ for any
+fixed $B_*\ge2$ and $(r,d)=1$.
+For any fixed smooth $\phi$ compactly supported on the line, set
+\[
+ S(t)=\sum_L a_L\sum_{q\equiv r\bmod d}
+ \pr(q)b(q/Q)\phi\left(Q\log\frac{Lq}{t}\right).
+\]
+For $t\in[X,2X+1]$ we have
+\begin{equation}\label{short}\begin{aligned}
+ S(t)&=\frac{t}{Q\varphi(d)}
+ \left(\sum_L\frac{a_L}{L}\right)\int_{\mathbb R}\phi(s)e^{s/Q}\,ds
+ +E(t),\\
+ \int_X^{2X+1}|E(t)|^2\frac{dt}{t}&\ll_{A,B_*}Y^2(\log X)^{-A}
+\end{aligned}\end{equation}
+for every fixed $A>0$, uniformly in $d,r$ and the coefficients $a_L$.
+The implied constant may depend on $I,b,\phi$.
+\end{lemma}
+\begin{proof}
+Put $P(\xi)=\sum_L a_L L^{-1-i\xi}$ and
+\begin{align*}
+ V(\xi)&=\sum_{q\equiv r\bmod d}\pr(q)b(q/Q)q^{-1-i\xi},\\
+ V_0(\xi)&=\frac1{\varphi(d)}\int_0^\infty b(q/Q)q^{-1-i\xi}\,dq .
+\end{align*}
+For $X\le t\le2X+1$, the substitution $q=te^{s/Q}/L$ gives
+$0.13<q/Q<0.30$ on the support of $\phi$ for large $X$. Thus
+$b(q/Q)=1$ there, and replacing the prime sum by integration
+against $dq/\varphi(d)$ gives the main term of \eqref{short}.
+
+For $K(s)=e^{s/Q}\phi(s)$ take the Fourier transform
+$\widehat K(u)=\int_{\mathbb R}K(s)e^{ius}\,ds$. Put
+\[
+ \mathcal E(\xi)=\widehat K(\xi/Q)P(\xi)(V(\xi)-V_0(\xi)),\quad
+ F(u)=\frac{1}{2\pi Q}\int_{\mathbb R}\mathcal E(\xi)e^{iu\xi}\,d\xi .
+\]
+Fourier inversion gives $E(t)/t=F(\log t)$ on $[X,2X+1]$.
+Enlarging the interval for $F$ and applying Plancherel gives
+\[
+ \int_X^{2X+1}|E(t)|^2\frac{dt}{t}
+ \le(2X+1)^2\int_{\mathbb R}|F(u)|^2\,du
+ =\frac{(2X+1)^2}{2\pi Q^2}\int_{\mathbb R}|\mathcal E(\xi)|^2\,d\xi .
+\]
+Since $X/Q=Y$ and $\widehat K$ decays rapidly uniformly in $Q\ge1$,
+it suffices to show
+\begin{equation}\label{mellin}
+ \int_{\mathbb R}|P(\xi)|^2|V(\xi)-V_0(\xi)|^2
+ (1+|\xi|/Q)^{-10}\,d\xi\ll_A(\log X)^{-A}.
+\end{equation}
+The part $|\xi|>X^2$ is negligible by trivial bounds. For $|\xi|\le X^2$,
+\begin{equation}\label{VK}
+ |V(\xi)-V_0(\xi)|\ll \exp(-(\log X)^{0.28}).
+\end{equation}
+To prove \eqref{VK}, replace $\pr$ by $\Lambda$ in $V$ at cost
+$O(Q^{-1/2}\log^2 Q)$. With $\widehat b(s)=\int_0^\infty b(y)y^{s-1}\,dy$
+and $\eta=1/\log X$, character orthogonality and Mellin inversion
+give the resulting sum as
+\[
+ \frac{1}{\varphi(d)}\sum_{\chi\bmod d}\overline{\chi(r)}
+ \frac{1}{2\pi i}\int_{(\eta)}\widehat b(s)Q^s
+ \left(-\frac{L'}{L}\right)(1+i\xi+s,\chi)\,ds .
+\]
+Truncate at $|\Im s|=X^3$ by rapid decay.
+Theorems~\ref{thm:khale} and \ref{thm:sw}, for
+$d\le(\log X)^{B_*}$, leave a zero-free strip of width at least
+$2(\log X)^{-0.70}$ at all heights in use, once $X$ is sufficiently large.
+For $d=1,2$ use Theorem~\ref{thm:khale} at modulus four,
+since $L(s,\chi_0\bmod 4)=(1-2^{-s})\zeta(s)$.
+For any real exceptional zero take Siegel exponent $1/(2B_*)$.
+Shift to $\Re s=-(\log X)^{-0.70}$. The principal pole at $s=-i\xi$
+gives exactly $V_0$ after division by $\varphi(d)$. On the new contour
+the logarithmic derivative is polylogarithmically bounded by the standard
+local partial fraction formula \cite{Davenport}. There are
+$O(\log X)$ zeros per unit interval, each at distance at least
+$(\log X)^{-0.70}$. The imprimitive
+Euler factors cost $O(\log d)$ there. The horizontal sides are
+negligible by rapid decay of $\widehat b$. On the new vertical line
+$Q^{\Re s}\le\exp(-\tfrac12(\log X)^{0.30})$, proving \eqref{VK}.
+
+The length of the large prime polynomial gives
+\[
+ \int_{-U}^U |V(\xi)|^2\,d\xi\ll (U+Q)(\log X)^2/Q
+\]
+by Theorem~\ref{thm:mv}. Also $V_0$ has bounded
+$L^2$ norm by Plancherel. Summing dyadically with the weight in
+\eqref{mellin} shows that the region $|P|\le(\log X)^{-A-5}$ is acceptable.
+For the remaining frequencies we need a bound on the measure of
+the set where $P$ is large. Take $k=\lceil 2\log X/\log Y\rceil$
+so that $Y^k\ge X^2$. Our choice of $Y$ makes
+$k^2\log\log X=o((\log X)^{0.28})$, so \eqref{VK} absorbs the
+loss in the following moment estimate.
+
+Let $d_k(m)$ count ordered factorizations of $m$ into $k$ positive
+integers. The coefficient of $m^{-i\xi}$ in $P^k$ has modulus at most
+$(\log X)^{2k}d_k(m)/m$. Theorem~\ref{thm:mv} gives
+\begin{align*}
+ \int_{-X^2}^{X^2}|P(\xi)|^{2k}\,d\xi
+ &\ll (X^2+(8Y)^k)\frac{(\log X)^{4k}}{(7Y)^k}
+ \sum_{m\le(8Y)^k}\frac{d_k(m)^2}{m}
+ \\
+ &\le \exp(O(k^2\log\log X)).
+\end{align*}
+Here $d_k(m)^2\le d_{k^2}(m)$ by taking row and column sums of
+nonnegative integer $k$ by $k$ arrays for each prime exponent. Every
+pair of margins of the same total is realizable. Harmonic summation of
+$d_{k^2}(m)/m$ gives the last bound. Markov's inequality bounds the measure
+of $\{|\xi|\le X^2:|P(\xi)|>(\log X)^{-A-5}\}$ by $\exp(O_A((\log X)^{0.2}\log\log X))$. On this set use
+$|P|\ll\log^2 X$ and \eqref{VK}, which proves \eqref{mellin}.
+\end{proof}
+
+\subsection{Positive lower bound for the local model}
+Fix $z\ge3$, let $W=\prod_{3\le p\le z}p$ and $d=2\dd W$. For
+odd $n$, take $L\equiv-n$ and $q\equiv-3$ modulo $2\dd$ and require
+\[
+ (q(2L-1)(n-qL-1)(2L-2n+2qL-1),W)=1.
+\]
+If $v=(n-qL)/2$ is in range then it is odd and congruent to $L\bmod\dd$.
+Consequently $B_z(L,v)=(2W/\varphi(W))^2$. Let $K_p(n)$ count the
+allowed pairs modulo $p\mid W$.
+
+To pass from \eqref{short} to integer counts, divide $[1,2]$ into
+intervals $J$ of length $.02$. For each midpoint $j_0$ take a smooth
+$0\le\phi_J\le1$ of positive integral supported on
+$|s+5.1/j_0|<.01$. For $j\in J$ and $s$ in this support,
+\[
+ |js+5.1|\le .01j+5.1|j-j_0|/j_0<.08.
+\]
+For $n/X\in J$ and $n\le t<n+1$ a nonzero summand forces
+\[
+ \frac{n-Lq}{Y}=-\frac nX\,s+O(1/Y+1/Q),\qquad
+ s=Q\log(Lq/t).
+\]
+Thus $v$ is in the specified range.
+
+Use \eqref{short} for every allowable pair of classes, with $I=[7,7.1]$
+and $a_L$ equal to $\pr(2L-1)$ in the selected class in that interval
+and zero otherwise. Siegel--Walfisz and partial summation, applied to
+$2L-1$ in its reduced class modulo $2d$, give uniformly
+\[
+ \sum_L a_L/L=(1+o(1))\,\frac{2}{\varphi(2d)}
+ \log(7.1/7)= (1+o(1))\,\frac{\log(7.1/7)}{\varphi(d)} .
+\]
+Apply \eqref{short} with $A=24$ to all pairs of classes and all
+kernels. For each choice, Chebyshev bounds the measure where
+$|E(t)|>Y(\log X)^{-10}$ by $O(X(\log X)^{-4})$. The union has
+measure $o_z(X)$ since $d^2\ll_z(\log\log X)^2$. All but $o_z(X)$
+intervals $[n,n+1)$ therefore contain a good $t$. At this point
+each allowed pair of classes contributes $\gg Y/\varphi(d)^2$
+before the factor $(2W/\varphi(W))^2$. Thus for all but $o_z(X)$
+odd $n$ in range,
+with an absolute constant $c>0$,
+\[
+ F_{B_z}(n)\ge c M\prod_{3\le p\le z}
+ \frac{K_p(n)}{p^2(1-1/p)^4}.
+\]
+Indeed $\varphi(d)=\dd\varphi(W)$ and there are
+$\prod_{p\mid W}K_p(n)$ pairs.
+
+At $p=3$ take $(L,q)=(0,1)$ if $n\not\equiv1$, and $(1,1)$ otherwise.
+At $p\ge5$ there are $p-2$ choices of $L\ne0,1/2$ and at least
+$p-3$ allowed $q$ for each. The choice $L=0$ contributes $p-1$ more
+when $p\nmid(n-1)(2n+1)$. Thus the product is at least
+\[
+ c'\exp\left(-C\sum_{p\mid(n-1)(2n+1)}\frac1p\right)
+\]
+for absolute positive constants, since the generic lower factor is
+$1+O(1/p^2)$, and the other is at least $\exp(-C/p)$.
+Counting the two possible residue classes at each odd prime shows that
+the average of the sum in the exponent is
+$\ll\sum_{p\le4X+1}(p^{-2}+(Xp)^{-1})\ll1$. Thus the proportion of
+odd $n$ for which the lower bound is below $\epsilon M$ is
+$O(1/\log(1/\epsilon))+o_z(1)$ by Markov's inequality.
+This proves \eqref{model}.
+
+\subsection{From widths to Hadamard orders}
+The prime factor used to fill the matrix must be large compared with
+the width in Proposition~\ref{prop:width}. The following choice also
+works in Sections~\ref{sec:primes} and \ref{sec:sixteen}.
+
+\begin{lemma}\label{lem:aux}
+Let $D$ be the least power of two at least $\sqrt{\log\log x}$.
+Let $\cP=\cP(x)$ consist of the primes
+\[
+ \exp(4(\log x)^{9/10})\le p\le x^{1/10},\qquad p\equiv1\bmod D.
+\]
+For all sufficiently large $x$, every $p\in\cP$ satisfies $H(4p)$
+and $H(8p)$. Moreover
+\[
+ S=\sum_{p\in\cP}\frac1p\sim \frac{\log\log x}{10\varphi(D)}
+ \longrightarrow\infty .
+\]
+\end{lemma}
+\begin{proof}
+Since $D\mid p-1$, \eqref{eq:dyadic} at $U=x$ gives $H(p-1)$.
+Apply Theorem~\ref{thm:young} and double. Write $a,b$ for the two
+endpoints of the prime interval. For $a\le t\le b$ we have
+$D\le\log t$. Partial summation of Theorem~\ref{thm:sw} with the
+weight $1/(t\log t)$ gives
+\[
+ S=\frac{\log\log b-\log\log a}{\varphi(D)}
+    +O((\log a)^{-2}).
+\]
+The numerator is $(\log\log x)/10-\log 40$, while
+$\varphi(D)=D/2\asymp\sqrt{\log\log x}$.
+\end{proof}
+
+For each $p\in\cP$ apply Proposition~\ref{prop:width} at $X=x/p$.
+When $n$ is good choose its width $b$ and Young's dyadic width
+$d_0$ at weight $8n$ with $d_0\le(\log\log(10x))^{o(1)}$.
+We have $\nu_2(b)=3$ and
+\[
+ bd_0\le 200\exp(2(\log x)^{9/10})(\log\log(10x))^{o(1)}<8p.
+\]
+Thus \eqref{eq:combine} gives $H(64pn)$.
+
+Among odd $m\in[x,2x]$ the mean of $W_m=\sum_{p\in\cP}\ind_{p\mid m}$
+is $S+O(|\cP|/x)$ and the variance is $O(S+|\cP|^2/x)$ by counting multiples
+of pairs of primes. Thus $W_m\ge S/2$ except on $o(x)$ integers.
+The total number of bad pairs $(m,p)$ with $p\mid m$ and $m/p$ exceptional
+in Proposition~\ref{prop:width} is $o(xS)$, since $x/p\ge x^{9/10}$ uniformly.
+Only $o(x)$ integers can have $W_m\ge S/2$ and every such pair bad.
+Summing over dyadic intervals gives $o(x)$ odd exceptions up to $x$,
+by first discarding integers below $\sqrt x$ and taking the largest
+relative error on the remaining intervals. For each fixed $j\ge0$,
+doubling gives $H(64\cdot2^jm)$ for the same good odd $m$.
+The multiples $64n\le x$ with $2^J\mid n$ number at most
+$x/(64\cdot2^J)$. Taking $x\to\infty$ and then $J\to\infty$ proves
+Theorem~\ref{thm:almost}.
+
+\begin{remark}[The generalized Riemann hypothesis]\label{rem:grh}
+The Riemann hypothesis for all Dirichlet $L$-functions, including
+zeta, has been proved by Alp\"oge \cite{Alpoge}. Its Lean proof
+\cite{RHLean} states that $L(s,\chi)\ne0$ for $\Re s>1/2$, for every
+character of every modulus, apart from the pole of the trivial
+character. We use it in this remark only.
+
+First, Theorems~\ref{thm:almost}, \ref{thm:primes} and
+\ref{thm:sixteen} have effective thresholds. Siegel's
+theorem enters their proofs in two places. In Lemma~\ref{forms} it
+removes the exceptional correction of Theorem~\ref{thm:tera} at
+level $R$. A real zero now has $\beta=1/2$, so for $\log R>2c_0$
+there is no exceptional pair and $\widetilde\Lambda_R=\C_R$. In the
+proof of \eqref{VK} it bounds a real exceptional zero, and the
+argument below gives \eqref{VK} without one. For $(r,d)=1$ the
+theorem also gives
+\[
+ \sum_{n\le V,\ n\equiv r\bmod d}\Lambda(n)
+ =V/\varphi(d)+O(V^{1/2}\log^2V)
+\]
+with an absolute constant \cite[Chapter~20]{Davenport}. This replaces each
+use of Siegel--Walfisz, and summed over the moduli $d\le2Ax^{1/5}$ it
+replaces Bombieri--Vinogradov in Section~\ref{sec:primes}.
+Ter\"av\"ainen's proof keeps the exceptional zero in his model and
+bounds the other zeros by effective zero-free regions and a zero
+density estimate \cite[Proposition~6.8]{Teravainen}. Khale's
+constants are explicit. Theorems~\ref{thm:smooth}, \ref{thm:sieves},
+\ref{thm:als} and \ref{thm:mv}, Mertens' estimates and the matrix
+constructions are effective as well.
+
+Second, Proposition~\ref{prop:width} holds with
+$Y=(\log X)^{100}$. Indeed shift the contour to
+$\Re s=-1/2+1/\log X$. The distance from each zero is at least
+$1/\log X$, giving $|V-V_0|\ll Q^{-1/2}(\log X)^2$ for $|\xi|\le X^2$.
+Theorem~\ref{thm:mv} bounds the weighted integral of $|P|^2$ by
+$O((Q+Y)(\log X)^4/Y)$, so \eqref{mellin} is $O((\log X)^8/Y)$.
+This suffices for the fixed-$z$ model. In the replacement step
+$2\dd\le(\log Y)^2$ still holds and the normalized diagonal is
+$O_z(\dd^4(\log X)^8/Y)=o(1)$.
+\end{remark}
+\endgroup

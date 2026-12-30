@@ -1,0 +1,29 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\title[Hadamard orders after Young]{Hadamard orders after Young: almost all multiples of 64, prime targets, explicit bounds, and a formal verification of Young's theorem}
+\author{Patrick Farrell}
+\email{patrick@mulberrytree.us}
+\newcommand{\leanrepo}{\href{https://github.com/paf0186/math/tree/4f61a5f0ba1c0d4ef48c8b5d6ca2297955a85395/submitted-lean/hadamard-orders-after-young-v2}{\nolinkurl{github.com/paf0186/math}, commit \texttt{4f61a5f}}}
+\begin{document}
+\input{sections/abstract}
+\maketitle
+\input{sections/intro}
+\input{sections/framework}
+\input{sections/almost}
+\input{sections/primes}
+\input{sections/sixteen}
+\input{sections/explicit}
+\input{sections/obstructions}
+\appendix
+\input{sections/verification}
+\input{sections/referee}
+\input{sections/availability}
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

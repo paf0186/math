@@ -1,0 +1,40 @@
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Item C, continued: hypotheses of the first five theorems of
+Table~\ref{tab:lean-C}.}\label{tab:lean-C-hyp}
+\begin{tabular}{@{}p{0.24\textwidth}p{0.38\textwidth}p{0.32\textwidth}@{}}
+\toprule
+Lean hypothesis & What it states & Source\\
+\midrule
+\RR \lean{ThreeLogSmooth} (first, third and fourth rows) & \RR As in item A & \RR Theorem~\ref{thm:smooth}; proved in Lean (item E)\\
+\RR \lean{FourTuples} (first row)
+& \RR For each $C$, some $c>0$ and all large $x$: auxiliary primes $p$
+  with $\sum1/p\ge1$, and for each $p$ at least $cx/p$ odd $n$ with
+  $pn\le x$ admitting a parameter tuple of Lemma~\ref{thm:four} of
+  width at most $p/2^k$
+& \RR Section~\ref{sec:sixteen}; derived in Lean from
+  \lean{Replace}, \lean{ClassMass} and \lean{SecondMoment}\\
+\RR \lean{Replace} (third to fifth rows)
+& \RR The mean square over $p$ of the difference between the prime-weighted
+  count and the count with primality of $2v-1$, $2L-2v-1$ replaced by
+  local tests at primes up to $(\log X)^{12}$ is $O(XY^2/(\log X)^3)$,
+  $Y=\exp((\log X)^{9/10})$
+& \RR Section~\ref{sec:sixteen}: Ter\"av\"ainen \cite[Thm~1.1]{Teravainen},
+  Young Lemmas~5.1, 5.2\\
+\RR \lean{ClassMass} (third to fifth rows)
+& \RR For every set of odd primes with product at most $(\log X)^B$, each
+  allowed residue class of the parameters has mass $M_0/\varphi(d)^3$
+  up to $O(XY/(\log X)^A)$, with $M_0\gg XY$
+& \RR Section~\ref{sec:sixteen}: Khale \cite[Thm~1.1]{Khale}, Siegel's theorem, Siegel--Walfisz, the
+  mean value theorem for Dirichlet polynomials\\
+\RR \lean{SecondMoment} (third row)
+& \RR $\sum_nT(n)^2\ll XY^2$ for the representation count $T$
+& \RR Section~\ref{sec:sixteen}: arithmetic large sieve \cite[Thm~45]{TaoSieve}, Mertens, Young Lemma~5.2\\
+\RR \lean{FourLarge}, \lean{HolderSum} (fourth and fifth rows; the fifth needs \lean{FourLarge} only)
+& \RR The two halves of \lean{SecondMoment}: the four-class large sieve
+  bound, and the H\"older integral
+& \RR Arithmetic large sieve and Mertens; Young Lemma~5.2 and elementary
+  sums\\
+\bottomrule
+\end{tabular}
+\end{table}

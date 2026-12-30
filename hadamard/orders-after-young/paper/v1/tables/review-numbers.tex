@@ -1,0 +1,47 @@
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Numbers recomputed by the reviewers with their own scripts.
+``Paper'' is the value or bound the paper states, or the prediction it
+is compared with.}\label{tab:review-numbers}
+\begin{tabular}{@{}p{0.36\textwidth}p{0.26\textwidth}p{0.32\textwidth}@{}}
+\toprule
+Quantity & Paper & Recomputed\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Explicit bounds (Section~\ref{sec:explicit})}}\\
+\RR Sizes of the three finite sets of the base calculation
+  & \RR $300$, $35621$, $345364$ & \RR match\\
+\RR The 15 charge values $C_w(L)\le B+L-1$, and the extension they give
+  & \RR ending at $(1430,103)$; then $(3914,181)$ & \RR match\\
+\RR Packet costs of the exact step
+  & \RR $G_3=2091$; $w_3+835+11=1677$ & \RR match\\
+\RR Constants of the Fourier estimates (decay, box, tail, cubic main
+  term, central term)
+  & \RR as printed & \RR all agree\\
+\RR Euler products $E_{26}$, $E_{12}$, $H_0$
+  & \RR $<3.2$, $<1.31$, $<4$
+  & \RR $[3.15159,3.15161]$, $[1.298846,1.298848]$,
+  $[3.803243,3.803246]$ (interval arithmetic); also proved in Lean\\
+\RR Moment coefficient & \RR $<34{,}000{,}000$
+  & \RR $33{,}065{,}101$ with the rounded constants, $30{,}438{,}205$
+  with the certified ones\\
+\RR Singular series of the three-prime count
+  & \RR $\mu(d)^4/(4\varphi(d)^3)$ for odd $d$; $9/16$ from $d=1,2,3,6$
+  & \RR match, computed from the definitions for $d\le60$\\
+\RR Final density coefficient
+  & \RR $>1/3264000000\approx3.0637\cdot10^{-10}$
+  & \RR $3.3028\cdot10^{-10}$, 7.8\% above\\
+\multicolumn{3}{@{}l}{\emph{Order $16m$ (Section~\ref{sec:sixteen}), at small scales}}\\
+\RR First moment $S_1/(XY)$, $Y=2\cdot10^4$, $10^5$, $5\cdot10^5$
+  & \RR singular series prediction $3.96\cdot10^{-4}$
+  & \RR $3.60$, $3.38$, $3.95\cdot10^{-4}$\\
+\RR Width bound $b\le44Y^2$ over $3.2$ million triples
+  & \RR no violation & \RR none; largest $b/Y^2=40.2$\\
+\RR Local densities $\rho_\ell$
+  & \RR $\rho_\ell=2/\ell+O(\ell^{-2})$
+  & \RR $\rho_3=0.625$; $|\rho_\ell-2/\ell|\,\ell^2\le1.07$ for $\ell<200$\\
+\multicolumn{3}{@{}l}{\emph{Prime targets (Section~\ref{sec:primes})}}\\
+\RR Pairing step $H(s(P-1))\Rightarrow H(4s^2P)$
+  & \RR construction & \RR Hadamard in all 19 cases with $P\le23$, $s\in\{1,2,4\}$ and $H(s(P-1))$ in a small table\\
+\bottomrule
+\end{tabular}
+\end{table}

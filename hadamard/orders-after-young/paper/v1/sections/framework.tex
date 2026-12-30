@@ -1,0 +1,171 @@
+\section{Widths and prime counts}\label{sec:framework}
+
+A weighing matrix of weight $t$ is a square matrix $W$ over
+$\{0,1,-1\}$ with $WW^{\mathsf T}=tI$. Following Young, write $R(t,b)$
+when such a matrix of order $tb$ admits $t$ column labels so that each
+row has one nonzero entry of each label. Each column has $t$ nonzero
+entries since $W^{\mathsf T}W=tI$. Counting entries of one label shows
+that it occurs on exactly $b$ columns. We call $b$ the width.
+
+\begin{lemma}[{\cite[Lemma~2.1]{YoungDensity}}]\label{lem:rules}
+At fixed weight, widths add. Also $R(t,b)$ and $H(b)$ imply $H(tb)$.
+If the rows of a weighing matrix of weight $t$ can be paired so that
+each pair sees each of $2t$ column labels once, the same order admits
+a labelled matrix of weight $2t$.
+\end{lemma}
+\begin{proof}
+Take a direct sum with common labels for addition. For filling,
+multiply each group of equally labelled columns on the right by a
+Hadamard matrix of order $b$. Exactly one sign contributes to each
+entry and the row Gram matrix is multiplied by $b$. For pairing,
+replace $r,s$ by $r+s,r-s$. The supports are disjoint and this
+operation on all pairs doubles the row Gram matrix.
+\end{proof}
+
+Here are the other matrix inputs from Young. A dyadic integer means a
+nonnegative integer power of two, with $1$ allowed.
+\begin{theorem}[{\cite[Lemmas~2.2, 3.1--3.3 and \S4.3]{YoungDensity}}]
+\label{thm:young}
+Uniformly for $1\le N\le U$, there is a dyadic $d$ with
+$R(2N,d)$ and $d\le(\log\log U)^{o(1)}$ as $U\to\infty$.
+For an odd prime $p$, $H(p-1)$ implies $H(4p)$.
+
+Let $u\le v$ be positive odd integers, $L=u+2v$, $n=qL+2v$.
+If $q,2u-1,2v-1,2L-1$ are odd primes and $H(n-u)$ holds, then
+\[
+ R(8n,8[u,v]).
+\]
+\end{theorem}
+In the last assertion Young's block size is four, with
+$\ell=L$, $c=u$, $r=2v$ and $a=n-u$. Thus $\ell\ge3c$ and
+$4[c,r]=8[u,v]$. The commuting blocks are Young's $X_L,Y_u,Y_v$,
+with $Y_v$ tensored by the order two Walsh matrix, and
+$J_a\otimes X_1$ for a Hadamard matrix $J_a$ of order $a$.
+
+We derive the first assertion of Theorem~\ref{thm:young} here
+using Kolpakov's construction. The following theorem supplies its
+smooth summands.
+\begin{theorem}\label{thm:smooth}
+Every integer $n\ge2^{3900}$ is a sum of three positive integers
+whose prime factors are all at most $(\log n)^{200}$.
+\end{theorem}
+We prove this in Section~\ref{sec:ex-smooth} by the circle method.
+The only prime count needed there follows from an elementary
+estimate for the central binomial coefficient.
+
+The packet recursion in \cite[Lemma~6]{Kolpakov} accepts any fixed
+exponent $\kappa$ for which the three-summand assertion holds,
+in particular $\kappa=200$. For a sufficiently large $s$-bit target,
+group the prime factors of each summand, closing a group whenever
+its product reaches $2^{64}$. Merge a final short group into its
+predecessor if there is one. Each prime is at most $s^\kappa$,
+so even after merging, each product is below $2^{128}s^\kappa$.
+For $s\le t$ this fits in
+$\lceil C_0\log_2(2t)\rceil$ bits by choosing $C_0$ after $\kappa$.
+
+With this choice Kolpakov's argument
+\cite[\S\S3,4, (2)]{Kolpakov} gives a packet
+of length $N<2^t$ and order $2^w$ with $w=O(3^{\log^* t})$, where
+$\log^*$ counts binary logarithms down to at most two. Taking
+$t=1+\lfloor\log_2 U\rfloor$ gives $w=o(\log\log t)$, hence
+$2^w\le(\log\log U)^{o(1)}$. Cyclic substitution gives
+$R(2N,2^{w-1})$ as in \cite[Lemma~2.2]{YoungDensity}.
+We recall packets and this substitution in Section~\ref{sec:ex-packets}.
+
+Young's Appendix~A uses five squares of smooth integers from
+Drappeau and Shao \cite[Theorem~1.1]{DS}. Kolpakov originally used
+their Theorem~2.4 with $k=1$ and three summands, taking a sufficiently
+large exponent in the smoothness bound. Their Propositions~8.2
+and 8.4 give a positive main term in that case. Theorem~\ref{thm:smooth}
+supplies the three summands independently.
+
+Two consequences will be useful. For all large $U$,
+\begin{equation}\label{eq:dyadic}
+ 1\le v\le U,\qquad 2^{\nu_2(v)}\ge(\log\log U)^{1/3}
+ \quad\Longrightarrow\quad H(v)
+\end{equation}
+by applying the dyadic assertion to the odd part of $v$, filling with
+a Sylvester matrix and doubling \cite[Corollary~2.3]{YoungDensity}.
+Here and below doubling means tensoring with the order two Walsh
+matrix. Also, if $R(t,b)$ and $R(t,d)$ hold with $d$ dyadic, put
+$h=2^{\nu_2(b)}$. Then
+\begin{equation}\label{eq:combine}
+ h\mid w,\qquad w\ge bd,\qquad H(w)
+ \quad\Longrightarrow\quad H(tw).
+\end{equation}
+Indeed $(b,d)\mid w$, so we may solve $ib\equiv w\pmod d$ with
+$0\le i<d/(b,d)$. Now $w-ib$ is a nonnegative multiple of $d$.
+The same proof only needs $w\ge bd/(b,d)$.
+
+\subsection{Uniform upper bounds}
+We record both versions of Young's sieve estimate to specify the
+uniformity in the coefficients. For $k\ne0$ set
+$G(k)=\prod_{\ell\mid k}(1+4/\ell)$, the product over primes.
+It is submultiplicative and $G(k)\ll_\epsilon |k|^\epsilon$.
+Expanding the square as a sum over squarefree divisors gives
+\[
+ \sum_{1\le k\le U}G(k)^2
+ \le U\prod_p\left(1+\frac{(1+4/p)^2-1}{p}\right)\ll U .
+\]
+
+\begin{theorem}[{\cite[Lemmas~5.1 and 5.2]{YoungDensity}}]\label{thm:sieves}
+Take $j=1$ or $2$ integral forms $a_i t+b_i$ with $a_i>0$ and
+put $K=a_1$ or $K=a_1a_2(a_1b_2-a_2b_1)$, respectively. Suppose
+$K\ne0$. In an interval of length $M\ge2$ the number of $t$ giving
+prime values exceeding $M^{1/100}$ for all forms is
+$\ll MG(K)/(\log M)^j$.
+
+Restrict instead to $|t|\le CY$, in one class modulo $m\le Y^{1/5}$,
+with all values prime and at least $cY$. For $|z|\le CY$ integral,
+$J\ge0$, and $C,c>0$ fixed,
+\[
+ \sum_{t\ne z}G(t-z)^J
+ \ll_{C,c,J}\frac{Y G(K)G(m)^{O_J(1)}}{m(\log Y)^j}.
+\]
+For $J=0$ one may include $t=z$.
+\end{theorem}
+
+The counts in Sections~\ref{sec:sixteen} and \ref{sec:explicit}
+also use the arithmetic large sieve. We give a numerical constant
+for the second application.
+\begin{theorem}[{Arithmetic large sieve \cite[Theorem~45]{TaoSieve}}]
+\label{thm:als}
+Let $Q\ge1$. If a set of integers in an interval of length $M$
+misses $\omega(p)<p$ classes at each prime $p\le Q$, its cardinality
+is at most
+\[
+ \frac{M+2+10Q^2\ln(2Q)}
+ {\displaystyle\sum_{d\le Q}\mu^2(d)
+                \prod_{p\mid d}\frac{\omega(p)}{p-\omega(p)}}.
+\]
+One may also use $O(M+Q^2)$ in the numerator.
+\end{theorem}
+\begin{proof}[Proof of the explicit bound]
+For the given set $\mathcal A$ put
+\[
+ S(\alpha)=\sum_{n\in\mathcal A}\exp(2\pi i n\alpha),\qquad
+ h_p=\frac{\omega(p)}{p-\omega(p)} .
+\]
+Let $g_p$ equal $-1$ on the $\omega(p)$ excluded classes and $h_p$
+elsewhere. Its mean is zero and its mean square is $h_p$. For squarefree $d\le Q$ put
+$g_d=\prod_{p\mid d}g_p$ and $h_d=\prod_{p\mid d}h_p$.
+By the Chinese remainder theorem the Fourier expansion of $g_d$
+has only reduced frequencies $a/d$, and the sum of the squared
+moduli of its coefficients is $h_d$. As $g_d=h_d$ on $\mathcal A$,
+Cauchy--Schwarz gives
+\[
+ h_d|\mathcal A|^2\le
+ \sum_{\substack{a\bmod d\\(a,d)=1}}|S(a/d)|^2 .
+\]
+
+For the upper bound take the matrix with rows indexed by all reduced
+fractions modulo one of denominator at most $Q$, columns by the integers of the
+interval, and entries $\exp(2\pi i an/d)$. Its row Gram matrix has
+diagonal at most $M+2$. On either side of a center, out to distance
+$1/2$, the $i$th nearest fraction is at distance at least $i/Q^2$.
+Its geometric sum has modulus at most $Q^2/(2i)$. Summing to $Q^2$
+bounds the absolute off-diagonal row sum by $Q^2(1+2\ln Q)$.
+Thus the squared operator norm is at most the stated numerator.
+Apply the matrix to the indicator of $\mathcal A$ and sum the
+preceding inequality over squarefree $d$.
+\end{proof}

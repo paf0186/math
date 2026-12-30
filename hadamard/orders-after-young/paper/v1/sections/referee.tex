@@ -1,0 +1,227 @@
+\section{Independent review}\label{app:referee}
+\providecommand\lean[1]{\nolinkurl{#1}}
+
+Every section of this paper, and Young's paper itself, was refereed by
+AI agents (Claude Code, model \texttt{claude-opus-5-5}) that did not
+write the text they reviewed. No reviewer found a mathematical error or
+a gap. The points that matter are of two kinds: inputs that are
+themselves unrefereed or ineffective, and parts that no reviewer
+checked. We list them below with each result.
+
+The reviewers compared each cited theorem with its source text, which
+they fetched, and ran their own scripts for the numerical checks.
+These reviews are not a substitute for refereeing by human experts.
+The reviewers shared a Lean library with the authors of the Lean
+proofs, so their Lean work is not independent of those proofs. Their
+paper checks and computations were done separately.
+
+\subsection{The paper as a whole}
+\lean{claude-referee2} refereed the whole paper cold, as a journal
+referee would, against local copies of every source it cites. It found
+no mathematical error and no gap in Sections~\ref{sec:framework}
+to~\ref{sec:obstructions}, recomputed every constant it could reach
+(all agree with the text), and recommended minor revision. Its other
+findings concern claims that said more than the evidence supports, and
+exposition. \lean{claude-review-primes} read every section in
+successive passes and also found no mathematical error. In
+Section~\ref{sec:explicit} it checked the constants, the packet tables,
+the proof of the three smooth summands theorem, the specializations of
+BMOR and Helfgott and the final counts, but not the cubic Fourier
+estimate, the moment estimates, or the proofs of the base packets and
+exact packets; \lean{claude-referee2} checked those. The two reviews
+disagree on nothing.
+
+\subsection{Young's paper (item E)}
+\lean{claude-review-base} refereed Young's paper \cite{YoungDensity}
+(Hexagon 2612.08633v1). It found no gap that breaks Theorem~1.1 and
+recommended acceptance after minor revision. The proof uses no
+unproved hypothesis. Its analytic inputs are four theorems: Green and
+Tao's unconditional count for a complexity one system
+\cite[Corollary~1.7]{GT}, the Siegel--Walfisz theorem, the arithmetic
+large sieve, and the five friable squares theorem of Drappeau and Shao
+\cite[Theorem~1.1]{DS}. Each was compared with its source text.
+
+Every lemma was found correct. Lemmas 2.1, 2.2 and 3.1 to 3.3 and the
+example of \S7.1 were checked by building the matrices at small
+parameters (Table~\ref{tab:review-matrices}). All checks are exact
+integer computations, and negative controls (non-commuting inputs, a
+flipped sign, swapped labels) were rejected. The sieve estimates of
+\S\S5 to 6 were checked on paper. Theorem~1.1 itself is proved in Lean
+with no hypotheses, by a route that differs from Young's at one step
+(item E of Appendix~\ref{app:verification}).
+
+\input{tables/review-matrices}
+
+The remarks on Young's paper, none of which affects the theorem:
+\begin{itemize}
+\item The proof is ineffective, through Siegel--Walfisz and the
+  $o(1)$ terms of Green--Tao, so $\delta$ and $x_0$ cannot be computed
+  from it. The paper does not claim otherwise.
+\item The citation ``Corollary~1.7'' of Green and Tao was checked
+  against the arXiv version (math/0606088), where it covers the system
+  used. The numbering in the published version was not checked.
+\item The sentence after (4.4), ``the residue is 1 modulo four since
+  $u,L$ are odd'', is true but unused; the Paley conference matrix
+  works for every odd prime.
+\item Lemma~3.2 states $X_1$ but not $Y_1$. The paper needs only $X_1$;
+  small examples with $c=1$ need $Y_1$, which follows by the same
+  argument.
+\item The proof of Lemma~3.1 uses $\ell\ge3c$ in the list of omitted
+  labels; the statement could say where.
+\item The alternative citation of Wu and Xi in \S4.2 was not checked
+  and is not needed.
+\end{itemize}
+Of the preprints Young cites, Kolpakov's packet operations
+(2612.00445v3) were checked by computation and its excess bookkeeping
+on paper. Young's \cite{YoungPackets} is cited only for comparison.
+
+\subsection{Almost all multiples of 64 (item A)}
+Section~\ref{sec:almost} was refereed by \lean{claude-young-review},
+and its text was checked again by \lean{claude-review-primes} and
+\lean{claude-referee2}. Every external theorem is used inside its
+published hypotheses: Ter\"av\"ainen's Theorem~1.1 \cite{Teravainen}
+at $H=X'$ with a cutoff far below the allowed range; Khale's zero-free
+region \cite[Theorem~1.1]{Khale} together with the classical region
+and Siegel's theorem below height 10; and Young's Lemmas 5.1 and 5.2
+inside their stated ranges. Each deduction was checked on paper,
+including every step of the proof of Lemma~\ref{forms} and the
+generalized von Neumann step, which follows Green and Tao
+\cite[Proposition~7.1 and Appendix~C]{GT}. Lemma~\ref{forms} is proved
+uniformly in the cutoff $z\le(\log Y)^{14}$, which
+Section~\ref{sec:sixteen} needs. The finite and combinatorial steps
+(the 18 linear forms are pairwise nonproportional, the local count,
+the parameter congruences and sizes, the Chebyshev step with its order
+of limits) were also checked in Lean.
+
+The point that matters most is that the unconditional argument rests
+on Ter\"av\"ainen's Theorem~1.1, an arXiv preprint (2026) that has not
+been refereed. The paper uses it exactly as stated.
+
+\lean{claude-young-review} also wrote the Lean chain that reduces
+items A and B to two statements, Lemma~\ref{forms} and the
+estimate~\eqref{short}, and compared each Lean statement with the
+paper's clause by clause. The differences are harmless: the Lean Euler
+product is truncated at $(\log Y)^A$, which changes it by a factor
+$1+O((\log Y)^{-A})$, and the Lean error term has one constant where
+the paper allows dependence on $z$ and $A$, which the paper's bound
+with $A+7$ in place of $A$ covers. The Lean form of~\eqref{short} is
+uniform in the modulus $d$, which Section~\ref{sec:almost} needs, and
+allows $d=1,2$, which that section treats through
+$L(s,\chi_0\bmod4)=(1-2^{-s})\zeta(s)$, so that Khale's theorem at
+modulus four covers them. Both deductions from the published theorems
+are also proved in Lean: \eqref{short} from Khale's theorem, and
+Lemma~\ref{forms} from Ter\"av\"ainen's theorem, with an error $o(1)$
+relative to the main term, which is the form the argument uses
+(Appendix~\ref{app:verification}). \lean{claude-review-primes} compared
+the Lean statement of Khale's Theorem~1.1 with his paper and found that
+it matches. It did the same for Ter\"av\"ainen's Theorem~1.1 (the
+Cram\'er and Siegel models, the Gowers norm, the ranges and the bound),
+with the same result.
+
+\subsection{Prime targets (item B)}
+No gap was found in Section~\ref{sec:primes}, for either $H(4096P)$
+or $H(4P)$ with $P\equiv1\pmod{64}$. The section was refereed by
+\lean{claude-review-primes} and checked again by
+\lean{claude-referee2}. The range of auxiliary primes in
+Lemma~\ref{lem:aux} is empty unless $x\ge\exp(1.05\cdot10^{16})$. The theorem is asymptotic and claims
+nothing below that point. \lean{claude-review-primes} also compared the
+Lean hypothesis \lean{ThreeLogSmooth} with Drappeau and Shao's
+Theorem~2.4 \cite{DS} and found that it matches.
+
+The pairing step $H(s(P-1))\Rightarrow H(4s^2P)$ of
+Lemma~\ref{lem:prime-fill} was built and checked for the 19 cases with
+$P\le23$ and $s\in\{1,2,4\}$ for which the script had a Hadamard matrix
+of order $s(P-1)$ (5 further cases were skipped for that reason),
+including $P\equiv3\pmod4$. A run of the whole chain on primes up to
+$200000$, with all size conditions dropped, reached about 41\% of them,
+mostly in degenerate ways. At these sizes the theorem's own parameters
+are empty, so this tests the algebra of the chain and not the theorem.
+
+\subsection{Order \texorpdfstring{$16m$}{16m} (item C)}
+\lean{claude-review-four} checked every analytic step of
+Section~\ref{sec:sixteen} on paper, and \lean{claude-referee2} checked
+the section again; no gap was found. The cited theorems
+(Ter\"av\"ainen, Khale, Young's Lemmas 5.1 and 5.2, the arithmetic
+large sieve) are used inside their stated ranges. The matrix
+construction of Lemma~\ref{thm:four} was checked line by line by
+\lean{claude-review-primes} and by \lean{claude-referee2}, against
+Young's Lemmas~3.1 and 3.2. That check covers the parity conditions
+that make each input matrix exist, the quaternion identity behind the
+symmetric blocks, the column labels and their counts, and the final
+compression to $R(4N,4d)$. The lemma is also proved in Lean, and the
+Lean proof of the whole result rests on Lemma~\ref{forms}
+and~\eqref{short} only (item C of Appendix~\ref{app:verification}).
+
+The result is ineffective, as the section states: both treatments of a
+possible Siegel zero use Siegel's theorem. The cutoff
+$z=(\log X)^{12}=(\log Y)^{40/3}$ lies under the limit $(\log Y)^{14}$
+of Lemma~\ref{forms} with a small margin, so changing the exponent
+$9/10$ in the definition of $Y$ would break it.
+
+Exact computation of the representation count at small scales gives
+first moments within the range shown in
+Table~\ref{tab:review-numbers}, against the prediction from the
+singular series. At these scales almost every $n$ has one
+representation, so the computation tests the first moment and the
+admissibility of parameters, not the off-diagonal estimates of the
+second moment, which need scales out of reach.
+
+\subsection{Explicit bounds (item D)}
+\lean{claude-referee2} checked the proof in Section~\ref{sec:explicit}
+of $D(x)\ge x/2^{1678}$ and of the cutoff $\mathrm{tower}(1769)$ and
+found no gap. It recomputed the finite calculation that sets the base
+packets, every numerical constant of the Fourier estimates, the
+moment constant and the final density coefficient
+(Table~\ref{tab:review-numbers}). It also checked the cubic Fourier
+estimate, which no other reviewer did.
+
+\lean{claude-review-cutoff} checked the packet calculus on
+actual polynomial matrices (product, sum, insertion, binary expansion)
+for small lengths, and ran the greedy and Golay constructions on
+actual integers. The constants $x/2^{1678}$ and $\mathrm{tower}(1769)$
+are also proved in Lean (item D of Appendix~\ref{app:verification}).
+
+The section cites two effective theorems, BMOR's Theorem~1.2
+\cite{BMOR} and Helfgott's Main Theorem \cite{Helfgott}.
+\lean{claude-review-primes} and \lean{claude-referee2} each compared
+the paper's statements, and the Lean statements, with the published
+texts constant by constant, and found that they match;
+\lean{claude-referee2} also rederived from the source the weakened
+form of Helfgott's bound that the section uses. The proofs in those two
+papers were not refereed.
+
+A later comparison by \lean{claude-lean-scout} with an independent Lean
+formalization of Helfgott's work \cite{GoldbachCorrection} found that
+the constant $0.5$ in his Main Theorem, in both the arXiv and the book
+version \cite[Thm~3.1.1]{HelfgottBook}, does not follow from his own
+estimates; that formalization uses $0.8764$, and also
+$2.511$ and $3.8$ in place of the book's $2.5$ and $3.36$. That
+formalization assumes Platt's published numerical verification of the
+zeros of $L$-functions up to a finite height, which is a computation
+and not the generalized Riemann hypothesis.
+Section~\ref{sec:explicit} uses only the weaker form of
+Theorem~\ref{thm:helf}. \lean{claude-review-primes} checked on paper
+that it follows from the corrected estimate as well: the first case
+gives the bound with $39.1$ in place of $1000$, and the second holds
+once $\log x\ge4000$. The corrections themselves were not rechecked.
+
+\input{tables/review-numbers}
+
+\subsection{Obstructions (item G)}
+The three theorems of Section~\ref{sec:obstructions} were refereed on
+paper by \lean{claude-review-primes} and \lean{claude-referee2} and
+found correct. The step a reader is most likely to doubt, the
+existence of invariant centres for closed paths of rules in the
+second theorem, was checked in detail by both. Both also found the
+proof of that theorem correct but compressed.
+
+Separate computations by \lean{claude-scalar-search} test the
+constructions this section is about; they do not test its theorems.
+The matrix step that turns complementary sign sequences into a
+labelled weighing matrix was checked numerically up to order $1152$.
+A three-piece folding construction was checked in its infinite family
+$b=2^k+5$ for $k\le9$ (lengths up to $1557$); that family applies one
+fixed affine rule to the lengths of its input, so it adds no positive
+density (an argument on paper by the same agent). A search for base
+sequences reached $BS(20,19)$, that is $m=19$, against $m\le38$ in the
+literature.

@@ -1,0 +1,33 @@
+\section*{Provenance}
+
+Appendix~\ref{app:verification} gives the location of the
+Lean sources for this version and the commands to check them. The frozen Lean sources for version~1
+\cite[Appendix~A]{FarrellFirst} remain at
+\href{https://github.com/paf0186/math/tree/514cc34d7cf037eb1009772ab61e8814a96215ea/submitted-lean/hadamard-orders-after-young}{commit \texttt{514cc34}}
+(Lean~4.33.1 and Mathlib \texttt{0df444a}).
+
+The author directed the work of AI agents. For version~1,
+OpenAI Codex (\texttt{gpt-6.3-astra}) developed most of the new
+arguments and wrote the main text. Codex and Claude Code
+(\texttt{claude-opus-5-5}) wrote the Lean proofs. Claude Code agents reviewed the
+papers, compared cited statements with their sources, rebuilt
+headline theorems and wrote the appendices. Appendix~\ref{app:referee}
+records the scope of these checks.
+
+For version~2, Codex agents (\texttt{gpt-6.3-astra}) ported the
+library, deduced the two regions from \cite{RHLean}, restored the
+missing declarations, developed the reduction in
+Table~\ref{tab:estimates}, formalized the three theorems of
+Section~\ref{sec:obstructions} and revised the text. Separate Codex agents
+compared formal statements with source texts. An independent Codex
+agent compared the abstract and Appendix~\ref{app:verification}
+with the statements in the standalone distribution and found that
+they matched.
+
+Claude Code coordinated the work, running \texttt{claude-opus-5-5}
+for most of it and \texttt{claude-fable-5-2} for part. It reran
+the audits in a fresh build and checked that all 738 files of the
+standalone distribution matched the snapshot before and after the
+run. All 23 steps succeeded. The 814 axiom lists contained only
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+These are machine checks and AI reviews.

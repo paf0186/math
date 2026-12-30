@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Item G: supporting identities from the obstruction work.
+The theorems of Section~\ref{sec:obstructions} are not in Lean. File
+\texttt{ScalarMirror.lean}, which imports only Mathlib.}\label{tab:lean-G}
+\begin{tabular}{@{}p{0.5\textwidth}p{0.26\textwidth}p{0.18\textwidth}@{}}
+\toprule
+Statement & Lean theorem & Status\\
+\midrule
+\RR If $r$ sign sequences of length $a$ have zero summed aperiodic
+autocorrelation at every shift $d$ with $b\le d\le s$, where
+$0<b$ and $2b\le a\le2s$, then $4\mid ra$
+& \RR \lean{Young.Mirror.obstruction}
+& \RR not rerun\\
+\RR The same conclusion when three such families of lengths $a$, $b$,
+$c$ ($c\le b$, $2b\le a\le2(b+c)$) have zero combined correlation at
+each pair of shifts $d$ and $a+b+c-d$
+& \RR \lean{Young.Mirror.fold_obstruction}
+& \RR not rerun\\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,52 @@
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Item E. Young's Theorem~1.1 \cite{YoungDensity} and
+Theorem~\ref{thm:smooth}.}\label{tab:lean-E}
+\begin{tabular}{@{}p{0.46\textwidth}p{0.50\textwidth}@{}}
+\toprule
+Statement & Lean theorem, file\\
+\midrule
+\RR There are $\delta>0$ and $x_0$ with
+$\#\{m\le x\text{ odd}:H(64m)\}\ge\delta x$ and $D(x)\ge\delta x$
+for $x\ge x_0$
+& \RR \lean{Young.positiveDensity_six},
+  \texttt{BV/WithBV/Density.lean}; no hypotheses\\
+\RR \lean{ThreeLogSmooth 200 (2^3900)}: every $n\ge2^{3900}$ is $a+b+c$
+with $a,b,c>0$ and every prime factor of each at most $(\log n)^{200}$
+& \RR \lean{Young.threeLogSmooth}, \texttt{Young/Three/Top.lean};
+  no hypotheses\\
+\RR The first row via Young's Appendix~A
+& \RR \lean{Young.A11.young_density}, \texttt{Young/A11.lean}, for $k\ge1$\\
+\RR The first row via Young's Appendix~A
+& \RR \lean{Young.Analytic.young_density_DS},
+  \texttt{BV/WithBV/Final.lean}\\
+\bottomrule
+\end{tabular}
+
+\bigskip
+\begin{tabular}{@{}p{0.26\textwidth}p{0.36\textwidth}p{0.32\textwidth}@{}}
+\multicolumn{3}{@{}l}{\emph{Hypotheses of the last two rows}}\\
+\toprule
+Lean hypothesis & What it states & Source\\
+\midrule
+\RR \lean{FiveLogSmooth} (third row)
+& \RR Every $n\ge n_0$ is a sum of at most five squares of positive
+  integers whose prime factors are at most $(\log n)^\kappa$
+& \RR Drappeau--Shao \cite[Thm~1.1]{DS} with $k=2$, $s=5$\\
+\RR \lean{DrappeauShaoSquares} (fourth row)
+& \RR The same, with exactly five squares of integers at most $\sqrt N$
+& \RR Drappeau--Shao \cite[Thm~1.1]{DS}, stated as published\\
+\RR \lean{LinearForms} (both)
+& \RR For some $a>0$ and all large $s$, with $Y=2^s$, at least $a4^s/s^3$
+  odd pairs $(u,v)\in[Y,2Y]\times[2Y,3Y]$ with $2u-1$, $2v-1$,
+  $2(u+2v)-1$ all prime
+& \RR Green--Tao \cite[Cor.~1.7]{GT}, as used in Young \S4.1\\
+\RR \lean{SiegelWalfisz} (third row)
+& \RR As in item B
+& \RR Siegel--Walfisz; proved in Lean for the fourth row\\
+\RR \lean{Young.UniformBound} applied to \lean{Young.CollisionBound} (third row)
+& \RR Uniform bound on colliding parameter triples
+& \RR Young \S\S5 to 6; proved in Lean for the fourth row\\
+\bottomrule
+\end{tabular}
+\end{table}
