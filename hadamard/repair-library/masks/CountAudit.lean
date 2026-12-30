@@ -1,4 +1,4 @@
-import Masks.Existence
+import Masks.Universal
 
 #print axioms Masks.sparse_bases
 #print axioms Masks.reconstruct
@@ -13,3 +13,10 @@ import Masks.Existence
 #print axioms Masks.half_square
 #print axioms Masks.safe_singleton
 #print axioms Masks.lower_bound
+#print axioms Masks.safe_iff_visible
+#print axioms Masks.U_le_Umin
+#print axioms Masks.Umin_attained
+#print axioms Masks.U_lower
+#print axioms Masks.fixed_square
+#print axioms Masks.fixed_count
+#print axioms Masks.fixed_bases
