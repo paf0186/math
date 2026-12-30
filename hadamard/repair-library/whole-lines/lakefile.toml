@@ -15,3 +15,13 @@ srcDir = "../../../submitted-lean/hadamard-orders-after-young-v2/after-young"
 
 [[lean_lib]]
 name = "WholeLines"
+
+[[lean_lib]]
+name = "Identification"
+srcDir = ".."
+roots = ["Identification.Walsh"]
+
+[[lean_lib]]
+name = "RowProducts"
+srcDir = "../row-products"
+roots = ["RowProducts.Examples"]
