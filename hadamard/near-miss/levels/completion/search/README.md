@@ -10,7 +10,7 @@ transversal, so the completion implication fails.
 The inputs are the two order 24 and seventeen order 32 records of
 group `four` in [runs.csv.gz](../../../results/runs.csv.gz). The
 program reconstructs each stored record using [four.py](../../../four.py).
-The construction is the array in Banica, Hexagon 2612.04791, Section 9,
+The construction is the array in Getting stuck, Hexagon 2612.04791, Section 9,
 Theorem 9.1. These records cover the near-miss study's minimizing
 multisets of autocorrelation vectors at these two orders. The study
 uses one sign word per vector.
