@@ -37,9 +37,10 @@ lives at orders where Hadamard matrices exist, so it does not show
 that a near miss with $E$ just above $16n$ could occur at an order
 with none. It shows that a proof above $16n$ cannot work by finding
 the Hadamard matrix a few entries away, as Henriksson's proof does.
-Meanwhile the constructions that work at every order reach $E$ of
-order $n^{8/3}$ at best, by a rough count. So the gap between the two
-halves of the route is large.
+Meanwhile, deleting a few rows and columns of a Hadamard matrix of
+slightly larger order gives $E=n^{2+o(1)}$ at every large multiple of
+four (see the constructions below). So the two halves of the route
+are still a factor of about $n$ apart.
 
 ## Henriksson's reduction
 
@@ -104,7 +105,17 @@ Hadamard matrices from near-optimal certificates", version 1, November
   needs at most $2^{k-1}$ tests, where $k$ is the number of components
   of the graph joining nonorthogonal rows. Five pairwise nonorthogonal
   rows rule out repair by two or fewer reversals.
-- **Constructions at every order.** As Henriksson summarizes them
+- **Constructions at every order.** Delete $r$ rows and $r$ columns of
+  a Hadamard matrix of order $n+r$, written as
+  $\begin{pmatrix}X&Y\\Z&C\end{pmatrix}$ with $C$ the deleted
+  $r\times r$ corner. Then $XX^T-nI=rI-YY^T$ and $Y^TY=(n+r)I-C^TC$,
+  so $E(X)=nr(n-r)+E'(C)$, where $E'(C)$ is the sum of the squares of
+  the off-diagonal entries of $C^TC$. Kolpakov (Hexagon 2612.00445,
+  Corollary 2) gives a Hadamard order in $(n,n+n^{o(1)}]$ for every
+  large $n$, so $E=n^{2+o(1)}$ at every large multiple of four. This
+  corrects an earlier rough count here that put the best construction
+  near $n^{8/3}$.
+- **Other constructions.** As Henriksson summarizes them
   (Section 1.4), Dong and Rudelson (arXiv:2207.07523) give sign
   matrices at every order with a bounded ratio of largest to smallest
   singular value, and Alexeev, Jasper and Mixon (arXiv:2511.14653) show
@@ -113,7 +124,7 @@ Hadamard matrices from near-optimal certificates", version 1, November
   not read those papers. Kline (Hexagon 2612.07897) gives
   $n-n^{2/3}(\log n)^\varepsilon$ orthogonal rows at every large
   multiple of four. Filling the remaining rows at random gives $E$ of
-  order $n^{8/3}$; that is a rough count, not a theorem.
+  order $n^{8/3}$, a rough count, well above truncation.
 
 ## Results from 29 December
 
@@ -184,7 +195,8 @@ or the getting-stuck paper. We have not searched further.
    close to $X$? Random flips and the family's matching errors are the
    two cases it must separate.
 5. What is the smallest $E$ that an explicit construction reaches at
-   every multiple of four? What exactly do Young's and Kline's partial
+   every multiple of four? Truncation gives $n^{2+o(1)}$. Can any
+   construction reach $o(n^2)$, and what do Young's and Kline's partial
    Hadamard matrices and the approximate Hadamard matrices of Alexeev,
    Jasper and Mixon give?
 6. How many Hadamard matrices lie at distance exactly $n$ from a member
