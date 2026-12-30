@@ -29,6 +29,8 @@ In particular the answer is negative for both parities of q.
 The order 32 failure is the first, using exhaustive computations
 through order 24 and the [proof excluding order 28](Ternary.md).
 Lean checks the completing rows for every listed input through order 24.
+It proves the result for every pair at order eight and for all signings
+of the four listed order 24 supports.
 Coverage of the input lists still uses the external searches. The failures
 themselves have full Lean proofs.
 
@@ -70,6 +72,9 @@ all choices for the displayed representatives at 8, 12 and 16, and
 one successful choice on each of 74 distinct normalized pairs at 24.
 It also checks that any full choice exhausts the possible added
 lines and that k distinct lines suffice for a partial extension by k rows.
+[SigningAudit.lean](../SigningAudit.lean) checks sign normalization,
+the exhaustive search for orthogonal signings, and its connection to
+the full extensions.
 
 * Orders 8, 12, 16 and 20 use the [full census](../census/).
   There is one matching class at each of the first three orders,
@@ -136,7 +141,7 @@ Mathlib cache before building.
 
 The [audit script](audit.sh) writes a build log and one log for
 each file below in .lake/completion-audits or a directory given
-as its argument. It checks all 104 axiom reports and accepts only
+as its argument. It checks all 118 axiom reports and accepts only
 propext, Classical.choice and Quot.sound. The data checks use
 kernel reduction. Neither search programs nor externally supplied
 lemmas are trusted to prove the two failures.
@@ -153,3 +158,4 @@ lemmas are trusted to prove the two failures.
 | Order 32 finite cover and unconditional Counterexample.failure | [Witness](../WitnessAudit.lean), [Failure](../FailureAudit.lean) |
 | General residue bound, order 36 cover and unconditional Odd.failure | [Odd](../OddAudit.lean) |
 | Small orders, partial extensions and uniqueness | [Small](../SmallAudit.lean) |
+| Independent sign changes and exhaustive signings | [Signing](../SigningAudit.lean) |

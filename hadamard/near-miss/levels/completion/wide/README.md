@@ -99,6 +99,17 @@ verifies the two Gram equations, complementarity, and the dots of
 each added row against the chosen rows and all other additions.
 `Pair.choice_iff` carries a success back to any pair of labellings.
 
+[SigningAudit.lean](../../SigningAudit.lean) also checks the signing
+counts in the table. The proof of `Small.normalize_signs` chooses a row
+sign using the first old column and sets the new column signs without
+changing any earlier row. `Small.covered` proves that the finite search
+contains every normalized array with the required Gram matrix.
+`Small.hits_all` checks that every output pair occurs among the 74
+witnesses. `Small.transfer` carries an extension back through independent
+row and column signs. As a result `Small.supported_success` applies to
+all signings of each listed support. `Small.all_eight` proves completion
+for every choice at order eight directly from the lattice criterion.
+
 To regenerate [the data](../../Levels/Completion/Small/Data.lean)
 from the scratch file q6 produced below, run
 
@@ -106,7 +117,7 @@ from the scratch file q6 produced below, run
     cmp /path/to/check.lean ../../Levels/Completion/Small/Data.lean
 
 The identification of the census representatives with the packed pairs,
-the coverage of the four support orbits and their signings, and the
+the coverage of the four unsigned support orbits, and the
 counts of successful masks at 24 still depend on the external programs.
 
 ## Sampled inputs at orders 32 and 40

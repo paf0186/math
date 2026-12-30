@@ -7,3 +7,4 @@ import Levels.Completion.Ternary
 import Levels.Completion.Failure
 import Levels.Completion.Odd.Example
 import Levels.Completion.Small.Data
+import Levels.Completion.Small.Transfer
