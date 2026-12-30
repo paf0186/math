@@ -1,6 +1,7 @@
 module
 
 public import Levels.Completion.Failure
+public import Levels.Completion.Normal
 public import Levels.Completion.Odd.Example
 public import Levels.Completion.Parity
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
@@ -13,6 +14,15 @@ fixed matching transversal with a Hadamard matrix. -/
 namespace NearMiss.Levels.Completion
 open Matrix Finset
 open scoped BigOperators
+
+/-- A family of pairwise orthogonal sign rows perpendicular to the tensor
+of a square factor and the retained rows. -/
+def TensorAddsTo {I J : Type} [Fintype J] {t : Nat} (R : Matrix I J Int)
+    (Q : Mat t) (m : Nat) :=
+  Exists fun f : Fin m -> Prod (Fin t) J -> Int =>
+    And (forall i, Signs (f i))
+      (And (forall i j, Ne i j -> dotProduct (f i) (f j) = 0)
+        (forall i r, dotProduct ((Matrix.kronecker Q R) r) (f i) = 0))
 
 namespace Pair
 
@@ -66,10 +76,7 @@ private theorem adds_card : p.Adds (Nat.card p.PerpSigns) := by
 /-- A family of pairwise orthogonal sign rows perpendicular to the tensor
 of a square factor and the kept rows of a pair. -/
 def TensorAdds (Q : Mat t) (m : Nat) :=
-  Exists fun f : Fin m -> Prod (Fin t) (Both q) -> Int =>
-    And (forall i, Signs (f i))
-      (And (forall i j, Ne i j -> dotProduct (f i) (f j) = 0)
-        (forall i r, dotProduct ((Matrix.kronecker Q (Matrix.of p.keep)) r) (f i) = 0))
+  TensorAddsTo (Matrix.of p.keep) Q m
 
 private theorem tensor_dot_left {I J : Type} [Fintype I] [Fintype J]
     (u : I -> Int) (v : J -> Int) (w : Prod I J -> Int) :
@@ -233,5 +240,170 @@ theorem Odd.tensorAdds_max {t : Nat} (Q : Mat t) (ht : 0 < t)
   have e (m : Nat) := Odd.pair.extra_iff (k := m) (standard 9) (standard 9)
   exact Odd.pair.tensorAdds_max_over_masks Q ht hQ
     (And.intro ((e 10).mp h.1) (fun m hm => h.2 m ((e m).mpr hm)))
+
+private theorem sign_mul {x y : Int} (hx : Sign x) (hy : Sign y) : Sign (x * y) := by
+  rcases hx with hx | hx <;> rcases hy with hy | hy <;> simp [Sign, hx, hy]
+
+/-- A common column relabeling and signing of words. -/
+private def signedWords {I J : Type} (e : Equiv I J) (b : J -> Int)
+    (hb : forall j, Sign (b j)) : Equiv (J -> Int) (I -> Int) where
+  toFun w i := b (e i) * w (e i)
+  invFun w j := b j * w (e.symm j)
+  left_inv w := by
+    funext j
+    simp only [e.apply_symm_apply, <- mul_assoc, sign_sq.mp (hb j), one_mul]
+  right_inv w := by
+    funext i
+    simp only [e.symm_apply_apply, <- mul_assoc, sign_sq.mp (hb (e i)), one_mul]
+
+private theorem signedWords_signs {I J : Type} (e : Equiv I J) (b : J -> Int)
+    (hb : forall j, Sign (b j)) (w : J -> Int) :
+    Iff (Signs (signedWords e b hb w)) (Signs w) := by
+  constructor
+  . intro h j
+    have hj := sign_mul (hb j) (h (e.symm j))
+    simpa only [signedWords, Equiv.coe_fn_mk, e.apply_symm_apply, <- mul_assoc,
+      sign_sq.mp (hb j), one_mul] using hj
+  . exact fun h i => sign_mul (hb (e i)) (h (e i))
+
+private theorem signedWords_dot {I J : Type} [Fintype I] [Fintype J]
+    (e : Equiv I J) (b : J -> Int) (hb : forall j, Sign (b j)) (u v : J -> Int) :
+    dotProduct (signedWords e b hb u) (signedWords e b hb v) = dotProduct u v := by
+  unfold dotProduct
+  rw [<- e.sum_comp (fun j => u j * v j)]
+  apply sum_congr rfl
+  intro i _
+  change (b (e i) * u (e i)) * (b (e i) * v (e i)) = u (e i) * v (e i)
+  rw [show (b (e i) * u (e i)) * (b (e i) * v (e i)) =
+    (b (e i) * b (e i)) * (u (e i) * v (e i)) by ring, sign_sq.mp (hb (e i)), one_mul]
+
+private theorem signedWords_perp {I J : Type} [Fintype I] [Fintype J]
+    (e : Equiv I J) (b : J -> Int) (hb : forall j, Sign (b j))
+    (u v : J -> Int) {a : Int} (ha : Sign a) :
+    Iff (dotProduct (HSMul.hSMul a (signedWords e b hb u)) (signedWords e b hb v) = 0)
+      (dotProduct u v = 0) := by
+  rw [smul_dotProduct, signedWords_dot, smul_eq_mul]
+  have hne : Ne a 0 := by rcases ha with h | h <;> omega
+  exact Iff.intro (fun h => (mul_eq_zero.mp h).resolve_left hne)
+    (fun h => by rw [h, mul_zero])
+
+namespace Normal
+
+variable {n q t m : Nat} {X : Mat n} (z : Normal X q) (s : Mask q)
+
+/-- The chosen rows of the original matrix, in their original column labels. -/
+def retained : Matrix (Idx q) (Fin n) Int :=
+  Matrix.of fun i => X (z.r (shuffle s (.inl i)))
+
+/-- Perpendicular sign lines in the original labels. The sign is fixed
+at the original column corresponding to the first column of the pair. -/
+def PerpSigns :=
+  {w : Fin n -> Int // And (Signs w)
+    (And (forall i, dotProduct (z.retained s i) w = 0) (w (z.c z.p.firstColumn) = 1))}
+
+private def columnSign (j : Fin n) : Int :=
+  if z.v j = z.v (z.c z.p.firstColumn) then 1 else -1
+
+private def rowSign (i : Idx q) : Int :=
+  if z.u (z.r (shuffle s (.inl i))) = z.v (z.c z.p.firstColumn) then 1 else -1
+
+private theorem columnSign_sign (j : Fin n) : Sign (z.columnSign j) := by
+  unfold columnSign
+  split
+  . exact Or.inl rfl
+  . exact Or.inr rfl
+
+private theorem rowSign_sign (i : Idx q) : Sign (z.rowSign s i) := by
+  unfold rowSign
+  split
+  . exact Or.inl rfl
+  . exact Or.inr rfl
+
+private theorem retained_signed (i : Idx q) (j : Both q) :
+    (z.p.pick s).keep i j =
+      z.rowSign s i * (z.columnSign (z.c j) * z.retained s i (z.c j)) := by
+  have h := congrFun (congrFun z.form (z.r (shuffle s (.inl i)))) (z.c j)
+  rw [Pair.square, label_apply, z.p.picked] at h
+  rw [<- h]
+  cases hr : z.u (z.r (shuffle s (.inl i))) <;> cases hc : z.v (z.c j) <;>
+    cases hfirst : z.v (z.c z.p.firstColumn) <;>
+    simp [signed, retained, rowSign, columnSign, hr, hc, hfirst]
+
+private def perpSignsEquiv : Equiv (z.PerpSigns s) (z.p.pick s).PerpSigns := by
+  let e := signedWords z.c z.columnSign z.columnSign_sign
+  refine e.subtypeEquiv (fun w => ?_)
+  have hkeep (i : Idx q) : (z.p.pick s).keep i =
+      HSMul.hSMul (z.rowSign s i) (e (z.retained s i)) :=
+    funext (z.retained_signed s i)
+  have hperp (i : Idx q) : Iff (dotProduct ((z.p.pick s).keep i) (e w) = 0)
+      (dotProduct (z.retained s i) w = 0) := by
+    rw [hkeep]
+    exact signedWords_perp z.c z.columnSign z.columnSign_sign _ _ (z.rowSign_sign s i)
+  have hfirst : e w (z.p.pick s).firstColumn = w (z.c z.p.firstColumn) := by
+    change z.columnSign (z.c z.p.firstColumn) * w (z.c z.p.firstColumn) = _
+    simp [columnSign]
+  have hsign : Iff (Signs (e w)) (Signs w) :=
+    signedWords_signs z.c z.columnSign z.columnSign_sign w
+  change Iff (And (Signs w) (And (forall i, dotProduct (z.retained s i) w = 0) _))
+    (And ((z.p.pick s).Addition (e w)) (e w (z.p.pick s).firstColumn = 1))
+  simp only [Pair.Addition, hsign, hperp, hfirst, and_assoc]
+
+instance perpSignsFinite : Finite (z.PerpSigns s) :=
+  Finite.of_injective _ (z.perpSignsEquiv s).injective
+
+theorem card_perpSigns : Nat.card (z.PerpSigns s) = Nat.card (z.p.pick s).PerpSigns :=
+  Nat.card_congr (z.perpSignsEquiv s)
+
+theorem tensorAddsTo_retained_iff (Q : Mat t) :
+    Iff (TensorAddsTo (z.retained s) Q m) ((z.p.pick s).TensorAdds Q m) := by
+  let c := Equiv.prodCongr (Equiv.refl (Fin t)) z.c
+  let b (j : Prod (Fin t) (Fin n)) := z.columnSign j.2
+  have hb (j : Prod (Fin t) (Fin n)) : Sign (b j) := z.columnSign_sign j.2
+  let e := signedWords c b hb
+  let R := Matrix.kronecker Q (z.retained s)
+  let K := Matrix.kronecker Q (Matrix.of (z.p.pick s).keep)
+  have hkeep (r : Prod (Fin t) (Idx q)) : K r = HSMul.hSMul (z.rowSign s r.2) (e (R r)) := by
+    funext j
+    change Q r.1 j.1 * (z.p.pick s).keep r.2 j.2 =
+      z.rowSign s r.2 * (z.columnSign (z.c j.2) * (Q r.1 j.1 * z.retained s r.2 (z.c j.2)))
+    rw [z.retained_signed]
+    ring
+  have hperp (w : Prod (Fin t) (Fin n) -> Int) (r : Prod (Fin t) (Idx q)) :
+      Iff (dotProduct (K r) (e w) = 0) (dotProduct (R r) w = 0) := by
+    rw [hkeep]
+    exact signedWords_perp c b hb _ _ (z.rowSign_sign s r.2)
+  unfold Pair.TensorAdds TensorAddsTo
+  apply (Equiv.arrowCongr (Equiv.refl (Fin m)) e).exists_congr
+  intro f
+  change Iff (And (forall i, Signs (f i))
+    (And (forall i j, Ne i j -> dotProduct (f i) (f j) = 0)
+      (forall i r, dotProduct (R r) (f i) = 0)))
+    (And (forall i, Signs (e (f i)))
+      (And (forall i j, Ne i j -> dotProduct (e (f i)) (e (f j)) = 0)
+        (forall i r, dotProduct (K r) (e (f i)) = 0)))
+  simp only [e, signedWords_signs, signedWords_dot, show forall i r,
+    Iff (dotProduct (K r) (signedWords c b hb (f i)) = 0) (dotProduct (R r) (f i) = 0)
+    from fun i r => hperp (f i) r]
+
+/-- The tensor row count for the retained rows in the original labels. -/
+theorem tensorAdds_max (Q : Mat t) (ht : 0 < t) (hQ : IsHadamard Q)
+    (k : Nat) (hk : Nat.card (z.PerpSigns s) = k) :
+    IsGreatest {m : Nat | TensorAddsTo (z.retained s) Q m} (t * k) := by
+  have h := z.p.tensorAdds_max s Q ht hQ k ((z.card_perpSigns s).symm.trans hk)
+  exact And.intro ((z.tensorAddsTo_retained_iff s Q).mpr h.1)
+    (fun _ hm => h.2 ((z.tensorAddsTo_retained_iff s Q).mp hm))
+
+end Normal
+
+/-- Every input with perfect row and column matchings admits the tensor
+row count for all choices of a common transversal in its original labels. -/
+theorem exists_normal_tensorAdds_max {n q t : Nat} {X : Mat n} (hx : IsSign X)
+    (hr : Perfect X) (hc : Perfect X.transpose) (hn : n = 4 * q) (hq : 2 <= q)
+    (Q : Mat t) (ht : 0 < t) (hQ : IsHadamard Q) :
+    Exists fun z : Normal X q => forall s : Mask q,
+      IsGreatest {m : Nat | TensorAddsTo (z.retained s) Q m} (t * Nat.card (z.PerpSigns s)) := by
+  cases normalize hx hr hc hn hq
+  rename_i z
+  exact Exists.intro z (fun s => z.tensorAdds_max s Q ht hQ _ rfl)
 
 end NearMiss.Levels.Completion

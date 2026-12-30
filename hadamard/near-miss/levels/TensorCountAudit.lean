@@ -21,3 +21,19 @@ open NearMiss NearMiss.Levels.Completion
 #print axioms Pair.tensorAdds_max
 #print axioms Counterexample.tensorAdds_max
 #print axioms Odd.tensorAdds_max
+
+#print TensorAddsTo
+#print Normal
+#print Normal.retained
+#print Normal.PerpSigns
+#check normalize
+#check Normal.perpSignsFinite
+#check Normal.card_perpSigns
+#check Normal.tensorAddsTo_retained_iff
+#check Normal.tensorAdds_max
+#check exists_normal_tensorAdds_max
+#print axioms Normal.perpSignsFinite
+#print axioms Normal.card_perpSigns
+#print axioms Normal.tensorAddsTo_retained_iff
+#print axioms Normal.tensorAdds_max
+#print axioms exists_normal_tensorAdds_max
