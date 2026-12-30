@@ -1,0 +1,330 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,microtype}
+\hypersetup{hidelinks,pdftitle={Fixed observation masks for Hadamard matrices},
+ pdfauthor={Patrick Farrell}}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\umin}{U_{\min}}
+\newcommand{\leanrepo}{(link set at submission)}
+\newcommand{\hexag}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
+\title[Fixed observation masks for Hadamard matrices]{Fixed observation masks for Hadamard matrices\\[4pt]
+{\normalfont\small Draft for contributor review}}
+\author{Patrick Farrell}
+\email{patrick@mulberrytree.us}
+\date{}
+\begin{document}
+\begin{abstract}
+We ask how many entries one can leave unobserved in the same
+positions for every real Hadamard matrix of a given order.
+At powers of two the answer has order $n^2/(\log n)^2$.
+The lower bound holds at every Hadamard order and follows by counting
+signed differences from sparse bases of their rows and columns.
+For the upper bound it suffices to distinguish pairs at minimum
+distance. We find their differences by packing disjoint rectangles
+among the unobserved cells.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A real Hadamard matrix of order $n$ is a sign matrix $H$ with
+$HH\tr=nI$. The row and column labels and all signs matter.
+A mask $M\subseteq [n]\times[n]$ specifies the hidden cells.
+Call it safe if the entries outside $M$ distinguish every pair
+of such matrices. Thus $M$ is safe if it contains no trade,
+where a trade is the set of differences between two distinct
+Hadamard matrices. The least size of a trade is $n$
+\cite[Section~3]{F}.
+
+Let $U(n)$ be the maximum size of a safe mask, and $\umin(n)$ the
+maximum size of a mask containing no trade of size $n$.
+Logarithms are natural.
+\begin{theorem}\label{main}
+There are absolute constants $c,C>0$ such that for each
+Hadamard order $n\ge2$,
+\[
+ c\frac{n^2}{(\log n)^2}\le U(n)\le\umin(n).
+\]
+If $n\ge2$ is a power of two, then
+$\umin(n)\le Cn^2/(\log n)^2$.
+\end{theorem}
+
+Kline \cite[Theorem~1.1]{K} proves that $O(n^2/\log n)$ random
+observations determine a target fixed in advance with high probability.
+One observation set for all targets must have more than $n^2/4$
+cells \cite[Proposition~1.3]{K}. At powers of two our theorem raises
+this to $n^2-O(n^2/(\log n)^2)$ and gives a matching order for the
+number of omissions. Even if one asks only to separate the closest
+pairs, the order of the number of omissions stays the same.
+
+\section{Relation to earlier work}
+Kline's proof of Proposition~1.3 produces a row exchange after a
+column permutation. His Corollary~1.10 permits adaptive queries
+and uses $O(n^2/\log n)$ of them for every target \cite{K}.
+His Theorem~1.2 counts competitors near a specified centre.
+Here the centre varies. Our count uses only the lines of the
+difference and the confinement of its support. This gives the
+lower bound for a single pattern of observations.
+
+Farrell \cite[Section~3]{F} groups a minimum trade into matched
+rectangles and proves a converse for a specified submatrix.
+We use that converse to realize every placement of the rectangles
+at powers of two. The doubling for the skew factor is in
+\cite[Section~6]{N}. The new steps relative to these works are
+the sparse basis estimate and count, the application to arbitrary
+placements and the packing argument forcing one of those placements.
+We make no claim of priority beyond this comparison.
+
+\section{Counting signed differences}
+Let $H,Y$ be Hadamard matrices of order $n$, put $D=(H-Y)/2$
+and let $d$ be the number of nonzero entries of $D$.
+A basis of rows means a selection of actual rows forming a basis
+of the row space, and similarly for columns.
+
+\begin{lemma}\label{basis}
+If $D$ vanishes outside $R\times C$, it has a basis of rows
+containing at most $|C|d/n$ nonzero entries in total and a basis
+of columns containing at most $|R|d/n$.
+\end{lemma}
+\begin{proof}
+Every column of $H$ outside $C$ is also a column of $Y$ at the
+same index. It is therefore orthogonal to every column of $D$.
+The column space of $D$ lies in the span of the columns of $H$
+indexed by $C$. The projection onto this latter space has every
+diagonal entry $|C|/n$, since those columns divided by $\sqrt n$
+are orthonormal. The projection onto the column space of $D$ has
+diagonal entries at most as large, by projecting each coordinate
+vector onto the two nested spaces.
+
+Write $Q$ for a matrix whose $k$ columns are an orthonormal basis
+of the column space of $D$. For $k=0$ take empty bases.
+Give a $k$-set $I$ of row indices weight $\det(Q[I,*])^2$.
+By the Cauchy and Binet formula the sum is $\det(Q\tr Q)=1$.
+Zeroing row $i$ of $Q$, originally $q_i$, removes just the terms
+containing $i$ and leaves total weight
+$\det(I_k-q_i\tr q_i)=1-\|q_i\|^2$. Indeed the rank-one term acts
+by $\|q_i\|^2$ along $q_i\tr$ and vanishes on its orthogonal
+complement. Thus the inclusion probability of $i$ is
+$(QQ\tr)_{ii}\le |C|/n$. Every positive weight gives a row basis
+of $D$, since $D=Q(Q\tr D)$ and $Q\tr D$ has rank $k$.
+The expected number of nonzeros on the selected rows is at most
+$|C|d/n$. Apply the argument also to $D\tr$.
+\end{proof}
+
+\begin{proposition}\label{count}
+In a specified $r$ by $r$ square the number of possible matrices
+$D$ supported there with $d$ nonzeros is at most
+\[
+ A^{2t},\qquad A=2n^2+1,\qquad t=\lfloor rd/n\rfloor .
+\]
+If $d>0$ and such a matrix exists then $t\ge1$.
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{basis}. For each basis list the positions and signs
+of its nonzeros in lexicographic order, padding to $t$ places with
+a blank symbol. There are $A$ choices per place. A basis contains
+no zero line, so the lists identify both index sets.
+
+For uniqueness suppose $D,E$ give the same lists. Write row $i$
+of $D$ as a combination with coefficients $u_k$ of the recorded
+rows $k\in I$, and column $j$ of $E$ as a combination with
+coefficients $v_h$ of the recorded columns $h\in J$. Then
+\[
+ D_{ij}=\sum_{k\in I}u_k E_{kj}
+ =\sum_{k\in I,\ h\in J} u_k v_h D_{kh}
+ =\sum_{h\in J}v_h E_{ih}=E_{ij}.
+\]
+A nonzero matrix needs at least one occupied place in each list.
+\end{proof}
+
+\begin{proposition}\label{lower}
+If $1\le r\le n$ and $3r\log(2n^2+1)\le n\log 2$, some safe
+mask has at least $r^2/2$ cells. For every $n\ge2$,
+$U(n)\ge n^2/(4608(\log n)^2)$.
+\end{proposition}
+\begin{proof}
+Choose a subset of the square uniformly. A specified difference
+of weight $d$ is supported in it with probability $2^{-d}$.
+For every positive weight that occurs, Proposition~\ref{count} gives
+\[
+ (2t+1)\log A\le 3t\log A\le d\log 2 .
+\]
+The union bound costs at most $1/A$ for each of at most $n^2$
+weights. Thus fewer than half the subsets are unsafe. Complementation
+within the square pairs a safe subset with another safe subset
+at least once. Take the larger member of such a pair.
+
+Put $z=n/(24\log n)$. Since $2n^2+1\le n^4$ and $\log 2\ge1/2$,
+$r=\lfloor z\rfloor$ meets the logarithmic inequality.
+If $z\ge2$, then $z/2\le r\le n$ and the result follows.
+If $z<2$, one hidden cell suffices for the bound. It is safe by
+Proposition~\ref{count} with $r=d=1$.
+\end{proof}
+
+\section{Minimum trades at powers of two}
+\begin{lemma}\label{embed}
+Suppose $\ell,a,b$ are powers of two, including $1$, with
+$\ell ab=n$. Any union of $\ell$ rectangles of size $a$ by $b$,
+disjoint on both axes, is a trade of size $n$.
+\end{lemma}
+\begin{proof}
+Take a skew Hadamard matrix $S$ of order $\ell$, so $S+S\tr=2I$.
+Starting with $[1]$, the replacement
+$S\mapsto\left(\begin{smallmatrix}S&S\\-S\tr&S\tr\end{smallmatrix}\right)$
+doubles the order and preserves both identities by block
+multiplication \cite[Section~6]{N}. Let $W_a,W_b$ be Hadamard
+matrices of the indicated orders with first row and column positive.
+For example, take tensor powers of the order two matrix with only
+its bottom right entry negative.
+
+In $S\otimes W_a\otimes W_b$ take rows $(i,x,0)$ and columns
+$(j,0,y)$, numbering from zero. The resulting blocks have constant
+entry $S_{ij}$. Negate the matched blocks $i=j$.
+This is the compression converse of \cite[Section~3]{F}.
+Indeed, for the selected rows the contribution of the selected columns to the row
+Gram matrix is unchanged since $S-2I=-S\tr$. For an unselected
+row the last index is nonzero, so its sum across each selected
+column group is zero by orthogonality in $W_b$. Thus its products
+with the selected rows are unchanged too. Exactly $\ell ab$
+cells change. Independent permutations of the row and column
+labels give the prescribed placements.
+\end{proof}
+
+\section{Packing rectangles}
+View a mask as a bipartite graph. In this section a packing consists
+of the rectangles of Lemma~\ref{embed}. Write $T=n/\log n$.
+
+\begin{lemma}\label{common}
+Suppose a bipartite graph on at most $R$ vertices on each side
+has at least $pR^2/2$ edges, with $0<p\le1$.
+If $1\le b\le pR/4$, some $b$ columns have at least $R(p/4)^b$
+common rows.
+\end{lemma}
+\begin{proof}
+Pad with isolated vertices. For a uniformly chosen $b$-set of
+columns, the probability of including a row of degree $s$ in the
+common neighbourhood is
+\[
+ \binom{s}{b}/\binom{R}{b}\ge
+ \left(\frac{\max(0,s-b)}R\right)^b.
+\]
+For $s\ge b$ compare the factors of the falling factorials.
+The mean of $\max(0,s-b)$ is at least $pR/2-b\ge pR/4$.
+Convexity of the $b$th power on the nonnegative reals proves the
+claim by summing the probabilities. The positive lower bound
+excludes a choice using any isolated vertices.
+\end{proof}
+
+\begin{lemma}\label{band}
+Let $n$ be a sufficiently large power of two. Consider a subgraph
+on at most $R$ rows and $R$ columns of a mask with $e$ edges and
+no packing. Suppose its row degrees are at most $2e/R$.
+For $T\le R\le 2n$ and $x=R/T$ the subgraph has at most
+\[
+ 192e\frac{\log(4x)}x+\frac{T^2}x+4n^{7/4}
+\]
+edges.
+\end{lemma}
+\begin{proof}
+Write the number of edges as $pR^2$. For $p<x^{-3}$ this is
+less than $T^2/x$. Otherwise take $a,b$ to be the largest powers
+of two at most
+\[
+ n^{1/4},\qquad \frac{\log n}{8\log(4/p)}
+\]
+respectively. These choices exist uniformly since
+$1\le x\le2\log n$ and $\log(4/p)\le3\log(4x)$.
+Also $ab\le n$, so $\ell=n/(ab)$ is a power of two.
+Now $pR\ge T/x^2\ge n/(4\log^3 n)$, hence $b\le pR/4$
+for all sufficiently large $n$. Moreover
+\[
+ R(p/4)^b\ge Tn^{-1/8}\ge a .
+\]
+While at least half the original edges remain, Lemma~\ref{common}
+gives a rectangle of size $a$ by $b$. Delete its rows and columns
+and repeat. Fewer than $\ell$ deletions must remove more than half
+the edges, since $\ell$ rectangles would give a packing. Thus
+\[
+ pR^2\le 2\ell\left(a\frac{2e}R+bn\right)
+ =\frac{4ne}{bR}+\frac{2n^2}a .
+\]
+Here the column cost uses only the full order $n$.
+Rounding each power of two loses a factor of at most two, giving
+the stated bound.
+\end{proof}
+
+\begin{proposition}\label{packing}
+For some absolute $C$, every mask of size greater than
+$CT^2$ at a power of two $n\ge2$ contains a packing.
+\end{proposition}
+\begin{proof}
+Consider a mask with $e$ edges and no packing.
+Order each side by decreasing degree, starting at rank one.
+Put $K=2^{20}$ and $r=\lceil KT\rceil$.
+For sufficiently large $n$, $KT\le r\le 2KT$ and $r\le n$.
+Let $J$ be least with $2^Jr\ge n$, so $2^Jr\le2n$.
+
+At most $r^2$ edges have both ranks at most $r$.
+Group all remaining edges by the larger endpoint rank,
+in intervals $(R/2,R]$ for $R=2^{j+1}r$, $0\le j<J$.
+In each interval assign ties to rows. For an edge assigned to
+the rows, its row has degree at most $2e/R$ because at least
+$R/2$ rows have at least that degree. Both endpoints are among
+the first $R$ ranks on their sides. Lemma~\ref{band} applies, and
+applies again after transposing the edges assigned to columns.
+
+For $x_j=2^{j+1}r/T$, we have $x_j\ge K2^{j+1}$ and
+$\log(4x_j)\le (j+24)\log 2\le j+24$. The total coefficient
+of $e$ in the band bounds is at most
+\[
+ \frac{384}K\sum_{j\ge0}\frac{j+24}{2^{j+1}}
+ =\frac{384\cdot25}K<\frac12 .
+\]
+The terms $T^2/x_j$ contribute at most $2T^2/K$.
+Since $J\le2^J\le2\log n$, the remaining band costs sum to
+at most $16n^{7/4}\log n=o(T^2)$. Together with $r^2\le4K^2T^2$
+this gives $e\le e/2+O(T^2)$. Increasing $C$ covers the finitely
+many smaller orders.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Proposition~\ref{lower} gives the lower bound. Every safe mask
+excludes the minimum trades. By Lemma~\ref{embed} and
+Proposition~\ref{packing}, excluding those trades at powers of two
+bounds the size by $CT^2$.
+\end{proof}
+
+The order of $U(n)$ outside powers of two remains open here.
+The packing proof uses the freedom to choose very unequal side
+lengths. In particular the long side makes the cost of deleting
+the columns small without a column degree bound. Restricting the
+available factors of $n$ can remove this choice.
+
+\appendix
+\section{Lean verification}
+The verification is in progress. The project at \leanrepo{} uses
+Lean 4.38.0-rc2 with Mathlib at \texttt{3b556f8}.
+
+\section*{Provenance}
+OpenAI Codex agents working under the author's direction developed
+the arguments. An agent running \texttt{gpt-6.3-astra} proposed the
+basis count, embedding and degree bands. A second agent using that
+model wrote the text and worked on the counting and summation
+proofs in Lean. Agents running \texttt{gpt-6.2-sol} worked on the
+basis, embedding and packing proofs and checked the construction
+at orders 16 and 32.
+
+\begin{thebibliography}{9}
+\bibitem{F} P. Farrell, Minimum trades in Hadamard matrices,
+\hexag{2612.11583v1}.
+\bibitem{N} P. Farrell, Sign matrices with Gram error below $16n$
+are within two entries of a Hadamard matrix, \hexag{2612.11970v1}.
+\bibitem{K} J. Kline, A Hadamard matrix is determined by a vanishing
+fraction of its entries, \hexag{2612.04862v1}.
+\end{thebibliography}
+\end{document}
