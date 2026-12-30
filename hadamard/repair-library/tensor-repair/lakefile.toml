@@ -1,0 +1,13 @@
+name = "tensorRepair"
+defaultTargets = ["TensorRepair"]
+
+[[require]]
+name = "young"
+path = "../../../submitted-lean/hadamard-orders-after-young-v2/after-young"
+
+[[require]]
+name = "nearmiss"
+path = "../../../submitted-lean/near-miss-threshold"
+
+[[lean_lib]]
+name = "TensorRepair"
