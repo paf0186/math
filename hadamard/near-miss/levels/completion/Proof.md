@@ -148,7 +148,9 @@ that x = z/t is integral. Also T T^T = abI, so T^T e_i lies in L.
 Pairing x with these vectors shows a divides T x, so x belongs to
 L. Conversely every member of L belongs to the dual by integrality.
 Using a common denominator is sufficient since pairing with the
-a e_i already forces integer coordinates.
+a e_i already forces integer coordinates. Pair.lattice is the
+integer submodule, Pair.lattice_mem identifies its membership
+test and Pair.lattice_full gives the containment of a Z^m.
 
 There are m unit lines exactly when L is isometric to the ordinary
 integer lattice. In one direction take the matrix C of unit rows.

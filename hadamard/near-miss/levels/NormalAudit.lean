@@ -4,7 +4,7 @@ open NearMiss NearMiss.Levels NearMiss.Levels.Completion
 #print Realizes
 #print signed
 #check axis
-#check normalize
+#check NearMiss.Levels.Completion.normalize
 #check Normal.transversal
 #check Normal.lattice
 #check Normal.lines
@@ -13,7 +13,7 @@ open NearMiss NearMiss.Levels NearMiss.Levels.Completion
 #print axioms axis
 #print axioms partner_entries
 #print axioms parts
-#print axioms normalize
+#print axioms NearMiss.Levels.Completion.normalize
 #print axioms Normal.transversal
 #print axioms Normal.lattice
 #print axioms Normal.lines

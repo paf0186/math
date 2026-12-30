@@ -1,10 +1,13 @@
-import Levels.Completion.Criterion
+import Levels.Completion.Module
 open NearMiss.Levels.Completion NearMiss.Levels.Completion.Pair
 #print Pair
 #print join
 #print Rel
 #print T
 #print L
+#print Pair.lattice
+#check Pair.lattice_mem
+#check Pair.lattice_full
 #print Dual
 #print UnitLine
 #print Addition
@@ -29,6 +32,9 @@ open NearMiss.Levels.Completion NearMiss.Levels.Completion.Pair
 #print axioms solve
 #print axioms unique
 #print axioms mem
+#print axioms Pair.lattice_mem
+#print axioms Pair.lattice_full
+#print axioms Pair.transpose_mem
 #print axioms integral
 #print axioms self_dual
 #print axioms unit_sign
