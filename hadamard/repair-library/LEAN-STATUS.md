@@ -107,6 +107,7 @@ are in `WholeLines`. The normalized counts in `Draw.uniform` and
 | Claim | Status and declarations | Audit |
 |---|---|---|
 | The rectangle determines both row spaces and forces the corner | Formal, `border_gram_from_rectangle`, `equal_border_spaces`, `corner_forced` | Audit.lean |
+| Exhaustive full-rank completion search, pivot signs, basis changes and normalization | Formal, `Oracle.gram_iff_hadamard`, `basis_iff`, `pivots_exist`, `recover_basis`, `search_iff`, `change_iff`, `positive_pivot`, `normalized_iff` | OracleAudit.lean |
 | Full rank for rc less than n and simultaneous signed alignment | Formal, `border_independent`, `align_border`, `align_corner`, `unique_of_borders` | CompletionAudit.lean |
 | Star resolution, frame square, centred row and star masses | Formal, `star_resolution`, `full_pair_frame`, `centered_pair_gram_square`, `centered_row_mass`, `centered_star_mass_le` | Audit.lean, GramAudit.lean |
 | Fixed-size inclusion, Frobenius mean and removal of arbitrary columns | Formal, `subset_mean_inclusion`, `sampled_frobenius_mean`, `frame_energy`, `frame_injective`, `schur_of_mass` | GramAudit.lean, FrameAudit.lean |

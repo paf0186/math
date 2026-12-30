@@ -494,5 +494,19 @@ The proof of the fixed-size law uses the following calculations.
   [CriticalAudit.lean](CriticalAudit.lean) proves this for either axis.
   The same audit checks `no_closed_completion_limit`.
 
+[OracleAudit.lean](OracleAudit.lean) checks exhaustiveness of the
+small-order search under the full rank tests on the two borders.
+Theorem `Oracle.gram_iff_hadamard` identifies the two block Gram
+equations and sign tests with the Hadamard predicate after relabelling.
+In `Oracle.search_iff`, the two finite sign arrays give all completions
+and force the corner. Theorems `pivots_exist` and `recover_basis` give
+existence of pivot coordinates and unique recovery of the change of
+basis from its signs there. Theorem `change_iff` identifies the action
+on the three missing blocks with a change of the two bases.
+Theorems `positive_pivot` and `normalized_iff` justify fixing the
+first pivot sign and then ignoring the order of the basis rows.
+This checks the algebra of the search. The Python implementation,
+the catalogue inputs and the reported trial counts are unaudited.
+
 The completion calculation is a finite oracle. An efficient algorithm
 at the critical scale is open in this entry.
