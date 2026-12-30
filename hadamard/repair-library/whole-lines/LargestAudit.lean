@@ -1,0 +1,4 @@
+import WholeLines.Largest
+
+#print axioms WholeLines.isolated_coefficients
+#print axioms WholeLines.only_original_sign_lines_of_small_residuals
