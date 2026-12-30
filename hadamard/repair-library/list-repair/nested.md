@@ -102,17 +102,30 @@ not call a general erasure solver.
 
 ## Relation to the Lean statements
 
+[NestedAudit.lean](NestedAudit.lean) checks the pivot and trial
+bounds, the dimension drop and the count of partial extensions
+within one group. Theorems `nested_completion_card_le` and
+`erasedProblem_nested` give the bound on distinct completions
+and the inclusion order of the holes for every record.
+
 In [Listing.lean](ListRepair/Listing.lean), the solver correctness
 step of `mem_repairList_iff` is used only on accepted records.
 One can extend the nested routine by exhaustive search on all
 other inputs to meet the general correctness interface. This
 also gives the conclusions of `repairList_exists`,
 `repairList_real_radius`, `repairList_empty_iff` and
-`repairList_nearest`. The count above replaces the bound in
-`repairList_card_bound` with exponent $16B^2$ in place of
-$2B^2$. At the level of search counts one uses the raw candidate
-bound directly in [SearchWork.lean](ListRepair/SearchWork.lean)
-and charges the nodes and trials above.
+`repairList_nearest`. Theorem `repairList_nested_card_bound` replaces the general
+count used in `repairList_card_bound` with exponent $16B^2$ in
+place of $2B^2$. It bounds the distinct output by
+$1+N2^{16B^2}$ even at order one, since $N$ is positive.
+
+Theorem `exhaustive_repairList_growth` combines this count with
+the exact membership statement for a finite exhaustive solver.
+It makes no efficiency claim for that solver. In the direct
+search each completion of one record is produced once, so the
+raw bound above also controls the proposal loops of
+[SearchWork.lean](ListRepair/SearchWork.lean). A general correct
+solver could return the same completion many times.
 
 The machine assertions in `repairList_erasure_work`,
 `listing_quasipolynomial` and `listing_at_cutoff` include an

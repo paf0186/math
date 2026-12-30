@@ -60,6 +60,8 @@ space without knowing a target.
 | Choice of solver, integer search bound for real radius and total solver step limits | Conditional on `PrescribedErasureListing`, `repairList_exists`, `repairList_real_radius`, `repairList_erasure_work` | Audit.lean |
 | List size for a correct solver | Conditional on `PrescribedErasureListBound`, `repairList_card_bound` | Audit.lean |
 | Exact list at real radius with an exhaustive finite solver | Formal, `exhaustive_correct`, `exhaustive_list` | SearchAudit.lean |
+| Nested holes, dimension, pivots and partial row extensions | Formal, `erasedProblem_nested`, `Nested.differenceSpace_dim_le`, `Nested.exists_pivotCoordinates`, `Nested.rowTrials_card_le`, `Nested.differenceSpace_dim_drop`, `Nested.band_extension_card_le`, `Nested.band_refinement_card_le` | NestedAudit.lean |
+| Nested completion count and exact list with quasipolynomial size | Formal, `Nested.sum_bandBudget_le`, `nested_completion_card_le`, `repairList_nested_card_bound`, `exhaustive_repairList_growth` | NestedAudit.lean |
 | Raw solver output including repetitions and visits to sample, verification and comparison loops | Formal, `output_length_le`, `solver_length`, `sample_tasks_card`, `proposals_le`, `search_work_le` | SearchAudit.lean |
 | One exponent for output and counted search work for n >= 2 at fixed C | Conditional only on `PrescribedErasureListing`, `Quasipolynomial.records`, `search_growth`, `listing_quasipolynomial` | SearchAudit.lean |
 | Common denominators, integer comparisons and operand sizes for every record | Formal, `FractionBound.compare`, `gram_operand`, `prediction_operand`, `draw_operand`, `quantile_operand`, `load_operand`, `load_product`, `load_sum`, `mask_product`, `size_operand` | ArithmeticAudit.lean |
@@ -75,8 +77,10 @@ over finite samples with repeated labels. The witness estimates
 use quadratic forms directly.
 
 The [nested completion proof](list-repair/nested.md) gives the
-list and time bounds on paper without a general erasure solver.
-It accounts separately for the raw proposals and failed trials.
+list and time bounds without a general erasure solver. Lean proves
+the size bound with exponent 16 B^2 for nested holes, and exact
+membership with a finite exhaustive solver. The direct search
+and its bit cost, including failed trials, are on paper.
 The conditional results above use the general machine and count
 modelled on Hexagon 2612.04791, Section 5, Proposition 5.6 and
 Theorem 5.5, respectively. Their definitions in `ListRepair/ErasureListing.lean`

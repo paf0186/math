@@ -156,8 +156,8 @@ are in Kolpakov, Butson Towers 9ad9e0e, hadamard_decoding_radius.md,
 "Recognizing and recovering individual rows", and
 cubic_sign_decoder.md, "What the score measures". The use of the score
 here estimates and subtracts the term X D^T X, then locates the
-remaining uncertain cells. For arbitrary prescribed holes see Hexagon 2612.04791,
-Section 5, Proposition 5.6 and Theorem 5.5. The argument for nested
+remaining uncertain cells. For arbitrary prescribed holes see
+Hexagon 2612.04791, Section 5, Proposition 5.6 and Theorem 5.5. The argument for nested
 holes uses the dimension estimate of Lemma 5.1 there.
 
 The quasipolynomial scale is necessary on powers of two. For order
@@ -246,14 +246,24 @@ explicit hypotheses. The final translation from arithmetic and
 operand bounds to a bit cost remains on paper. The script checks the
 reduction at small orders.
 
+[NestedAudit.lean](NestedAudit.lean) checks the pivot coordinates,
+trial count, dimension drop and bound on partial extensions in each
+group of rows. Theorem `erasedProblem_nested` applies to every
+record. Theorem `repairList_nested_card_bound` needs only solver
+correctness and gives the bound 1 + N 2^(16 B^2), where N counts
+all records and B is the erasure budget. With the finite exhaustive
+solver, `exhaustive_repairList_growth` gives both exact membership
+and a quasipolynomial bound on the list size without either published
+hypothesis. The bit cost of the direct search is proved in
+[nested.md](nested.md).
+
 [SearchAudit.lean](SearchAudit.lean) checks the combined bound.
 Theorem `exhaustive_list` gives exact output for every real radius
 constant at least one using a finite exhaustive solver. Its correctness
 does not need a published result. The machine time guarantee in this
-audit uses the general solver. The [nested proof](nested.md)
-explains which conclusions can be obtained without it. Theorem `listing_quasipolynomial` selects one
-solver and one exponent for all orders and inputs at a fixed radius
-constant. It assumes only `PrescribedErasureListing`. It bounds the
+audit uses the general solver. Theorem `listing_quasipolynomial`
+selects one solver and one exponent for all orders and inputs at a
+fixed radius constant. It assumes only `PrescribedErasureListing`. It bounds the
 output cardinality plus `searchWork` by 2^(A L^2) for n at least two,
 where L is `Nat.log2 (2*n) + 1`. This argument needs no separate
 bound on the number of completions.
@@ -290,6 +300,7 @@ lake exe cache get
 lake build
 lake env lean -j1 Audit.lean
 lake env lean -j1 SearchAudit.lean
+lake env lean -j1 NestedAudit.lean
 lake env lean -j1 ArithmeticAudit.lean
 lake env lean -j1 TailAudit.lean
 lake env lean -j1 WalshAudit.lean
