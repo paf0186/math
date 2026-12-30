@@ -1,5 +1,5 @@
 name = "rowProducts"
-defaultTargets = ["RowProducts", "RowProducts.Concentration", "RowProducts.Structure"]
+defaultTargets = ["RowProducts", "RowProducts.Concentration", "RowProducts.Structure", "RowProducts.Channel", "RowProducts.Estimates", "RowProducts.Scores", "RowProducts.Blocks", "RowProducts.Decoder", "RowProducts.Recovery"]
 
 [leanOptions]
 autoImplicit = false
@@ -21,3 +21,29 @@ name = "RowProducts.Concentration"
 
 [[lean_lib]]
 name = "RowProducts.Structure"
+
+[[lean_lib]]
+name = "Identification"
+srcDir = ".."
+roots = ["Identification.Walsh"]
+
+[[lean_lib]]
+name = "RowProducts.Examples"
+
+[[lean_lib]]
+name = "RowProducts.Channel"
+
+[[lean_lib]]
+name = "RowProducts.Estimates"
+
+[[lean_lib]]
+name = "RowProducts.Scores"
+
+[[lean_lib]]
+name = "RowProducts.Blocks"
+
+[[lean_lib]]
+name = "RowProducts.Decoder"
+
+[[lean_lib]]
+name = "RowProducts.Recovery"

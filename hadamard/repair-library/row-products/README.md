@@ -208,6 +208,8 @@ From this folder, source the repository's tools/lean-env.sh, then run
     lake exe cache get
     lake build
     lake env lean Audit.lean
+    lake build RowProducts.Examples
+    lake env lean ExamplesAudit.lean
 
 The project imports the rational Hadamard definition from the
 repository's after-Young port at the shared Lean and Mathlib pins.
@@ -220,13 +222,31 @@ and greedy_row_groups for the size bound attained by the greedy
 scan in any order of the candidate pairs.
 
 The audit also prints the row expansion, its norm, the structural
-coefficient bounds, the switch on a column, concentration for the
-centered estimates, the independent bad-block bound and the
-strict numerical second-moment bound. The probability theorem's
-assembly, including the conditional product law and moment
-calculations for the actual scores, is given in this README.
-That assembly and the algorithm's runtime are still to be
-formalized.
+coefficient bounds and the switch on a column. The observation law is
+a finite product over columns and rows, with erased, kept and flipped
+outcomes at each cell. The audit checks the bias and concentration
+of each estimate, and the exact moments and independence of scores
+from disjoint groups. The selected group count is at least
+n/(64 s^2). The vote uses the sign of the lower median, assigning -1
+to a zero median. The probability bound counts ties as possible
+errors.
+
+The recovery_success_bound theorem gives probability at least
+1 - 3/n^2 of recovering every labelled sign when
+n p^4 rho^8 >= 65536 s^2 log n, with natural logarithms.
+The decoder takes the observations, p, rho and s. It uses only the
+other columns to estimate and pack for a target column. The proof
+averages the bound for each cell over its accurate off-column
+observations, then adds the probability of any inaccurate estimate.
+The operation count and rational bit complexity remain on paper.
+
+`ExamplesAudit.lean` checks the binary Walsh row product, its exact
+support and the tensor support bound. It also checks the passage from
+distinct to arbitrary triples. `Round` assigns the same four rows and
+field column to every member of a switched block. Empty blocks leave
+the row unchanged. The mixing matrix is orthogonal and has at most
+four nonzero entries in every row and column. `switched_support`
+proves the bound after d rounds for exact support.
 
 The proposal is Section 4 of the repair brainstorm dated December
 29, 2026, written by a Codex agent running gpt-6.3-astra.
