@@ -76,10 +76,10 @@ Choosing a model, for whoever launches agents (Patrick, 2026-12-30):
   directions to pursue, assessing results for extensions and
   connections, and the new mathematics a project sets out to find.
   Brainstorms Patrick asks Fable for are the exception.
-- Labor runs on Codex `gpt-6.2-sol`, which costs much less: Lean
-  formalization of results already proved on paper, computations and
-  searches, write-ups, statement checks, builds and audits. A research
-  project's helpers are labor.
+- Labor runs on Codex `gpt-6.2-sol`, which costs much less: all Lean
+  work, including the owner of a Lean task; computations and searches,
+  write-ups, statement checks, builds and audits. A research project's
+  helpers are labor, and its Lean goes to them.
 
 Commits and deposits:
 - End each commit message with `Assisted-by: <tool>:<exact model id>`,
