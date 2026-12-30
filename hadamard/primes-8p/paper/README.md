@@ -1,17 +1,25 @@
-# Hadamard orders 8P for almost all primes P congruent to 29 modulo 32
+# Quaternary Hadamard orders $4m$ for odd $m$ and real Hadamard orders $8P$ for primes
 
-[Draft for contributor review](main.pdf) | [pdfLaTeX source](main.tex) | [Lean proofs](../) | [Audit](../Audit.lean)
+[Paper](main.pdf) | [pdfLaTeX source](main.tex) | [Lean proofs](../package/) | [Signed construction](../signed-lemma/)
 
-For almost all primes $P$ in this class the draft constructs a
-Hadamard matrix of order $2(P-1)$ with fixed row and column pairs
-meeting in Hadamard blocks. Kline's theorem (Zenodo 24597897 v0.1.0,
-Theorem 1) gives order $8P$. This halves the multiplier in Farrell,
-Hexagon 2612.11821v1, Theorem 1, for this class. The proof uses
-Dirichlet nonvanishing for all moduli as stated in (D).
+A signed symmetry in Young's construction gives fourth-root Hadamard
+matrices of order $4m$ and tiled real matrices of order $8m$. Using
+Young's divisor estimate (Hexagon 2612.10047v1, Sections 9 and 11), the
+paper obtains both matrices for all but $o(x)$ odd $m\le x$ with
+$m>1$ and $m-1$ outside the forms $4^h(8t+1)$ for $h\ge1$, $t\ge0$.
+These admissible integers have relative density $11/12$ among odds.
+The paper uses Young's unconditional estimate. Lean takes its
+exponent form as the premise YoungDivisorEstimate.
 
-Appendix A lists the Lean results. The interval bound from (D) and
-the counting argument are proved on paper. The formal density theorem
-also takes the width bound from Farrell, Hexagon 2612.10590v1,
-Lemma 2, as an explicit input.
+Under dyadic Dirichlet nonvanishing, the matrices exist for almost
+all odd $m$, and also at the odd part $m$ of $P-1$ for almost all
+primes $P$. The resulting prime table gives real order $32P$ for
+almost all primes, order $8P$ for almost all primes
+$P\equiv1\pmod4$, and order $4P$ for almost all primes
+$P\equiv1\pmod8$. The two exceptional counts are
+$O(xf(x))$ and $O((x/\log x)f(x))$, with
+$f(x)=(\log\log x/\log x)^{3/16}$.
 
-Build the PDF by running `pdflatex main.tex` twice in this directory.
+Appendix A maps the numbered statements to their Lean declarations
+and audits at commit ac78e390c7c2e45bfda0fa94bb4d613d35b9fe67.
+Build the PDF by running pdflatex main.tex twice in this directory.
