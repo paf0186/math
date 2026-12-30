@@ -1,6 +1,6 @@
 import Package.Count
 import Package.Gap
-import Package.Transfers.Cells
+import Package.Transfers
 import Primes8p.Lift
 import Young.Dyadic
 
@@ -70,5 +70,25 @@ theorem signedPredecessorOrders (g : G) :
     have predecessor := predecessor_from_signed prime odd hm.2.2.1 q
     exact Exists.intro j (Exists.intro m (And.intro hm.1 (And.intro hm.2.1
       (And.intro hm.2.2.1 (And.intro q (And.intro (tiledOfQuaternary q) predecessor))))))
+
+/-- Under (G), the predecessor conclusions and the valuation table hold
+outside the same exceptional set of odd primes. -/
+theorem signedOrders (g : G) :
+    AlmostOdd (fun m => Quaternary (4*m) /\ Tiled (4*m)) /\
+    AlmostPrime (fun P => Exists fun j : Nat => Exists fun m : Nat =>
+      1 <= j /\ Odd m /\ P = 2^j*m+1 /\ Quaternary (4*m) /\ Tiled (4*m) /\
+      (2 <= j -> Quaternary (P-1) /\ Tiled (P-1) /\ H (8*P)) /\ Table P j) := by
+  have orders := signedPredecessorOrders g
+  refine And.intro orders.1 (almostPrime_mono orders.2 ?_)
+  intro P prime odd result
+  refine result.elim fun j hj => hj.elim fun m hm => ?_
+  have factor : P-1 = 2^j*m := by simp [hm.2.2.1]
+  have q := hm.2.2.2.1
+  have tiled := hm.2.2.2.2.1
+  have predecessor := hm.2.2.2.2.2
+  have table := tableOfOddPart prime odd hm.1 factor q
+  refine Exists.intro j (Exists.intro m ?_)
+  exact And.intro hm.1 (And.intro hm.2.1 (And.intro hm.2.2.1
+    (And.intro q (And.intro tiled (And.intro predecessor table)))))
 
 end Young.SignedOrders

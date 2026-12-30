@@ -4,6 +4,10 @@ open Young Young.SignedOrders
 
 #check signedPredecessorOrders
 #print axioms signedPredecessorOrders
+#check signedOrders
+#print axioms signedOrders
+#print Table
+#print Young.SignedOrders.Row
 #print PrimeOrders.G
 #print AlmostOdd
 #print AlmostPrime
