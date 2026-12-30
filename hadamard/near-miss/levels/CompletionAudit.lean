@@ -1,4 +1,5 @@
 import Levels.Completion.Module
+import Levels.Completion.RealDual
 open NearMiss.Levels.Completion NearMiss.Levels.Completion.Pair
 #print Pair
 #print join
@@ -45,3 +46,7 @@ open NearMiss.Levels.Completion NearMiss.Levels.Completion.Pair
 #print axioms basis_iff
 #print axioms many_iff
 #print axioms standard_iff
+
+#print realDual
+#check real_self_dual
+#print axioms real_self_dual

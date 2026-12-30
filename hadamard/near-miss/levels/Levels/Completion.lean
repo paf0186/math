@@ -9,3 +9,4 @@ import Levels.Completion.Odd.Example
 import Levels.Completion.Small.Data
 import Levels.Completion.Small.Transfer
 import Levels.Completion.Small.All
+import Levels.Completion.RealDual

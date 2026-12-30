@@ -45,7 +45,8 @@ proof through order 24 and [the obstruction](Ternary.md) at 28.
   squared length a for c and uniform parity of the entries of
   [c+d,c-d]. It suffices to count the c up to sign.
 * For even q, the lattice of integral c admitting integral d is
-  unimodular with product (c.x)/a. Its units need no further test.
+  unimodular with product (c.x)/a. The equality with its dual holds in the ambient real space.
+  Its units need no further test.
   A choice is completable exactly when this lattice is isometric
   to the ordinary integer lattice.
 * For even q there is an exact congruence for simultaneous changes
@@ -140,7 +141,7 @@ Mathlib cache before building.
 
 The [audit script](audit.sh) writes a build log and one log for
 each file below in .lake/completion-audits or a directory given
-as its argument. It checks all 136 axiom reports and accepts only
+as its argument. It checks all 137 axiom reports and accepts only
 propext, Classical.choice and Quot.sound. The data checks use
 kernel reduction. Neither search programs nor externally supplied
 lemmas are trusted to prove the two failures.

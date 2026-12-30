@@ -159,7 +159,7 @@ integral, and C^T maps it back to x. Thus C^T is the required
 isometry onto L. Conversely the images of the coordinate vectors
 give m orthogonal units. In Lean Pair.Dual uses explicit integer
 denominators. Pair.Standard specifies a matrix preserving the
-product after scaling and with image exactly L. See Pair.self_dual,
+product after scaling and with image exactly L. See Pair.real_self_dual, Pair.self_dual,
 Pair.standard_iff, Normal.lattice and Normal.lines.
 
 ## Changing signs at even q
