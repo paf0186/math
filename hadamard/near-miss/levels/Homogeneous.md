@@ -40,8 +40,8 @@ Thus the support of row j of W is N(i). Two neighborhoods that meet
 are equal. If i and j are adjacent then W_ij = 0 by (1) and the
 zero diagonal of A, so M_ij = A_ij. If j and k belong to N(i)
 then |W_jk| = a, so they cannot be adjacent. Hence |M_jk| = a,
-and rows j and k agree up to a sign on C. A pair without an edge
-or a common neighbor has M entry zero.
+and rows j and k agree up to a sign on C. A pair of active rows
+without an edge or a common neighbor has M entry zero.
 
 In particular, for every edge ij the sets N(i) and N(j) are disjoint
 and have total size 2s. For any active k outside their union,
