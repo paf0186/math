@@ -35,6 +35,7 @@ per distinct declaration. The final audit repeats nine of them.
 | [IntegerRate](Package/IntegerRate.lean), `integerRate` | With (G) and the preceding estimate, the signed test misses $O(xf(x))$ odd integers. | [IntegerRateAudit](Package/IntegerRateAudit.lean) |
 | [PrimeRate](Package/PrimeRate.lean), `primeRate` | With the same inputs, the signed test at the odd part misses $O((x/\log x)f(x))$ primes. | [PrimeRateAudit](Package/PrimeRateAudit.lean) |
 | [RateOrders](Package/RateOrders.lean), `signedRateOrders` | Under (G) alone, both quantitative bounds for the full conclusions of `signedOrders`, including the joint prime table. | [RateOrdersAudit](Package/RateOrdersAudit.lean) |
+| [Closed](Package/Closed.lean), `signedPredecessorOrdersClosed`, `signedOrdersClosed`, `signedRateOrdersClosed` | The predecessor, joint prime table and quantitative order theorems without (G), using `dyadicG` and Alpoge and contributors' theorem `LFunction_ne_zero_of_half_lt_re` in the [pinned GRH package](https://github.com/leanprover-community/riemann-hypothesis/blob/cd181234705059a5719c24808d66945e79a23cab/src/Main.lean). | [ClosedAudit](Package/ClosedAudit.lean) |
 
 The signed construction retained from the [finite project](../signed-lemma/README.md)
 is the theorem `Young.Eight.Rows.Signed.quaternary`. Its three-square
