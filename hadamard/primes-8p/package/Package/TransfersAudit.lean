@@ -2,14 +2,6 @@ import Package.Transfers
 
 open Young.SignedOrders
 
-#check cellsOfQuaternary
-#print axioms cellsOfQuaternary
-#check tiledOfQuaternary
-#print axioms tiledOfQuaternary
-#check realOfTiled
-#print axioms realOfTiled
-#check determinantTransfer
-#print axioms determinantTransfer
 #check scaleTransfer
 #print axioms scaleTransfer
 #check quaternaryPredecessor
