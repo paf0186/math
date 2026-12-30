@@ -391,10 +391,10 @@ Farrell 2612.09452, Appendix A, item G, reports both lemmas in Lean as
 "not rerun". The [snapshot named by the paper](https://github.com/paf0186/math/tree/514cc34d7cf037eb1009772ab61e8814a96215ea/submitted-lean/hadamard-orders-after-young)
 does not contain `ScalarMirror.lean`. Both lemmas have since been
 proved again in Lean with the hypotheses stated above, in
-`hadamard/after-young-restore/ScalarMirror.lean`. A rerun of the audit
-there reports only `propext`, `Classical.choice` and `Quot.sound` for
-both. That file is not yet in a published snapshot. These are separate
-from the three paper theorems of Section 7.
+[`after-young-restore/ScalarMirror.lean`](../../submitted-lean/hadamard-orders-after-young-v2/after-young-restore/ScalarMirror.lean)
+of the snapshot for version 2 of the paper (2612.09452v2). Its audit
+reports only `propext`, `Classical.choice` and `Quot.sound` for both.
+These are separate from the three paper theorems of Section 7.
 
 For instance, in 2612.09452, Section 7.4, $a=2b+c$ with $c\le b$.
 If $c$ is odd, folding still requires four to divide the number of
