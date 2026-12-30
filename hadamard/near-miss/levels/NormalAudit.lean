@@ -1,6 +1,6 @@
 import Levels.Completion.Normal
 open NearMiss NearMiss.Levels NearMiss.Levels.Completion
-#print Normal
+#print NearMiss.Levels.Completion.Normal
 #print Realizes
 #print signed
 #check axis
