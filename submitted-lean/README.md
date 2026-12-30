@@ -10,5 +10,6 @@ Each directory is a standalone Lake project for one paper. The links in the pape
 | A Lean proof of Young's theorem that almost all multiples of eight are Hadamard orders | [young-eight](young-eight/) |
 | Hadamard orders after Young, version 1 | [hadamard-orders-after-young](hadamard-orders-after-young/) |
 | Hadamard orders after Young, version 2 | [hadamard-orders-after-young-v2](hadamard-orders-after-young-v2/) |
+| Sign matrices with Gram error below $16n$ are within two entries of a Hadamard matrix | [near-miss-threshold](near-miss-threshold/) |
 
 Development continues separately in [hadamard/two-pair](../hadamard/two-pair/).
