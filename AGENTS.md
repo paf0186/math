@@ -1,7 +1,83 @@
 # Working in this repository
 
-Instructions for any agent (Codex or Claude Code) that builds Lean
-here or runs large computations for this work.
+This repository holds Patrick Farrell's work on which orders admit a
+real Hadamard matrix: papers deposited on Hexagon, the frozen Lean
+proofs they cite, working notes, searches and a literature survey.
+These instructions apply to every agent (Codex or Claude Code) working
+here.
+
+## Focus
+
+Our focus is the line of work in the papers of Caden Young, Jeffery
+Kline, Viktor Diakin and Patrick Farrell.
+[hadamard/references/README.md](hadamard/references/README.md) lists
+them, with each paper's result in a line and which of them cite
+which. Copies of Young's, Kline's and Diakin's papers are in that
+folder, and Farrell's are in their own folders under `hadamard/`.
+Start from these papers: read the relevant ones before other
+literature, and say how new work relates to them.
+
+This is a starting point, not a boundary. Follow a lead into other
+work whenever it bears on the questions. The survey in
+[hadamard/survey](hadamard/survey/README.md) covers the wider
+literature through 19 December 2026, and the references index ends
+with the outside works these papers cite most.
+
+The questions so far, as of 30 December 2026:
+- Which orders Young's weighing matrix construction reaches: density,
+  prime targets and the formal proofs (Young 2612.08633, 2612.10047;
+  Farrell 2612.09452, 2612.09468, 2612.11821, 2612.11823).
+- Partial Hadamard matrices and how close they come to full ones
+  (Young 2612.00752; Kline 2612.07897, 2612.07927; Diakin 2612.00559,
+  2612.10770).
+- Repair and recovery of Hadamard-like matrices: how far a near miss
+  is from a Hadamard matrix, and which moves reach one (Kline
+  2612.04862, 2612.07930; Farrell 2612.11583;
+  [hadamard/notes/repair-route.md](hadamard/notes/repair-route.md)).
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| [hadamard/README.md](hadamard/README.md) | Index of folders and of the Hexagon papers |
+| `hadamard/<topic>/paper/` | Each deposited paper, its source exactly as deposited. Do not edit; a new version is a new deposit |
+| `submitted-lean/<name>/` | Lean snapshots that papers cite at fixed commits. Never change them; continue the work in a separate project |
+| `hadamard/references/` | The core reference set |
+| `hadamard/notes/` | Shorter write-ups that are not papers |
+| `hadamard/survey/` | The literature survey and table of orders |
+
+## Conventions
+
+Formalization:
+- Every result worth keeping is formalized in Lean.
+- A hypothesis not yet proved in Lean, such as a theorem from a paper
+  or an analytic estimate, is stated once as a named `Prop` and passed
+  as an explicit hypothesis, never as an `axiom`.
+- Each formal result has an audit file that prints its axioms. Only
+  `propext`, `Classical.choice` and `Quot.sound` may appear.
+- An axiom audit shows the proof is sound, not that the Lean statement
+  is the paper's theorem. Before a result is called done, a fresh
+  agent that has not seen the work compares the final statements and
+  the definitions they rest on with the source.
+- Import existing Lean rather than copy it, and build on another
+  agent's work only at a commit hash.
+
+Writing, in everything meant for the repository:
+- Write for a working mathematician, in plain English: state the fact
+  and the reason, with no slogans and no emphasis.
+- ASCII only. Do not use a dash as punctuation; use a comma, a colon,
+  parentheses or a new sentence.
+- Cite every claim taken from a paper by identifier and section or
+  theorem number. Claim novelty only against sources you have read,
+  and name them.
+
+Commits and deposits:
+- End each commit message with `Assisted-by: <tool>:<exact model id>`,
+  for example `Assisted-by: Codex:gpt-6.3-astra` or
+  `Assisted-by: ClaudeCode:claude-opus-5-5`. Never add
+  `Co-Authored-By`. Follow your brief on which branch to commit to and
+  whether to push.
+- Deposit on Hexagon only when Patrick asks for it.
 
 ## Lean builds keep their outputs
 
