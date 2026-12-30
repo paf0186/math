@@ -1,3 +1,5 @@
+import Package.IntegerRate
+import Package.Mass
 import Package.PrimeRate
 import Package.Gap
 import Package.Transfers
@@ -30,20 +32,22 @@ private theorem ratePrime_mono {F K : Nat -> Prop} (h : RatePrime F)
   intro P hp ho no yes
   exact no (implies P hp ho yes)
 
-private theorem signedRateOrders_of_hits (g : G)
-    (mass : forall b (i : Fin 32), RateMass b i)
-    (integers : forall b, RateOdd (Hit b)) :
+/-- Under (G) of Farrell 2612.11821, Section 1, the signed construction
+gives the integer orders and the joint prime orders with quantitative
+bounds for their exceptional sets. -/
+theorem signedRateOrders (g : G) :
     RateOdd (fun m => Quaternary (4*m) /\ Tiled (4*m)) /\
     RatePrime (fun P => Exists fun j : Nat => Exists fun m : Nat =>
       1 <= j /\ Odd m /\ P = 2^j*m+1 /\ Quaternary (4*m) /\ Tiled (4*m) /\
       (2 <= j -> Quaternary (P-1) /\ Tiled (P-1) /\ H (8*P)) /\ Table P j) := by
   refine (eventually_atTop.mp of_hit).elim fun b sizes => ?_
+  have mass := rateMass g b
   constructor
-  . apply rateOdd_mono (integers b)
+  . apply rateOdd_mono (integerRate g b mass)
     intro m odd hit
     have q := sizes b le_rfl m odd hit
     exact And.intro q (tiledOfQuaternary q)
-  . apply ratePrime_mono (primeRate g b (mass b))
+  . apply ratePrime_mono (primeRate g b mass)
     intro P hp ho hit
     refine hit.elim fun j hj => hj.elim fun m hm => ?_
     have q := sizes b le_rfl m hm.2.1 hm.2.2.2
