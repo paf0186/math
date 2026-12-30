@@ -527,6 +527,11 @@ The proof of the fixed-size law uses the following calculations.
   arbitrary weights on the family and the lost set. It bounds
   the probability of a collision or an additional closed set
   meeting an inserted plane for each fixed remainder.
+* [WalshGraphLawAudit.lean](WalshGraphLawAudit.lean) checks the
+  limiting mass for every ordered incidence matrix, including
+  empty sides. The count uses complete families of disjoint lost
+  planes. The same audit shows that an overlap on either side has
+  probability tending to zero.
 * [RateAudit.lean](RateAudit.lean) combines the Gram means with the
   exceptional count. [AvoidAudit.lean](AvoidAudit.lean) proves the
   fixed-size avoidance estimate directly by conditioning independent

@@ -172,6 +172,7 @@ calculation uses `WholeLines.Bernoulli`.
 | All completion classes, uniform failure bound and convergence to zero | Formal, `graphRepresentative_completion`, `graph_completion_classes`, `graph_completion_list`, `finite_graph_completion_law`, `graph_completion_law` | GraphListAudit.lean |
 | Walsh determinant criterion, edge probabilities for independent plane parameters and their limit | Formal, `walsh_graphEdge_iff_det_ne_zero`, `walshMarkEvent_iff_graphEdge`, `walsh_mark_probability`, `walsh_mark_probability_tendsto` | WalshMarksAudit.lean |
 | Walsh plane encodings, unique remainder, weighted count and unwanted hits | Formal, `plane_encoding_card`, `closedSets_union_iff`, `removalRemainder_unique`, `removal_encoding_card`, `removal_weighted_count`, `removal_bad_le` | WalshRemovalAudit.lean |
+| Ordered incidence mass, falling factorial factors, remainder limits and vanishing overlap | Formal, `walsh_ordered_incidence_limit`, `walsh_insertion_factor_limit`, `walsh_remainder_avoidance_limit`, `walsh_remainder_error_limit`, `walsh_graph_overlap_limit` | WalshGraphLawAudit.lean |
 | Minority parity obstruction with explicit tolerances | Formal, `pair_residual_bounds`, `largest_pair_balances`, `minority_residual_obstruction` | Audit.lean |
 | A deleted closed quadruple gives an inequivalent switch | Formal, `switch_dot_bound`, `mismatch_bound`, `closed_ambiguous` | CompletionAudit.lean |
 | Triple packing, count, avoidance at the falling-factorial mean | Formal, `closed_packing`, `packing_count`, `Draw.exact_avoidance`, `Draw.err_le`, `Draw.err_tendsto` | AvoidAudit.lean |
@@ -210,7 +211,14 @@ The class theorem combines both axes, using the original `Agrees`
 and `Equivalent` predicates. For every pair of reference lines it
 gives a completion for each independent choice and a unique choice
 for each completion up to equivalence. The probability that this
-fails is at most `2 * spanConstant K / sqrt x`. The proposed decoder using disjoint
+fails is at most `2 * spanConstant K / sqrt x`.
+
+The Walsh graph law gives the limiting mass of each ordered
+incidence matrix with both vertex counts specified. Lean counts
+only disjoint families and proves that the omitted overlap event
+has probability tending to zero. Passing from these masses to
+the distribution of the number of independent sets by truncation
+is on paper. The proposed decoder using disjoint
 closed triples in [row products](row-products/README.md) is an
 open question.
 
