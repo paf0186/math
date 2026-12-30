@@ -1,0 +1,18 @@
+import WholeLines.SignLines
+
+#print WholeLines.CoordinateSignLine
+#print WholeLines.ClosedHalfSignLine
+#print WholeLines.SignLineClassification
+#print WholeLines.LostClosedDisjoint
+#check WholeLines.quartic_eq_column_product
+#print axioms WholeLines.quartic_eq_column_product
+#check WholeLines.isolated_coefficients_or_closed
+#print axioms WholeLines.isolated_coefficients_or_closed
+#check WholeLines.ClosedHalfSignLine.combination
+#print axioms WholeLines.ClosedHalfSignLine.combination
+#check WholeLines.sign_line_classification
+#print axioms WholeLines.sign_line_classification
+#check WholeLines.lost_closed_disjoint_of_separated
+#print axioms WholeLines.lost_closed_disjoint_of_separated
+#check WholeLines.sign_line_classification_rate
+#print axioms WholeLines.sign_line_classification_rate
