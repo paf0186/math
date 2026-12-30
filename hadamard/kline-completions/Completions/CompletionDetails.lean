@@ -1,7 +1,10 @@
 import Completions.Completion
 import Completions.Profile
+import Completions.Ascii
 
 namespace Completions
+
+open scoped Completions.Ascii
 
 open Matrix PartialHad
 
@@ -22,14 +25,15 @@ theorem separated_row_cost (B : Blocks h t s u) (hw : Sizes B w r e)
   have deficit : (s : Int) + u = 2 * h + (r : Int) := by exact_mod_cast hw.deficit
   have surplus : (r : Int) <= h := by exact_mod_cast hw.rs
   have ht3 : (3 : Int) <= t := by exact_mod_cast ht
-  have hth := mul_le_mul_of_nonneg_right ht3 (Nat.cast_nonneg (α := Int) h)
+  have hth := mul_le_mul_of_nonneg_right ht3 ((Nat.cast_nonneg h : 0 <= (h : Int)))
   have hwidth : (w : Int) <= 2 * ((t : Int) * h) := by linarith
-  have hsquare := square_mono (Nat.cast_nonneg (α := Int) w) hwidth
+  have hsquare := square_mono ((Nat.cast_nonneg w : 0 <= (w : Int))) hwidth
   have hlow := mul_le_mul_of_nonneg_left
-    (separated_lower B hg.1 hg.2 hab hsep hy hz) (Nat.cast_nonneg (α := Int) t)
-  obtain ⟨hup₁, hup₂⟩ :=
+    (separated_lower B hg.1 hg.2 hab hsep hy hz) ((Nat.cast_nonneg t : 0 <= (t : Int)))
+  cases
     scaled_cross B hw.width hw.left hw.right hw.lam hw.lam' hab hy hz
-  exact ⟨by nlinarith only [hsquare, hlow], hup₁.trans hup₂⟩
+  rename_i hup1 hup2
+  exact ctor[by nlinarith only [hsquare, hlow], hup1.trans hup2]
 
 /-- The sign columns split the old rows in each block into equal halves.
 The two dot values are counted by the sign of the second direction, so
@@ -50,7 +54,7 @@ theorem old_new_half_counts (B : Blocks h t s u) (hv : forall j, B.v j = 1)
       2 * (Finset.univ.filter fun j => x j = 1).card = t := by
     have hterm (j : Fin t) : x j = 2 * (if x j = 1 then (1 : Int) else 0) - 1 := by
       rcases hx j with h | h <;> simp [h]
-    have hsum := Finset.sum_congr rfl (fun j (_ : j ∈ Finset.univ) => hterm j)
+    have hsum := Finset.sum_congr rfl (fun j (_ : j mem Finset.univ) => hterm j)
     rw [hz, Finset.sum_sub_distrib, <- Finset.mul_sum] at hsum
     simp only [Finset.sum_ite, Finset.sum_const, Finset.sum_const_zero, nsmul_eq_mul,
       mul_one, add_zero, Finset.card_univ, Fintype.card_fin] at hsum
@@ -64,12 +68,15 @@ theorem old_new_half_counts (B : Blocks h t s u) (hv : forall j, B.v j = 1)
     change B.A.mulVec (row B.v B.v' a b y z) (i, j) = _
     rw [old_new]
     simp [tens, hv]
-  refine ⟨count B.v' B.hv' hs, ?_, ?_, ?_⟩
-  · have hsum : Finset.univ.sum (fun j => -B.v' j) = 0 := by simp [hs]
+  refine ctor[count B.v' B.hv' hs, ?_, ?_, ?_]
+  next =>
+    have hsum : Finset.univ.sum (fun j => -B.v' j) = 0 := by simp [hs]
     simpa only [neg_eq_iff_eq_neg] using count _ hneg hsum
-  · intro i j hj
+  next =>
+    intro i j hj
     simp [hdot, hj]
-  · intro i j hj
+  next =>
+    intro i j hj
     simp [hdot, hj, sub_eq_add_neg]
 
 /-- The tail corner contribution in the proof of Proposition 4. The
@@ -81,12 +88,16 @@ theorem truncated_tail_corner {d e : Nat} (H : Matrix (Fin (d + e)) (Fin (d + e)
     energy X = (d : Int) * e * ((d : Int) - e) + energy C := by
   dsimp only
   apply corner_error (B := H.submatrix (Fin.castAdd e) (Fin.natAdd d))
-  · exact fun i j => hs _ _
-  · exact fun i j => hs _ _
-  · intro i j hij
+  next =>
+    exact fun i j => hs _ _
+  next =>
+    exact fun i j => hs _ _
+  next =>
+    intro i j hij
     have hi := hr (i.castAdd e) (j.castAdd e) (fun h => hij (Fin.castAdd_inj.mp h))
     simpa [dotProduct, Fin.sum_univ_add] using hi
-  · intro i j hij
+  next =>
+    intro i j hij
     have hi := hc (i.natAdd d) (j.natAdd d) (fun h => hij (Fin.ext (by have hv := congrArg Fin.val h; simp at hv; omega)))
     simpa [dotProduct, Fin.sum_univ_add] using hi
 
@@ -97,10 +108,10 @@ theorem corner_partner_bound {n r : Nat}
     (B : Matrix (Fin n) (Fin r) Int) (C : Matrix (Fin r) (Fin r) Int)
     (hb : IsSignMat B) (hc : IsSignMat C)
     (rows : forall i j, Ne i j -> dotProduct (X i) (X j) + dotProduct (B i) (B j) = 0)
-    (cols : B.transpose * B + C.transpose * C = ((n : Int) + r) • 1)
+    (cols : B.transpose * B + C.transpose * C = ((n : Int) + r) *s (1 : Matrix (Fin r) (Fin r) Int))
     (i : Fin n) :
     let cost := Finset.univ.sum fun j => if i = j then 0 else dotProduct (X i) (X j)^2
-    let partners := (Finset.univ.filter fun j => i ≠ j ∧ dotProduct (X i) (X j) ≠ 0).card
+    let partners := (Finset.univ.filter fun j => i <> j /\ dotProduct (X i) (X j) <> 0).card
     (n : Int) * r - (r : Int)^3 <= cost /\ cost <= (n : Int) * r /\
       (n : Int) * r - (r : Int)^3 <= (partners : Int) * (r : Int)^2 := by
   classical
@@ -110,16 +121,20 @@ theorem corner_partner_bound {n r : Nat}
   have hu := sqn_nonneg (C.mulVec (B i))
   have hlo : (n : Int) * r - (r : Int)^3 <=
       Finset.univ.sum (fun j => if i = j then 0 else dotProduct (X i) (X j)^2) := by linarith
-  refine ⟨hlo, by linarith, hlo.trans ?_⟩
+  refine ctor[hlo, by linarith, hlo.trans ?_]
   rw [Finset.card_eq_sum_ones, Nat.cast_sum, Finset.sum_mul]
   simp only [Nat.cast_one, one_mul]
   rw [Finset.sum_filter]
   apply Finset.sum_le_sum
   intro j _
   by_cases hij : i = j
-  · simp [hij]
-  · by_cases hz : dotProduct (X i) (X j) = 0
-    · simp [hz, hij]
-    · simpa [hij, hz] using (corner_pair X B hb rows i j hij).2
+  next =>
+    simp [hij]
+  next =>
+    by_cases hz : dotProduct (X i) (X j) = 0
+    next =>
+      simp [hz, hij]
+    next =>
+      simpa [hij, hz] using (corner_pair X B hb rows i j hij).2
 
 end Completions
