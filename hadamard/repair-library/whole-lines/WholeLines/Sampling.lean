@@ -80,6 +80,52 @@ theorem inclusion_le_pow {n r : ℕ} (hr : r ≤ n) (v : ℕ) :
       simpa using pow_nonneg (div_nonneg (Nat.cast_nonneg r) (Nat.cast_nonneg n) :
         0 ≤ (r : ℚ) / n) (v + 1)
 
+/-- Requiring v additional labels costs at most the v-th power of the sample fraction. -/
+theorem inclusion_extend_le {n r k v : ℕ} (hr : r ≤ n) (hn : k + v ≤ n) :
+    inclusion n r (k + v) ≤ inclusion n r k * ((r : ℚ) / n)^v := by
+  by_cases hk : k ≤ r
+  · have he : inclusion n r (k + v) = inclusion n r k * inclusion (n - k) (r - k) v := by
+      unfold inclusion
+      rw [← Nat.descFactorial_mul_descFactorial (n := r) (m := k + v) (k := k) (by omega),
+        ← Nat.descFactorial_mul_descFactorial (n := n) (m := k + v) (k := k) (by omega)]
+      rw [Nat.add_sub_cancel_left]
+      push_cast
+      rw [mul_div_mul_comm, mul_comm]
+    rw [he]
+    apply mul_le_mul_of_nonneg_left _ (inclusion_nonneg n r k)
+    refine (inclusion_le_pow (Nat.sub_le_sub_right hr k) v).trans ?_
+    rcases Nat.eq_zero_or_pos v with rfl | hv
+    · simp
+    · apply pow_le_pow_left₀ (by positivity)
+      have hn' : 0 < n - k := by omega
+      have hh : (0 : ℚ) < (n - k : ℕ) := by exact_mod_cast hn'
+      have hn₀ : (0 : ℚ) < n := by exact_mod_cast (show 0 < n by omega)
+      rw [div_le_div_iff₀ hh hn₀, Nat.cast_sub hk, Nat.cast_sub (hk.trans hr)]
+      have hr' : (r : ℚ) ≤ n := by exact_mod_cast hr
+      nlinarith [mul_nonneg (Nat.cast_nonneg (α := ℚ) k) (sub_nonneg.mpr hr')]
+  · unfold inclusion
+    rw [Nat.descFactorial_eq_zero_iff_lt.mpr (show r < k + v by omega),
+      Nat.descFactorial_eq_zero_iff_lt.mpr (lt_of_not_ge hk)]
+    simp
+
+omit [DecidableEq I] in
+theorem subset_mean_sum_comm {J : Type*} (S : Finset J) (r : ℕ)
+    (f : J → Finset I → ℚ) :
+    subsetMean r (fun R => ∑ j ∈ S, f j R) = ∑ j ∈ S, subsetMean r (f j) := by
+  unfold subsetMean
+  rw [sum_comm, sum_div]
+
+theorem subset_mean_weighted_inclusion (r : ℕ) (hr : r ≤ Fintype.card I)
+    (T : Finset I) (c : ℚ) :
+    subsetMean r (fun R => if T ⊆ R then c else 0) = inclusion (Fintype.card I) r T.card * c := by
+  rw [← subset_mean_inclusion r hr T]
+  unfold subsetMean
+  rw [div_mul_eq_mul_div, sum_mul]
+  congr 1
+  apply sum_congr rfl
+  intro R _
+  split_ifs <;> simp_all
+
 /-- Average a signed finite sum whose terms require specified labels. -/
 theorem subset_mean_sum {J : Type*} (S : Finset J) (r : ℕ)
     (hr : r ≤ Fintype.card I) (labels : J → Finset I) (weight : J → ℚ) :
