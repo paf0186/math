@@ -308,8 +308,9 @@ private theorem tail_card (d x : Nat) :
     ((Nat.modEq_iff_dvd' le2).mpr (mem_filter.mp hn).2)
 
 set_option maxHeartbeats 1200000 in
-/-- Young 2612.10047, Section 11, gives fourth-root orders outside o(x)
-    of the admissible odd integers. -/
+/-- The signed fill applied to the divisor estimate of Young 2612.10047,
+    Sections 9 and 11, gives the quaternary orders on the admissible set
+    with o(x) exceptions. -/
 theorem young_almost_odd (young : YoungDivisorEstimate) :
     AlmostOdd (fun m => YoungAdmissible m -> Quaternary (4*m)) := by
   apply zero_of_dyadic_blocks

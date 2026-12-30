@@ -15,3 +15,6 @@ import Package.Count
 #print Young.PrimeOrders.Primes.Grid
 #print Young.PrimeOrders.Primes.hits
 #print Young.PrimeOrders.pass
+
+#print axioms Young.SignedOrders.integer_sieve
+#print axioms Young.SignedOrders.integer_charge

@@ -46,8 +46,8 @@ private theorem countDiff_eq (a n : Nat) (ha : a < 64) :
   rw [sum_sub_distrib, sum_boole, sum_boole]
 
 /- The common term cancels in the single-modulus Bombieri-Vinogradov
-   bound at exponent two. See Farrell 2612.09452, Prescribed prime odd
-   parts, and Analytic.bvSingle in the frozen proof. -/
+   bound at exponent two. See Farrell 2612.09452, Theorem 4.2,
+   and Analytic.bvSingle in the frozen proof. -/
 private theorem countDiff_bound {a : Nat} (ha : a < 64) (hc : a.Coprime 64) :
     Exists fun C : Real => 0 < C /\
       forall n : Nat, 64^4 <= n -> |countDiff a n| <= C * n / log n^2 := by
@@ -211,8 +211,8 @@ private theorem outer_order :
       ((by norm_num : (1 : Real) <= 2).trans two) ((by norm_num : (0 : Real) <= 2).trans two))
   exact lower.trans (small.trans top)
 
-/- Farrell 2612.11821, equation (7), gives the reciprocal estimate for
-   residue one. On the outer interval the two logs differ from the
+/- Apply the partial summation of Farrell 2612.11821, Section 7,
+   equation (7), at modulus 64. The two logs differ from the
    expression in massScale by fixed constants. -/
 private theorem outer_class_one :
     Filter.Eventually (fun X : Nat =>

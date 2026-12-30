@@ -59,6 +59,12 @@ open Young Young.SignedOrders
 #check young_admissible_density
 #print axioms young_admissible_density
 
+#print Safe
+#print Hit
+#print AtOddPart
+#print ClassHit
+#print rateFills
+#print RateMass
 #print factorRate
 #print RateOdd
 #print RatePrime

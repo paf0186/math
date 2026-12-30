@@ -9,3 +9,6 @@ open Young.SignedOrders
 #print axioms threeSquares_of_safe
 #print axioms eventually_quaternary_of_pass
 #print axioms of_hit
+
+#print axioms Young.SignedOrders.gap_dvd
+#print axioms Young.SignedOrders.cofactor_bounds
