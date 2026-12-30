@@ -1,0 +1,135 @@
+# Lean coverage of the identification results
+
+This inventory follows each entry's README. The audits print the Lean
+declarations or their axioms so that a reader can compare the actual
+hypotheses with the text. A statement marked conditional has a Lean
+proof with the named mathematical input as an explicit hypothesis.
+The independent statement checks of the earlier versions predate
+these extensions.
+
+Each directory is its own Lake project. Audit names in the tables are
+relative to that directory. The shared binary character construction
+is in [Identification/Walsh.lean](Identification/Walsh.lean).
+The projects use the rational sign and Hadamard predicates from the
+deposited after-Young port. All signs are rational, even when the
+orthogonality equations are regarded as real equations. Probability
+bounds and limits use real numbers.
+
+## Fixed observation masks
+
+The [paper appendix](masks/paper/main.tex) matches the numbered
+statements to declarations in namespace `Masks`. The existing proofs
+cover the claims of [the entry](masks/README.md).
+
+| Claim | Status and declarations | Audit |
+|---|---|---|
+| Safety is determination by visible entries | Formal, `signed_gram_iff`, `safe_iff_visible` | Audit.lean |
+| Volume weights and light row and column bases | Formal, `sum_volumeWeight_containing`, `exists_light_volume_basis`, `sparseRows`, `fixed_bases` | BasisAudit.lean, CountAudit.lean |
+| Reconstruction, signed difference counts, complementary masks and lower bound | Formal, `reconstruct`, `difference_count`, `complementary_safe`, `fixed_square`, `U_lower` | CountAudit.lean, Audit.lean |
+| Block trades and the obstruction to safety | Formal, `block_trade`, `packed_not_minSafe` | EmbedAudit.lean |
+| Distinct column samples, degree bands and disjoint packings | Formal, `exists_commonRows`, `bandChoices`, `Degree.packing_of_band_bound`, `bandSummation` | PackAudit.lean, DegreeAudit.lean, BandAudit.lean |
+| Universal lower bound and matching order of the upper bound at powers of two | Formal, `U_le_Umin`, `upper_of_packing`, `dyadic_packing_threshold`, `fixed_masks` | Audit.lean |
+
+## Listing near a sign square
+
+The declarations below are in `ListRepair`. The
+[construction](list-repair/README.md) uses one record for each
+possible target. The algorithm enumerates the full finite record
+space without knowing a target.
+
+| Claim | Status and declarations | Audit |
+|---|---|---|
+| Cubic decomposition, remainder and rounding for small row and column loads | Formal, `cubicIdentity`, `remainingTerm_le`, `cubicRounding`, `localCoverage` | Audit.lean |
+| Edited-cell sampling and simultaneous approximation | Formal, `estimateSum`, `exists_sample_twoSided`, `exists_cubic_record` | Audit.lean |
+| Gram energy, witness signal and mass, size-biased row draws | Formal, `gramEnergy`, `scoreEnergy_rows`, `witnessSignal`, `witnessMass`, `row_witness_probability` | Audit.lean |
+| Uniform inner draws, passing fractions, quantiles and total load | Formal, `inner_record_tail`, `exists_passing_row_draws`, `quantileLoad_sum`, `exists_row_record` | Audit.lean |
+| Both axes, predicted mask size and linear erasure budget | Formal, `predicted_size`, `finalMask_size`, `exists_preserving_record`, `acceptedRecord_budget` | Audit.lean |
+| Logarithmic outer lengths, constant inner length, record count and erasure calls | Formal, `cubicLength_bound`, `rowLength_bound`, `innerLength_bound`, `sampleRecord_card`, `repairRecord_card_bound` | Audit.lean |
+| Filtering and deduplication including zero edits and order one, empty list and nearest distance | Formal for any correct solver, `erasedProblem_completes_iff`, `mem_repairList_iff`, `repairList_empty_iff`, `repairList_nearest` | Audit.lean |
+| Choice of solver, integer search bound for real radius and total solver step limits | Conditional on `PrescribedErasureListing`, `repairList_exists`, `repairList_real_radius`, `repairList_erasure_work` | Audit.lean |
+| List size for a correct solver | Conditional on `PrescribedErasureListBound`, `repairList_card_bound` | Audit.lean |
+| Walsh centre and distinct graph trades at distance n | Formal, `graphTrade_hadamard`, `graphTrade_distance`, `graphTrade_injective`, `walsh_list_lower` | WalshAudit.lean |
+
+The probability argument proves existence directly by a finite
+exponential potential and a second moment estimate. The numerical
+Hoeffding constants in the exposition are not needed for the record
+lengths. The inner search quantifies over the finite samples, including
+repeated labels. The witness estimates use quadratic forms directly.
+
+The prescribed erasure machine and count are external inputs from
+Hexagon 2612.04791, Section 5, Proposition 5.6 and Theorem 5.5,
+respectively. Their definitions in `ListRepair/ErasureListing.lean`
+specify the input and output encoding, step limit and count. The
+algorithm's own bit cost for constructing and verifying individual
+records and removing repetitions remains on paper. The Lean functions
+specify finite sets and rational tests. The machine step limit covers
+the erasure calls.
+
+## Recovery from products of rows
+
+The [decoder](row-products/README.md) uses only the observations and
+channel and sparsity parameters. The declarations are in `RowProducts`
+except for the shared Walsh identities in `Identification`.
+
+| Claim | Status and declarations | Audit |
+|---|---|---|
+| Expansion, repeated rows, coefficient energy and threshold error | Formal, `coeff_repeated`, `triple_expansion`, `coeff_square_sum`, `threshold_bounds`, `sign_margin` | Audit.lean |
+| Independent ternary channel, moments and omitted-column estimates | Formal, `cellLaw_atom`, `cellValue_mean`, `cellValue_second_moment`, `independent_cells`, `four_product_moments`, `estimate_expectation`, `estimate_error` | Audit.lean |
+| Candidate count, greedy packing and the lower bound on the number of groups | Formal, `candidate_card`, `greedy_pack_properties`, `greedy_row_groups`, `selected_groups` | Audit.lean |
+| Conditional score moments, independence and block votes with ties | Formal, `score_moments`, `independent_scores`, `selected_score_bounds`, `bad_block_probability`, `bad_majority_probability`, `blockVote_of_lower_median`, `fixed_column_failure` | Audit.lean |
+| Conditioning, union bound and simultaneous labelled recovery | Formal, `column_indep_other`, `lift_column_bound`, `full_block_count`, `estimate_union`, `recovery_failure_bound`, `recovery_success_bound` | Audit.lean |
+| Walsh, tensor and repeated triple examples | Formal, `walsh_triple`, `walsh_coeff`, `walsh_support`, `walsh_tensor_support`, `support_with_repeats` | ExamplesAudit.lean |
+| Reflection, disjoint switches and support after successive rounds | Formal, `reflect_closed_column`, `mixed_support_bound`, `Round.orthogonal`, `Round.hadamard`, `switched_support` | Audit.lean, ExamplesAudit.lean |
+
+The success theorem gives failure at most `3/n^2` when
+`n p^4 rho^8 >= 65536 s^2 log n`. It applies to the finite product
+measure of the actual observations. A zero block sum counts against
+the correct sign in the error estimate. Building groups and voting
+use a fixed order of the labels. The cost of implementing these
+operations and rational bit complexity are still on paper.
+
+## Completion after loss of whole lines
+
+The [entry](whole-lines/README.md) samples the missing sets uniformly
+at fixed sizes, independently on the two axes. The declarations below
+are in `WholeLines`. The normalized counts in `Draw.uniform` and
+`both` give the probabilities for this experiment.
+
+| Claim | Status and declarations | Audit |
+|---|---|---|
+| The rectangle determines both row spaces and forces the corner | Formal, `border_gram_from_rectangle`, `equal_border_spaces`, `corner_forced` | Audit.lean |
+| Full rank for rc less than n and simultaneous signed alignment | Formal, `border_independent`, `align_border`, `align_corner`, `unique_of_borders` | CompletionAudit.lean |
+| Star resolution, frame square, centred row and star masses | Formal, `star_resolution`, `full_pair_frame`, `centered_pair_gram_square`, `centered_row_mass`, `centered_star_mass_le` | Audit.lean, GramAudit.lean |
+| Fixed-size inclusion, Frobenius mean and removal of arbitrary columns | Formal, `subset_mean_inclusion`, `sampled_frobenius_mean`, `frame_energy`, `frame_injective`, `schur_of_mass` | GramAudit.lean, FrameAudit.lean |
+| Subcritical uniqueness | Formal, `ambiguity_bound`, `subcritical_uniqueness` | FrameAudit.lean |
+| Double mass, row remainder, signed cycle classes and off-diagonal mean | Formal, `sampled_double_mass_mean_le`, `sampled_remainder_sq_le`, `sampled_offdiag_cycle_decomp`, `sampled_offdiag_mean_le` | GramAudit.lean |
+| Exceptional counts, overlaps and squared coupling | Formal, `triple_extension_count`, `sampled_exceptional_count_mean_le`, `sampled_exceptional_overlap_mean_le`, `sampled_coupling_mean_le` | GramAudit.lean |
+| Spectral and kernel estimates, finite failure bounds | Formal, `sampled_spectral_isolation`, `sampled_kernel_residual`, `sampled_gram_failure_le`, `sampled_exceptional_intersection_failure_le` | GramAudit.lean |
+| Squared sign relation, erased coordinates, large partner and small pair bounds | Formal, `square_error_zero`, `kernel_bound`, `large_residual`, `small_residual`, `residual_estimate` | ResidualAudit.lean |
+| Uniform finite error estimates for the sampled Gram statistics | Formal, `defect_mean_rate`, `exception_mean_rate`, `control_rate`, `event_rate` | RateAudit.lean |
+| Minority parity obstruction with explicit tolerances | Formal, `pair_residual_bounds`, `largest_pair_balances`, `minority_residual_obstruction` | Audit.lean |
+| A deleted closed quadruple gives an inequivalent switch | Formal, `switch_dot_bound`, `mismatch_bound`, `closed_ambiguous` | CompletionAudit.lean |
+| Triple packing, count, avoidance at the falling-factorial mean | Formal, `closed_packing`, `packing_count`, `Draw.exact_avoidance`, `Draw.err_le`, `Draw.err_tendsto` | AvoidAudit.lean |
+| Independent axes and comparison of uniqueness and avoidance | Formal, `both_independent`, `discrepancy_le`, `unique_add_discrepancy`, `finite_law` | LawAudit.lean |
+| Walsh count, absence of extra lines and explicit limit | Formal, `walsh_closed_count`, `walsh_prediction_limit`, `lines_of_triples`, `walsh_span`, `walsh_completion_limit` | AvoidAudit.lean, LawAudit.lean, FrameAudit.lean |
+
+The avoidance proof samples labels with replacement and controls
+collisions before passing to a uniform subset. It uses the uniqueness
+of the fourth partner to bound simultaneous hits on intersecting
+sets of positions. This proves the zero-count estimate directly.
+The stronger total variation assertion for independent Bernoulli
+deletions in the alternative proof remains a citation to Arratia,
+Goldstein and Gordon, Theorem 1, as identified in the entry.
+
+The general critical limit in `critical_law` (LawAudit.lean) currently
+uses `SpanLimit` on each axis. It remains to connect the uniform
+residual estimates to the exclusion of additional sign lines and
+bound the probability of losing the minority columns.
+
+## Computational checks
+
+The tables of small examples, seeded simulations, integer checks and
+finite completion searches in the READMEs report script output.
+The audits do not certify the Python programs, their enumeration
+order or individual experimental outputs. The mathematical claims
+about all orders are listed separately above.
