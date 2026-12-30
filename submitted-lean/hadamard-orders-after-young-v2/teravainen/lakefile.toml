@@ -1,0 +1,16 @@
+name = "teravainen"
+defaultTargets = ["Teravainen"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "young"
+path = "../after-young"
+
+[[lean_lib]]
+name = "Teravainen"
+
+[[lean_lib]]
+name = "TeraSieve"
+srcDir = "../tera-sieve"

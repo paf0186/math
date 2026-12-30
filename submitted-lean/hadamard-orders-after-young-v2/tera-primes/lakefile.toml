@@ -1,0 +1,15 @@
+name = "tera-primes"
+defaultTargets = ["TeraPrimes"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "teravainen"
+path = "../teravainen"
+
+[[lean_lib]]
+name = "TeraPrimes"
+
+[[lean_lib]]
+name = "GrhRoot"

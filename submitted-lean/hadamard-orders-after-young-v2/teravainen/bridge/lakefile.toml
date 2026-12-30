@@ -1,0 +1,12 @@
+name = "teravainen-bridge"
+defaultTargets = ["TeravainenBridge"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "tera-primes"
+path = "../../tera-primes"
+
+[[lean_lib]]
+name = "TeravainenBridge"

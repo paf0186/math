@@ -1,0 +1,14 @@
+name = "AfterYoungRestore"
+defaultTargets = ["Restore"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "young"
+path = "../after-young"
+
+[[lean_lib]]
+name = "Restore"
+roots = ["Audit", "RestoreStatements", "ScalarMirror", "ReviewGreedy", "PrimesFinal",
+         "FourFinal2", "EulerStrict", "SiegelAll", "PacketChecks"]

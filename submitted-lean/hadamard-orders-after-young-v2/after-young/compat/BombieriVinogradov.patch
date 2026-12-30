@@ -1,0 +1,1945 @@
+diff --git a/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/BottomBoundaryIntegralBound.lean b/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/BottomBoundaryIntegralBound.lean
+index 707128c..3a578ac 100644
+--- a/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/BottomBoundaryIntegralBound.lean
++++ b/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/BottomBoundaryIntegralBound.lean
+@@ -18,11 +18,11 @@ theorem norm_centeredExplicitFormulaBottomBoundaryIntegral_le
+     (hchi : Ne chi 1) (x : Nat) (hx : 2 < x)
+     {T B : Real} (hT : 0 < T)
+     (hNonzero : forall u : Real,
+-      Set.uIcc (optimizedPerronLine x) (-(1 : Real) / 2) u ->
++      u ∈ Set.uIcc (optimizedPerronLine x) (-(1 : Real) / 2) ->
+         Ne (chi.LFunction
+           ((u : Complex) + ((-T : Real) : Complex) * Complex.I)) 0)
+     (hLog : forall u : Real,
+-      Set.uIcc (optimizedPerronLine x) (-(1 : Real) / 2) u ->
++      u ∈ Set.uIcc (optimizedPerronLine x) (-(1 : Real) / 2) ->
+         norm (logDeriv chi.LFunction
+           ((u : Complex) + ((-T : Real) : Complex) * Complex.I)) <= B) :
+     norm (centeredExplicitFormulaBottomBoundaryIntegral chi x
+@@ -34,12 +34,12 @@ theorem norm_centeredExplicitFormulaBottomBoundaryIntegral_le
+       -(1 : Real) / 2 <= optimizedPerronLine x := by
+     linarith [optimizedPerronLine_gt_one hx]
+   have hRe : forall u : Real,
+-      Set.uIcc (optimizedPerronLine x) (-(1 : Real) / 2) u ->
++      u ∈ Set.uIcc (optimizedPerronLine x) (-(1 : Real) / 2) ->
+         u <= optimizedPerronLine x := by
+     intro u hu
+     rw [Set.uIcc_comm] at hu
+     have huBounds :
+-        Set.Icc (-(1 : Real) / 2) (optimizedPerronLine x) u := by
++        u ∈ Set.Icc (-(1 : Real) / 2) (optimizedPerronLine x) := by
+       simpa [Set.uIcc_of_le hLineLower] using hu
+     exact huBounds.2
+   have hEndpoint :
+diff --git a/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/HorizontalBoundaryBoundsAtHeight.lean b/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/HorizontalBoundaryBoundsAtHeight.lean
+index 8bb9161..9ed024a 100644
+--- a/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/HorizontalBoundaryBoundsAtHeight.lean
++++ b/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/HorizontalBoundaryBoundsAtHeight.lean
+@@ -41,7 +41,7 @@ theorem centeredHorizontalBoundary_bounds_of_LFunction_data
+           (B * (4 * (x : Real) / abs (-T)) *
+             abs ((-(1 : Real) / 2) - optimizedPerronLine x))) := by
+   have hTopPoint : forall u : Real,
+-      Set.uIcc (-(1 : Real) / 2) (optimizedPerronLine x) u ->
++      u ∈ Set.uIcc (-(1 : Real) / 2) (optimizedPerronLine x) ->
+         And (Ne (chi.LFunction
+           ((u : Complex) + (T : Complex) * Complex.I)) 0)
+           (norm (logDeriv chi.LFunction
+@@ -51,7 +51,7 @@ theorem centeredHorizontalBoundary_bounds_of_LFunction_data
+     exact hTop (by simp) (by simpa using huBounds.1)
+       (by simpa using huBounds.2)
+   have hBottomPoint : forall u : Real,
+-      Set.uIcc (optimizedPerronLine x) (-(1 : Real) / 2) u ->
++      u ∈ Set.uIcc (optimizedPerronLine x) (-(1 : Real) / 2) ->
+         And (Ne (chi.LFunction
+           ((u : Complex) + ((-T : Real) : Complex) * Complex.I)) 0)
+           (norm (logDeriv chi.LFunction
+diff --git a/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/HorizontalIntegrandTermContinuity.lean b/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/HorizontalIntegrandTermContinuity.lean
+index 0f51b93..8b269a6 100644
+--- a/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/HorizontalIntegrandTermContinuity.lean
++++ b/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/HorizontalIntegrandTermContinuity.lean
+@@ -20,7 +20,7 @@ theorem continuousOn_explicitFormulaIntegrand_horizontal
+     {N : Nat} [NeZero N] {chi : DirichletCharacter Complex N}
+     (hchi : Ne chi 1) (x : Nat) (hx : 0 < x)
+     {a b T : Real} (hT : Ne T 0)
+-    (hNonzero : forall u : Real, Set.uIcc a b u ->
++    (hNonzero : forall u : Real, u ∈ Set.uIcc a b ->
+       Ne (chi.LFunction
+         ((u : Complex) + (T : Complex) * Complex.I)) 0) :
+     ContinuousOn
+@@ -70,7 +70,7 @@ theorem intervalIntegrable_explicitFormulaIntegrand_horizontal
+     {N : Nat} [NeZero N] {chi : DirichletCharacter Complex N}
+     (hchi : Ne chi 1) (x : Nat) (hx : 0 < x)
+     {a b T : Real} (hT : Ne T 0)
+-    (hNonzero : forall u : Real, Set.uIcc a b u ->
++    (hNonzero : forall u : Real, u ∈ Set.uIcc a b ->
+       Ne (chi.LFunction
+         ((u : Complex) + (T : Complex) * Complex.I)) 0) :
+     IntervalIntegrable
+diff --git a/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/OptimizedContourIdentity.lean b/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/OptimizedContourIdentity.lean
+index 92926b3..b298dc1 100644
+--- a/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/OptimizedContourIdentity.lean
++++ b/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/OptimizedContourIdentity.lean
+@@ -35,11 +35,11 @@ theorem centeredExplicitFormulaVerticalIntegral_eq_residue_add_boundary_optimize
+           ((1 : Real) / 2) (optimizedPerronLine x) T := by
+   let z := explicitFormulaContourLowerLeft ((1 : Real) / 2) T
+   let w := explicitFormulaContourUpperRight (optimizedPerronLine x) T
+-  have hZero : Not ((RectangleBorder z w) 0) := by
++  have hZero : Not (0 ∈ RectangleBorder z w) := by
+     simpa [z, w] using
+       zero_not_mem_optimizedExplicitFormulaContourBorder hx hT
+   have hBorderNonzero : forall p : Complex,
+-      (RectangleBorder z w) p -> Ne (chi.LFunction p) 0 := by
++      p ∈ RectangleBorder z w -> Ne (chi.LFunction p) 0 := by
+     intro p hp
+     exact LFunction_ne_zero_on_optimizedExplicitFormulaContourBorder
+       hchi hPrimitive hx hTop hBottom p (by simpa [z, w] using hp)
+diff --git a/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/OptimizedResidueDecomposition.lean b/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/OptimizedResidueDecomposition.lean
+index ffc5b8f..4478659 100644
+--- a/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/OptimizedResidueDecomposition.lean
++++ b/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/OptimizedResidueDecomposition.lean
+@@ -39,11 +39,11 @@ theorem centeredRegularizedContourResidueSum_eq_decomposed_optimized
+           centeredExceptionalResidueSum chi x exceptional) := by
+   let z := explicitFormulaContourLowerLeft ((1 : Real) / 2) T
+   let w := explicitFormulaContourUpperRight (optimizedPerronLine x) T
+-  have hZero : Not ((RectangleBorder z w) 0) := by
++  have hZero : Not (0 ∈ RectangleBorder z w) := by
+     simpa [z, w] using
+       zero_not_mem_optimizedExplicitFormulaContourBorder hx hT
+   have hBorderNonzero : forall p : Complex,
+-      (RectangleBorder z w) p -> Ne (chi.LFunction p) 0 := by
++      p ∈ RectangleBorder z w -> Ne (chi.LFunction p) 0 := by
+     intro p hp
+     exact LFunction_ne_zero_on_optimizedExplicitFormulaContourBorder
+       hchi hPrimitive hx hTop hBottom p (by simpa [z, w] using hp)
+diff --git a/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/OrientedHorizontalIntegralBound.lean b/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/OrientedHorizontalIntegralBound.lean
+index d831076..687fc38 100644
+--- a/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/OrientedHorizontalIntegralBound.lean
++++ b/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/OrientedHorizontalIntegralBound.lean
+@@ -20,12 +20,12 @@ theorem norm_explicitFormulaHorizontalIntegral_sub_one_le
+     {N : Nat} [NeZero N] {chi : DirichletCharacter Complex N}
+     (hchi : Ne chi 1) (x : Nat) (hx : 2 < x)
+     {a b T B : Real} (hT : 0 < abs T)
+-    (hRe : forall u : Real, Set.uIcc a b u ->
++    (hRe : forall u : Real, u ∈ Set.uIcc a b ->
+       u <= optimizedPerronLine x)
+-    (hNonzero : forall u : Real, Set.uIcc a b u ->
++    (hNonzero : forall u : Real, u ∈ Set.uIcc a b ->
+       Ne (chi.LFunction
+         ((u : Complex) + (T : Complex) * Complex.I)) 0)
+-    (hLog : forall u : Real, Set.uIcc a b u ->
++    (hLog : forall u : Real, u ∈ Set.uIcc a b ->
+       norm (logDeriv chi.LFunction
+         ((u : Complex) + (T : Complex) * Complex.I)) <= B) :
+     norm
+@@ -57,7 +57,7 @@ theorem norm_explicitFormulaHorizontalIntegral_sub_one_le
+       intervalIntegrable_explicitFormulaIntegrand_horizontal
+         hchi 1 (by norm_num) hTNe hNonzero
+   have hPointwise :
+-      forall u : Real, Set.uIcc a b u ->
++      forall u : Real, u ∈ Set.uIcc a b ->
+         norm (centered u) <= majorant := by
+     intro u hu
+     have hsRe : (path u).re <= optimizedPerronLine x := by
+diff --git a/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/RetainedBandCardToWindows.lean b/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/RetainedBandCardToWindows.lean
+index 89b36fd..d96a252 100644
+--- a/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/RetainedBandCardToWindows.lean
++++ b/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/RetainedBandCardToWindows.lean
+@@ -45,10 +45,10 @@ theorem card_retainedCriticalZeroBand_le_two_windows
+     exact hPosFinite.union hNegFinite
+   have hSubset :
+       forall p,
+-        (band : Set (SymmetricCompletedZeroIndex chi)) p ->
+-          combined p := by
++        p ∈ band ->
++          Membership.mem combined p := by
+     intro p hp
+-    change Or (pos p) (neg p)
++    change Or (Membership.mem pos p) (Membership.mem neg p)
+     simpa [band, pos, neg] using
+       mem_pos_or_neg_zeroHeightWindow_of_mem_retainedCriticalZeroBand hp
+   have hBandNcard :
+diff --git a/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/RetainedBandWindowInclusion.lean b/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/RetainedBandWindowInclusion.lean
+index b44b8f7..3767318 100644
+--- a/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/RetainedBandWindowInclusion.lean
++++ b/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/RetainedBandWindowInclusion.lean
+@@ -20,11 +20,10 @@ theorem mem_pos_or_neg_zeroHeightWindow_of_mem_retainedCriticalZeroBand
+     {N : Nat} [NeZero N] {chi : DirichletCharacter Complex N}
+     {T : Real} {exceptional : Option Complex} {k : Nat}
+     {p : SymmetricCompletedZeroIndex chi}
+-    (hp : (retainedCriticalZeroBand chi T exceptional k :
+-      Set (SymmetricCompletedZeroIndex chi)) p) :
++    (hp : p ∈ retainedCriticalZeroBand chi T exceptional k) :
+     Or
+-      ((zeroHeightWindow (chi := chi) (k : Real)) p)
+-      ((zeroHeightWindow (chi := chi) (-(k : Real))) p) := by
++      (Membership.mem (zeroHeightWindow (chi := chi) (k : Real)) p)
++      (Membership.mem (zeroHeightWindow (chi := chi) (-(k : Real))) p) := by
+   have hBand := mem_retainedCriticalZeroBand_iff.mp hp
+   have hLower :
+       (k : Real) <= abs (symmetricCompletedZeroValue p).im :=
+diff --git a/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/RetainedBandZeroPointwiseBound.lean b/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/RetainedBandZeroPointwiseBound.lean
+index 1da6cf2..645c59c 100644
+--- a/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/RetainedBandZeroPointwiseBound.lean
++++ b/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/RetainedBandZeroPointwiseBound.lean
+@@ -43,8 +43,7 @@ theorem norm_one_div_retainedCriticalZeroBand_zero_le
+     {exceptional : Option Complex}
+     (hChoice : IsExceptionalZeroChoice c chi exceptional)
+     {T : Real} {p : SymmetricCompletedZeroIndex chi}
+-    (hp : (retainedCriticalZeroBand chi T exceptional 0 :
+-      Set (SymmetricCompletedZeroIndex chi)) p) :
++    (hp : p ∈ retainedCriticalZeroBand chi T exceptional 0) :
+     norm (1 / symmetricCompletedZeroValue p) <=
+       (Real.log N + Real.log 3) / c := by
+   have hBand := (mem_retainedCriticalZeroBand_iff).mp hp
+diff --git a/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/RetainedBandZeroSumEstimate.lean b/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/RetainedBandZeroSumEstimate.lean
+index 7768edc..3914ce9 100644
+--- a/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/RetainedBandZeroSumEstimate.lean
++++ b/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/RetainedBandZeroSumEstimate.lean
+@@ -74,8 +74,7 @@ theorem sum_norm_one_div_retainedCriticalZeroBand_zero_le
+       intro p hp
+       dsimp [M]
+       have hpBand :
+-          (retainedCriticalZeroBand chi T exceptional 0 :
+-            Set (SymmetricCompletedZeroIndex chi)) p := hp
++          p ∈ retainedCriticalZeroBand chi T exceptional 0 := hp
+       exact norm_one_div_retainedCriticalZeroBand_zero_le (T := T)
+         hc hN hchi hPrimitive hRegularGap hRealUnique hChoice
+         hpBand)
+diff --git a/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/RetainedPositiveBandSumBound.lean b/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/RetainedPositiveBandSumBound.lean
+index 47c2287..6a985c7 100644
+--- a/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/RetainedPositiveBandSumBound.lean
++++ b/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/RetainedPositiveBandSumBound.lean
+@@ -53,8 +53,7 @@ theorem exists_sum_norm_one_div_retainedCriticalZeroBand_le :
+     (by
+       intro p hp
+       have hpBand :
+-          (retainedCriticalZeroBand chi T exceptional k :
+-            Set (SymmetricCompletedZeroIndex chi)) p := hp
++          p ∈ retainedCriticalZeroBand chi T exceptional k := hp
+       exact norm_one_div_retainedCriticalZeroBand_le_one_div hk hpBand)
+   have hSum :
+       Finset.sum band (fun p => norm (1 / symmetricCompletedZeroValue p)) <=
+diff --git a/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/TopBoundaryIntegralBound.lean b/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/TopBoundaryIntegralBound.lean
+index 156114e..f37b4bb 100644
+--- a/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/TopBoundaryIntegralBound.lean
++++ b/BombieriVinogradov/Assembly/SiegelWalfisz/ExplicitFormula/TopBoundaryIntegralBound.lean
+@@ -18,11 +18,11 @@ theorem norm_centeredExplicitFormulaTopBoundaryIntegral_le
+     (hchi : Ne chi 1) (x : Nat) (hx : 2 < x)
+     {T B : Real} (hT : 0 < T)
+     (hNonzero : forall u : Real,
+-      Set.uIcc (-(1 : Real) / 2) (optimizedPerronLine x) u ->
++      u ∈ Set.uIcc (-(1 : Real) / 2) (optimizedPerronLine x) ->
+         Ne (chi.LFunction
+           ((u : Complex) + (T : Complex) * Complex.I)) 0)
+     (hLog : forall u : Real,
+-      Set.uIcc (-(1 : Real) / 2) (optimizedPerronLine x) u ->
++      u ∈ Set.uIcc (-(1 : Real) / 2) (optimizedPerronLine x) ->
+         norm (logDeriv chi.LFunction
+           ((u : Complex) + (T : Complex) * Complex.I)) <= B) :
+     norm (centeredExplicitFormulaTopBoundaryIntegral chi x
+@@ -34,11 +34,11 @@ theorem norm_centeredExplicitFormulaTopBoundaryIntegral_le
+       -(1 : Real) / 2 <= optimizedPerronLine x := by
+     linarith [optimizedPerronLine_gt_one hx]
+   have hRe : forall u : Real,
+-      Set.uIcc (-(1 : Real) / 2) (optimizedPerronLine x) u ->
++      u ∈ Set.uIcc (-(1 : Real) / 2) (optimizedPerronLine x) ->
+         u <= optimizedPerronLine x := by
+     intro u hu
+     have huBounds :
+-        Set.Icc (-(1 : Real) / 2) (optimizedPerronLine x) u := by
++        u ∈ Set.Icc (-(1 : Real) / 2) (optimizedPerronLine x) := by
+       simpa [Set.uIcc_of_le hLineLower] using hu
+     exact huBounds.2
+   have hEndpoint :
+diff --git a/BombieriVinogradov/Helpers/ArithmeticFunction/NonCoprimeMangoldtIntegerBound.lean b/BombieriVinogradov/Helpers/ArithmeticFunction/NonCoprimeMangoldtIntegerBound.lean
+index 6fd6998..d618e27 100644
+--- a/BombieriVinogradov/Helpers/ArithmeticFunction/NonCoprimeMangoldtIntegerBound.lean
++++ b/BombieriVinogradov/Helpers/ArithmeticFunction/NonCoprimeMangoldtIntegerBound.lean
+@@ -32,16 +32,15 @@ theorem nonCoprimeMangoldtSum_le_natLog_mul_log
+   classical
+   let s : Finset Nat := (Finset.Icc 1 x).filter (fun n => Not (Nat.Coprime n N))
+   have hPowerNe : Ne (N ^ Nat.log 2 x) 0 := pow_ne_zero _ hN
+-  have hCover : forall n : Nat,
+-      (s.filter (fun m => Ne (ArithmeticFunction.vonMangoldt m) 0) : Set Nat) n ->
+-        ((N ^ Nat.log 2 x).divisors : Set Nat) n := by
++  have hCover : s.filter (fun m => Ne (ArithmeticFunction.vonMangoldt m) 0) ⊆
++      (N ^ Nat.log 2 x).divisors := by
+     intro n hn
+     have hNonzeroData :
+-        And ((s : Set Nat) n) (Ne (ArithmeticFunction.vonMangoldt n) 0) :=
++        And (n ∈ s) (Ne (ArithmeticFunction.vonMangoldt n) 0) :=
+       (Finset.mem_filter (s := s) (a := n)
+         (p := fun m : Nat => Ne (ArithmeticFunction.vonMangoldt m) 0)).mp hn
+     have hBadData :
+-        And ((Finset.Icc 1 x : Set Nat) n) (Not (Nat.Coprime n N)) :=
++        And (n ∈ Finset.Icc 1 x) (Not (Nat.Coprime n N)) :=
+       (Finset.mem_filter (s := Finset.Icc 1 x) (a := n)
+         (p := fun m : Nat => Not (Nat.Coprime m N))).mp hNonzeroData.1
+     have hnLe : n <= x := (Finset.mem_Icc.mp hBadData.1).2
+diff --git a/BombieriVinogradov/Helpers/ComplexAnalysis/RectangleInverseSquare.lean b/BombieriVinogradov/Helpers/ComplexAnalysis/RectangleInverseSquare.lean
+index 55222d0..c0e7b46 100644
+--- a/BombieriVinogradov/Helpers/ComplexAnalysis/RectangleInverseSquare.lean
++++ b/BombieriVinogradov/Helpers/ComplexAnalysis/RectangleInverseSquare.lean
+@@ -35,7 +35,7 @@ private lemma horizontalAntiderivative_hasDerivAt
+ 
+ private lemma horizontalIntegral_div_sq
+     (c : Complex) (a b y : Real)
+-    (hne : forall t, Set.uIcc a b t ->
++    (hne : forall t, t ∈ Set.uIcc a b ->
+       Ne ((t : Complex) + (y : Complex) * Complex.I) 0) :
+     HIntegral (fun s : Complex => c / s ^ 2) a b y =
+       -c / ((b : Complex) + (y : Complex) * Complex.I) -
+@@ -89,7 +89,7 @@ private lemma verticalAntiderivative_hasDerivAt
+ 
+ private lemma verticalIntegral_div_sq
+     (c : Complex) (x a b : Real)
+-    (hne : forall t, Set.uIcc a b t ->
++    (hne : forall t, t ∈ Set.uIcc a b ->
+       Ne ((x : Complex) + (t : Complex) * Complex.I) 0) :
+     VIntegral (fun s : Complex => c / s ^ 2) x a b =
+       -c / ((x : Complex) + (b : Complex) * Complex.I) -
+@@ -145,22 +145,22 @@ theorem rectangleIntegral'_div_sq_eq_zero
+     (c z w : Complex)
+     (hzero : Not (Membership.mem (RectangleBorder z w) 0)) :
+     RectangleIntegral' (fun s : Complex => c / s ^ 2) z w = 0 := by
+-  have hbottom : forall t, Set.uIcc z.re w.re t ->
++  have hbottom : forall t, t ∈ Set.uIcc z.re w.re ->
+       Ne ((t : Complex) + (z.im : Complex) * Complex.I) 0 := by
+     intro t ht heq
+     apply hzero
+     simpa [heq] using mapsTo_rectangleBorder_left_im z w ht
+-  have htop : forall t, Set.uIcc z.re w.re t ->
++  have htop : forall t, t ∈ Set.uIcc z.re w.re ->
+       Ne ((t : Complex) + (w.im : Complex) * Complex.I) 0 := by
+     intro t ht heq
+     apply hzero
+     simpa [heq] using mapsTo_rectangleBorder_right_im z w ht
+-  have hright : forall t, Set.uIcc z.im w.im t ->
++  have hright : forall t, t ∈ Set.uIcc z.im w.im ->
+       Ne ((w.re : Complex) + (t : Complex) * Complex.I) 0 := by
+     intro t ht heq
+     apply hzero
+     simpa [heq] using mapsTo_rectangleBorder_right_re z w ht
+-  have hleft : forall t, Set.uIcc z.im w.im t ->
++  have hleft : forall t, t ∈ Set.uIcc z.im w.im ->
+       Ne ((z.re : Complex) + (t : Complex) * Complex.I) 0 := by
+     intro t ht heq
+     apply hzero
+diff --git a/BombieriVinogradov/Helpers/DirichletCharacter/AbelIntegralLFunction.lean b/BombieriVinogradov/Helpers/DirichletCharacter/AbelIntegralLFunction.lean
+index 21536c6..6c7acd3 100644
+--- a/BombieriVinogradov/Helpers/DirichletCharacter/AbelIntegralLFunction.lean
++++ b/BombieriVinogradov/Helpers/DirichletCharacter/AbelIntegralLFunction.lean
+@@ -26,7 +26,7 @@ theorem characterAbelIntegral_eq_LFunction {N : Nat} [NeZero N]
+     characterAbelIntegral chi s = ZMod.LFunction chi s := by
+   let U : Set Complex := {z : Complex | 0 < z.re}
+   have hUOpen : IsOpen U := by
+-    exact Complex.continuous_re.isOpen_preimage _ isOpen_Ioi
++    exact isOpen_lt continuous_const Complex.continuous_re
+   have hAbel : AnalyticOnNhd Complex (characterAbelIntegral chi) U := by
+     exact characterAbelIntegral_analyticOnNhd chi hchi
+   have hLFunction : AnalyticOnNhd Complex (ZMod.LFunction chi) U := by
+@@ -39,7 +39,8 @@ theorem characterAbelIntegral_eq_LFunction {N : Nat} [NeZero N]
+     norm_num [U]
+   have hAgreementNeighborhood :
+       {z : Complex | 1 < z.re} ∈ 𝓝 (2 : Complex) :=
+-    (Complex.continuous_re.isOpen_preimage _ isOpen_Ioi).mem_nhds (by norm_num)
++    (Complex.continuous_re.isOpen_preimage (Set.Ioi (1 : Real)) isOpen_Ioi).mem_nhds
++      (x := (2 : Complex)) (by norm_num)
+   have hAgreement : characterAbelIntegral chi =ᶠ[𝓝 (2 : Complex)] ZMod.LFunction chi :=
+     eventually_of_mem hAgreementNeighborhood fun z hz =>
+       characterAbelIntegral_eq_LFunction_of_one_lt_re chi hchi hz
+diff --git a/BombieriVinogradov/Helpers/DirichletCharacter/AbelIntegralNormalization.lean b/BombieriVinogradov/Helpers/DirichletCharacter/AbelIntegralNormalization.lean
+index 87beb14..7fee89f 100644
+--- a/BombieriVinogradov/Helpers/DirichletCharacter/AbelIntegralNormalization.lean
++++ b/BombieriVinogradov/Helpers/DirichletCharacter/AbelIntegralNormalization.lean
+@@ -22,9 +22,8 @@ theorem neg_integral_deriv_cpow_mul_characterPartialSum_eq_abelIntegral
+       ∑ k ∈ Icc 0 ⌊t⌋₊, chi k) = characterAbelIntegral chi s := by
+   rw [characterAbelIntegral, ← integral_const_mul, ← integral_neg]
+   refine setIntegral_congr_fun measurableSet_Ioi fun t ht => ?_
+-  rw [Complex.deriv_ofReal_cpow_const (zero_lt_one.trans ht).ne',
++  rw [Complex.deriv_ofReal_cpow_const (-s) (zero_lt_one.trans ht).ne',
+     sum_character_Icc_zero_eq_one chi hchi]
+-  · ring_nf
+-  · exact neg_ne_zero.mpr (Complex.ne_zero_of_re_pos hs)
++  ring_nf
+ 
+ end BombieriVinogradov
+diff --git a/BombieriVinogradov/Helpers/DirichletCharacter/CpowDerivative.lean b/BombieriVinogradov/Helpers/DirichletCharacter/CpowDerivative.lean
+index 12d35cd..9814fc6 100644
+--- a/BombieriVinogradov/Helpers/DirichletCharacter/CpowDerivative.lean
++++ b/BombieriVinogradov/Helpers/DirichletCharacter/CpowDerivative.lean
+@@ -17,8 +17,7 @@ namespace BombieriVinogradov
+ /-- The Abel weight is differentiable at every real point at least one. -/
+ theorem differentiableAt_ofReal_cpow_neg {s : ℂ} (hs : 0 < s.re) {t : ℝ}
+     (ht : t ∈ Ici 1) : DifferentiableAt ℝ (fun x : ℝ => (x : ℂ) ^ (-s)) t := by
+-  exact differentiableAt_id.ofReal_cpow_const (zero_lt_one.trans_le ht).ne'
+-    (neg_ne_zero.mpr (Complex.ne_zero_of_re_pos hs))
++  exact differentiableAt_id.ofReal_cpow_const (-s) (zero_lt_one.trans_le ht).ne'
+ 
+ /-- The derivative of the Abel weight is locally integrable on `[1, infinity)`. -/
+ theorem locallyIntegrableOn_deriv_ofReal_cpow_neg {s : ℂ} (hs : 0 < s.re) :
+diff --git a/BombieriVinogradov/Helpers/Nat/BadPrimePowerCover.lean b/BombieriVinogradov/Helpers/Nat/BadPrimePowerCover.lean
+index 343ecbb..2c22a18 100644
+--- a/BombieriVinogradov/Helpers/Nat/BadPrimePowerCover.lean
++++ b/BombieriVinogradov/Helpers/Nat/BadPrimePowerCover.lean
+@@ -18,7 +18,7 @@ namespace BombieriVinogradov
+ theorem exists_primeFactor_pow_with_log_bound
+     {N n x : Nat} (hN : Ne N 0) (hn : n <= x)
+     (hBad : Not (Nat.Coprime n N)) (hPrimePow : IsPrimePow n) :
+-    exists p k : Nat, And ((N.primeFactors : Set Nat) p)
++    exists p k : Nat, And (p ∈ N.primeFactors)
+       (And (0 < k) (And (k <= Nat.log 2 x) (n = p ^ k))) := by
+   have hWitness := (isPrimePow_nat_iff_bounded_log n).mp hPrimePow
+   let k : Nat := hWitness.choose
+@@ -39,7 +39,7 @@ theorem exists_primeFactor_pow_with_log_bound
+         rw [hPower]
+         exact hPowerCoprime
+       exact False.elim (hBad hNCoprime)
+-  have hpMem : (N.primeFactors : Set Nat) p :=
++  have hpMem : p ∈ N.primeFactors :=
+     Nat.mem_primeFactors.mpr (And.intro hPrime (And.intro hDiv hN))
+   have hLogMono : Nat.log 2 n <= Nat.log 2 x := Nat.log_mono_right hn
+   exact Exists.intro p (Exists.intro k
+diff --git a/BombieriVinogradov/Helpers/Nat/DivisorHarmonicBound.lean b/BombieriVinogradov/Helpers/Nat/DivisorHarmonicBound.lean
+index 04a4670..84e5dd6 100644
+--- a/BombieriVinogradov/Helpers/Nat/DivisorHarmonicBound.lean
++++ b/BombieriVinogradov/Helpers/Nat/DivisorHarmonicBound.lean
+@@ -46,11 +46,9 @@ theorem sum_divisor_card_div_le_sum_one_div_sq (Q : Nat) :
+       Finset.sum n.divisors (fun _ => 1 / (n : Real))
+     rw [Finset.sum_const, nsmul_eq_mul]
+     ring
+-  have hSubset : forall z : Prod Nat Nat,
+-      ((Finset.sigma (Finset.Icc 1 Q) Nat.divisors).image
+-        (fun p : Sigma (fun _ : Nat => Nat) => Prod.mk p.2 (p.1 / p.2)) :
+-          Set (Prod Nat Nat)) z ->
+-      ((Finset.Icc 1 Q).product (Finset.Icc 1 Q) : Set (Prod Nat Nat)) z := by
++  have hSubset : (Finset.sigma (Finset.Icc 1 Q) Nat.divisors).image
++      (fun p => Prod.mk p.2 (p.1 / p.2)) ⊆
++      (Finset.Icc 1 Q).product (Finset.Icc 1 Q) := by
+     intro z hz
+     have hData := Finset.mem_image.mp hz
+     rw [<- hData.choose_spec.2]
+diff --git a/BombieriVinogradov/Helpers/Nat/DivisorHyperbolaPairs.lean b/BombieriVinogradov/Helpers/Nat/DivisorHyperbolaPairs.lean
+index b37fb09..cfbec59 100644
+--- a/BombieriVinogradov/Helpers/Nat/DivisorHyperbolaPairs.lean
++++ b/BombieriVinogradov/Helpers/Nat/DivisorHyperbolaPairs.lean
+@@ -34,9 +34,8 @@ theorem divisorSigma_pair_inj (Q : Nat) :
+   exact Sigma.ext hLevel (heq_of_eq hDivisor)
+ 
+ theorem divisorSigma_pair_mem_product {Q : Nat} (p : Sigma (fun _ : Nat => Nat))
+-    (hp : (Finset.sigma (Finset.Icc 1 Q) Nat.divisors :
+-      Set (Sigma (fun _ : Nat => Nat))) p) :
+-    ((Finset.Icc 1 Q).product (Finset.Icc 1 Q) : Set (Prod Nat Nat))
++    (hp : p ∈ Finset.sigma (Finset.Icc 1 Q) Nat.divisors) :
++    Membership.mem ((Finset.Icc 1 Q).product (Finset.Icc 1 Q) : Set (Prod Nat Nat))
+       (Prod.mk p.2 (p.1 / p.2)) := by
+   have hData := Finset.mem_sigma.mp hp
+   have hRange := Finset.mem_Icc.mp hData.1
+diff --git a/BombieriVinogradov/Helpers/Nat/DivisorSumComparison.lean b/BombieriVinogradov/Helpers/Nat/DivisorSumComparison.lean
+index d5db355..23dc1b2 100644
+--- a/BombieriVinogradov/Helpers/Nat/DivisorSumComparison.lean
++++ b/BombieriVinogradov/Helpers/Nat/DivisorSumComparison.lean
+@@ -24,10 +24,10 @@ set_option autoImplicit false
+ namespace BombieriVinogradov
+ 
+ theorem sum_divisors_le_sum_product (Q : Nat) (h g : Nat -> Nat -> Real)
+-    (hBound : forall n d : Nat, (Finset.Icc 1 Q : Set Nat) n ->
+-      (n.divisors : Set Nat) d -> h n d <= g d (n / d))
+-    (hNonneg : forall a b : Nat, (Finset.Icc 1 Q : Set Nat) a ->
+-      (Finset.Icc 1 Q : Set Nat) b -> 0 <= g a b) :
++    (hBound : forall n d : Nat, n ∈ Finset.Icc 1 Q ->
++      d ∈ n.divisors -> h n d <= g d (n / d))
++    (hNonneg : forall a b : Nat, a ∈ Finset.Icc 1 Q ->
++      b ∈ Finset.Icc 1 Q -> 0 <= g a b) :
+     Finset.sum (Finset.Icc 1 Q) (fun n => Finset.sum n.divisors (h n)) <=
+       Finset.sum (Finset.Icc 1 Q) (fun a => Finset.sum (Finset.Icc 1 Q) (g a)) := by
+   calc
+diff --git a/BombieriVinogradov/Helpers/RealAnalysis/FiniteAverageBound.lean b/BombieriVinogradov/Helpers/RealAnalysis/FiniteAverageBound.lean
+index 7ef88a1..1d0267a 100644
+--- a/BombieriVinogradov/Helpers/RealAnalysis/FiniteAverageBound.lean
++++ b/BombieriVinogradov/Helpers/RealAnalysis/FiniteAverageBound.lean
+@@ -23,7 +23,7 @@ namespace BombieriVinogradov.RealAnalysis
+ /-- A finite sum divided by a positive cardinality majorant preserves a common bound. -/
+ theorem sum_div_le_of_card_le {I : Type u} (s : Finset I) (f : I -> Real)
+     {t K : Real} (ht : 0 < t) (hCard : (s.card : Real) <= t)
+-    (hK : 0 <= K) (hf : forall i, (s : Set I) i -> f i <= K) :
++    (hK : 0 <= K) (hf : forall i, Membership.mem s i -> f i <= K) :
+     Finset.sum s f / t <= K := by
+   have hSum : Finset.sum s f <= t * K := by
+     calc
+diff --git a/BombieriVinogradov/Helpers/RealAnalysis/FiniteAverageError.lean b/BombieriVinogradov/Helpers/RealAnalysis/FiniteAverageError.lean
+index f3d4a2b..9da5203 100644
+--- a/BombieriVinogradov/Helpers/RealAnalysis/FiniteAverageError.lean
++++ b/BombieriVinogradov/Helpers/RealAnalysis/FiniteAverageError.lean
+@@ -23,7 +23,7 @@ namespace BombieriVinogradov.RealAnalysis
+ theorem sum_div_add_error_div_le_sum_div_add_error
+     {I : Type} (s : Finset I) (f g : I -> Real) {B t : Real}
+     (ht : 0 < t) (hCard : (s.card : Real) + 1 = t)
+-    (hfg : forall i : I, (s : Set I) i -> f i <= g i + B) :
++    (hfg : forall i : I, Membership.mem s i -> f i <= g i + B) :
+     Finset.sum s f / t + B / t <= Finset.sum s g / t + B := by
+   have hSum := Finset.sum_le_sum hfg
+   rw [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul] at hSum
+diff --git a/BombieriVinogradov/Helpers/RealAnalysis/LogOverOnePlusAbsContinuity.lean b/BombieriVinogradov/Helpers/RealAnalysis/LogOverOnePlusAbsContinuity.lean
+index 0d81ff3..7fc8f40 100644
+--- a/BombieriVinogradov/Helpers/RealAnalysis/LogOverOnePlusAbsContinuity.lean
++++ b/BombieriVinogradov/Helpers/RealAnalysis/LogOverOnePlusAbsContinuity.lean
+@@ -24,7 +24,7 @@ theorem continuous_log_weight_div_abs_add_one
+     continuous_abs.add continuous_const
+   have hSixReciprocal :
+       Continuous (fun t : Real => 6 / (abs t + 1)) :=
+-    continuous_const.div hAbsOne (fun t => by positivity)
++    continuous_const.div hAbsOne (fun t => (add_pos_of_nonneg_of_pos (abs_nonneg t) zero_lt_one).ne')
+   have hLog : Continuous (fun t : Real => Real.log (abs t + 2)) :=
+     hAbsTwo.log (fun t => by positivity)
+   exact (continuous_const.add (continuous_const.mul hLog)).mul
+diff --git a/BombieriVinogradov/Helpers/RealAnalysis/LogOverOnePlusAbsIntegral.lean b/BombieriVinogradov/Helpers/RealAnalysis/LogOverOnePlusAbsIntegral.lean
+index 5223f68..38749ae 100644
+--- a/BombieriVinogradov/Helpers/RealAnalysis/LogOverOnePlusAbsIntegral.lean
++++ b/BombieriVinogradov/Helpers/RealAnalysis/LogOverOnePlusAbsIntegral.lean
+@@ -39,7 +39,7 @@ theorem intervalIntegral_log_weight_div_abs_add_one_le
+     simpa [g, K] using
+       intervalIntegrable_log_weight_div_abs_add_one K 0 T
+   have hPointwise :
+-      forall t : Real, (Set.Icc (-T) T) t -> f t <= g t := by
++      forall t : Real, t ∈ Set.Icc (-T) T -> f t <= g t := by
+     intro t ht
+     have htAbs : abs t <= T := abs_le.mpr (And.intro ht.1 ht.2)
+     have hLogBound :
+diff --git a/BombieriVinogradov/Helpers/RealAnalysis/LogQuadraticAbsorption.lean b/BombieriVinogradov/Helpers/RealAnalysis/LogQuadraticAbsorption.lean
+index c308fcf..21ba30b 100644
+--- a/BombieriVinogradov/Helpers/RealAnalysis/LogQuadraticAbsorption.lean
++++ b/BombieriVinogradov/Helpers/RealAnalysis/LogQuadraticAbsorption.lean
+@@ -30,9 +30,7 @@ theorem log_nat_add_two_sq_le_four_mul_endpoint_sq
+   have hOneLeLogN : (1 : Real) <= Real.log N :=
+     hOneLeLogThree.trans (Real.log_le_log (by norm_num) hThreeLeN)
+   have hThreeNat : 3 <= K + 2 := by
+-    have h := Nat.add_le_add_right hK 2
+-    norm_num at h
+-    exact h
++    exact Nat.add_le_add_right hK 2
+   have hThreeCast : (3 : Real) <= ((K + 2 : Nat) : Real) :=
+     (Nat.cast_le).2 hThreeNat
+   have hThreeLeKAddTwo : (3 : Real) <= (K : Real) + 2 := by
+diff --git a/BombieriVinogradov/Helpers/RealAnalysis/OneDivAbsIntegral.lean b/BombieriVinogradov/Helpers/RealAnalysis/OneDivAbsIntegral.lean
+index 6f6ef76..e980686 100644
+--- a/BombieriVinogradov/Helpers/RealAnalysis/OneDivAbsIntegral.lean
++++ b/BombieriVinogradov/Helpers/RealAnalysis/OneDivAbsIntegral.lean
+@@ -24,7 +24,7 @@ theorem intervalIntegral_one_div_abs_add_one
+   have hfContinuous : Continuous f := by
+     dsimp [f]
+     exact continuous_const.div (continuous_abs.add continuous_const)
+-      (fun t => by positivity)
++      (fun t => (add_pos_of_nonneg_of_pos (abs_nonneg t) zero_lt_one).ne')
+   have hfNeg : IntervalIntegrable f MeasureTheory.volume (-T) 0 :=
+     hfContinuous.intervalIntegrable _ _
+   have hfPos : IntervalIntegrable f MeasureTheory.volume 0 T :=
+diff --git a/BombieriVinogradov/Helpers/RealAnalysis/PositiveIntervalSplit.lean b/BombieriVinogradov/Helpers/RealAnalysis/PositiveIntervalSplit.lean
+index 126aeb5..52efc71 100644
+--- a/BombieriVinogradov/Helpers/RealAnalysis/PositiveIntervalSplit.lean
++++ b/BombieriVinogradov/Helpers/RealAnalysis/PositiveIntervalSplit.lean
+@@ -23,11 +23,9 @@ theorem sum_Icc_le_sum_Icc_add_sum_Ioc (F : Nat -> Real) (hF : forall n, 0 <= F
+     (R Q : Nat) :
+     Finset.sum (Finset.Icc 1 Q) F <=
+       Finset.sum (Finset.Icc 1 R) F + Finset.sum (Finset.Ioc R Q) F := by
+-  have hCover : forall n, (Finset.Icc 1 Q : Set Nat) n ->
+-      ((Union.union (Finset.Icc 1 R) (Finset.Ioc R Q) : Finset Nat) : Set Nat) n := by
++  have hCover : Finset.Icc 1 Q ⊆ Finset.Icc 1 R ∪ Finset.Ioc R Q := by
+     intro n hn
+-    have hAlternatives : Or ((Finset.Icc 1 R : Set Nat) n)
+-        ((Finset.Ioc R Q : Set Nat) n) := by
++    have hAlternatives : n ∈ Finset.Icc 1 R ∨ n ∈ Finset.Ioc R Q := by
+       by_cases hnR : n <= R
+       case pos =>
+         exact Or.inl (Finset.mem_Icc.mpr (And.intro (Finset.mem_Icc.mp hn).1 hnR))
+@@ -41,7 +39,7 @@ theorem sum_Icc_le_sum_Icc_add_sum_Ioc (F : Nat -> Real) (hF : forall n, 0 <= F
+       (Nat.not_lt_of_ge (Finset.mem_Icc.mp hn).2) (Finset.mem_Ioc.mp hnTail).1)
+   calc
+     Finset.sum (Finset.Icc 1 Q) F <=
+-        Finset.sum (Union.union (Finset.Icc 1 R) (Finset.Ioc R Q)) F :=
++        Finset.sum (Finset.Icc 1 R ∪ Finset.Ioc R Q) F :=
+       Finset.sum_le_sum_of_subset_of_nonneg hCover (fun n _ _ => hF n)
+     _ = Finset.sum (Finset.Icc 1 R) F + Finset.sum (Finset.Ioc R Q) F :=
+       Finset.sum_union hDisjoint
+diff --git a/BombieriVinogradov/Helpers/RealAnalysis/ShiftedHarmonicIco.lean b/BombieriVinogradov/Helpers/RealAnalysis/ShiftedHarmonicIco.lean
+index ebe5da2..ada41a8 100644
+--- a/BombieriVinogradov/Helpers/RealAnalysis/ShiftedHarmonicIco.lean
++++ b/BombieriVinogradov/Helpers/RealAnalysis/ShiftedHarmonicIco.lean
+@@ -25,8 +25,7 @@ namespace BombieriVinogradov.RealAnalysis
+ theorem sum_one_div_add_one_Ico_le {R Q : Nat} (hR : 1 <= R) :
+     Finset.sum (Finset.Ico R Q) (fun k => 1 / ((k : Real) + 1)) <=
+       1 + Real.log (Q : Real) := by
+-  have hSubset : forall k, (Finset.Ico R Q : Set Nat) k ->
+-      (Finset.Icc 1 Q : Set Nat) k := by
++  have hSubset : Finset.Ico R Q ⊆ Finset.Icc 1 Q := by
+     intro k hk
+     exact Finset.mem_Icc.mpr (And.intro (hR.trans (Finset.mem_Ico.mp hk).1)
+       (Finset.mem_Ico.mp hk).2.le)
+diff --git a/BombieriVinogradov/Proof/LargeSieve/SmoothMajorant.lean b/BombieriVinogradov/Proof/LargeSieve/SmoothMajorant.lean
+index c3ef266..4ebeaa9 100644
+--- a/BombieriVinogradov/Proof/LargeSieve/SmoothMajorant.lean
++++ b/BombieriVinogradov/Proof/LargeSieve/SmoothMajorant.lean
+@@ -84,6 +84,7 @@ theorem norm_doubledPhase_gram {ι : Type*} {N : Nat} (hN : 0 < N)
+   push_cast
+   field_simp [hNreal]
+ 
++set_option maxHeartbeats 600000 in
+ /-- The doubled-window dual energy over Farey points is `O(N * (N + Q^2))`. -/
+ theorem fareyDoubledWindowEnergy {Q N : Nat} (hQ : 0 < Q) (hN : 0 < N)
+     (b : FareyIndex Q -> Complex) :
+@@ -104,7 +105,6 @@ theorem fareyDoubledWindowEnergy {Q N : Nat} (hQ : 0 < Q) (hN : 0 < N)
+     exact mul_nonneg (Nat.cast_nonneg N) (fejerKernel_nonneg _ _)
+   · intro i hi j hj
+     dsimp [k, xv]
+-    congr 1
+     rw [show (fareyValue j : Real) - (fareyValue i : Real) =
+       -((fareyValue i : Real) - (fareyValue j : Real)) by ring, fejerKernel_neg]
+   · intro i hi
+@@ -119,14 +119,14 @@ theorem fareyDoubledWindowEnergy {Q N : Nat} (hQ : 0 < Q) (hN : 0 < N)
+             rw [Finset.mul_sum]
+       _ = (N : Real) * ∑ j ∈ fareyIndices Q,
+           fejerKernel (2 * N) ((fareyValue i : Real) - (fareyValue j : Real)) := by
+-        congr 1
++        refine congrArg ((N : Real) * ·) ?_
+         apply Finset.sum_congr rfl
+         intro j hj
+         rw [show (fareyValue j : Real) - (fareyValue i : Real) =
+           -((fareyValue i : Real) - (fareyValue j : Real)) by ring, fejerKernel_neg]
+       _ <= (N : Real) *
+           (18 * (((2 * N : Nat) : Real) + (Q : Real) ^ 2)) := by
+-        gcongr
++        exact mul_le_mul_of_nonneg_left hrow (Nat.cast_nonneg N)
+       _ = (N : Real) * 18 * ((2 * N : Nat) + (Q : Real) ^ 2) := by ring
+   · intro i hi j hj
+     simpa using (norm_doubledPhase_gram hN xv i j).le
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/CharacterEstimate/RetainedCutoffGap.lean b/BombieriVinogradov/Proof/SiegelWalfisz/CharacterEstimate/RetainedCutoffGap.lean
+index fbde972..963ab30 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/CharacterEstimate/RetainedCutoffGap.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/CharacterEstimate/RetainedCutoffGap.lean
+@@ -34,7 +34,7 @@ theorem retainedCriticalZero_re_le_cutoff
+     (hData : ExplicitFormulaZeroFreeData c chi)
+     (e : Option Complex) (hChoice : IsExceptionalZeroChoice c chi e)
+     {T : Real} {p : SymmetricCompletedZeroIndex chi}
+-    (hp : (retainedCriticalZeroIndices chi T e : Set (SymmetricCompletedZeroIndex chi)) p) :
++    (hp : p ∈ retainedCriticalZeroIndices chi T e) :
+     (symmetricCompletedZeroValue p).re <=
+       1 - c / (Real.log N + Real.log (T + 2)) := by
+   have hMem := (mem_retainedCriticalZeroIndices_iff
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/CharacterEstimate/WeightedZeroSum.lean b/BombieriVinogradov/Proof/SiegelWalfisz/CharacterEstimate/WeightedZeroSum.lean
+index fc2c07f..aacb80c 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/CharacterEstimate/WeightedZeroSum.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/CharacterEstimate/WeightedZeroSum.lean
+@@ -46,8 +46,7 @@ theorem norm_truncatedCriticalZeroSum_le_exp_gap_mul_reciprocal_sum
+     have hRaw : ((1 : Nat) : Real) <= (x : Real) := Nat.cast_le.mpr hx
+     simpa only [Nat.cast_one] using hRaw
+   have hTerm (p : SymmetricCompletedZeroIndex chi)
+-      (hp : (retainedCriticalZeroIndices chi T e :
+-        Set (SymmetricCompletedZeroIndex chi)) p) :
++      (hp : p ∈ retainedCriticalZeroIndices chi T e) :
+       norm ((x : Complex) ^ symmetricCompletedZeroValue p /
+         symmetricCompletedZeroValue p) <=
+       ((x : Real) * Real.exp (-(c / (Real.log N + Real.log (T + 2))) * Real.log x)) *
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Centered/ContourIdentity.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Centered/ContourIdentity.lean
+index b709b71..47c59d3 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Centered/ContourIdentity.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Centered/ContourIdentity.lean
+@@ -41,7 +41,7 @@ theorem centeredExplicitFormulaVerticalIntegral_eq_residue_add_boundary
+       (RectangleBorder (explicitFormulaContourLowerLeft U T)
+         (explicitFormulaContourUpperRight c T))
+       {rho | meromorphicOrderAt (explicitFormulaIntegrand chi 1) rho < 0})
+-    (hzero : Not ((RectangleBorder (explicitFormulaContourLowerLeft U T)
++    (hzero : Not (Membership.mem (RectangleBorder (explicitFormulaContourLowerLeft U T)
+       (explicitFormulaContourUpperRight c T)) 0)) :
+     centeredExplicitFormulaVerticalIntegral chi x c T =
+       centeredRegularizedContourResidueSum chi x U c T +
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Centered/ExceptionalBound.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Centered/ExceptionalBound.lean
+index a319d69..1dbd08b 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Centered/ExceptionalBound.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Centered/ExceptionalBound.lean
+@@ -53,7 +53,7 @@ theorem norm_centeredRegularizedContour_exceptionalResidual_le
+       (RectangleBorder (explicitFormulaContourLowerLeft U T)
+         (explicitFormulaContourUpperRight c T))
+       {rho | meromorphicOrderAt (explicitFormulaIntegrand chi 1) rho < 0})
+-    (hzero : Not ((RectangleBorder (explicitFormulaContourLowerLeft U T)
++    (hzero : Not (Membership.mem (RectangleBorder (explicitFormulaContourLowerLeft U T)
+       (explicitFormulaContourUpperRight c T)) 0)) :
+     norm (centeredRegularizedContourResidueSum chi x U c T +
+         (lFunctionOriginMultiplicity chi : Complex) *
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Centered/ResidueDecomposition.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Centered/ResidueDecomposition.lean
+index ce95506..cdfc91b 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Centered/ResidueDecomposition.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Centered/ResidueDecomposition.lean
+@@ -46,7 +46,7 @@ theorem centeredRegularizedContourResidueSum_eq_decomposed
+       (RectangleBorder (explicitFormulaContourLowerLeft U T)
+         (explicitFormulaContourUpperRight c T))
+       {rho | meromorphicOrderAt (explicitFormulaIntegrand chi 1) rho < 0})
+-    (hzero : Not ((RectangleBorder (explicitFormulaContourLowerLeft U T)
++    (hzero : Not (Membership.mem (RectangleBorder (explicitFormulaContourLowerLeft U T)
+       (explicitFormulaContourUpperRight c T)) 0)) :
+     centeredRegularizedContourResidueSum chi x U c T =
+       -(lFunctionOriginMultiplicity chi : Complex) *
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Centered/UnitPerronTermBound.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Centered/UnitPerronTermBound.lean
+index 1ec468a..2a7caa4 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Centered/UnitPerronTermBound.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Centered/UnitPerronTermBound.lean
+@@ -66,7 +66,7 @@ theorem sourcePerronErrorMajorantTerm_one_le_vonMangoldtTerm
+               (1 / (n : Real) ^ c) * 1 :=
+             mul_le_mul_of_nonneg_left hMin hScale
+           _ = 1 / (n : Real) ^ c := mul_one _
+-      exact mul_le_mul_of_nonneg_left (by simpa using hInner)
+-        ArithmeticFunction.vonMangoldt_nonneg
++      simpa only [mul_one_div] using mul_le_mul_of_nonneg_left hInner
++        (show 0 <= ArithmeticFunction.vonMangoldt n from ArithmeticFunction.vonMangoldt_nonneg)
+ 
+ end BombieriVinogradov.SiegelWalfisz
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Contour/LFunctionNonvanishing.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Contour/LFunctionNonvanishing.lean
+index 7474502..d225717 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Contour/LFunctionNonvanishing.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Contour/LFunctionNonvanishing.lean
+@@ -27,7 +27,7 @@ theorem LFunction_ne_zero_on_optimizedExplicitFormulaContourBorder
+       s.im = -T -> -(1 : Real) / 2 <= s.re -> s.re <= 2 ->
+         Ne (chi.LFunction s) 0)
+     (p : Complex)
+-    (hp : (RectangleBorder
++    (hp : Membership.mem (RectangleBorder
+       (explicitFormulaContourLowerLeft ((1 : Real) / 2) T)
+       (explicitFormulaContourUpperRight (optimizedPerronLine x) T)) p) :
+     Ne (chi.LFunction p) 0 := by
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Contour/ZeroAvoidance.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Contour/ZeroAvoidance.lean
+index ecbde30..160fd1f 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Contour/ZeroAvoidance.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Contour/ZeroAvoidance.lean
+@@ -16,9 +16,9 @@ namespace BombieriVinogradov.SiegelWalfisz
+ 
+ theorem zero_not_mem_optimizedExplicitFormulaContourBorder
+     {x : Nat} (hx : 2 < x) {T : Real} (hT : 0 < T) :
+-    Not ((RectangleBorder
++    Not (0 ∈ (RectangleBorder
+       (explicitFormulaContourLowerLeft ((1 : Real) / 2) T)
+-      (explicitFormulaContourUpperRight (optimizedPerronLine x) T)) 0) := by
++      (explicitFormulaContourUpperRight (optimizedPerronLine x) T))) := by
+   have hDisjoint : Disjoint
+       (RectangleBorder
+         (explicitFormulaContourLowerLeft ((1 : Real) / 2) T)
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/CenteredDifference.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/CenteredDifference.lean
+index 99d9342..622948a 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/CenteredDifference.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/CenteredDifference.lean
+@@ -49,12 +49,9 @@ theorem centeredTruncatedCriticalZeroSum_sub_eq_sum_cutoffDifference
+     rw [Finset.mem_sdiff]
+     change
+       And
+-          ((retainedCriticalZeroIndices chi Tprime exceptional :
+-            Set (SymmetricCompletedZeroIndex chi)) p)
+-          (Not ((retainedCriticalZeroIndices chi T exceptional :
+-            Set (SymmetricCompletedZeroIndex chi)) p)) <->
+-        (retainedCriticalZeroCutoffDifference chi T Tprime exceptional :
+-          Set (SymmetricCompletedZeroIndex chi)) p
++          (p ∈ retainedCriticalZeroIndices chi Tprime exceptional)
++          (Not (p ∈ retainedCriticalZeroIndices chi T exceptional)) <->
++        p ∈ retainedCriticalZeroCutoffDifference chi T Tprime exceptional
+     exact mem_retainedCriticalZeroCutoffDifference_iff.symm
+   have hDifferenceSum
+       (f : SymmetricCompletedZeroIndex chi -> Complex) :
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/CenteredZeroDifferenceNorm.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/CenteredZeroDifferenceNorm.lean
+index 7fda9d1..cd5493e 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/CenteredZeroDifferenceNorm.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/CenteredZeroDifferenceNorm.lean
+@@ -45,7 +45,7 @@ theorem norm_centeredTruncatedCriticalZeroSum_sub_le_card_mul
+     _ <= Finset.sum diff (fun _ => 4 * (x : Real) / T) :=
+       Finset.sum_le_sum (fun p hp => by
+         have hpSet :
+-            (diff : Set (SymmetricCompletedZeroIndex chi)) p := hp
++            p ∈ diff := hp
+         simpa [diff, term] using
+           norm_centeredZeroTerm_of_mem_cutoffDifference_le
+             (x := x) hx (T := T) (Tprime := Tprime) hT
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/CenteredZeroTermBound.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/CenteredZeroTermBound.lean
+index fb780e2..388c4f1 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/CenteredZeroTermBound.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/CenteredZeroTermBound.lean
+@@ -22,8 +22,7 @@ theorem norm_centeredZeroTerm_of_mem_cutoffDifference_le
+     {exceptional : Option Complex}
+     {p : SymmetricCompletedZeroIndex chi}
+     (hp :
+-      (retainedCriticalZeroCutoffDifference chi T Tprime exceptional :
+-        Set (SymmetricCompletedZeroIndex chi)) p) :
++      p ∈ retainedCriticalZeroCutoffDifference chi T Tprime exceptional) :
+     norm
+         (((x : Complex) ^ symmetricCompletedZeroValue p - 1) /
+           symmetricCompletedZeroValue p) <=
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/DifferenceCardBound.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/DifferenceCardBound.lean
+index f22d3c9..21fee9f 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/DifferenceCardBound.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/DifferenceCardBound.lean
+@@ -48,10 +48,10 @@ theorem exists_card_retainedCriticalZeroCutoffDifference_le :
+     dsimp [combined]
+     exact hPosFinite.union hNegFinite
+   have hDifferenceSubset :
+-      forall p, (diff : Set (SymmetricCompletedZeroIndex chi)) p ->
+-        combined p := by
++      forall p, p ∈ diff ->
++        Membership.mem combined p := by
+     intro p hp
+-    change Or (pos p) (neg p)
++    change Or (Membership.mem pos p) (Membership.mem neg p)
+     simpa [diff, pos, neg] using
+       mem_zeroHeightWindow_or_neg_of_mem_cutoffDifference hTop hp
+   have hDifferenceNcard :
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/DifferenceIndices.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/DifferenceIndices.lean
+index 012825d..1be5155 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/DifferenceIndices.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/DifferenceIndices.lean
+@@ -19,44 +19,18 @@ def retainedCriticalZeroCutoffDifference
+     Finset (SymmetricCompletedZeroIndex chi) := by
+   classical
+   exact (retainedCriticalZeroIndices chi Tprime exceptional).filter fun p =>
+-    Not ((retainedCriticalZeroIndices chi T exceptional :
+-      Set (SymmetricCompletedZeroIndex chi)) p)
++    Not (p ∈ retainedCriticalZeroIndices chi T exceptional)
+ 
+ @[simp] theorem mem_retainedCriticalZeroCutoffDifference_iff
+     {N : Nat} [NeZero N] {chi : DirichletCharacter Complex N}
+     {T Tprime : Real} {exceptional : Option Complex}
+     {p : SymmetricCompletedZeroIndex chi} :
+-    (retainedCriticalZeroCutoffDifference chi T Tprime exceptional :
+-        Set (SymmetricCompletedZeroIndex chi)) p <->
++    p ∈ retainedCriticalZeroCutoffDifference chi T Tprime exceptional <->
+       And
+-        ((retainedCriticalZeroIndices chi Tprime exceptional :
+-          Set (SymmetricCompletedZeroIndex chi)) p)
+-        (Not ((retainedCriticalZeroIndices chi T exceptional :
+-          Set (SymmetricCompletedZeroIndex chi)) p)) := by
++        (p ∈ retainedCriticalZeroIndices chi Tprime exceptional)
++        (Not (p ∈ retainedCriticalZeroIndices chi T exceptional)) := by
+   classical
+   unfold retainedCriticalZeroCutoffDifference
+-  have hForward :
+-      ((retainedCriticalZeroIndices chi Tprime exceptional).filter
+-          (fun q => Not ((retainedCriticalZeroIndices chi T exceptional :
+-            Set (SymmetricCompletedZeroIndex chi)) q)) :
+-        Set (SymmetricCompletedZeroIndex chi)) p ->
+-        And
+-          ((retainedCriticalZeroIndices chi Tprime exceptional :
+-            Set (SymmetricCompletedZeroIndex chi)) p)
+-          (Not ((retainedCriticalZeroIndices chi T exceptional :
+-            Set (SymmetricCompletedZeroIndex chi)) p)) :=
+-    fun hp => Finset.mem_filter.mp hp
+-  have hBackward :
+-      And
+-          ((retainedCriticalZeroIndices chi Tprime exceptional :
+-            Set (SymmetricCompletedZeroIndex chi)) p)
+-          (Not ((retainedCriticalZeroIndices chi T exceptional :
+-            Set (SymmetricCompletedZeroIndex chi)) p)) ->
+-        ((retainedCriticalZeroIndices chi Tprime exceptional).filter
+-          (fun q => Not ((retainedCriticalZeroIndices chi T exceptional :
+-            Set (SymmetricCompletedZeroIndex chi)) q)) :
+-          Set (SymmetricCompletedZeroIndex chi)) p :=
+-    fun hp => Finset.mem_filter.mpr hp
+-  exact Iff.intro hForward hBackward
++  exact Finset.mem_filter
+ 
+ end BombieriVinogradov.SiegelWalfisz
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/DifferenceOrdinateBounds.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/DifferenceOrdinateBounds.lean
+index f7b79f1..738b3cd 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/DifferenceOrdinateBounds.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/DifferenceOrdinateBounds.lean
+@@ -17,8 +17,7 @@ theorem abs_im_bounds_of_mem_retainedCriticalZeroCutoffDifference
+     {T Tprime : Real} {exceptional : Option Complex}
+     {p : SymmetricCompletedZeroIndex chi}
+     (hp :
+-      (retainedCriticalZeroCutoffDifference chi T Tprime exceptional :
+-        Set (SymmetricCompletedZeroIndex chi)) p) :
++      p ∈ retainedCriticalZeroCutoffDifference chi T Tprime exceptional) :
+     And
+       (T <= abs (symmetricCompletedZeroValue p).im)
+       (abs (symmetricCompletedZeroValue p).im < Tprime) := by
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/DifferenceWindowInclusion.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/DifferenceWindowInclusion.lean
+index e5b2efa..67e0636 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/DifferenceWindowInclusion.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/DifferenceWindowInclusion.lean
+@@ -19,11 +19,10 @@ theorem mem_zeroHeightWindow_or_neg_of_mem_cutoffDifference
+     (hTop : Tprime <= T + 1)
+     {p : SymmetricCompletedZeroIndex chi}
+     (hp :
+-      (retainedCriticalZeroCutoffDifference chi T Tprime exceptional :
+-        Set (SymmetricCompletedZeroIndex chi)) p) :
++      p ∈ retainedCriticalZeroCutoffDifference chi T Tprime exceptional) :
+     Or
+-      (zeroHeightWindow (chi := chi) (T + 1 / 2) p)
+-      (zeroHeightWindow (chi := chi) (-(T + 1 / 2)) p) := by
++      (Membership.mem (zeroHeightWindow (chi := chi) (T + 1 / 2)) p)
++      (Membership.mem (zeroHeightWindow (chi := chi) (-(T + 1 / 2))) p) := by
+   let y := (symmetricCompletedZeroValue p).im
+   have hBoundsY :
+       And (T <= abs y) (abs y < Tprime) := by
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/ExceptionalValuePartition.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/ExceptionalValuePartition.lean
+index df57589..5b2184a 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/ExceptionalValuePartition.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/ExceptionalValuePartition.lean
+@@ -28,7 +28,7 @@ theorem unexcludedCriticalZeroValues_eq_exceptionalPartition
+     {beta : Complex} (hExceptional : IsExceptionalZero c chi beta)
+     {T : Real} (hT : 0 < T) :
+     retainedCriticalZeroValues chi T none =
+-      Union.union (retainedCriticalZeroValues chi T (some beta))
++      (retainedCriticalZeroValues chi T (some beta)) ∪
+         (exceptionalZeroValues (some beta)) := by
+   have hPair := exceptionalPair_mem_unexcludedCriticalZeroValues
+     hchi hPrimitive hData hExceptional hT
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/ExceptionalValues.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/ExceptionalValues.lean
+index 1863cd9..1d423c4 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/ExceptionalValues.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/ExceptionalValues.lean
+@@ -28,8 +28,8 @@ theorem exceptionalPair_mem_unexcludedCriticalZeroValues
+     {c : Real} (hData : ExplicitFormulaZeroFreeData c chi)
+     {beta : Complex} (hExceptional : IsExceptionalZero c chi beta)
+     {T : Real} (hT : 0 < T) :
+-    And ((retainedCriticalZeroValues chi T none : Set Complex) beta)
+-      ((retainedCriticalZeroValues chi T none : Set Complex) (1 - beta)) := by
++    And (beta ∈ retainedCriticalZeroValues chi T none)
++      (Membership.mem (retainedCriticalZeroValues chi T none) (1 - beta)) := by
+   have hBetaHeight : abs beta.im < T := by
+     simpa [hExceptional.2.1] using hT
+   have hBeta := mem_unexcludedCriticalZeroValues_of_LFunction_eq_zero
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedBandFiber.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedBandFiber.lean
+index 76d2086..ffd5904 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedBandFiber.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedBandFiber.lean
+@@ -37,8 +37,7 @@ theorem filter_retainedCriticalZeroIndices_bandIndex_eq
+   exact Iff.intro
+     (fun hp => by
+       have hpSet :
+-          (retainedCriticalZeroIndices chi T exceptional :
+-            Set (SymmetricCompletedZeroIndex chi)) p := hp.1
++          p ∈ retainedCriticalZeroIndices chi T exceptional := hp.1
+       have hCanonical := mem_retainedCriticalZeroBand_bandIndex hpSet
+       have hCanonicalData :=
+         (mem_retainedCriticalZeroBand_iff).mp hCanonical
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedBandReciprocalBound.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedBandReciprocalBound.lean
+index 1325e11..e9a8a9c 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedBandReciprocalBound.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedBandReciprocalBound.lean
+@@ -28,8 +28,7 @@ theorem norm_one_div_retainedCriticalZeroBand_le_one_div
+     {T : Real} {exceptional : Option Complex} {k : Nat}
+     {p : SymmetricCompletedZeroIndex chi}
+     (hk : 1 <= k)
+-    (hp : (retainedCriticalZeroBand chi T exceptional k :
+-      Set (SymmetricCompletedZeroIndex chi)) p) :
++    (hp : p ∈ retainedCriticalZeroBand chi T exceptional k) :
+     norm (1 / symmetricCompletedZeroValue p) <= 1 / (k : Real) := by
+   have hkNat : 0 < k := Nat.zero_lt_of_lt hk
+   have hkReal : 0 < (k : Real) := (Nat.cast_pos).2 hkNat
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedBandSum.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedBandSum.lean
+index f88d3f2..d21aef4 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedBandSum.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedBandSum.lean
+@@ -49,8 +49,7 @@ theorem sum_retainedCriticalZeroBands_eq
+       intro p hp
+       apply Finset.mem_range.mpr
+       have hpSet :
+-          (retainedCriticalZeroIndices chi T exceptional :
+-            Set (SymmetricCompletedZeroIndex chi)) p := hp
++          p ∈ retainedCriticalZeroIndices chi T exceptional := hp
+       exact retainedCriticalZeroBandIndex_lt_ceil hT hpSet
+ 
+ end BombieriVinogradov.SiegelWalfisz
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedIndexReflection.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedIndexReflection.lean
+index a8fa21b..6a4192a 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedIndexReflection.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedIndexReflection.lean
+@@ -26,9 +26,8 @@ theorem symmetricCompletedZeroReflection_mem_retainedCriticalZeroIndices
+     {exceptional : Option Complex}
+     (hChoice : IsExceptionalZeroChoice c chi exceptional)
+     {T : Real} {p : SymmetricCompletedZeroIndex chi}
+-    (hp : (retainedCriticalZeroIndices chi T exceptional :
+-      Set (SymmetricCompletedZeroIndex chi)) p) :
+-    (retainedCriticalZeroIndices chi T exceptional :
++    (hp : p ∈ retainedCriticalZeroIndices chi T exceptional) :
++    Membership.mem (retainedCriticalZeroIndices chi T exceptional :
+       Set (SymmetricCompletedZeroIndex chi))
+         (symmetricCompletedZeroReflection hchi hPrimitive p) := by
+   have hpData :=
+@@ -76,7 +75,7 @@ theorem symmetricCompletedZeroReflection_mem_retainedCriticalZeroIndices
+     rw [hReflectedValue]
+     exact isRetainedZero_one_sub_conj hChoice hpRetained
+   have hCriticalMembership :
+-      (criticalStripZeroTruncation chi T :
++      Membership.mem (criticalStripZeroTruncation chi T :
+         Set (SymmetricCompletedZeroIndex chi))
+           (symmetricCompletedZeroReflection hchi hPrimitive p) :=
+     (mem_criticalStripZeroTruncation_iff
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedValueGeometry.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedValueGeometry.lean
+index 9c89038..12e96f7 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedValueGeometry.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedValueGeometry.lean
+@@ -22,13 +22,12 @@ namespace BombieriVinogradov.SiegelWalfisz
+ theorem retainedCriticalZeroValue_mem_strip
+     {N : Nat} [NeZero N] {chi : DirichletCharacter Complex N}
+     {T : Real} {exceptional : Option Complex} {rho : Complex}
+-    (hrho : (retainedCriticalZeroValues chi T exceptional : Set Complex) rho) :
++    (hrho : rho ∈ retainedCriticalZeroValues chi T exceptional) :
+     And (0 < rho.re) (And (rho.re < 1) (abs rho.im < T)) := by
+   classical
+   have hWitness := Finset.mem_image.mp hrho
+   let p : SymmetricCompletedZeroIndex chi := hWitness.choose
+-  have hp : (retainedCriticalZeroIndices chi T exceptional :
+-      Set (SymmetricCompletedZeroIndex chi)) p := hWitness.choose_spec.1
++  have hp : p ∈ retainedCriticalZeroIndices chi T exceptional := hWitness.choose_spec.1
+   have hValue : symmetricCompletedZeroValue p = rho := hWitness.choose_spec.2
+   have hParts := mem_retainedCriticalZeroIndices_iff.mp hp
+   have hStrip := mem_criticalStripZeroTruncation_iff.mp hParts.1
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedValueMembership.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedValueMembership.lean
+index 448ec3e..d7ae340 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedValueMembership.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedValueMembership.lean
+@@ -21,43 +21,39 @@ namespace BombieriVinogradov.SiegelWalfisz
+ theorem mem_retainedCriticalZeroValues_iff_unexcluded_and_retained
+     {N : Nat} [NeZero N] (chi : DirichletCharacter Complex N)
+     (T : Real) (e : Option Complex) (rho : Complex) :
+-    (retainedCriticalZeroValues chi T e : Set Complex) rho <->
+-      And ((retainedCriticalZeroValues chi T none : Set Complex) rho)
++    rho ∈ retainedCriticalZeroValues chi T e <->
++      And (rho ∈ retainedCriticalZeroValues chi T none)
+         (IsRetainedZero e rho) := by
+   classical
+-  have hForward : (retainedCriticalZeroValues chi T e : Set Complex) rho ->
+-      And ((retainedCriticalZeroValues chi T none : Set Complex) rho)
++  have hForward : rho ∈ retainedCriticalZeroValues chi T e ->
++      And (rho ∈ retainedCriticalZeroValues chi T none)
+         (IsRetainedZero e rho) := by
+     intro h
+     have hWitness := Finset.mem_image.mp h
+     let p : SymmetricCompletedZeroIndex chi := hWitness.choose
+-    have hp : (retainedCriticalZeroIndices chi T e :
+-        Set (SymmetricCompletedZeroIndex chi)) p := hWitness.choose_spec.1
++    have hp : p ∈ retainedCriticalZeroIndices chi T e := hWitness.choose_spec.1
+     have hValue : symmetricCompletedZeroValue p = rho := hWitness.choose_spec.2
+     have hParts := mem_retainedCriticalZeroIndices_iff.mp hp
+-    have hpNone : (retainedCriticalZeroIndices chi T none :
+-        Set (SymmetricCompletedZeroIndex chi)) p :=
++    have hpNone : p ∈ retainedCriticalZeroIndices chi T none :=
+       mem_retainedCriticalZeroIndices_iff.mpr (And.intro hParts.1 True.intro)
+-    have hNone : (retainedCriticalZeroValues chi T none : Set Complex) rho :=
++    have hNone : rho ∈ retainedCriticalZeroValues chi T none :=
+       Finset.mem_image.mpr (Exists.intro p (And.intro hpNone hValue))
+     have hKept : IsRetainedZero e rho := by
+       rw [<- hValue]
+       exact hParts.2
+     exact And.intro hNone hKept
+-  have hBackward : And ((retainedCriticalZeroValues chi T none : Set Complex) rho)
+-      (IsRetainedZero e rho) -> (retainedCriticalZeroValues chi T e : Set Complex) rho := by
++  have hBackward : And (rho ∈ retainedCriticalZeroValues chi T none)
++      (IsRetainedZero e rho) -> rho ∈ retainedCriticalZeroValues chi T e := by
+     intro h
+     have hWitness := Finset.mem_image.mp h.1
+     let p : SymmetricCompletedZeroIndex chi := hWitness.choose
+-    have hp : (retainedCriticalZeroIndices chi T none :
+-        Set (SymmetricCompletedZeroIndex chi)) p := hWitness.choose_spec.1
++    have hp : p ∈ retainedCriticalZeroIndices chi T none := hWitness.choose_spec.1
+     have hValue : symmetricCompletedZeroValue p = rho := hWitness.choose_spec.2
+     have hParts := mem_retainedCriticalZeroIndices_iff.mp hp
+     have hKept : IsRetainedZero e (symmetricCompletedZeroValue p) := by
+       rw [hValue]
+       exact h.2
+-    have hpKept : (retainedCriticalZeroIndices chi T e :
+-        Set (SymmetricCompletedZeroIndex chi)) p :=
++    have hpKept : p ∈ retainedCriticalZeroIndices chi T e :=
+       mem_retainedCriticalZeroIndices_iff.mpr (And.intro hParts.1 hKept)
+     exact Finset.mem_image.mpr (Exists.intro p (And.intro hpKept hValue))
+   exact Iff.intro hForward hBackward
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedZeroBand.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedZeroBand.lean
+index bc25cd3..ac0a673 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedZeroBand.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedZeroBand.lean
+@@ -32,44 +32,14 @@ def retainedCriticalZeroBand
+     {N : Nat} [NeZero N] {chi : DirichletCharacter Complex N}
+     {T : Real} {exceptional : Option Complex} {k : Nat}
+     {p : SymmetricCompletedZeroIndex chi} :
+-    (retainedCriticalZeroBand chi T exceptional k :
+-      Set (SymmetricCompletedZeroIndex chi)) p <->
++    p ∈ retainedCriticalZeroBand chi T exceptional k <->
+       And
+-        ((retainedCriticalZeroIndices chi T exceptional :
+-          Set (SymmetricCompletedZeroIndex chi)) p)
++        (p ∈ retainedCriticalZeroIndices chi T exceptional)
+         (And ((k : Real) <= abs (symmetricCompletedZeroValue p).im)
+           (abs (symmetricCompletedZeroValue p).im <
+             ((k + 1 : Nat) : Real))) := by
+   classical
+   unfold retainedCriticalZeroBand
+-  have hForward :
+-      ((retainedCriticalZeroIndices chi T exceptional).filter
+-        (fun q => And ((k : Real) <=
+-          abs (symmetricCompletedZeroValue q).im)
+-          (abs (symmetricCompletedZeroValue q).im <
+-            ((k + 1 : Nat) : Real))) :
+-        Set (SymmetricCompletedZeroIndex chi)) p ->
+-      And
+-        ((retainedCriticalZeroIndices chi T exceptional :
+-          Set (SymmetricCompletedZeroIndex chi)) p)
+-        (And ((k : Real) <= abs (symmetricCompletedZeroValue p).im)
+-          (abs (symmetricCompletedZeroValue p).im <
+-            ((k + 1 : Nat) : Real))) :=
+-    fun hp => Finset.mem_filter.mp hp
+-  have hBackward :
+-      And
+-        ((retainedCriticalZeroIndices chi T exceptional :
+-          Set (SymmetricCompletedZeroIndex chi)) p)
+-        (And ((k : Real) <= abs (symmetricCompletedZeroValue p).im)
+-          (abs (symmetricCompletedZeroValue p).im <
+-            ((k + 1 : Nat) : Real))) ->
+-      ((retainedCriticalZeroIndices chi T exceptional).filter
+-        (fun q => And ((k : Real) <=
+-          abs (symmetricCompletedZeroValue q).im)
+-          (abs (symmetricCompletedZeroValue q).im <
+-            ((k + 1 : Nat) : Real))) :
+-        Set (SymmetricCompletedZeroIndex chi)) p :=
+-    fun hp => Finset.mem_filter.mpr hp
+-  exact Iff.intro hForward hBackward
++  exact Finset.mem_filter
+ 
+ end BombieriVinogradov.SiegelWalfisz
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedZeroBandCover.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedZeroBandCover.lean
+index 641de14..0e40925 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedZeroBandCover.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/RetainedZeroBandCover.lean
+@@ -27,11 +27,8 @@ theorem mem_retainedCriticalZeroBand_bandIndex
+     {N : Nat} [NeZero N] {chi : DirichletCharacter Complex N}
+     {T : Real} {exceptional : Option Complex}
+     {p : SymmetricCompletedZeroIndex chi}
+-    (hp : (retainedCriticalZeroIndices chi T exceptional :
+-      Set (SymmetricCompletedZeroIndex chi)) p) :
+-    (retainedCriticalZeroBand chi T exceptional
+-      (retainedCriticalZeroBandIndex p) :
+-        Set (SymmetricCompletedZeroIndex chi)) p := by
++    (hp : p ∈ retainedCriticalZeroIndices chi T exceptional) :
++    p ∈ retainedCriticalZeroBand chi T exceptional (retainedCriticalZeroBandIndex p) := by
+   apply mem_retainedCriticalZeroBand_iff.mpr
+   have hLower :
+       ((Nat.floor (abs (symmetricCompletedZeroValue p).im) : Nat) : Real) <=
+@@ -51,8 +48,7 @@ theorem retainedCriticalZeroBandIndex_lt_ceil
+     {N : Nat} [NeZero N] {chi : DirichletCharacter Complex N}
+     {T : Real} (hT : 0 < T) {exceptional : Option Complex}
+     {p : SymmetricCompletedZeroIndex chi}
+-    (hp : (retainedCriticalZeroIndices chi T exceptional :
+-      Set (SymmetricCompletedZeroIndex chi)) p) :
++    (hp : p ∈ retainedCriticalZeroIndices chi T exceptional) :
+     retainedCriticalZeroBandIndex p < Nat.ceil T := by
+   have hpData :=
+     (mem_retainedCriticalZeroIndices_iff (p := p)).mp hp
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/UnexcludedValueMembership.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/UnexcludedValueMembership.lean
+index 473e728..0e8eddf 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/UnexcludedValueMembership.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/UnexcludedValueMembership.lean
+@@ -26,16 +26,14 @@ theorem mem_unexcludedCriticalZeroValues_of_LFunction_eq_zero
+     (hchi : Ne chi 1) (hPrimitive : DirichletCharacter.IsPrimitive chi)
+     {rho : Complex} (hPos : 0 < rho.re) (hLt : rho.re < 1)
+     {T : Real} (hHeight : abs rho.im < T) (hZero : chi.LFunction rho = 0) :
+-    (retainedCriticalZeroValues chi T none : Set Complex) rho := by
++    rho ∈ retainedCriticalZeroValues chi T none := by
+   classical
+   have hWitness := exists_mem_criticalStripZeroTruncation_of_LFunction_eq_zero
+     hchi hPrimitive hPos hLt hHeight hZero
+   let p : SymmetricCompletedZeroIndex chi := hWitness.choose
+-  have hp : (criticalStripZeroTruncation chi T :
+-      Set (SymmetricCompletedZeroIndex chi)) p := hWitness.choose_spec.1
++  have hp : p ∈ criticalStripZeroTruncation chi T := hWitness.choose_spec.1
+   have hValue : symmetricCompletedZeroValue p = rho := hWitness.choose_spec.2
+-  have hpNone : (retainedCriticalZeroIndices chi T none :
+-      Set (SymmetricCompletedZeroIndex chi)) p :=
++  have hpNone : p ∈ retainedCriticalZeroIndices chi T none :=
+     mem_retainedCriticalZeroIndices_iff.mpr (And.intro hp True.intro)
+   exact Finset.mem_image.mpr (Exists.intro p (And.intro hpNone hValue))
+ 
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/ValuePartition.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/ValuePartition.lean
+index cbe7e04..4084f63 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/ValuePartition.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Cutoff/ValuePartition.lean
+@@ -22,10 +22,10 @@ namespace BombieriVinogradov.SiegelWalfisz
+ theorem unexcludedCriticalZeroValues_eq_retained_union_exceptional
+     {N : Nat} [NeZero N] (chi : DirichletCharacter Complex N)
+     (T : Real) (e : Option Complex)
+-    (hIncluded : forall rho : Complex, (exceptionalZeroValues e : Set Complex) rho ->
+-      (retainedCriticalZeroValues chi T none : Set Complex) rho) :
++    (hIncluded : forall rho : Complex, rho ∈ exceptionalZeroValues e ->
++      rho ∈ retainedCriticalZeroValues chi T none) :
+     retainedCriticalZeroValues chi T none =
+-      Union.union (retainedCriticalZeroValues chi T e) (exceptionalZeroValues e) := by
++      (retainedCriticalZeroValues chi T e) ∪ (exceptionalZeroValues e) := by
+   classical
+   apply Finset.ext
+   intro rho
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Exceptional/RealDifferenceQuotient.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Exceptional/RealDifferenceQuotient.lean
+index 181f909..de63b38 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Exceptional/RealDifferenceQuotient.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Exceptional/RealDifferenceQuotient.lean
+@@ -23,11 +23,11 @@ theorem rpow_sub_one_div_le_quarterPower_mul_log
+     (x ^ delta - 1) / delta <= x ^ (1 / 4 : Real) * Real.log x := by
+   have hxPos : 0 < x := zero_lt_one.trans_le hx
+   have hlogNonneg : 0 <= Real.log x := Real.log_nonneg hx
+-  have hderiv (t : Real) (ht : (Set.Icc 0 delta) t) :
++  have hderiv (t : Real) (ht : t ∈ Set.Icc 0 delta) :
+       HasDerivWithinAt (fun u : Real => x ^ u)
+         (Real.log x * x ^ t) (Set.Icc 0 delta) t := by
+     simpa using ((hasDerivAt_id t).const_rpow hxPos).hasDerivWithinAt
+-  have hbound (t : Real) (ht : (Set.Icc 0 delta) t) :
++  have hbound (t : Real) (ht : t ∈ Set.Icc 0 delta) :
+       norm (Real.log x * x ^ t) <= x ^ (1 / 4 : Real) * Real.log x := by
+     have hpow : x ^ t <= x ^ (1 / 4 : Real) :=
+       Real.rpow_le_rpow_of_exponent_le hx (ht.2.trans hdeltaUpper)
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Exceptional/RetainedZeroLeftGap.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Exceptional/RetainedZeroLeftGap.lean
+index 0747858..3d65c2a 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Exceptional/RetainedZeroLeftGap.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Exceptional/RetainedZeroLeftGap.lean
+@@ -38,16 +38,14 @@ theorem retainedCriticalZero_re_gap
+     {exceptional : Option Complex}
+     (hChoice : IsExceptionalZeroChoice c chi exceptional)
+     {T : Real} {p : SymmetricCompletedZeroIndex chi}
+-    (hp : (retainedCriticalZeroIndices chi T exceptional :
+-      Set (SymmetricCompletedZeroIndex chi)) p) :
++    (hp : p ∈ retainedCriticalZeroIndices chi T exceptional) :
+     c / (Real.log N +
+       Real.log (abs (symmetricCompletedZeroValue p).im + 2)) <=
+         (symmetricCompletedZeroValue p).re := by
+   let pReflected : SymmetricCompletedZeroIndex chi :=
+     symmetricCompletedZeroReflection hchi hPrimitive p
+   have hpReflected :
+-      (retainedCriticalZeroIndices chi T exceptional :
+-        Set (SymmetricCompletedZeroIndex chi)) pReflected := by
++      pReflected ∈ retainedCriticalZeroIndices chi T exceptional := by
+     dsimp [pReflected]
+     exact symmetricCompletedZeroReflection_mem_retainedCriticalZeroIndices
+       hchi hPrimitive hChoice hp
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Exceptional/RetainedZeroReciprocalBound.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Exceptional/RetainedZeroReciprocalBound.lean
+index 4c38922..c62d1b9 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Exceptional/RetainedZeroReciprocalBound.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Exceptional/RetainedZeroReciprocalBound.lean
+@@ -39,8 +39,7 @@ theorem norm_one_div_retainedCriticalZero_le
+     {exceptional : Option Complex}
+     (hChoice : IsExceptionalZeroChoice c chi exceptional)
+     {T : Real} {p : SymmetricCompletedZeroIndex chi}
+-    (hp : (retainedCriticalZeroIndices chi T exceptional :
+-      Set (SymmetricCompletedZeroIndex chi)) p) :
++    (hp : p ∈ retainedCriticalZeroIndices chi T exceptional) :
+     norm (1 / symmetricCompletedZeroValue p) <=
+       (Real.log N +
+         Real.log (abs (symmetricCompletedZeroValue p).im + 2)) / c := by
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Horizontal/TwoSidedZeroHeightSelection.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Horizontal/TwoSidedZeroHeightSelection.lean
+index 96ce3f4..563eda1 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Horizontal/TwoSidedZeroHeightSelection.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Horizontal/TwoSidedZeroHeightSelection.lean
+@@ -57,7 +57,7 @@ theorem exists_twoSidedZeroHeight_separated_by_ncard
+   let negOrdinates : Finset Real :=
+     hNegFinite.toFinset.image
+       (fun p => -(symmetricCompletedZeroValue p).im)
+-  let forbidden : Finset Real := Union.union posOrdinates negOrdinates
++  let forbidden : Finset Real := posOrdinates ∪ negOrdinates
+   choose Tprime hTprimeLower hTprimeUpper hAvoid using
+     BombieriVinogradov.RealAnalysis.exists_unitInterval_away_from_finset
+       forbidden T
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Horizontal/ZeroHeightWeightSummable.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Horizontal/ZeroHeightWeightSummable.lean
+index f38ed42..db09039 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Horizontal/ZeroHeightWeightSummable.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Horizontal/ZeroHeightWeightSummable.lean
+@@ -48,7 +48,7 @@ theorem summable_zero_vertical_weight
+       1 / (1 + (T - (symmetricCompletedZeroValue p).im) ^ 2) <=
+         4 * (1 / (s - symmetricCompletedZeroValue p)).re := by
+     intro p
+-    have hStrip : Set.Ioo 0 1 (symmetricCompletedZeroValue p).re :=
++    have hStrip : Membership.mem (Set.Ioo 0 1) (symmetricCompletedZeroValue p).re :=
+       symmetricCompletedZeroValue_re_mem_Ioo hchi hPrimitive p
+     have hKernel :=
+       BombieriVinogradov.ComplexAnalysis.one_div_vertical_gap_sq_le_zeroKernel_re
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Horizontal/ZeroHeightWeightedSumBound.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Horizontal/ZeroHeightWeightedSumBound.lean
+index 6f6c3c5..e3065b5 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Horizontal/ZeroHeightWeightedSumBound.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Horizontal/ZeroHeightWeightedSumBound.lean
+@@ -120,7 +120,7 @@ theorem exists_tsum_zero_vertical_weight_le :
+       1 / (1 + (T - (symmetricCompletedZeroValue p).im) ^ 2) <=
+         4 * (1 / (s - symmetricCompletedZeroValue p)).re := by
+     intro p
+-    have hStrip : Set.Ioo 0 1 (symmetricCompletedZeroValue p).re :=
++    have hStrip : Membership.mem (Set.Ioo 0 1) (symmetricCompletedZeroValue p).re :=
+       symmetricCompletedZeroValue_re_mem_Ioo hchi hPrimitive p
+     have hKernel :=
+       BombieriVinogradov.ComplexAnalysis.one_div_vertical_gap_sq_le_zeroKernel_re
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Imprimitive/ValueTransport.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Imprimitive/ValueTransport.lean
+index 4f3be22..1fdf993 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Imprimitive/ValueTransport.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Imprimitive/ValueTransport.lean
+@@ -32,13 +32,12 @@ theorem mem_retainedCriticalZeroValues_of_completedMultiplicity_eq
+       Int.toNat (MeromorphicOn.divisor (symmetricCompletedLFunction psi)
+         (Set.univ : Set Complex) s))
+     (T : Real) (exceptional : Option Complex) {rho : Complex}
+-    (hrho : (retainedCriticalZeroValues chi T exceptional : Set Complex) rho) :
+-    (retainedCriticalZeroValues psi T exceptional : Set Complex) rho := by
++    (hrho : rho ∈ retainedCriticalZeroValues chi T exceptional) :
++    rho ∈ retainedCriticalZeroValues psi T exceptional := by
+   classical
+   have hWitness := Finset.mem_image.mp hrho
+   let p : SymmetricCompletedZeroIndex chi := hWitness.choose
+-  have hp : (retainedCriticalZeroIndices chi T exceptional :
+-      Set (SymmetricCompletedZeroIndex chi)) p := hWitness.choose_spec.1
++  have hp : p ∈ retainedCriticalZeroIndices chi T exceptional := hWitness.choose_spec.1
+   have hpValue : symmetricCompletedZeroValue p = rho := hWitness.choose_spec.2
+   have hParts := mem_retainedCriticalZeroIndices_iff.mp hp
+   have hStrip := mem_criticalStripZeroTruncation_iff.mp hParts.1
+@@ -50,8 +49,7 @@ theorem mem_retainedCriticalZeroValues_of_completedMultiplicity_eq
+   let q : SymmetricCompletedZeroIndex psi := hMove.choose
+   have hqValue : symmetricCompletedZeroValue q = symmetricCompletedZeroValue p :=
+     hMove.choose_spec
+-  have hqTruncated : (criticalStripZeroTruncation psi T :
+-      Set (SymmetricCompletedZeroIndex psi)) q := by
++  have hqTruncated : q ∈ criticalStripZeroTruncation psi T := by
+     apply mem_criticalStripZeroTruncation_iff.mpr
+     change And (0 < (symmetricCompletedZeroValue q).re)
+       (And ((symmetricCompletedZeroValue q).re < 1)
+@@ -61,8 +59,7 @@ theorem mem_retainedCriticalZeroValues_of_completedMultiplicity_eq
+   have hqKept : IsRetainedZero exceptional (symmetricCompletedZeroValue q) := by
+     rw [hqValue]
+     exact hParts.2
+-  have hqRetained : (retainedCriticalZeroIndices psi T exceptional :
+-      Set (SymmetricCompletedZeroIndex psi)) q :=
++  have hqRetained : q ∈ retainedCriticalZeroIndices psi T exceptional :=
+     mem_retainedCriticalZeroIndices_iff.mpr (And.intro hqTruncated hqKept)
+   exact Finset.mem_image.mpr
+     (Exists.intro q (And.intro hqRetained (hqValue.trans hpValue)))
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/CircleValue.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/CircleValue.lean
+index 9329efa..4d9ac46 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/CircleValue.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/CircleValue.lean
+@@ -26,7 +26,7 @@ theorem circleIntegral_perronKernelIntegrand_eq
+     intro z _
+     dsimp [h]
+     fun_prop
+-  have hw : Metric.ball (0 : Complex) R 0 := Metric.mem_ball_self hR
++  have hw : 0 ∈ Metric.ball (0 : Complex) R := Metric.mem_ball_self hR
+   have hC := hd.circleIntegral_sub_inv_smul hw
+   have hEq : perronKernelIntegrand y =
+       fun z : Complex => Inv.inv (z - 0) * h z := by
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/LeftArcBound.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/LeftArcBound.lean
+index 3a8034c..22e094a 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/LeftArcBound.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/LeftArcBound.lean
+@@ -19,8 +19,8 @@ namespace BombieriVinogradov.SiegelWalfisz
+ part. -/
+ theorem norm_perronLeftArc_integrand_le
+     {y c T theta : Real} (hy1 : 1 < y) (hc : 0 < c) (hT : 0 < T)
+-    (htheta : Set.uIcc (perronRightArcAngle c T)
+-      (2 * Real.pi - perronRightArcAngle c T) theta) :
++    (htheta : theta ∈ Set.uIcc (perronRightArcAngle c T)
++      (2 * Real.pi - perronRightArcAngle c T)) :
+     norm ((perronLeftArc c T theta * Complex.I) *
+       perronKernelIntegrand y (perronLeftArc c T theta)) <= y ^ c := by
+   have hy : 0 < y := lt_trans Real.zero_lt_one hy1
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/LeftArcGeometry.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/LeftArcGeometry.lean
+index 67280cd..ef5ee12 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/LeftArcGeometry.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/LeftArcGeometry.lean
+@@ -21,8 +21,8 @@ def perronLeftArc (c T theta : Real) : Complex :=
+ /-- Every point of the left arc has real part at most `c`. -/
+ theorem perronLeftArc_re_le
+     {c T theta : Real} (hc : 0 < c) (hT : 0 < T)
+-    (htheta : Set.uIcc (perronRightArcAngle c T)
+-      (2 * Real.pi - perronRightArcAngle c T) theta) :
++    (htheta : theta ∈ Set.uIcc (perronRightArcAngle c T)
++      (2 * Real.pi - perronRightArcAngle c T)) :
+     (perronLeftArc c T theta).re <= c := by
+   have hAnglePos : 0 < perronRightArcAngle c T := by
+     rw [perronRightArcAngle]
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/LeftRectangle.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/LeftRectangle.lean
+index 5c3d334..cdfcf99 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/LeftRectangle.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/LeftRectangle.lean
+@@ -1,6 +1,6 @@
+ import BombieriVinogradov.Proof.SiegelWalfisz.ExplicitFormula.Perron.Pole
+ import PrimeNumberTheoremAnd.Rectangle
+-import PrimeNumberTheoremAnd.Tactic.AdditiveCombination
++import Mathlib.Tactic.LinearCombination
+ 
+ /-!
+ # Finite left-shift identity for the Perron kernel
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/RightArcBound.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/RightArcBound.lean
+index 278137a..550bfbd 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/RightArcBound.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/RightArcBound.lean
+@@ -33,8 +33,8 @@ theorem norm_perronRightArc_integrand
+ theorem norm_perronRightArc_integrand_le
+     {y c T theta : Real} (hy : 0 < y) (hy1 : y < 1)
+     (hc : 0 < c) (hT : 0 < T)
+-    (htheta : Set.uIcc (-perronRightArcAngle c T)
+-      (perronRightArcAngle c T) theta) :
++    (htheta : theta ∈ Set.uIcc (-perronRightArcAngle c T)
++      (perronRightArcAngle c T)) :
+     norm ((perronRightArc c T theta * Complex.I) *
+       perronKernelIntegrand y (perronRightArc c T theta)) <= y ^ c := by
+   rw [norm_perronRightArc_integrand hy hc]
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/RightArcGeometry.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/RightArcGeometry.lean
+index aa23a2b..f8b2562 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/RightArcGeometry.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/RightArcGeometry.lean
+@@ -86,8 +86,8 @@ theorem perronRightArc_neg_angle
+ /-- Every point of the right arc has real part at least `c`. -/
+ theorem perronRightArc_re_ge
+     {c T theta : Real} (hc : 0 < c) (hT : 0 < T)
+-    (htheta : Set.uIcc (-perronRightArcAngle c T)
+-      (perronRightArcAngle c T) theta) :
++    (htheta : theta ∈ Set.uIcc (-perronRightArcAngle c T)
++      (perronRightArcAngle c T)) :
+     c <= (perronRightArc c T theta).re := by
+   have hAnglePos : 0 < perronRightArcAngle c T := by
+     rw [perronRightArcAngle]
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/RightArcIntegral.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/RightArcIntegral.lean
+index 14644a9..f2de72d 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/RightArcIntegral.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/RightArcIntegral.lean
+@@ -93,7 +93,7 @@ theorem vIntegral_eq_perronRightArcIntegral
+     (holomorphicOn_perronKernelIntegrand hy)
+   let vertical : Real -> Complex :=
+     fun t => (c : Complex) + (t : Complex) * Complex.I
+-  have hVerticalMem (t : Real) : S (vertical t) := by
++  have hVerticalMem (t : Real) : Membership.mem S (vertical t) := by
+     change 0 < (vertical t).re
+     simp [vertical, hc]
+   have hVerticalDeriv (t : Real) :
+@@ -116,14 +116,14 @@ theorem vIntegral_eq_perronRightArcIntegral
+       simpa [vertical] using
+         (continuous_perron_vertical_derivative hy hc).intervalIntegrable (-T) T)
+   have hArcMem (theta : Real)
+-      (htheta : Set.uIcc (-perronRightArcAngle c T)
+-        (perronRightArcAngle c T) theta) :
+-      S (perronRightArc c T theta) := by
++      (htheta : theta ∈ Set.uIcc (-perronRightArcAngle c T)
++        (perronRightArcAngle c T)) :
++      Membership.mem S (perronRightArc c T theta) := by
+     change 0 < (perronRightArc c T theta).re
+     exact hc.trans_le (perronRightArc_re_ge hc hT htheta)
+   have hArcDeriv (theta : Real)
+-      (htheta : Set.uIcc (-perronRightArcAngle c T)
+-        (perronRightArcAngle c T) theta) :
++      (htheta : theta ∈ Set.uIcc (-perronRightArcAngle c T)
++        (perronRightArcAngle c T)) :
+       HasDerivAt (Function.comp F (perronRightArc c T))
+         ((perronRightArc c T theta * Complex.I) *
+           perronKernelIntegrand y (perronRightArc c T theta)) theta := by
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/RightRectangle.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/RightRectangle.lean
+index 8d65991..ea81798 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/RightRectangle.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Perron/RightRectangle.lean
+@@ -1,6 +1,6 @@
+ import BombieriVinogradov.Proof.SiegelWalfisz.ExplicitFormula.Perron.Integrand
+ import PrimeNumberTheoremAnd.Rectangle
+-import PrimeNumberTheoremAnd.Tactic.AdditiveCombination
++import Mathlib.Tactic.LinearCombination
+ 
+ /-!
+ # Finite right-shift identity for the Perron kernel
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/PerronError/Optimize/HorizontalStrip.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/PerronError/Optimize/HorizontalStrip.lean
+index d934c53..e95bcdb 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/PerronError/Optimize/HorizontalStrip.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/PerronError/Optimize/HorizontalStrip.lean
+@@ -15,13 +15,13 @@ namespace BombieriVinogradov.SiegelWalfisz
+ 
+ theorem mem_optimizedHorizontalStrip_bounds
+     {x : Nat} (hx : 2 < x) {u : Real}
+-    (hu : Set.uIcc (-(1 : Real) / 2) (optimizedPerronLine x) u) :
++    (hu : u ∈ Set.uIcc (-(1 : Real) / 2) (optimizedPerronLine x)) :
+     And (-(1 : Real) / 2 <= u) (u <= 2) := by
+   have hLineLower :
+       -(1 : Real) / 2 <= optimizedPerronLine x := by
+     linarith [optimizedPerronLine_gt_one hx]
+   have huBounds :
+-      Set.Icc (-(1 : Real) / 2) (optimizedPerronLine x) u := by
++      u ∈ Set.Icc (-(1 : Real) / 2) (optimizedPerronLine x) := by
+     simpa [Set.uIcc_of_le hLineLower] using hu
+   exact And.intro huBounds.1
+     (huBounds.2.trans (optimizedPerronLine_le_two hx))
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/PerronSeries/Interchange.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/PerronSeries/Interchange.lean
+index d2f62d8..ea6e16f 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/PerronSeries/Interchange.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/PerronSeries/Interchange.lean
+@@ -24,6 +24,7 @@ theorem tsum_intervalIntegral_perronSeriesFunction
+         tsum (fun n : Nat => perronSeriesFunction chi x n c t))
+         (-T) T MeasureTheory.volume := by
+   exact intervalIntegral.tsum_intervalIntegral_eq_of_summable_norm
++    (a := -T) (b := T) (f := fun n => perronSeriesContinuousMap chi hx n hc)
+     (summable_norm_restrict_perronSeriesContinuousMap chi hx hc)
+ 
+ end BombieriVinogradov.SiegelWalfisz
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Residue/CandidateValueSum.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Residue/CandidateValueSum.lean
+index fc8363e..238f78a 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Residue/CandidateValueSum.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Residue/CandidateValueSum.lean
+@@ -30,7 +30,7 @@ theorem sum_explicitFormulaResidueCandidateValues
+           Finset.sum (exceptionalZeroValues exceptional) f) := by
+   classical
+   have hZeroNotUnion : Not (Membership.mem
+-      (Union.union (retainedCriticalZeroValues chi T exceptional)
++      ((retainedCriticalZeroValues chi T exceptional) ∪
+         (exceptionalZeroValues exceptional)) 0) := by
+     intro hZero
+     exact Or.elim (Finset.mem_union.mp hZero)
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Residue/CandidateValues.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Residue/CandidateValues.lean
+index 0a378eb..0c95682 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Residue/CandidateValues.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Residue/CandidateValues.lean
+@@ -20,7 +20,7 @@ def explicitFormulaResidueCandidateValues {N : Nat} [NeZero N]
+     (chi : DirichletCharacter Complex N) (T : Real)
+     (exceptional : Option Complex) : Finset Complex :=
+   insert 0
+-    (Union.union (retainedCriticalZeroValues chi T exceptional)
++    ((retainedCriticalZeroValues chi T exceptional) ∪
+       (exceptionalZeroValues exceptional))
+ 
+ /-- Membership in the residue candidate set splits into the origin, a retained
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Residue/Origin/CorrectionBorderIntegrable.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Residue/Origin/CorrectionBorderIntegrable.lean
+index 0661543..93ffb17 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Residue/Origin/CorrectionBorderIntegrable.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Residue/Origin/CorrectionBorderIntegrable.lean
+@@ -14,6 +14,7 @@ noncomputable section
+ 
+ namespace BombieriVinogradov.SiegelWalfisz
+ 
++set_option maxHeartbeats 800000 in
+ /-- The origin double-pole correction is integrable on any rectangle border
+ that avoids zero. -/
+ theorem rectangleBorderIntegrable_originDoublePoleCorrection
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Residue/Origin/RegularizedResidueAwayZero.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Residue/Origin/RegularizedResidueAwayZero.lean
+index c322fde..c6593a7 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Residue/Origin/RegularizedResidueAwayZero.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Residue/Origin/RegularizedResidueAwayZero.lean
+@@ -56,7 +56,9 @@ theorem residue_regularizedExplicitFormulaIntegrand_eq_of_ne_zero
+   have hCorrectionContinuous :
+       ContinuousAt (originDoublePoleCorrection chi) rho := by
+     unfold originDoublePoleCorrection
+-    exact continuousAt_const.div (continuousAt_id.pow 2) (pow_ne_zero 2 hrho)
++    have h : ContinuousAt (fun _ : Complex => (lFunctionOriginMultiplicity chi : Complex)) rho :=
++      continuousAt_const
++    exact h.div (continuousAt_id.pow 2) (pow_ne_zero 2 hrho)
+   have hSubTendsto :
+       Filter.Tendsto (fun z : Complex => z - rho)
+         (nhdsWithin rho (Compl.compl ({rho} : Set Complex))) (nhds 0) :=
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Residue/Poles/BoundaryDisjoint.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Residue/Poles/BoundaryDisjoint.lean
+index 639ce52..c65f1ae 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Residue/Poles/BoundaryDisjoint.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/Residue/Poles/BoundaryDisjoint.lean
+@@ -17,9 +17,9 @@ namespace BombieriVinogradov.SiegelWalfisz
+ theorem disjoint_explicitFormulaIntegrand_poles_boundary_of_LFunction_ne_zero
+     {N : Nat} [NeZero N] {chi : DirichletCharacter Complex N}
+     (hchi : Ne chi 1) (x : Nat) (hx : 0 < x) (z w : Complex)
+-    (hzero : Not ((RectangleBorder z w) 0))
++    (hzero : Not (0 ∈ RectangleBorder z w))
+     (hLFunction : forall p : Complex,
+-      (RectangleBorder z w) p -> Ne (chi.LFunction p) 0) :
++      p ∈ RectangleBorder z w -> Ne (chi.LFunction p) 0) :
+     Disjoint (RectangleBorder z w)
+       {p | meromorphicOrderAt (explicitFormulaIntegrand chi x) p < 0} := by
+   rw [Set.disjoint_left]
+@@ -27,7 +27,7 @@ theorem disjoint_explicitFormulaIntegrand_poles_boundary_of_LFunction_ne_zero
+   have hpNe : Ne p 0 := by
+     intro hpZero
+     apply hzero
+-    change (RectangleBorder z w) p at hpBorder
++    change p ∈ RectangleBorder z w at hpBorder
+     rw [hpZero] at hpBorder
+     exact hpBorder
+   have hLZero : chi.LFunction p = 0 :=
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/SiegelProduct/Cauchy/AnalyticDomain.lean b/BombieriVinogradov/Proof/SiegelWalfisz/SiegelProduct/Cauchy/AnalyticDomain.lean
+index 9adc687..fd7ed59 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/SiegelProduct/Cauchy/AnalyticDomain.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/SiegelProduct/Cauchy/AnalyticDomain.lean
+@@ -14,7 +14,7 @@ open Metric Set
+ namespace BombieriVinogradov.SiegelWalfisz
+ 
+ /-- A fixed open disk strictly containing the source Cauchy circle. -/
+-def siegelAnalyticDomain : Set ℂ := ball 2 (7 / 4 : ℝ)
++noncomputable def siegelAnalyticDomain : Set ℂ := ball 2 (7 / 4 : ℝ)
+ 
+ theorem siegelCauchyCircle_subset_analyticDomain :
+     siegelCauchyCircle ⊆ siegelAnalyticDomain := by
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/SiegelProduct/Cauchy/Geometry.lean b/BombieriVinogradov/Proof/SiegelWalfisz/SiegelProduct/Cauchy/Geometry.lean
+index e110a08..830aefc 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/SiegelProduct/Cauchy/Geometry.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/SiegelProduct/Cauchy/Geometry.lean
+@@ -15,7 +15,7 @@ open Metric Set
+ namespace BombieriVinogradov.SiegelWalfisz
+ 
+ /-- The fixed circle used for Cauchy's inequalities in the Siegel-product argument. -/
+-def siegelCauchyCircle : Set ℂ := sphere 2 (3 / 2 : ℝ)
++noncomputable def siegelCauchyCircle : Set ℂ := sphere 2 (3 / 2 : ℝ)
+ 
+ theorem siegelCauchyCircle_re_lower {s : ℂ} (hs : s ∈ siegelCauchyCircle) :
+     (1 / 2 : ℝ) ≤ s.re := by
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/SiegelProduct/Cauchy/LFunctionBlockEquality.lean b/BombieriVinogradov/Proof/SiegelWalfisz/SiegelProduct/Cauchy/LFunctionBlockEquality.lean
+index 465e0f4..229930d 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/SiegelProduct/Cauchy/LFunctionBlockEquality.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/SiegelProduct/Cauchy/LFunctionBlockEquality.lean
+@@ -75,7 +75,8 @@ theorem LFunction_eq_characterLBlockSeries {N : ℕ} [NeZero N]
+     norm_num
+   have heq : χ.LFunction =ᶠ[𝓝 (2 : ℂ)] characterLBlockSeries χ := by
+     have hV : {z : ℂ | 1 < z.re} ∈ 𝓝 (2 : ℂ) :=
+-      (continuous_re.isOpen_preimage _ isOpen_Ioi).mem_nhds (by norm_num)
++      (continuous_re.isOpen_preimage (Set.Ioi (1 : Real)) isOpen_Ioi).mem_nhds
++      (x := (2 : Complex)) (by norm_num)
+     filter_upwards [hV] with z hz
+     exact LFunction_eq_characterLBlockSeries_of_one_lt_re χ hχ hz
+   exact hL.eqOn_of_preconnected_of_eventuallyEq hB
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/SiegelProduct/Positivity/Decomposition.lean b/BombieriVinogradov/Proof/SiegelWalfisz/SiegelProduct/Positivity/Decomposition.lean
+index c8a0f8a..0027194 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/SiegelProduct/Positivity/Decomposition.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/SiegelProduct/Positivity/Decomposition.lean
+@@ -60,6 +60,8 @@ theorem siegelProductValue_decomposition {N M : ℕ}
+   rw [geom_sum_eq ht]
+   dsimp [s, t]
+   push_cast
++  have hd : (delta : Complex) ≠ 0 := by exact_mod_cast hdelta.ne'
++  simp only [add_sub_cancel_left, sub_sub_cancel_left]
+   field_simp
+   ring
+ 
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedConjugation.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedConjugation.lean
+index 263b75f..51fd1a1 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedConjugation.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedConjugation.lean
+@@ -44,7 +44,8 @@ theorem symmetricCompletedLFunction_inv_eq_conj_conj
+   have hAnalyticG : AnalyticOnNhd Complex g (Set.univ : Set Complex) :=
+     hDifferentiableG.differentiableOn.analyticOnNhd isOpen_univ
+   have hRightHalfPlane : {z : Complex | 1 < z.re} ∈ nhds (2 : Complex) :=
+-    (Complex.continuous_re.isOpen_preimage _ isOpen_Ioi).mem_nhds (by norm_num)
++    (Complex.continuous_re.isOpen_preimage (Set.Ioi (1 : Real)) isOpen_Ioi).mem_nhds
++      (x := (2 : Complex)) (by norm_num)
+   have hEventually :
+       symmetricCompletedLFunction chi⁻¹ =ᶠ[nhds (2 : Complex)] g := by
+     filter_upwards [hRightHalfPlane] with z hz
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedLFunctionOrder.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedLFunctionOrder.lean
+index 0ccb37e..e9e09ab 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedLFunctionOrder.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedLFunctionOrder.lean
+@@ -20,7 +20,7 @@ theorem analyticOrderNatAt_symmetricCompletedLFunction_eq_LFunction
+     analyticOrderNatAt (symmetricCompletedLFunction chi) s =
+       analyticOrderNatAt chi.LFunction s := by
+   have hHalfPlane : {z : Complex | 0 < z.re} ∈ nhds s :=
+-    (Complex.continuous_re.isOpen_preimage _ isOpen_Ioi).mem_nhds hs
++    (isOpen_lt (continuous_const (y := (0 : Real))) Complex.continuous_re).mem_nhds hs
+   have hEventually :
+       symmetricCompletedLFunction chi =ᶠ[nhds s]
+         fun z : Complex =>
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedLogDerivativeZeroSum.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedLogDerivativeZeroSum.lean
+index f7279d6..1c88a04 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedLogDerivativeZeroSum.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedLogDerivativeZeroSum.lean
+@@ -46,8 +46,7 @@ theorem logDeriv_symmetricCompletedLFunction_eq_polynomial_derivative_add_tsum
+     simpa [G] using hfac w
+   have hdiffExp : DifferentiableAt Complex
+       (fun w : Complex => Complex.exp (Polynomial.eval w P)) z :=
+-    ((Complex.hasDerivAt_exp (Polynomial.eval z P)).comp z
+-      (P.hasDerivAt z)).differentiableAt
++    (P.hasDerivAt z).cexp.differentiableAt
+   have hprodNe :
+       Complex.Hadamard.divisorCanonicalProduct 1
+           (symmetricCompletedLFunction chi) (Set.univ : Set Complex) z ≠ 0 :=
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedProductLogDerivative.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedProductLogDerivative.lean
+index 8d169d8..e58ec66 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedProductLogDerivative.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedProductLogDerivative.lean
+@@ -23,7 +23,7 @@ theorem logDeriv_symmetricCompletedLFunction_eq_three_factors
+         (logDeriv chi.LFunction s + logDeriv chi.gammaFactor s) := by
+   have hPositive : 0 < s.re := lt_trans zero_lt_one hs
+   have hHalfPlane : {z : Complex | 0 < z.re} ∈ nhds s :=
+-    (Complex.continuous_re.isOpen_preimage _ isOpen_Ioi).mem_nhds hPositive
++    (isOpen_lt (continuous_const (y := (0 : Real))) Complex.continuous_re).mem_nhds hPositive
+   have hEventually :
+       symmetricCompletedLFunction chi =ᶠ[nhds s]
+         fun z : Complex =>
+@@ -64,7 +64,7 @@ theorem logDeriv_symmetricCompletedLFunction_eq_three_factors
+       hNormalizationDifferentiable
+       (hLFunctionDifferentiable.mul hGammaDifferentiable)
+   have hInner :=
+-    logDeriv_mul s hLFunctionNe hGammaNe
++    logDeriv_fun_mul s hLFunctionNe hGammaNe
+       hLFunctionDifferentiable hGammaDifferentiable
+   calc
+     logDeriv (symmetricCompletedLFunction chi) s =
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedZeroCanonicalTermSummable.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedZeroCanonicalTermSummable.lean
+index 9446998..ecdc5c3 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedZeroCanonicalTermSummable.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedZeroCanonicalTermSummable.lean
+@@ -62,7 +62,7 @@ theorem summable_completedZero_canonicalTerm
+     refine hSmall.mono ?_
+     intro p hp
+     let rho : Complex := symmetricCompletedZeroValue p
+-    have hStrip : Set.Ioo 0 1 rho.re := by
++    have hStrip : rho.re ∈ Set.Ioo 0 1 := by
+       simpa [rho] using
+         symmetricCompletedZeroValue_re_mem_Ioo hchi hPrimitive p
+     have hRhoNe : Ne rho 0 := by
+@@ -86,7 +86,7 @@ theorem summable_completedZero_canonicalTerm
+   refine hBig.mono ?_
+   intro p hp
+   let rho : Complex := symmetricCompletedZeroValue p
+-  have hStrip : Set.Ioo 0 1 rho.re := by
++  have hStrip : rho.re ∈ Set.Ioo 0 1 := by
+     simpa [rho] using
+       symmetricCompletedZeroValue_re_mem_Ioo hchi hPrimitive p
+   have hRhoNe : Ne rho 0 := by
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedZeroNormInvSqSummable.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedZeroNormInvSqSummable.lean
+index a94cfa2..f35d0e5 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedZeroNormInvSqSummable.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedZeroNormInvSqSummable.lean
+@@ -87,7 +87,7 @@ theorem summable_completedZero_norm_inv_sq
+       have hDOne : 1 <= d := by
+         simpa [d, rho] using hp
+       have hDPos : 0 < d := lt_of_lt_of_le (by norm_num) hDOne
+-      have hStrip : Set.Ioo 0 1 rho.re := by
++      have hStrip : rho.re ∈ Set.Ioo 0 1 := by
+         simpa [rho] using
+           symmetricCompletedZeroValue_re_mem_Ioo hchi hPrimitive p
+       have hRhoNe : Ne rho 0 := by
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedZeroValue.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedZeroValue.lean
+index eaaa050..0f20754 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedZeroValue.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/CompletedZeroValue.lean
+@@ -66,7 +66,7 @@ theorem symmetricCompletedZeroValue_re_mem_Ioo
+     {N : Nat} [NeZero N] {chi : DirichletCharacter Complex N}
+     (hchi : Ne chi 1) (hPrimitive : DirichletCharacter.IsPrimitive chi)
+     (p : SymmetricCompletedZeroIndex chi) :
+-    Set.Ioo 0 1 (symmetricCompletedZeroValue p).re := by
++    Membership.mem (Set.Ioo 0 1) (symmetricCompletedZeroValue p).re := by
+   let rho : Complex := symmetricCompletedZeroValue p
+   have hZero : symmetricCompletedLFunction chi rho = 0 :=
+     symmetricCompletedZeroValue_apply_eq_zero hchi p
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/DigammaNegativeQuarterBound.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/DigammaNegativeQuarterBound.lean
+index 612f3ce..03f167f 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/DigammaNegativeQuarterBound.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/DigammaNegativeQuarterBound.lean
+@@ -20,7 +20,7 @@ theorem exists_norm_digamma_half_le_log_of_re_eq_neg_one_half :
+         norm (Complex.digamma (s / 2)) <=
+           C * Real.log (abs s.im + 2)) := by
+   choose D hDPos hD using
+-    Complex.exists_norm_digamma_le_log
++    Complex.exists_norm_digamma_le_log_pnt
+       (a := (3 : Real) / 4) (b := (3 : Real) / 4) (by norm_num)
+   have hLogTwo : 0 < Real.log 2 := Real.log_pos (by norm_num)
+   let C : Real := D + 4 / Real.log 2
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/DigammaPositiveQuarterBound.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/DigammaPositiveQuarterBound.lean
+index 4b89578..d272a66 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/DigammaPositiveQuarterBound.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/DigammaPositiveQuarterBound.lean
+@@ -18,7 +18,7 @@ theorem exists_norm_digamma_add_one_half_le_log_of_re_eq_neg_one_half :
+         norm (Complex.digamma ((s + 1) / 2)) <=
+           C * Real.log (abs s.im + 2)) := by
+   choose C hCPos hC using
+-    Complex.exists_norm_digamma_le_log
++    Complex.exists_norm_digamma_le_log_pnt
+       (a := (1 : Real) / 4) (b := (1 : Real) / 4) (by norm_num)
+   refine Exists.intro C (And.intro hCPos ?_)
+   intro s hsRe
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorConjugation.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorConjugation.lean
+index d0c1e4c..00ca4a5 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorConjugation.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorConjugation.lean
+@@ -18,15 +18,7 @@ namespace BombieriVinogradov.SiegelWalfisz
+ 
+ theorem Complex.Gammaℝ_conj (s : Complex) :
+     Complex.Gammaℝ (conj s) = conj (Complex.Gammaℝ s) := by
+-  have hArg : Complex.arg (Real.pi : Complex) ≠ Real.pi := by
+-    rw [Complex.arg_ofReal_of_nonneg Real.pi_pos.le]
+-    exact Real.pi_ne_zero.symm
+-  have hPow := Complex.cpow_conj (Real.pi : Complex) (-s / 2) hArg
+-  have hGamma := Complex.Gamma_conj (s / 2)
+-  simp only [map_neg, map_div₀, map_ofNat] at hPow hGamma
+-  rw [Complex.Gammaℝ_def, Complex.Gammaℝ_def, map_mul]
+-  congr 1
+-  · simpa using hPow
++  exact _root_.Complex.Gammaℝ_conj s
+ 
+ theorem DirichletCharacter.gammaFactor_inv_eq_conj_conj
+     {N : Nat} (chi : DirichletCharacter Complex N) (s : Complex) :
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorEvenHorizontalLogDerivativeBound.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorEvenHorizontalLogDerivativeBound.lean
+index 50c438b..f99265d 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorEvenHorizontalLogDerivativeBound.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorEvenHorizontalLogDerivativeBound.lean
+@@ -37,7 +37,7 @@ theorem exists_norm_logDeriv_gammaFactor_le_log_of_even_horizontal_strip :
+               norm (logDeriv chi.gammaFactor s) <=
+                 C * Real.log (abs s.im + 2)) := by
+   choose D hDPos hD using
+-    Complex.exists_norm_digamma_le_log
++    Complex.exists_norm_digamma_le_log_pnt
+       (a := (3 : Real) / 4) (b := 2) (by norm_num)
+   have hLogFourPos : 0 < Real.log 4 :=
+     Real.log_pos (by norm_num)
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorEvenLogDerivativeBound.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorEvenLogDerivativeBound.lean
+index e522246..3ccb607 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorEvenLogDerivativeBound.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorEvenLogDerivativeBound.lean
+@@ -22,7 +22,7 @@ theorem exists_norm_logDeriv_gammaFactor_le_log_of_even :
+             ‖logDeriv chi.gammaFactor s‖ ≤
+               C * Real.log (|s.im| + 2) := by
+   obtain ⟨D, hDPos, hD⟩ :=
+-    Complex.exists_norm_digamma_le_log
++    Complex.exists_norm_digamma_le_log_pnt
+       (a := (1 : Real) / 2) (b := 1) (by norm_num)
+   let C : Real := Real.log Real.pi / Real.log 2 + D
+   have hLogPi : 0 < Real.log Real.pi :=
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorNearOriginDifferentiability.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorNearOriginDifferentiability.lean
+index e243a97..eaa9158 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorNearOriginDifferentiability.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorNearOriginDifferentiability.lean
+@@ -25,7 +25,7 @@ theorem DirichletCharacter.differentiableAt_gammaFactor_of_neg_one_lt_re_of_ne_z
+     refine DifferentiableAt.mul ?_ ?_
+     exact ((differentiable_id.neg.div_const 2).const_cpow
+       (.inl (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero))).differentiableAt
+-    apply (Complex.differentiableAt_Gamma (s / 2) ?_).comp s
++    apply (Complex.differentiableAt_Gamma (s / 2) ?_).comp s (f := fun z : Complex => z / 2)
+       ((differentiable_id.div_const (2 : Complex)).differentiableAt)
+     intro m hPole
+     have hEq : s = -(2 * (m : Complex)) := by
+@@ -48,7 +48,7 @@ theorem DirichletCharacter.differentiableAt_gammaFactor_of_neg_one_lt_re_of_ne_z
+     refine DifferentiableAt.mul ?_ ?_
+     exact (((differentiable_id.add_const (1 : Complex)).neg.div_const 2).const_cpow
+       (.inl (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero))).differentiableAt
+-    apply (Complex.differentiableAt_Gamma ((s + 1) / 2) ?_).comp s
++    apply (Complex.differentiableAt_Gamma ((s + 1) / 2) ?_).comp s (f := fun z : Complex => (z + 1) / 2)
+       (((differentiable_id.add_const (1 : Complex)).div_const
+         (2 : Complex)).differentiableAt)
+     intro m hPole
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorOddHorizontalLogDerivativeBound.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorOddHorizontalLogDerivativeBound.lean
+index 0ce86d4..c69384b 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorOddHorizontalLogDerivativeBound.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorOddHorizontalLogDerivativeBound.lean
+@@ -31,7 +31,7 @@ theorem exists_norm_logDeriv_gammaFactor_le_log_of_odd_horizontal_strip :
+               norm (logDeriv chi.gammaFactor s) <=
+                 C * Real.log (abs s.im + 2)) := by
+   choose D hDPos hD using
+-    Complex.exists_norm_digamma_le_log
++    Complex.exists_norm_digamma_le_log_pnt
+       (a := (1 : Real) / 4) (b := (3 : Real) / 2) (by norm_num)
+   let C : Real := Real.log Real.pi / Real.log 2 + D
+   have hLogPi : 0 < Real.log Real.pi :=
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorOddLogDerivativeBound.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorOddLogDerivativeBound.lean
+index ef7d11f..7705ff4 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorOddLogDerivativeBound.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorOddLogDerivativeBound.lean
+@@ -22,7 +22,7 @@ theorem exists_norm_logDeriv_gammaFactor_le_log_of_odd :
+             ‖logDeriv chi.gammaFactor s‖ ≤
+               C * Real.log (|s.im| + 2) := by
+   obtain ⟨D, hDPos, hD⟩ :=
+-    Complex.exists_norm_digamma_le_log
++    Complex.exists_norm_digamma_le_log_pnt
+       (a := 1) (b := (3 : Real) / 2) (by norm_num)
+   let C : Real := Real.log Real.pi / Real.log 2 + D
+   have hLogPi : 0 < Real.log Real.pi :=
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorRegularity.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorRegularity.lean
+index 1c32fd5..5272562 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorRegularity.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaFactorRegularity.lean
+@@ -20,7 +20,7 @@ theorem Complex.differentiableAt_Gammaℝ_of_re_pos
+   apply DifferentiableAt.mul
+   · exact ((differentiable_id.neg.div_const 2).const_cpow
+       (.inl (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero))).differentiableAt
+-  · apply (Complex.differentiableAt_Gamma (s / 2) ?_).comp s
++  · refine (Complex.differentiableAt_Gamma (s / 2) ?_).comp (f := fun z : Complex => z / 2) s
+       ((differentiable_id.div_const (2 : Complex)).differentiableAt)
+     intro m hPole
+     have hPositive : 0 < (s / 2).re := by
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaHalfNearOriginRegularity.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaHalfNearOriginRegularity.lean
+index 052246a..9da0652 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaHalfNearOriginRegularity.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/GammaHalfNearOriginRegularity.lean
+@@ -39,7 +39,7 @@ theorem Gamma_half_ne_zero_of_neg_one_lt_re_of_ne_zero
+ theorem differentiableAt_Gamma_half_of_neg_one_lt_re_of_ne_zero
+     {s : Complex} (hs : -1 < s.re) (hs0 : Ne s 0) :
+     DifferentiableAt Complex (fun z : Complex => Complex.Gamma (z / 2)) s := by
+-  apply (Complex.differentiableAt_Gamma (s / 2) ?_).comp s
++  apply (Complex.differentiableAt_Gamma (s / 2) ?_).comp s (f := fun z : Complex => z / 2)
+     ((differentiable_id.div_const (2 : Complex)).differentiableAt)
+   exact half_ne_neg_nat_of_neg_one_lt_re_of_ne_zero hs hs0
+ 
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/LFunctionConjugation.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/LFunctionConjugation.lean
+index d3b9c60..fea7514 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/LFunctionConjugation.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/LFunctionConjugation.lean
+@@ -37,7 +37,8 @@ theorem DirichletCharacter.LFunction_inv_eq_conj_conj
+   have hAnalyticG : AnalyticOnNhd Complex g (Set.univ : Set Complex) :=
+     hDifferentiableG.differentiableOn.analyticOnNhd isOpen_univ
+   have hRightHalfPlane : {z : Complex | 1 < z.re} ∈ nhds (2 : Complex) :=
+-    (Complex.continuous_re.isOpen_preimage _ isOpen_Ioi).mem_nhds (by norm_num)
++    (Complex.continuous_re.isOpen_preimage (Set.Ioi (1 : Real)) isOpen_Ioi).mem_nhds
++      (x := (2 : Complex)) (by norm_num)
+   have hEventually : chi⁻¹.LFunction =ᶠ[nhds (2 : Complex)] g := by
+     filter_upwards [hRightHalfPlane] with z hz
+     have hzConj : 1 < (conj z).re := by simpa using hz
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/LevelCorrectionEulerProduct.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/LevelCorrectionEulerProduct.lean
+index a1e551a..9e7033e 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/LevelCorrectionEulerProduct.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/LevelCorrectionEulerProduct.lean
+@@ -90,7 +90,7 @@ theorem logDeriv_levelCorrection_eq_sum {N : Nat} [NeZero N]
+   change logDeriv
+       (fun z : Complex =>
+         ∏ p ∈ N.primeFactors, levelCorrectionFactor chi p z) s = _
+-  exact logDeriv_prod hFactor (fun p hp =>
++  exact logDeriv_fun_prod hFactor (fun p hp =>
+     differentiableAt_levelCorrectionFactor chi
+       (Nat.prime_of_mem_primeFactors hp) s)
+ 
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/LevelCorrectionRegularPoint.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/LevelCorrectionRegularPoint.lean
+index 9391260..bb03984 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/LevelCorrectionRegularPoint.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/LevelCorrectionRegularPoint.lean
+@@ -63,7 +63,7 @@ theorem logDeriv_LFunction_eq_primitive_add_levelCorrection_of_one_lt_re
+         (fun z =>
+           chi.primitiveCharacter.LFunction z * levelCorrection chi z) := by
+     filter_upwards [
+-      (isOpen_lt continuous_const Complex.continuous_re).mem_nhds hs]
++      (isOpen_lt (continuous_const (y := (1 : Real))) Complex.continuous_re).mem_nhds hs]
+       with z hz
+     apply LFunction_eq_primitive_mul_levelCorrection_of_ne_one_point chi
+     intro h
+@@ -107,7 +107,7 @@ theorem logDeriv_levelCorrection_eq_sum_of_one_le_re
+   change logDeriv
+       (fun z : Complex =>
+         ∏ p ∈ N.primeFactors, levelCorrectionFactor chi p z) s = _
+-  exact logDeriv_prod hFactor (fun p hp =>
++  exact logDeriv_fun_prod hFactor (fun p hp =>
+     differentiableAt_levelCorrectionFactor chi
+       (Nat.prime_of_mem_primeFactors hp) s)
+ 
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/PrincipalHighStripLogDerivativeBound.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/PrincipalHighStripLogDerivativeBound.lean
+index 8d245ef..aef89d0 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/PrincipalHighStripLogDerivativeBound.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/PrincipalHighStripLogDerivativeBound.lean
+@@ -43,7 +43,7 @@ theorem logDeriv_principal_eq_levelCorrection_add_riemannZeta
+         (1 : DirichletCharacter Complex N).LFunction
+         (fun z => principalLevelCorrection N z * riemannZeta z) := by
+     filter_upwards [
+-      (isOpen_lt continuous_const Complex.continuous_re).mem_nhds hs]
++      (isOpen_lt (continuous_const (y := (1 : Real))) Complex.continuous_re).mem_nhds hs]
+       with z hz
+     apply principal_LFunction_eq_levelCorrection_mul_riemannZeta
+     intro h
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/PrincipalLevelCorrectionLogDerivativeBound.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/PrincipalLevelCorrectionLogDerivativeBound.lean
+index 3e655dd..bb93372 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/PrincipalLevelCorrectionLogDerivativeBound.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/PrincipalLevelCorrectionLogDerivativeBound.lean
+@@ -26,7 +26,7 @@ theorem logDeriv_principalLevelCorrection_eq_sum
+   change logDeriv
+       (fun z : Complex =>
+         ∏ p ∈ N.primeFactors, principalLevelCorrectionFactor p z) s = _
+-  exact logDeriv_prod hFactor (fun p hp =>
++  exact logDeriv_fun_prod hFactor (fun p hp =>
+     differentiableAt_principalLevelCorrectionFactor
+       (Nat.prime_of_mem_primeFactors hp) s)
+ 
+diff --git a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/RiemannZetaLogDerivativeUpperBound.lean b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/RiemannZetaLogDerivativeUpperBound.lean
+index 4e7af89..2418b99 100644
+--- a/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/RiemannZetaLogDerivativeUpperBound.lean
++++ b/BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/RiemannZetaLogDerivativeUpperBound.lean
+@@ -22,7 +22,7 @@ theorem exists_neg_re_logDeriv_riemannZeta_le_pole_add_log :
+         (-deriv riemannZeta s / riemannZeta s).re ≤
+           (1 / (s - 1)).re + C * Real.log (|s.im| + 2) := by
+   obtain ⟨D, hDPos, hD⟩ :=
+-    Complex.exists_norm_digamma_le_log
++    Complex.exists_norm_digamma_le_log_pnt
+       (a := (3 : Real) / 2) (b := 2) (by norm_num)
+   let A : Real :=
+     |(-logDeriv Complex.riemannXi 0).re| / Real.log 2

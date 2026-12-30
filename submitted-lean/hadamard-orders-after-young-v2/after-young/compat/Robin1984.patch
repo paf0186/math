@@ -1,0 +1,13 @@
+diff --git a/Robin1984/NicolasLandau/XiLogDerivative.lean b/Robin1984/NicolasLandau/XiLogDerivative.lean
+index 7802e51..aa1027b 100644
+--- a/Robin1984/NicolasLandau/XiLogDerivative.lean
++++ b/Robin1984/NicolasLandau/XiLogDerivative.lean
+@@ -83,7 +83,7 @@ theorem logDeriv_completedZetaFactor_eq_riemannXi_of_one_lt_re
+       Filter.EventuallyEq (nhds s)
+         Kadiri.completedZetaFactor riemannXi := by
+     filter_upwards [
+-      (isOpen_lt continuous_const Complex.continuous_re).mem_nhds hs]
++      (isOpen_lt (continuous_const (y := (1 : Real))) Complex.continuous_re).mem_nhds hs]
+       with w hw
+     exact completedZetaFactor_eq_riemannXi_of_one_lt_re hw
+   exact (logDeriv_congr_nhds hEventually).self_of_nhds

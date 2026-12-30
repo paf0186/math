@@ -1,0 +1,64 @@
+import Teravainen
+
+#print axioms Teravainen.mem_seg
+#print axioms Teravainen.mem_cubes
+#print axioms Teravainen.cubes_upper
+#print axioms Teravainen.cubes_pos
+#print axioms Teravainen.term_mask
+#print axioms Teravainen.mix_restrict
+#print axioms Teravainen.gZ_real
+#print axioms Teravainen.gZ_ind
+#print axioms Teravainen.norm_eq
+#print axioms Teravainen.level_pos
+#print axioms Teravainen.no_zero
+#print axioms Teravainen.siegel_eq
+#print axioms Teravainen.diff_eq
+#print axioms Teravainen.cutoff_mono
+#print axioms Teravainen.norm_diff_eq
+#print axioms Teravainen.abs_delta_le
+#print axioms Teravainen.cubes_lower
+#print axioms Teravainen.seg_eq
+#print axioms Teravainen.seg_size
+#print axioms Teravainen.seg_pos
+#print axioms Teravainen.seg_lower
+#print axioms Teravainen.mix_reflect
+#print axioms Teravainen.energy_nonneg
+#print axioms Teravainen.mix_le
+#print axioms Teravainen.energy_sum
+#print axioms Teravainen.card_vertices
+#print axioms Teravainen.energy_add
+#print axioms Teravainen.energy_bound
+#print axioms Teravainen.norm_iff
+#print axioms Teravainen.norm_add
+#print axioms Teravainen.cancel
+#print axioms Teravainen.saving_pos
+#print axioms Teravainen.saving_pow
+#print axioms Teravainen.model_comparison
+#print axioms Teravainen.labels_card
+#print axioms Teravainen.partition
+#print axioms Teravainen.block_subset
+#print axioms Teravainen.loss_pos
+#print axioms Teravainen.energy_blocks
+#print axioms Teravainen.norm_blocks
+#print axioms Teravainen.ShortBlock.facts
+#print axioms Teravainen.choose_blocks
+#print axioms Teravainen.mixedModels
+#print axioms Teravainen.rate_pos
+#print axioms Teravainen.compare_models
+#print axioms Teravainen.short_range
+#print axioms Teravainen.large_range
+#print axioms Teravainen.bounded_range
+#print Teravainen.CutoffAt
+#print Teravainen.MaximalCutoff
+#print axioms Teravainen.uniform_at
+#print axioms Teravainen.uniform17
+#check Teravainen.theorem11
+#print axioms Teravainen.theorem11
+#print axioms Teravainen.weak17
+#print axioms Teravainen.forms17
+#print axioms Teravainen.transfer17
+#print axioms Teravainen.width17
+#print axioms Teravainen.four_doublings
+#print axioms Teravainen.six_doublings
+#print axioms Teravainen.prime_targets
+#print axioms Teravainen.primes_one_mod_64
