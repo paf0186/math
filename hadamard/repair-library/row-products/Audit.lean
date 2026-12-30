@@ -2,6 +2,10 @@ import RowProducts
 import RowProducts.Concentration
 import RowProducts.Structure
 import RowProducts.Channel
+import RowProducts.Estimates
+import RowProducts.Scores
+import RowProducts.Blocks
+import RowProducts.Decoder
 
 #check RowProducts.coeff_repeated
 #check RowProducts.triple_expansion
@@ -52,3 +56,31 @@ import RowProducts.Channel
 #print axioms RowProducts.independent_cells
 #print axioms RowProducts.column_indep_other
 #print axioms RowProducts.lift_column_bound
+
+#check RowProducts.four_product_moments
+#check RowProducts.estimate_expectation
+#check RowProducts.estimate_error
+#check RowProducts.candidate_card
+#check RowProducts.selected_groups
+#check RowProducts.score_moments
+#check RowProducts.independent_scores
+#check RowProducts.selected_score_bounds
+#check RowProducts.bad_block_probability
+#check RowProducts.bad_majority_probability
+#check RowProducts.blockVote_of_lower_median
+#check RowProducts.vote_failure_implies_bad_majority
+#check RowProducts.fixed_column_failure
+
+#print axioms RowProducts.four_product_moments
+#print axioms RowProducts.estimate_expectation
+#print axioms RowProducts.estimate_error
+#print axioms RowProducts.candidate_card
+#print axioms RowProducts.selected_groups
+#print axioms RowProducts.score_moments
+#print axioms RowProducts.independent_scores
+#print axioms RowProducts.selected_score_bounds
+#print axioms RowProducts.bad_block_probability
+#print axioms RowProducts.bad_majority_probability
+#print axioms RowProducts.blockVote_of_lower_median
+#print axioms RowProducts.vote_failure_implies_bad_majority
+#print axioms RowProducts.fixed_column_failure
