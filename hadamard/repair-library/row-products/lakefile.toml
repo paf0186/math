@@ -1,5 +1,5 @@
 name = "rowProducts"
-defaultTargets = ["RowProducts", "RowProducts.Concentration", "RowProducts.Structure", "RowProducts.Channel", "RowProducts.Estimates", "RowProducts.Scores", "RowProducts.Blocks", "RowProducts.Decoder"]
+defaultTargets = ["RowProducts", "RowProducts.Concentration", "RowProducts.Structure", "RowProducts.Channel", "RowProducts.Estimates", "RowProducts.Scores", "RowProducts.Blocks", "RowProducts.Decoder", "RowProducts.Recovery"]
 
 [leanOptions]
 autoImplicit = false
@@ -44,3 +44,6 @@ name = "RowProducts.Blocks"
 
 [[lean_lib]]
 name = "RowProducts.Decoder"
+
+[[lean_lib]]
+name = "RowProducts.Recovery"
