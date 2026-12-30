@@ -130,3 +130,13 @@ Theorem 4.2 gives
 
 We have d > 4, so d >= m. Undoing the column and row signs
 preserves each rectangle of edits and completes the proof.
+
+## Lean statements
+
+[OneCutAudit.lean](OneCutAudit.lean) checks the rank and parity
+reduction and the repair alternatives. The rank is taken over
+the rationals. The statement `of_minority_four` allows the class
+on either axis. Apply `classify_signed` to X or its transpose
+according to that reduction. The predicate `atDistance` includes
+attainment of the minimum. Run [extensions-audit.sh](extensions-audit.sh)
+from the levels project to build and check the statements.

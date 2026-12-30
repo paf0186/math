@@ -134,3 +134,13 @@ p = n/2-k, so the error equals the right side of (1). Its maximum
 is 2n^2 + 32 at k = n/2-2. Thereafter p = 0 and the error is at
 most 2n^2. At k = n-2 it is 16(n-2), strictly below 16n.
 This proves both attainments.
+
+## Lean statements
+
+[PeakAudit.lean](PeakAudit.lean) checks (1), the bound for arbitrary
+paths, the edit counts on one axis, the error at each stage and
+the two attainments. In `stage_energy`, `remaining` counts both
+columns of each untouched pair, so its cardinality is 2p. The
+bounds in `path_lower` and `shortest_path` give equality for the
+least peak. Run [extensions-audit.sh](extensions-audit.sh) from
+the levels project to build and check the statements.

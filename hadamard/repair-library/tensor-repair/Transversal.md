@@ -56,3 +56,16 @@ gives the following maxima after tensoring.
 The quantifier over choices is outside the tensor product.
 Allowing different choices in different block rows would change
 the system of equations for the blocks of an added row.
+
+## Lean statements
+
+[TensorCountAudit.lean](../../near-miss/levels/TensorCountAudit.lean)
+checks the maximum in paired coordinates and in the original
+labels, and the two maxima over choices. A representative of a
+line is fixed by requiring one specified entry to be positive.
+The Lean proof of the upper bound uses the span over the rationals
+of these k representatives placed in any one of the t blocks and
+padded with zeros. Every added row belongs to that span by the
+block equations, and orthogonal sign rows are linearly independent.
+Run [extensions-audit.sh](../../near-miss/levels/extensions-audit.sh)
+in the levels project, which contains the base completion proofs.
