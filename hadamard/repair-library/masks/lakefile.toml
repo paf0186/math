@@ -1,0 +1,20 @@
+name = "masks"
+defaultTargets = ["Masks"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "3b556f815b813d7d43e156c4ffc2c07abb413ce0"
+
+[[lean_lib]]
+name = "Young"
+srcDir = "../../../submitted-lean/hadamard-orders-after-young-v2/after-young"
+roots = ["Young.Widths"]
+
+[[lean_lib]]
+name = "NearMiss"
+srcDir = "../../../submitted-lean/near-miss-threshold"
+roots = ["NearMiss.Family"]
+
+[[lean_lib]]
+name = "Masks"
