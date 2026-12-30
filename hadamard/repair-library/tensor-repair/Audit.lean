@@ -71,3 +71,58 @@ import TensorRepair
 #print axioms TensorRepair.J8_factor_two_lower
 #check @TensorRepair.lineSum_slack
 #print axioms TensorRepair.lineSum_slack
+
+#check @TensorRepair.tensor_cost_multiple
+#check @TensorRepair.J8_optimal_at_multiple_of_twelve
+#check @TensorRepair.mark_tensor_minimum
+#check @TensorRepair.mark_costs
+#print axioms TensorRepair.tensor_cost_multiple
+#print axioms TensorRepair.J8_optimal_at_multiple_of_twelve
+#print axioms TensorRepair.mark_tensor_minimum
+#print axioms TensorRepair.mark_costs
+
+#print TensorRepair.SignSquare
+#print TensorRepair.RealGramLaw
+#print TensorRepair.realExpectedDistance
+#print TensorRepair.realGramFeasible
+#print TensorRepair.realGramPairing
+#check @TensorRepair.real_signSquare_preimage
+#check @TensorRepair.ratGramLaw_iff_real
+#check @TensorRepair.realGramLaw_merge
+#check @TensorRepair.realGramFeasible_compact
+#check @TensorRepair.realLP_minimum
+#check @TensorRepair.realDual_symmetrize
+#check @TensorRepair.realWeakDual
+#check @TensorRepair.realLP_dual_lower
+#print axioms TensorRepair.real_signSquare_preimage
+#print axioms TensorRepair.ratGramLaw_iff_real
+#print axioms TensorRepair.realGramLaw_merge
+#print axioms TensorRepair.realGramFeasible_compact
+#print axioms TensorRepair.realLP_minimum
+#print axioms TensorRepair.realDual_symmetrize
+#print axioms TensorRepair.realWeakDual
+#print axioms TensorRepair.realLP_dual_lower
+
+#print TensorRepair.J8_blockRowNegatives
+#print TensorRepair.J8_blockRowExcess
+#check @TensorRepair.J8_blockRowNegatives_even
+#check @TensorRepair.J8_blockRowExcess_eq_sum
+#check @TensorRepair.J8_blockRowExcess_dvd
+#check @TensorRepair.J8_factor_four_excess
+#print axioms TensorRepair.J8_blockRowNegatives_even
+#print axioms TensorRepair.J8_blockRowExcess_eq_sum
+#print axioms TensorRepair.J8_blockRowExcess_dvd
+#print axioms TensorRepair.J8_factor_four_excess
+
+#check @TensorRepair.realLP_lower_for_law
+#print axioms TensorRepair.realLP_lower_for_law
+#print TensorRepair.columnSlack
+#print TensorRepair.J8_equalityTile
+#check @TensorRepair.J8_column_gap
+#check @TensorRepair.J8_row_gap
+#check @TensorRepair.J8_inequalityTile_probability
+#check @TensorRepair.J8_mixed_equalityTile
+#print axioms TensorRepair.J8_column_gap
+#print axioms TensorRepair.J8_row_gap
+#print axioms TensorRepair.J8_inequalityTile_probability
+#print axioms TensorRepair.J8_mixed_equalityTile

@@ -193,19 +193,31 @@ shift-one sum is -8.
 
 Lean imports the rational sign and Hadamard predicates from the
 deposited after-Young port, and the two Mark matrices from the
-deposited near-miss proof. The audit includes the relaxation,
-the weak dual, the exact lifting identities, the Mark certificate,
-and the exact value of each of F, D_st and D for J. The rational
-point description of the finite LP and the frequency-search
-derivation remain on paper. The audit includes the two-copy
-parity bound and the line inequality used in the equality-set
-argument. The averaging of that inequality is given above.
+deposited near-miss proof. The audit includes the exact lifting
+identities, the Mark minimum at each factor, the values of F, D_st
+and D for both Mark and J, and persistence under further Hadamard
+factors.
+
+The theorem `realLP_minimum` identifies the rational infimum with
+the minimum of the real linear program and produces a rational
+vertex attaining it. The audit checks the compactness of the
+feasible set, the merging of repeated outcomes, weak duality over
+the reals, and the effect of symmetrizing the dual coefficients.
+
+The audit checks the line inequality, the two-copy lower bound,
+divisibility by four of the sign sum in each block row, and the
+four possible excesses for a strict gain at factor four. Both slack identities, the probability bound for a tile outside
+the equality set, and membership of every order-96 witness tile
+are in the audit. The independent frequency search is described
+above.
 
 From this project directory on Sookie, run:
 
 ```sh
 . ../../../tools/lean-env.sh
-lake exe cache get Mathlib.Tactic Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.LinearAlgebra.Matrix.Kronecker Mathlib.Algebra.Star.Rat
+lake exe cache get Mathlib.Tactic Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.LinearAlgebra.Matrix.Kronecker Mathlib.Algebra.Star.Rat \
+  Mathlib.Analysis.Convex.Topology Mathlib.Analysis.Convex.Extreme \
+  Mathlib.LinearAlgebra.Basis.VectorSpace Mathlib.Algebra.BigOperators.ModEq
 lake build
 lake env lean -j1 Audit.lean
 ```
