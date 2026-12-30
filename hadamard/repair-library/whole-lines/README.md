@@ -503,6 +503,10 @@ The proof of the fixed-size law uses the following calculations.
   in the lost set. It gives both directions of the classification
   into coordinate lines and signed halves. It also bounds the
   probability that the classification or disjointness fails.
+* [GraphCornerAudit.lean](GraphCornerAudit.lean) checks that a pair
+  of signed halves gives a sign exactly when its corner is not
+  Hadamard. It applies this test simultaneously to any bases
+  described by their coordinate lines and selected quadruples.
 * [RateAudit.lean](RateAudit.lean) combines the Gram means with the
   exceptional count. [AvoidAudit.lean](AvoidAudit.lean) proves the
   fixed-size avoidance estimate directly by conditioning independent

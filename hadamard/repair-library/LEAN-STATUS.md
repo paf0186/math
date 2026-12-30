@@ -166,6 +166,7 @@ calculation uses `WholeLines.Bernoulli`.
 | Overlap probability, existence of a minority column and probability of losing it | Formal, `uniform_not_separated_le`, `exists_minority_column`, `both_not_witnesses_le` | EventsAudit.lean |
 | Largest pair, tail estimate and exclusion of extra sign lines | Formal, `isolated_coefficients`, `only_original_sign_lines_of_small_residuals` | LargestAudit.lean |
 | All sign lines including lost closed sets, disjointness and uniform error bound | Formal, `isolated_coefficients_or_closed`, `sign_line_classification`, `lost_closed_disjoint_of_separated`, `sign_line_classification_rate` | SignLinesAudit.lean |
+| Compatibility of two half-lines and simultaneous sign test on the selected blocks | Formal, `corner_sign_iff_not_graphEdge`, `simultaneous_signs_iff_no_graphEdge` | GraphCornerAudit.lean |
 | Minority parity obstruction with explicit tolerances | Formal, `pair_residual_bounds`, `largest_pair_balances`, `minority_residual_obstruction` | Audit.lean |
 | A deleted closed quadruple gives an inequivalent switch | Formal, `switch_dot_bound`, `mismatch_bound`, `closed_ambiguous` | CompletionAudit.lean |
 | Triple packing, count, avoidance at the falling-factorial mean | Formal, `closed_packing`, `packing_count`, `Draw.exact_avoidance`, `Draw.err_le`, `Draw.err_tendsto` | AvoidAudit.lean |
@@ -197,8 +198,9 @@ and rank estimates with closed quadruples allowed. Theorem
 `sign_line_classification_rate` bounds the probability that the
 description of all coefficient lines or disjointness fails on one
 axis by `spanConstant K / sqrt x` under the same size hypotheses.
-The basis classification, the corner test and the marked Walsh law
-require separate proofs. The proposed decoder using disjoint
+The corner audit tests adjacency by the row inner products on the
+common submatrix. It takes the descriptions of the basis rows and
+the occurrence of each selected quadruple as hypotheses. The proposed decoder using disjoint
 closed triples in [row products](row-products/README.md) is an
 open question.
 
