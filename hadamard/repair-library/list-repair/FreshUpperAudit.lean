@@ -1,9 +1,10 @@
-import ListRepair.FreshUpper
+import ListRepair.FreshList
 
 open ListRepair.Fresh
 
 #check fresh_failure_le
 #check fresh_failure_le_inv_sq
+#check exhaustive_fresh_failure_le_inv_sq
 
 #print axioms cellMass_sum
 #print axioms cellMass_nonneg
@@ -13,3 +14,4 @@ open ListRepair.Fresh
 #print axioms pair_tie_or_beat_le
 #print axioms fresh_failure_le
 #print axioms fresh_failure_le_inv_sq
+#print axioms exhaustive_fresh_failure_le_inv_sq
