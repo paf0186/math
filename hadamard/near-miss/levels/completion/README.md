@@ -28,8 +28,9 @@ input data, certificate format and generation method.
 In particular the answer is negative for both parities of q.
 The order 32 failure is the first, using exhaustive computations
 through order 24 and the [proof excluding order 28](Ternary.md).
-This minimality statement uses computations outside Lean. The
-failures themselves have full Lean proofs.
+Lean checks the completing rows for every listed input through order 24.
+Coverage of the input lists still uses the external searches. The failures
+themselves have full Lean proofs.
 
 ## General results
 
@@ -64,7 +65,11 @@ failures themselves have full Lean proofs.
 counts and row witnesses. The results below are finite computations
 with the specified coverage. The two sharp counterexamples and the general results in the
 preceding sections have Lean proofs. The counts below come from
-the search programs.
+the search programs. [SmallAudit.lean](../SmallAudit.lean) checks
+all choices for the displayed representatives at 8, 12 and 16, and
+one successful choice on each of 74 distinct normalized pairs at 24.
+It also checks that any full choice exhausts the possible added
+lines and that k distinct lines suffice for a partial extension by k rows.
 
 * Orders 8, 12, 16 and 20 use the [full census](../census/).
   There is one matching class at each of the first three orders,
@@ -131,7 +136,7 @@ Mathlib cache before building.
 
 The [audit script](audit.sh) writes a build log and one log for
 each file below in .lake/completion-audits or a directory given
-as its argument. It checks all 94 axiom reports and accepts only
+as its argument. It checks all 104 axiom reports and accepts only
 propext, Classical.choice and Quot.sound. The data checks use
 kernel reduction. Neither search programs nor externally supplied
 lemmas are trusted to prove the two failures.
@@ -147,3 +152,4 @@ lemmas are trusted to prove the two failures.
 | Order 32 pair, eight additions and conditional bound | [Bound](../BoundAudit.lean) |
 | Order 32 finite cover and unconditional Counterexample.failure | [Witness](../WitnessAudit.lean), [Failure](../FailureAudit.lean) |
 | General residue bound, order 36 cover and unconditional Odd.failure | [Odd](../OddAudit.lean) |
+| Small orders, partial extensions and uniqueness | [Small](../SmallAudit.lean) |
