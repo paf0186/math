@@ -1,0 +1,590 @@
+{
+  "800000": {
+    "first_full": 340,
+    "histogram": {
+      "0": 12660,
+      "1": 8972,
+      "2": 6712,
+      "4": 3776,
+      "8": 580,
+      "16": 68
+    },
+    "masks": 32768,
+    "radii": {
+      "1": {
+        "escape": {
+          "floor": {
+            "loss_histogram": {
+              "0": 18,
+              "1": 2,
+              "2": 34,
+              "3": 2,
+              "4": 84
+            },
+            "worst_witness": [
+              {
+                "mask": 414,
+                "units": 8
+              },
+              {
+                "mask": 158,
+                "old_units_kept": 3,
+                "units": 4
+              },
+              {
+                "mask": 30,
+                "old_units_kept": 1,
+                "units": 4
+              },
+              {
+                "mask": 62,
+                "old_units_kept": 1,
+                "units": 4
+              },
+              {
+                "mask": 126,
+                "old_units_kept": 3,
+                "units": 8
+              },
+              {
+                "mask": 382,
+                "old_units_kept": 4,
+                "units": 8
+              },
+              {
+                "mask": 374,
+                "old_units_kept": 3,
+                "units": 8
+              },
+              {
+                "mask": 342,
+                "old_units_kept": 3,
+                "units": 8
+              },
+              {
+                "mask": 340,
+                "old_units_kept": 3,
+                "units": 16
+              }
+            ]
+          },
+          "single_drop": {
+            "loss_histogram": {
+              "1": 8,
+              "2": 46,
+              "3": 2,
+              "4": 84
+            },
+            "worst_witness": [
+              {
+                "mask": 414,
+                "units": 8
+              },
+              {
+                "mask": 158,
+                "old_units_kept": 3,
+                "units": 4
+              },
+              {
+                "mask": 30,
+                "old_units_kept": 1,
+                "units": 4
+              },
+              {
+                "mask": 62,
+                "old_units_kept": 1,
+                "units": 4
+              },
+              {
+                "mask": 54,
+                "old_units_kept": 1,
+                "units": 4
+              },
+              {
+                "mask": 118,
+                "old_units_kept": 2,
+                "units": 4
+              },
+              {
+                "mask": 102,
+                "old_units_kept": 0,
+                "units": 4
+              },
+              {
+                "mask": 100,
+                "old_units_kept": 1,
+                "units": 8
+              },
+              {
+                "mask": 68,
+                "old_units_kept": 3,
+                "units": 8
+              },
+              {
+                "mask": 84,
+                "old_units_kept": 5,
+                "units": 8
+              },
+              {
+                "mask": 340,
+                "old_units_kept": 3,
+                "units": 16
+              }
+            ]
+          }
+        },
+        "exact_size_edges": {
+          "partial_loss": 38652,
+          "preserve": 235220,
+          "replace_all": 73048
+        },
+        "requires_unit_loss_by_level": {
+          "1": 8264,
+          "2": 6454,
+          "4": 3620,
+          "8": 496
+        },
+        "requires_unit_loss_witness": [
+          {
+            "mask": 42,
+            "units": 8
+          },
+          {
+            "mask": 170,
+            "old_units_kept": 2,
+            "units": 8
+          },
+          {
+            "mask": 174,
+            "old_units_kept": 3,
+            "units": 8
+          },
+          {
+            "mask": 16558,
+            "old_units_kept": 3,
+            "units": 8
+          },
+          {
+            "mask": 20654,
+            "old_units_kept": 3,
+            "units": 16
+          }
+        ],
+        "stuck_by_level": {
+          "2": 8,
+          "4": 48,
+          "8": 84
+        }
+      },
+      "2": {
+        "escape": {
+          "floor": {
+            "loss_histogram": {
+              "4": 6
+            },
+            "worst_witness": [
+              {
+                "mask": 3064,
+                "units": 8
+              },
+              {
+                "mask": 2424,
+                "old_units_kept": 1,
+                "units": 4
+              },
+              {
+                "mask": 2430,
+                "old_units_kept": 1,
+                "units": 8
+              },
+              {
+                "mask": 126,
+                "old_units_kept": 0,
+                "units": 8
+              },
+              {
+                "mask": 110,
+                "old_units_kept": 4,
+                "units": 8
+              },
+              {
+                "mask": 16486,
+                "old_units_kept": 2,
+                "units": 16
+              }
+            ]
+          },
+          "single_drop": {
+            "loss_histogram": {
+              "4": 6
+            },
+            "worst_witness": [
+              {
+                "mask": 3064,
+                "units": 8
+              },
+              {
+                "mask": 2424,
+                "old_units_kept": 1,
+                "units": 4
+              },
+              {
+                "mask": 2170,
+                "old_units_kept": 1,
+                "units": 4
+              },
+              {
+                "mask": 58,
+                "old_units_kept": 1,
+                "units": 4
+              },
+              {
+                "mask": 46,
+                "old_units_kept": 2,
+                "units": 4
+              },
+              {
+                "mask": 36,
+                "old_units_kept": 0,
+                "units": 4
+              },
+              {
+                "mask": 68,
+                "old_units_kept": 0,
+                "units": 8
+              },
+              {
+                "mask": 340,
+                "old_units_kept": 3,
+                "units": 16
+              }
+            ]
+          }
+        },
+        "exact_size_edges": {
+          "partial_loss": 76438,
+          "preserve": 1561896,
+          "replace_all": 899170
+        },
+        "example_component": {
+          "frontier_by_level": {
+            "0": 74,
+            "1": 66,
+            "2": 54,
+            "4": 46
+          },
+          "masks": [
+            3064,
+            64518
+          ]
+        },
+        "requires_unit_loss_by_level": {
+          "1": 7908,
+          "2": 6400,
+          "4": 3668,
+          "8": 574
+        },
+        "requires_unit_loss_witness": [
+          {
+            "mask": 42,
+            "units": 8
+          },
+          {
+            "mask": 8234,
+            "old_units_kept": 4,
+            "units": 8
+          },
+          {
+            "mask": 10280,
+            "old_units_kept": 1,
+            "units": 16
+          }
+        ],
+        "stuck_by_level": {
+          "8": 6
+        }
+      },
+      "3": {
+        "exact_size_edges": {
+          "partial_loss": 74476,
+          "preserve": 7129912,
+          "replace_all": 4558772
+        },
+        "requires_unit_loss_by_level": {
+          "1": 7892,
+          "2": 6400,
+          "4": 3668,
+          "8": 580
+        },
+        "requires_unit_loss_witness": [
+          {
+            "mask": 42,
+            "units": 8
+          },
+          {
+            "mask": 10280,
+            "old_units_kept": 0,
+            "units": 16
+          }
+        ],
+        "stuck_by_level": {}
+      }
+    }
+  },
+  "800001": {
+    "first_full": 244,
+    "histogram": {
+      "0": 11113,
+      "1": 9048,
+      "2": 7340,
+      "4": 4520,
+      "8": 685,
+      "16": 62
+    },
+    "masks": 32768,
+    "radii": {
+      "1": {
+        "escape": {
+          "floor": {
+            "loss_histogram": {
+              "0": 42,
+              "1": 2,
+              "2": 44,
+              "4": 252,
+              "6": 2
+            },
+            "worst_witness": [
+              {
+                "mask": 21866,
+                "units": 8
+              },
+              {
+                "mask": 17770,
+                "old_units_kept": 1,
+                "units": 4
+              },
+              {
+                "mask": 1386,
+                "old_units_kept": 2,
+                "units": 4
+              },
+              {
+                "mask": 1130,
+                "old_units_kept": 2,
+                "units": 2
+              },
+              {
+                "mask": 1098,
+                "old_units_kept": 1,
+                "units": 4
+              },
+              {
+                "mask": 74,
+                "old_units_kept": 2,
+                "units": 4
+              },
+              {
+                "mask": 10,
+                "old_units_kept": 3,
+                "units": 8
+              },
+              {
+                "mask": 65524,
+                "old_units_kept": 5,
+                "units": 16
+              }
+            ]
+          },
+          "single_drop": {
+            "loss_histogram": {
+              "1": 5,
+              "2": 83,
+              "4": 254
+            },
+            "worst_witness": [
+              {
+                "mask": 616,
+                "units": 8
+              },
+              {
+                "mask": 552,
+                "old_units_kept": 1,
+                "units": 4
+              },
+              {
+                "mask": 520,
+                "old_units_kept": 1,
+                "units": 4
+              },
+              {
+                "mask": 522,
+                "old_units_kept": 2,
+                "units": 4
+              },
+              {
+                "mask": 10,
+                "old_units_kept": 2,
+                "units": 8
+              },
+              {
+                "mask": 2,
+                "old_units_kept": 3,
+                "units": 8
+              },
+              {
+                "mask": 258,
+                "old_units_kept": 5,
+                "units": 16
+              }
+            ]
+          }
+        },
+        "exact_size_edges": {
+          "partial_loss": 48926,
+          "preserve": 214394,
+          "replace_all": 79094
+        },
+        "requires_unit_loss_by_level": {
+          "0": 2,
+          "1": 8058,
+          "2": 7059,
+          "4": 4310,
+          "8": 431
+        },
+        "requires_unit_loss_witness": [
+          {
+            "mask": 2,
+            "units": 8
+          },
+          {
+            "mask": 258,
+            "old_units_kept": 5,
+            "units": 16
+          }
+        ],
+        "stuck_by_level": {
+          "2": 5,
+          "4": 83,
+          "8": 254
+        }
+      },
+      "2": {
+        "escape": {
+          "floor": {
+            "loss_histogram": {
+              "4": 11
+            },
+            "worst_witness": [
+              {
+                "mask": 10240,
+                "units": 8
+              },
+              {
+                "mask": 2080,
+                "old_units_kept": 0,
+                "units": 4
+              },
+              {
+                "mask": 288,
+                "old_units_kept": 0,
+                "units": 8
+              },
+              {
+                "mask": 258,
+                "old_units_kept": 1,
+                "units": 16
+              }
+            ]
+          },
+          "single_drop": {
+            "loss_histogram": {
+              "4": 11
+            },
+            "worst_witness": [
+              {
+                "mask": 10240,
+                "units": 8
+              },
+              {
+                "mask": 2080,
+                "old_units_kept": 0,
+                "units": 4
+              },
+              {
+                "mask": 34,
+                "old_units_kept": 1,
+                "units": 4
+              },
+              {
+                "mask": 258,
+                "old_units_kept": 3,
+                "units": 16
+              }
+            ]
+          }
+        },
+        "exact_size_edges": {
+          "partial_loss": 109431,
+          "preserve": 1385838,
+          "replace_all": 1005065
+        },
+        "example_component": {
+          "frontier_by_level": {
+            "0": 49,
+            "1": 35,
+            "2": 29,
+            "4": 23
+          },
+          "masks": [
+            10240
+          ]
+        },
+        "requires_unit_loss_by_level": {
+          "1": 7564,
+          "2": 6999,
+          "4": 4393,
+          "8": 674
+        },
+        "requires_unit_loss_witness": [
+          {
+            "mask": 2,
+            "units": 8
+          },
+          {
+            "mask": 258,
+            "old_units_kept": 5,
+            "units": 16
+          }
+        ],
+        "stuck_by_level": {
+          "8": 11
+        }
+      },
+      "3": {
+        "exact_size_edges": {
+          "partial_loss": 118458,
+          "preserve": 6276078,
+          "replace_all": 5198536
+        },
+        "requires_unit_loss_by_level": {
+          "1": 7548,
+          "2": 6997,
+          "4": 4393,
+          "8": 685
+        },
+        "requires_unit_loss_witness": [
+          {
+            "mask": 2,
+            "units": 8
+          },
+          {
+            "mask": 258,
+            "old_units_kept": 5,
+            "units": 16
+          }
+        ],
+        "stuck_by_level": {}
+      }
+    }
+  }
+}
