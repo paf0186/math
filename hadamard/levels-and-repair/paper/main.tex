@@ -31,39 +31,110 @@
 
 \begin{document}
 \begin{abstract}
-We classify sign matrices at the Gram error threshold \(16n\) and
-study repair by entry changes, completion of selected rows, and
-tensor products. At multiples \(n\ge12\) of four, parity distinguishes
-a unique two-entry repair from signed matching defects that force
-at least \(n\) edits. For the matchings with a repair in \(n\) edits,
-the least peak error on a path of single flips is \(2n^2+32\).
-Above the threshold we give a three-edit test and a repair
-classification for a four-row cut. Among multiples of four from
-eight, the first matching for which no selection of one row per
-pair extends has order \(32\). Tensoring with a Hadamard matrix
-of order \(t\) while keeping a fixed selection multiplies the
-number of addable rows by \(t\).
-For the all-ones square of order eight, an order-twelve factor
-lowers the normalized repair cost from \(22\) to \(64/3\).
-We also bound the error of Hadamard truncations and of sign
-completions that retain supplied two-block arrays.
+One approach to the Hadamard conjecture is to construct a nearly
+orthogonal sign square or a partial Hadamard matrix at each multiple
+of four, then repair the square or complete the array. Young and
+Kline construct partial matrices with few rows missing. We measure
+the gap to a Hadamard matrix in Gram error and repair cost.
+For multiples \(n\ge12\) of four, at Gram error \(16n\) either
+two edits suffice or the nonorthogonal pairs form perfect matchings
+on both axes.
+Matchings require at least \(n\) edits and a peak error of at least
+\(2n^2+32\) along any repair by single flips. We give a three-edit
+test above \(16n\). Among multiples of four \(n\ge8\), \(32\)
+is the first order with a matching square for which no choice of
+one row per pair extends. Tensoring with a Hadamard matrix preserves
+this failure for a repeated choice but can reduce normalized edit
+cost. Our Hadamard truncations have error \(n^{2+o(1)}\).
+At the prescribed widths our separated sign completions of
+Kline's arrays have error \(n^{7/3+o(1)}\).
 \end{abstract}
 \maketitle
 
-\section{Notation and scope}
-We classify the threshold cases and give exact costs and obstructions
-for several ways of reaching a Hadamard matrix from a sign matrix.
+\section{Introduction}
+For every positive multiple \(n\) of four, the Hadamard conjecture
+asks for \(n\) mutually orthogonal sign rows of length \(n\)
+\cite[Section 1]{Young}. One approach is to construct a square
+of signs \(\pm1\) whose rows are nearly orthogonal, then repair
+it by changing entries. One can also start with a partial Hadamard
+matrix of \(n-d\) orthogonal rows and try to add the missing \(d\).
 
-A sign matrix has entries \(\pm1\). A Hadamard matrix of positive
-order \(n\) has mutually orthogonal sign rows. For a square sign
-matrix \(X\) of order \(n\), put
+Young \cite[Theorem 1]{Young} constructs partial Hadamard matrices
+with deficit \(d=O(n^{3/4})\). Kline \cite[Theorem 1]{Kline}
+reduces the deficit to at most \(n^{2/3}(\log n)^\eps\) for each
+fixed \(\eps>0\) and all sufficiently large multiples of four.
+A deficit of this size need not allow completion. Kline's two-block
+arrays are maximal, meaning that no sign row is orthogonal to all
+their rows \cite[Section 5]{Kline}. Under the same conditions on
+\(\eps\) and \(n\), he also constructs maximal arrays of every
+prescribed deficit between \(n^{2/3}(\log n)^\eps\) and \(cn\)
+for an absolute \(c>0\) \cite[Theorem 1]{KlineSizes}.
+
+For a sign square \(X\) of order \(n\), we measure the failure of
+orthogonality by the Gram error \(E(X)\). Write
 \[
  A=XX\tr-nI,\qquad B=X\tr X-nI,\qquad
  E(X)=\norm{A}_F^2=\norm{B}_F^2
      =\sum_{i\ne j}\ip{X_i}{X_j}^2 .
 \]
 The sum counts ordered pairs. The equality of the two norms follows
-by expanding the traces. We also use \(AX=XB\). Write \(d(X,Y)\)
+by expanding the traces.
+
+In his study of robust forms of the conjecture, Henriksson
+\cite[Question 10.2]{Hen} asks how small \(E\) must be to guarantee
+repair by a bounded number of entry changes. For \(4\mid n\) and
+\(n\ge12\), it suffices to construct a sign square with \(E<16n\).
+There is then a unique Hadamard matrix within two entries, and
+strictly improving single flips reach it \cite[Theorem 1.1]{Farrell}.
+
+Kline studies recovery of a fixed Hadamard matrix. By counting
+Hadamard matrices within distance \(d\) of a sign square for
+\(n\le d\le n^2\), he shows that \(O(n^2/\log n)\) uniformly
+sampled entries determine the matrix with high probability
+\cite[Theorems 1.1 and 1.2]{Local}. He gives polynomial-time
+algorithms for recovery from random erasures or sign flips
+\cite[Theorems 1 and 2]{Recovery}. The Gram error test requires
+no prior assumption that a Hadamard matrix exists.
+
+For \(4\mid n\) and \(n\ge12\), Section~\ref{sec:threshold}
+determines when single flips stall at \(E=16n\). Either there
+is a unique two-entry repair or the nonorthogonal pairs form
+perfect matchings on both axes. In this matching case no
+rectangle reversal lowers the error. Every repair costs at least
+\(n\) edits, and every path of single flips to a Hadamard matrix
+reaches error at least \(2n^2+32\). This peak is attainable
+whenever \(n\) edits suffice. Above \(16n\), Section~\ref{sec:levels}
+tests for a three-entry repair, determines its possible error
+levels and classifies repairs for a positive cut of four rows
+at \(32(n-4)\).
+
+Keeping one row of each matched pair gives a partial Hadamard
+matrix. Among multiples of four \(n\ge8\), \(32\) is
+the first order at which every such choice can fail to extend
+(Section~\ref{sec:transversal}). Tensoring a fixed choice with a
+Hadamard matrix of order \(t\) multiplies both the maximum number
+of addable rows and the shortfall by \(t\).
+If all entries may change, Section~\ref{sec:tensor} gives a
+fractional lower bound on the edit cost divided by \(t^2\).
+For the all-ones square of order eight, a factor of order twelve
+reduces the cost per block from \(22\) to \(64/3\).
+
+Section~\ref{sec:explicit} compares explicit constructions with
+the threshold. Truncating a Hadamard matrix of a slightly larger
+order as in Theorem~\ref{th:trunc} gives error \(n^{2+o(1)}\).
+For Kline's two-block arrays we append sign rows without requiring
+orthogonality. With the parameters of Theorem~\ref{th:supplied}
+and fixed \(\eps>0\), the least error among separated completions
+followed by the prescribed tensor is \(n^{7/3+o(1)}\).
+This is a factor of \(n^{4/3+o(1)}\) above \(16n\). The truncations
+are about a factor of \(n\) above the threshold. At the threshold
+itself, the peak bound rules out repair of a matching square by
+single flips that never increase the error. In the order \(32\)
+example, every repair must change both rows of at least one
+matched pair.
+
+\subsection*{Notation and estimates}
+We use \(AX=XB\). Write \(d(X,Y)\)
 for the number of entries in which the two matrices differ, with
 labels and signs fixed. Write \(D(X)=\dH(X)\) for the least
 distance when a Hadamard target exists. Equivalence of matrices
@@ -81,10 +152,8 @@ number of negative entries. A minority is a class of smaller size,
 where an absent class has size zero. We say an axis has mixed
 parity when both classes are present.
 
-For \(4\mid n\) and \(n\ge12\), \cite[Theorem 1.1]{Farrell} gives
-a unique repair within two entries when \(0<E<16n\) and shows that
-strictly improving single flips reach it. We use the flip formula
-and the two bounds for distance to any Hadamard target \(H\) from
+We use the flip formula and the two bounds for distance to any
+Hadamard target \(H\) from
 \cite[Lemma 3.1 and Theorem 4.2]{Farrell}. For a flip at \((i,c)\)
 and \(d=d(X,H)\) these are
 \begin{align}
@@ -92,16 +161,7 @@ and \(d=d(X,H)\) these are
  8d(n-d)&\le E(X)\le 8d(n+d-2). \label{eq:edit}
 \end{align}
 We also use Henriksson's support bound
-\cite[Lemma 3.1 and Corollary 3.2]{Hen}. Kline bounds the
-number of Hadamard matrices within distance \(d\) of a sign
-square of order \(n\), for \(n\le d\le n^2\)
-\cite[Theorem 1.2]{Local}, and uses the bound for
-recovery from partial observations \cite[Theorem 1.1]{Local}.
-His sign flip recovery theorem \cite[Theorem 2]{Recovery}
-concerns random errors at a fixed target. The Gram hypotheses
-here apply to arbitrary sign squares.
-Section~\ref{sec:explicit} uses the prescribed arrays of
-\cite[Sections 3 to 5]{Kline}.
+\cite[Lemma 3.1 and Corollary 3.2]{Hen}.
 
 \section{The threshold and single flips}\label{sec:threshold}
 
