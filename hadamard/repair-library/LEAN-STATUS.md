@@ -79,8 +79,9 @@ implementing those loops and their data structures.
 
 ## Recovery from products of rows
 
-The [decoder](row-products/README.md) uses only the observations and
-channel and sparsity parameters. The declarations are in `RowProducts`
+The [decoder](row-products/README.md) uses the observations, channel
+and sparsity parameters, and an arbitrary fixed order of the row
+labels. The declarations are in `RowProducts`
 except for the shared Walsh identities in `Identification`.
 
 | Claim | Status and declarations | Audit |

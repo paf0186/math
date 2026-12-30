@@ -4,7 +4,10 @@ A labelled Hadamard matrix can be recovered from independent erasures
 and sign errors when the product of three rows has a sparse expansion
 in the row basis. The same decoder works if a small absolute mass lies
 outside the main terms. It learns the expansion from the observations
-and does not need a tensor factorization, a row order or a switch history.
+without a tensor factorization or a switch history. It uses an arbitrary
+fixed order of the row labels to form groups and voting blocks. The
+order can come from the array indices and carries no information about
+how H was constructed.
 
 ## Recovery theorem
 
@@ -234,8 +237,9 @@ errors.
 The recovery_success_bound theorem gives probability at least
 1 - 3/n^2 of recovering every labelled sign when
 n p^4 rho^8 >= 65536 s^2 log n, with natural logarithms.
-The decoder takes the observations, p, rho and s. It uses only the
-other columns to estimate and pack for a target column. The proof
+The decoder takes the observations, p, rho, s and a fixed order of
+the row labels. The bound holds for every such order. For a target
+column, estimation and packing use only the other columns. The proof
 averages the bound for each cell over its accurate off-column
 observations, then adds the probability of any inaccurate estimate.
 
