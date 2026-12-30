@@ -78,7 +78,9 @@ at powers of two. The doubling for the skew factor is in
 \cite[Section~6]{N}. The new steps relative to these works are
 the sparse basis estimate and count, the application to arbitrary
 placements and the packing argument forcing one of those placements.
-We make no claim of priority beyond this comparison.
+The common neighbourhood estimate in Lemma~\ref{common} is an
+elementary averaging argument. We make no claim of novelty for it
+or of priority beyond this comparison.
 
 \section{Counting signed differences}
 Let $H,Y$ be Hadamard matrices of positive order $n$, put $D=(H-Y)/2$
@@ -327,31 +329,44 @@ to fetch the Mathlib cache, build with \texttt{lake build Masks}
 and run \texttt{lake env lean} on each audit file.
 The main statements are in \texttt{Audit.lean}.
 
-The declarations below are in the namespace \texttt{Masks}.
-File names are relative to \texttt{Masks/}. The verification of
-the graph estimates is in progress.
+Every numbered result is machine checked. The declarations below
+are in the namespace \texttt{Masks}. The file \texttt{Masks.lean}
+is at the project root. The other files are in \texttt{Masks/}.
 \begin{center}
 \small
 \begin{tabular}{@{}lll@{}}
 \toprule
 Result & File & Lean declaration \\
 \midrule
+Theorem~\ref{main} & \texttt{Masks.lean} & \texttt{fixed\_masks} \\
 Lemma~\ref{basis} & \texttt{Universal.lean} & \texttt{fixed\_bases} \\
 Proposition~\ref{count} & \texttt{Universal.lean} & \texttt{difference\_count} \\
 Proposition~\ref{lower} & \texttt{Universal.lean} &
  \texttt{fixed\_square}, \texttt{U\_lower} \\
 Lemma~\ref{embed} & \texttt{Embed.lean} & \texttt{block\_trade} \\
+Lemma~\ref{common} & \texttt{PackFinite.lean} & \texttt{exists\_commonRows} \\
+Lemma~\ref{band} & \texttt{Masks.lean} & \texttt{band\_bound} \\
+Proposition~\ref{packing} & \texttt{Masks.lean} & \texttt{dyadic\_packing} \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 The file \texttt{Basic.lean} defines a mask as a finite set of
-hidden cells. The theorem \texttt{safe\_iff\_visible} identifies
-the support condition with agreement on the visible cells.
+hidden cells. In \texttt{Universal.lean}, $U$ and $\umin$ are
+finite suprema and \texttt{safe\_iff\_visible} identifies safety
+with determination by the visible cells. The equivalence
+\texttt{signed\_gram\_iff} verifies the Hadamard convention.
 The theorem \texttt{difference\_count} proves finiteness as well as
 the cardinality bound. The two size bounds for the bases use the
 integer inequalities obtained by multiplying through by $n$.
-The audits so far report only \texttt{propext},
+
+In Lemma~\ref{common} take $q=p/2$ in the Lean statement, which
+uses an ordered selection of distinct columns.
+The estimates \texttt{bandChoices} and \texttt{bandSummation}
+are proved in \texttt{BandChoice.lean} and \texttt{BandSum.lean}.
+The alternative degree threshold proof gives
+\texttt{dyadic\_packing\_threshold} in \texttt{Masks.lean}.
+The audits report only \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 The independent integer check in

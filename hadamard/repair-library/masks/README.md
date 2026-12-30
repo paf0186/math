@@ -37,7 +37,8 @@ question, treated in his Corollary 1.10.
 
 ## Proof and checks
 
-The proof uses two ways of representing a trade.
+We count signed differences for the lower bound and force a trade
+of size $n$ for the upper bound.
 
 * In a prescribed square of side $r$, a difference of weight $d$
   admits a basis of actual rows with at most $rd/n$ nonzeros, and
@@ -62,6 +63,14 @@ The proof uses two ways of representing a trade.
   $b\le pR/4$ when at least $pR^2/2$ edges remain in a band of
   side $R$. A matching on two rows and two columns shows why one
   cannot drop this condition without changing the estimate.
+
+The [packing notes](Packing.md) give details of the degree bounds,
+rounding and summation. One can avoid sorting degrees altogether.
+For $s<n$ keep only vertices of degree greater than $e/s$, where
+$e$ is the size of the mask. There are at most $s$ such vertices on
+each side. At $s\ge n$ keep all vertices. When $s$ doubles, every
+new edge has an endpoint of degree at most $e/s$. This is the same
+estimate used in the proof with ranks.
 
 The [integer check](scripts/check_block_embedding.py) constructs the
 tensor, permutes the two axes independently with a fixed seed and
@@ -102,7 +111,11 @@ audit with `lake env lean` and repeats the integer check.
 [Basic.lean](Masks/Basic.lean) defines support, safety and packings.
 [Universal.lean](Masks/Universal.lean) defines the two maxima and
 proves that safety is equivalent to determination by the visible cells.
-The paper appendix maps results to individual declarations.
+[Masks.lean](Masks.lean) proves the full theorem as
+`Masks.fixed_masks`. Both packing arguments and all the estimates
+are proved. The audits report only `propext`, `Classical.choice`
+and `Quot.sound`. The paper appendix maps each numbered result to
+its declaration.
 
 ## Open questions
 

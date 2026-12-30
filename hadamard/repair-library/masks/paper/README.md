@@ -10,6 +10,7 @@ many. The construction of a safe mask works at every Hadamard order.
 
 The proof counts differences using two sparse bases. For the opposite
 bound it finds disjoint rectangles among the omissions and realizes
-them as a minimum trade. The Lean verification is in progress.
+them as a minimum trade. All numbered results are checked in Lean. The
+[main audit](../Audit.lean) lists their statements and axioms.
 
 Run `pdflatex main.tex` twice to rebuild the draft.

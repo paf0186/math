@@ -26,7 +26,7 @@ There are at most R^b column tuples, so some tuple has at least
 R (q/2)^b common rows. This argument includes padding with isolated rows
 or columns. It uses truncated natural subtraction only inside z_i.
 
-The room condition is necessary for a general bound of this form. For
+One cannot omit any restriction on the sample size. For
 R = b = 2, the two edges of the diagonal matching have density p = 1/2,
 but the pair of distinct columns has no common row, even before
 deletion. This is the smallest case with 1 <= b <= R where the raw
@@ -101,7 +101,7 @@ two orientations is bounded by
       = 384 (log(4K) + 2 log 2)/K.
 
 The two geometric sums have values 1 and 2, respectively. For example,
-K = 65536 makes this coefficient less than 1/2. The sum of sparse
+K = 2^20 as in the paper makes this coefficient less than 1/2. The sum of sparse
 charges is at most 2T^2/K. The dense error is at most 8J n^(7/4).
 Since 2^J r <= 2n and r >= 1, we may bound J by 1 + log_2 n. The ratio
 of this error to T^2 tends to zero by the elementary logarithm versus
@@ -120,4 +120,7 @@ budget and disjoint packing. `Masks/Pack.lean` proves the rank bounds
 and assembles the shells into `Masks.packing` with the two numerical
 inputs made explicit in `Masks/PackScales.lean`.
 `Masks/BandChoice.lean` proves the uniform choice input.
-`PackAudit.lean` prints the axioms of the public results.
+`Masks/BandSum.lean` proves the summation input by bounding the
+logarithms directly as in the paper. The two inputs are applied
+in `Masks.dyadic_packing` in `Masks.lean`. See `PackAudit.lean`
+and `Audit.lean` for the corresponding axiom checks.
