@@ -399,6 +399,7 @@ From this folder, source the repository's tools/lean-env.sh, then run
     lake exe cache get
     lake build
     lake env lean Audit.lean
+    lake env lean GramAudit.lean
 
 The project uses the rational Hadamard definition from the pinned
 after-Young port. The audit covers the border and corner calculations,
@@ -411,8 +412,33 @@ bounds on the pair residual, tail energy, total norm and tail
 contribution. The proof above shows how those bounds arise
 with high probability.
 
-The finite sampling estimates, spectral isolation and their
-asymptotic probability assembly are proved here in writing and
-remain to be formalized. The completion calculation is a finite
-oracle, and an efficient algorithm at the critical scale is open
-in this entry.
+[GramAudit.lean](GramAudit.lean) covers the uniform row sample and its
+Gram estimates. The sample space consists of all subsets of size r and
+`subsetMean` is their arithmetic mean. The exact inclusion probability
+is `inclusion n r v` for a set of size v. The following declarations
+give the finite statements used at the fourth-root scale.
+
+| Estimate | Lean declaration |
+|---|---|
+| Exact expected squared Frobenius norm of W_R | `sampled_frobenius_mean` |
+| Expected D_R and the square of the largest row remainder | `sampled_double_mass_mean_le`, `sampled_remainder_sq_le` |
+| Signed cycle classes and expected squared norm off the diagonal of W_R squared | `cycle_class_shared_shared_le`, `cycle_class_shared_disjoint_le`, `cycle_class_disjoint_disjoint_le`, `sampled_offdiag_mean_le` |
+| Expected exceptional count, overlap count and squared coupling | `sampled_exceptional_count_mean_le`, `sampled_exceptional_overlap_mean_le`, `sampled_coupling_mean_le` |
+| Lower bound for the real Gram quadratic form and eigenvalues on V | `sampled_spectral_isolation`, `sampled_isolated_eigenvalue_lower_bound` |
+| Kernel residual and the location of largest pair coefficients | `sampled_kernel_residual`, `sampled_max_pair_mem_exceptional` |
+| Finite failure probabilities for the Gram thresholds and for exceptional intersections | `sampled_gram_failure_le`, `sampled_exceptional_intersection_failure_le` |
+
+The equality `isolated_pairs_eq_small_pairs` identifies V with the
+sampled pairs whose centered Gram entries against all sampled pairs
+have magnitude at most one half. The eigenvalue bound uses the equation
+on V for a nonzero real vector
+extended by zero on its complement. It gives a lower bound of 1-t
+when the squared diagonal remainder and squared off-diagonal Frobenius
+norm are bounded by d squared and f squared, respectively, and
+1/4+d+f is at most t squared. At t = 3/4 the kernel bound is
+(4k+10e) times the length of the pair coefficients, with k a bound on
+the Frobenius norm of the coupling and e a bound on the norm of the
+erasure perturbation.
+
+The completion calculation is a finite oracle. An efficient algorithm
+at the critical scale is open in this entry.

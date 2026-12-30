@@ -1,8 +1,5 @@
-import WholeLines.CycleSampling
-import WholeLines.Isolation
-import WholeLines.DoubleMass
-import WholeLines.Exceptional
-import WholeLines.Spectral
+import WholeLines.GramProbability
+import WholeLines.IsolationConditions
 
 #print axioms WholeLines.subset_mean_inclusion_count
 #print axioms WholeLines.subset_mean_inclusion
@@ -20,7 +17,6 @@ import WholeLines.Spectral
 #print axioms WholeLines.gram_quadratic_lower_bound
 #print axioms WholeLines.gram_eigenvalue_lower_bound
 #print axioms WholeLines.block_kernel_residual
-
 
 #print axioms WholeLines.full_double_mass_le
 #print axioms WholeLines.full_overlapping_double_mass_le
@@ -60,3 +56,7 @@ import WholeLines.Spectral
 #print axioms WholeLines.sampled_cycle_class_mean
 #print axioms WholeLines.sampled_offdiag_cycle_decomp
 #print axioms WholeLines.sampled_offdiag_mean_le
+
+#print axioms WholeLines.isolated_pairs_eq_small_pairs
+#print axioms WholeLines.sampled_gram_failure_le
+#print axioms WholeLines.sampled_exceptional_intersection_failure_le
