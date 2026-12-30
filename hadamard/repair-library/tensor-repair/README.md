@@ -208,8 +208,13 @@ The audit checks the line inequality, the two-copy lower bound,
 divisibility by four of the sign sum in each block row, and the
 four possible excesses for a strict gain at factor four. Both slack identities, the probability bound for a tile outside
 the equality set, and membership of every order-96 witness tile
-are in the audit. The independent frequency search is described
-above.
+are in the audit. The audit also checks the circulant correlations, the uniformly
+permuted regular law, the Walsh repair description, the design word
+correlations and color counts, and the realification identity. It
+checks the binary character and dyadic exclusion. For the four-slot
+example it checks the uniform law and obstruction. Entry (2,6)
+already detects a nonzero mixed product at shift one for every
+placement and every admissible character row.
 
 From this project directory on Sookie, run:
 
@@ -217,7 +222,8 @@ From this project directory on Sookie, run:
 . ../../../tools/lean-env.sh
 lake exe cache get Mathlib.Tactic Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.LinearAlgebra.Matrix.Kronecker Mathlib.Algebra.Star.Rat \
   Mathlib.Analysis.Convex.Topology Mathlib.Analysis.Convex.Extreme \
-  Mathlib.LinearAlgebra.Basis.VectorSpace Mathlib.Algebra.BigOperators.ModEq
+  Mathlib.LinearAlgebra.Basis.VectorSpace Mathlib.Algebra.BigOperators.ModEq \
+  Mathlib.Basic.Complex.Basic
 lake build
 lake env lean -j1 Audit.lean
 ```

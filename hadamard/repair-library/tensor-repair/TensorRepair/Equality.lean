@@ -125,23 +125,26 @@ theorem J8_inequalityTile_probability {Ω : Type*} [Fintype Ω]
     mul_zero, mul_comm (b := (8 : ℝ)), ← Finset.sum_filter, ← Finset.mul_sum] at hb
   linarith
 
-theorem J8_mixed_equalityTile (p q : Fin 12) :
-    J8_equalityTile (tile J8_factor J8_mixed p q) := by
+theorem J8_mixed_tile (p q : Fin 12) :
+    tile J8_factor J8_mixed p q =
+      if J8_outerA p q = 0 then J8_innerC else J8_innerA := by
   have hpos :
       (J8_outerA p q = J8_factor p q ∧ J8_outerC p q = 0) ∨
       (J8_outerA p q = 0 ∧ J8_outerC p q = J8_factor p q) := by
     unfold J8_outerA J8_outerC
     split <;> simp_all
+  have hf : J8_factor p q ≠ 0 := by
+    rcases J8_factor_hadamard.2.1 p q with h | h <;> simp [h]
+  rcases hpos with ⟨ha, hc⟩ | ⟨ha, hc⟩ <;>
+    ext i j <;>
+    simp [tile, J8_mixed, tensor, ha, hc, hf, ← mul_assoc, ← pow_two,
+      sign_sq (J8_factor_hadamard.2.1 p q)]
+
+theorem J8_mixed_equalityTile (p q : Fin 12) :
+    J8_equalityTile (tile J8_factor J8_mixed p q) := by
   have ha : J8_equalityTile J8_innerA := by unfold J8_equalityTile; decide +kernel
   have hc : J8_equalityTile J8_innerC := by unfold J8_equalityTile; decide +kernel
-  rcases hpos with ⟨ha', hc'⟩ | ⟨ha', hc'⟩
-  · convert ha using 1
-    ext i j
-    simp [tile, J8_mixed, tensor, ha', hc', ← mul_assoc, ← pow_two,
-      sign_sq (J8_factor_hadamard.2.1 p q)]
-  · convert hc using 1
-    ext i j
-    simp [tile, J8_mixed, tensor, ha', hc', ← mul_assoc, ← pow_two,
-      sign_sq (J8_factor_hadamard.2.1 p q)]
+  rw [J8_mixed_tile]
+  split <;> assumption
 
 end TensorRepair
