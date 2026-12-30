@@ -4,7 +4,7 @@
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
 \usepackage[expansion=false]{microtype}
 \usepackage{hyperref}
-\hypersetup{hidelinks,pdftitle={Quaternary Hadamard orders 4m and real Hadamard orders 8P},
+\hypersetup{hidelinks,pdftitle={Quaternary Hadamard orders 4m for almost all odd m},
   pdfauthor={Patrick Farrell}}
 \urlstyle{same}
 \setlength{\emergencystretch}{1.5em}
@@ -17,40 +17,38 @@
 \newcommand{\tr}{^{\mathsf T}}
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 \newcommand{\hexagon}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
-\newcommand{\proofroot}{https://github.com/paf0186/math/tree/ac78e390c7c2e45bfda0fa94bb4d613d35b9fe67}
+\newcommand{\proofroot}{https://github.com/paf0186/math/tree/da4a5a65c2271205ebeb6f59d888e97b6b073339}
 \newcommand{\prooflink}[2]{\href{\proofroot/hadamard/primes-8p/#1}{\code{#2}}}
-\title[Quaternary orders $4m$ and real orders $8P$]{Quaternary Hadamard orders $4m$ for odd $m$ and real Hadamard orders $8P$ for primes}
+\title{Quaternary Hadamard orders $4m$ for almost all odd $m$}
 \author{Patrick Farrell}
 \email{patrick@mulberrytree.us}
 \date{}
 \begin{document}
 \begin{abstract}
-We construct fourth-root Hadamard matrices of order $4m$ for all
-but $o(x)$ odd $m\le x$ in a set of relative density $11/12$.
-A signed symmetry in Young's construction and his divisor estimate
-give this result without a zero hypothesis
-\cite[Theorem~2.1 and Sections~9 and~11]{young}.
-Real expansion gives order $8m$, already covered for almost all
-$m$ by Young's theorem \cite[Theorem~1.1]{young}, and the
-fourth-root orders show that the restriction on ordinary
-real filling at $4m$ depends on the sign alphabet.
-Farrell \cite[Theorem~1]{prime} obtained real orders $4P$ for
-almost all primes $P\equiv1\pmod8$ and $64P$ for almost all
-primes, using dyadic Dirichlet nonvanishing (G). Under (G)
-we obtain $8P$ for almost all $P\equiv1\pmod4$ and $32P$ for
-almost all primes. Under (G) we also obtain fourth-root order $4m$
-for almost all odd integers and at the odd part $m$ of $P-1$
-for almost all primes, with both exceptional proportions bounded
-by $O((\log\log x/\log x)^{3/16})$.
+We construct fourth-root Hadamard matrices of order $4m$ and tiled
+real Hadamard matrices of order $8m$ for almost all odd $m$.
+For almost all primes $P$ both matrices exist at the odd part $m$
+of $P-1$. We obtain real order $32P$ for almost all primes and
+order $8P$ for almost all $P\equiv1\pmod4$. The respective
+exceptional proportions are $O((\log\log x/\log x)^{3/16})$.
+We use a signed symmetry in Young's construction
+\cite[Theorem~2.1]{young} and the power-of-two case of Alp\"oge's
+Dirichlet nonvanishing theorem \cite[p.~1]{alpoge}, \cite{grh}.
+Young obtained real matrices at almost all multiples of eight
+\cite[Theorem~1.1]{young}. Farrell \cite[Theorem~1]{prime}
+obtained order $64P$ for almost all primes and $4P$ for almost
+all $P\equiv1\pmod8$. The latter order is retained here.
+Young's divisor estimate also gives the quaternary result on
+a set of relative density $11/12$ among odd integers, up to
+$o(x)$ exceptions, without using Dirichlet GRH.
 \end{abstract}
 \maketitle
 
 \section{Results}
 
-We obtain fourth-root Hadamard matrices at a positive proportion of
-orders four times an odd integer, and, under dyadic Dirichlet
-nonvanishing, real Hadamard matrices of order $8P$ for almost all
-primes $P\equiv1\pmod4$.
+We construct fourth-root Hadamard matrices of order $4m$ for
+almost all odd $m$ and real Hadamard matrices of order $8P$ for
+almost all primes $P\equiv1\pmod4$.
 
 Write $H(v)$ for the existence of a real sign matrix $A$ of order
 $v$ with $AA\tr=A\tr A=vI$. Write $Q(v)$ for the analogous
@@ -60,37 +58,9 @@ if a witness to $H(2v)$ can be arranged in fixed row and column
 pairs such that each $2\times2$ cell is Hadamard. Equivalently the
 four signs in each cell have product $-1$.
 
-Let $\mathcal A$ be the set of odd integers $m>1$ for which
-$m-1\ne4^h(8t+1)$ for every $h\ge1$ and $t\ge0$. The premise
-\code{YoungDivisorEstimate} is given in Section~\ref{sec:young}.
-It is the successful-divisor estimate of Young
-\cite[Sections~8 to~11]{young} with the reciprocal mass in exponent
-form and quantified over all admissible packet schedules.
-
-\begin{theorem}\label{thm:young}
-Assume \code{YoungDivisorEstimate}. The number of $m\in\mathcal A$
-in $[1,x]$ for which the conjunction $Q(4m)$ and $T(8m)$ fails is
-$o(x)$ as natural $x$ tends to infinity. This implication is formal
-in Lean. Young's unconditional divisor estimate supplies the
-premise by the argument on paper in Section~\ref{sec:young}.
-\end{theorem}
-
-\begin{proposition}\label{prop:density}
-The ratio $\#(\mathcal A\cap[1,x])/\#\{m\in[1,x]:m\text{ odd}\}$
-tends to $11/12$ as natural $x$ tends to infinity. This is formal in
-Lean.
-\end{proposition}
-
-We use (G) of Farrell \cite[Section~1]{prime}. For every power of
-two $q$, including one, every Dirichlet character $\chi$ modulo $q$,
-and every $s\in\mathbb C$ with $\Re s>1/2$, we assume
-$L(s,\chi)\ne0$ whenever $\chi$ is nonprincipal or $s\ne1$.
-This includes imprimitive characters and is the dyadic restriction
-of the nonvanishing statement in \cite[\code{src/Statements.lean}]{grh}.
-
 \begin{samepage}
 \begin{theorem}\label{thm:orders}
-Assume (G). For all but $o(x)$ odd integers $m\in[1,x]$ we have
+For all but $o(x)$ odd integers $m\in[1,x]$ we have
 $Q(4m)$ and $T(8m)$. For all but $o(x/\log x)$ odd primes
 $P\in[1,x]$, write $P=2^jm+1$ with $j\ge1$ and $m$ odd.
 Then $Q(4m)$ and $T(8m)$ hold, as do all applicable rows of the
@@ -114,7 +84,7 @@ over real $x$. The theorem is formal in Lean.
 \end{samepage}
 
 \begin{theorem}\label{thm:rate}
-Assume (G). For the two samples and the same conjunctions as in
+For the two samples and the same conjunctions as in
 Theorem~\ref{thm:orders}, the respective exceptional counts are
 $O(xf(x))$ and $O((x/\log x)f(x))$, where
 \[
@@ -122,6 +92,37 @@ $O(xf(x))$ and $O((x/\log x)f(x))$, where
 \]
 The theorem is formal in Lean.
 \end{theorem}
+
+The analytic input for the two theorems is the following
+restriction of Alp\"oge's proof of Dirichlet GRH
+\cite[p.~1]{alpoge}, \cite[\code{src/Main.lean}]{grh}.
+We use (G) in the notation of Farrell \cite[Section~1]{prime}.
+For every power of two $q$, including one, every Dirichlet
+character $\chi$ modulo $q$, and every $s\in\mathbb C$ with
+$\Re s>1/2$, we have $L(s,\chi)\ne0$ whenever $\chi$ is
+nonprincipal or $s\ne1$. This includes imprimitive characters.
+
+There is also a proof for a subset of the odd integers using
+Young's divisor estimate independently of Dirichlet GRH. Let $\mathcal A$
+be the set of odd $m>1$ for which $m-1\ne4^h(8t+1)$ for every
+$h\ge1$ and $t\ge0$. The premise \code{YoungDivisorEstimate}
+is Young's successful-divisor estimate \cite[Sections~8 to~11]{young}
+in exponent form for every admissible schedule, as specified in
+Section~\ref{sec:young}.
+
+\begin{theorem}\label{thm:young}
+Assume \code{YoungDivisorEstimate}. The number of $m\in\mathcal A$
+in $[1,x]$ for which the conjunction $Q(4m)$ and $T(8m)$ fails is
+$o(x)$ as natural $x$ tends to infinity. This implication is formal
+in Lean. Young's unconditional divisor estimate supplies the
+premise by the argument on paper in Section~\ref{sec:young}.
+\end{theorem}
+
+\begin{proposition}\label{prop:density}
+The ratio $\#(\mathcal A\cap[1,x])/\#\{m\in[1,x]:m\text{ odd}\}$
+tends to $11/12$ as natural $x$ tends to infinity. This is formal in
+Lean.
+\end{proposition}
 
 The order $8P$ in Theorem~\ref{thm:orders} covers the class
 $P\equiv5\pmod8$, for which Farrell \cite[Theorem~1]{prime} gave
@@ -131,9 +132,9 @@ requires a count at prime predecessors. Young's integer bound
 \cite[Theorem~1.1]{young} alone could allow exceptions at every
 odd part of $P-1$ for a fixed $j$.
 
-For almost all $m\in\mathcal A$ the quaternary density theorem
-gives matrices at orders $4\bmod8$, where ordinary real filling
-has the restriction proved in Section~\ref{sec:wall}. The entries
+The fourth-root results concern orders $4\bmod8$, where
+ordinary real filling has the restriction proved in
+Section~\ref{sec:wall}. The entries
 record $2\times2$ rotation cells in real order $8m$. Thus the
 obstruction to ordinary filling at $4m$ depends on the real
 sign alphabet. A real matrix at $4m$ would itself give $Q(4m)$.
@@ -146,8 +147,9 @@ The quaternary conjecture asks for $Q(v)$ at every even
 order $v$. See the review of Turyn \cite[zbMATH review]{turyn}
 and the account of Seberry's conjecture by Egan et al.\
 \cite[Section~5.3, Problem~8]{eklo}. To our knowledge
-Theorem~\ref{thm:young} is the first theorem giving $Q(4m)$
-on a set of odd $m$ of positive lower density.
+Theorem~\ref{thm:orders} is the first theorem giving $Q(4m)$
+for almost all odd $m$. We also know of no earlier result
+giving positive lower density among odd $m$ at order $4m$.
 Young's theorem \cite[Theorem~1.1]{young} already gives
 $Q(8m)$ for almost all $m$ by inclusion of the real signs.
 The exponents in the asymptotic quaternary constructions of
@@ -623,7 +625,7 @@ follow by tiling the respective complex outputs and doubling
 the real orders by Walsh matrices as needed. This uses the
 same successful odd part for every applicable row.
 
-\section{Counting under (G)}\label{sec:count}
+\section{Counting the exceptions}\label{sec:count}
 
 \subsection*{The cofactor test}
 
@@ -666,9 +668,9 @@ It gives $H(8m_0)$ at the odd part $m_0$ of $r-1$. Since
 $8\mid r-1$, Walsh multiplication gives $H(r-1)$, and the
 real transfer in \cite[Section~8, equation~(8)]{prime} gives
 $H(4r)$. This eligibility test only uses the earlier real result.
-By Farrell \cite[Proposition~2 and Section~9.3]{prime}, (G)
-bounds misses of the original test by
-$O((y/\log y)\exp(-\sqrt{\log\log y}))$ up to $y$. The omitted
+By Farrell \cite[Proposition~2 and Section~9.3]{prime}, the
+nonvanishing theorem bounds misses of the original test up to $y$
+by $O((y/\log y)\exp(-\sqrt{\log\log y}))$. The omitted
 primes have convergent reciprocal sum by partial summation.
 Imposing any fixed lower threshold on the original blocks
 changes this sum by at most a finite amount.
@@ -742,8 +744,8 @@ $O(Xf(X))$ integers in the block avoiding $\mathcal T_a$.
 
 If $m$ has a divisor in the chosen set and no passing one,
 charge it to a failing pair $(m,r)$. The cofactor failure
-bound of Farrell \cite[Sections~5 and~9.1]{prime}, under (G)
-on the extended grid, is $O((X/R)/\mathcal L^4)$ per scale
+bound of Farrell \cite[Sections~5 and~9.1]{prime}
+on the extended grid is $O((X/R)/\mathcal L^4)$ per scale
 for cofactors in the required interval. Before requiring
 $2^jm+1$ to be prime the charge is at most
 \[
@@ -768,7 +770,7 @@ The discarded terms fit the claimed bounds. The transfers in
 Section~\ref{sec:transfer} then give Theorem~\ref{thm:rate},
 and $f(x)\to0$ gives Theorem~\ref{thm:orders}.
 
-\section{The density result without (G)}\label{sec:young}
+\section{A density proof from Young's divisor estimate}\label{sec:young}
 
 \subsection*{Young's divisor estimate}
 
@@ -802,25 +804,18 @@ on paper. The formal implication uses only the exponent form
 and the failure bound stated at the start of
 \cite[Section~9]{young} and proved in Section~11.
 
-For the schedule quantifier, Young's estimates in
-\cite[Sections~8 to~11]{young} use the packet order only through
-the common dyadic modulus at each $X$ and its size. In
-Lemma~9.1 there, $e>Y>H_R$ is coprime to $H_R M$, and the
-incomplete period error $O(Y^8H_R M/(X/R))$ tends to zero.
-The factor $\varphi(M)^2$ in the mean square is absorbed since
-$Y$ exceeds every fixed power of $\mathcal L$. In Lemma~9.2 the
-shift differences have the same odd prime factors as their
-index differences since the step $M$ is dyadic. The diagonal
-cost $O(M\mathcal L^2/H_R)$ is negligible and the moduli
-$dM$ for $d$ one or prime have at most two distinct prime
-factors. Sections~10.1 and~10.2 use $M\le\mathcal L$ eventually
-and the reduced classes $2d-1$ modulo $M$. The class stays
-fixed as the divisor varies because $r\equiv1\pmod M$.
-The powers of $\mathcal L$ lost in the mean squares and the
-sum over classes are absorbed by taking a larger saving there.
-Section~11 then uses this same modulus in both divisor
-moments. These checks apply at each $X$ and require the same
-modulus on every scale at that $X$.
+Young's count in \cite[Sections~8 to~11]{young} extends to
+these schedules because it uses only the common dyadic modulus
+at each $X$ and its growth bound. In Lemma~9.1, $e>Y>H_R$ is
+coprime to $H_R M$, and the error $O(Y^8H_R M/(X/R))$ tends to
+zero. In Lemma~9.2 the shifts have dyadic step $M$ and the
+diagonal cost $O(M\mathcal L^2/H_R)$ is negligible. Sections~10.1
+and~10.2 use $M\le\mathcal L$ eventually and the reduced class
+$2d-1\bmod M$, fixed across divisors because $r\equiv1\pmod M$.
+Losses that are powers of $\mathcal L$ are absorbed by the
+savings there. Section~11 uses this same modulus in both divisor
+moments. Once the common modulus is dyadic, these bounds
+use only its stated growth condition.
 
 \subsection*{The congruence and the density}
 
@@ -936,12 +931,39 @@ of order $m+1$. Requiring it at almost all such $m$ would
 already require skew Hadamard matrices at almost all orders
 $4t$ with $t$ odd, by taking $m=4t-1$.
 
+Turyn's expansion \cite[Theorem~1]{wallis} gives $H(4m)$ from
+$Q(2m)$. Compressing real rotation cells, as in this paper, would
+require such cells at real order $4m$. An ordinary real fill
+at that order would already require the labelled matrix
+equivalent to $H(4m)$.
+
+At order $2m$ with $m$ odd, a direct ordinary fill over the
+fourth roots must have one class or width one. For the
+argument on paper, write $2m=tb$ and let the labelled
+weighing matrix $W$ have entries zero or fourth
+roots, one nonzero per class in each row, and $WW^*=tI$.
+Consider a filling block with $b>1$. Reduction of the inner
+product of two of its rows in
+$\mathbb Z[i]/(1+i)\cong\mathbb F_2$ sends each fourth root to
+one, so orthogonality requires $b$ even. Then $t$ is odd.
+The reduction of $W$ is invertible by $WW^*=tI$ and sends
+each class indicator to the all-ones vector. This forces $t=1$.
+With one class the filling block must have order $2m$. With
+width one the weighing matrix itself is already a quaternary
+Hadamard matrix of order $2m$.
+
+This leaves open whether constructions with other arrangements
+of blocks can give $Q(2m)$ for almost all odd $m$.
+Proposition~\ref{prop:half} reaches $Q(2P)$ at primes
+$P\equiv1\pmod4$ when $Q((P-1)/2)$ exists, using a
+conference matrix.
+
 A continuation would need a second component available at
 almost all orders that can combine with a multiple of eight
 matrix without losing the factor of two needed at $4m$.
 The results here supply structured matrices for almost all odd
-parts under (G), and for almost all $m\in\mathcal A$ using
-Young's unconditional estimate. Those matrices can serve as
+parts. Young's divisor estimate supplies them for almost all
+$m\in\mathcal A$ without using Dirichlet GRH. Those matrices can serve as
 one component if a second construction can use their rotation
 cells.
 
@@ -952,7 +974,7 @@ The \href{\proofroot}{Lean repository} contains the proofs at
 the following revisions of \code{paf0186/math} and Mathlib,
 respectively.
 \begin{quote}
-\code{ac78e390c7c2e45bfda0fa94bb4d613d35b9fe67}\\
+\code{da4a5a65c2271205ebeb6f59d888e97b6b073339}\\
 \code{3b556f815b813d7d43e156c4ffc2c07abb413ce0}.
 \end{quote}
 Paths below are relative to \code{hadamard/primes-8p}.
@@ -965,16 +987,15 @@ The asymptotic and transfer declarations are in
 \code{Young.SignedOrders}, with the one qualification given
 below. The package audit files are under \code{package/Package/}.
 \begin{itemize}
+\item Theorem~\ref{thm:orders} is \code{signedOrdersClosed}
+  and Theorem~\ref{thm:rate} is \code{signedRateOrdersClosed},
+  both in \prooflink{package/Package/Closed.lean}{Closed.lean}.
+  \prooflink{package/Package/ClosedAudit.lean}{ClosedAudit.lean}
+  checks both declarations and the imported nonvanishing theorem.
 \item Theorem~\ref{thm:young} is \code{young_almost_odd_tiled}
   and Proposition~\ref{prop:density} is \code{young_admissible_density}.
   Both are in \prooflink{package/Package/Young.lean}{Young.lean} and
   checked by \prooflink{package/Package/FinalAudit.lean}{FinalAudit.lean}.
-\item Theorem~\ref{thm:orders} is \code{signedOrders}, in
-  \prooflink{package/Package/Orders.lean}{Orders.lean}.
-  Theorem~\ref{thm:rate} is \code{signedRateOrders}, in
-  \prooflink{package/Package/RateOrders.lean}{RateOrders.lean}.
-  Both are checked by
-  \prooflink{package/Package/FinalAudit.lean}{FinalAudit.lean}.
 \item Theorem~\ref{thm:signed} is \code{signedWidth}.
   Proposition~\ref{prop:cells} is \code{cells} and \code{quaternary}.
   Their namespace is \code{Young.Eight.Rows.Signed} and
@@ -998,23 +1019,28 @@ below. The package audit files are under \code{package/Package/}.
   \prooflink{package/Package/FinalAudit.lean}{FinalAudit.lean}.
 \end{itemize}
 
-\code{Young.PrimeOrders.G} is the explicit premise of both
-theorems under (G). Theorem~\ref{thm:young} takes
-\code{YoungDivisorEstimate} as its only premise. The final
-package audit prints its definition along with the sample
-and matrix definitions. In particular, \code{Tiled v} counts
-$v$ pairs per axis and denotes real order $2v$. The remaining
-finite construction and the density calculation have no
-analytic premise. The discussion of ordinary real filling in
-Section~\ref{sec:wall} is on paper. The project
-\prooflink{package/status.md}{status.md} lists the supporting
-declarations and audits.
+\code{dyadicG} specializes \code{LFunction_ne_zero_of_half_lt_re}
+to (G). The supporting proofs are \code{signedOrders} in
+\prooflink{package/Package/Orders.lean}{Orders.lean} and
+\code{signedRateOrders} in
+\prooflink{package/Package/RateOrders.lean}{RateOrders.lean}.
+Theorem~\ref{thm:young} takes \code{YoungDivisorEstimate} as
+its only premise. The final package audit prints the definitions
+it uses. For instance, \code{Tiled v} denotes real order $2v$.
+Section~\ref{sec:wall} is on paper.
+See \prooflink{package/status.md}{status.md} for the supporting audits.
 
 \begin{thebibliography}{99}
 
+\bibitem{alpoge}
+L. Alp\"oge, Untitled note on the Riemann hypothesis.
+\href{https://alpo.ge/remark.pdf}{alpo.ge/remark.pdf}, 20 November 2026.
+The proof is the Lean development \cite{grh}.
+
 \bibitem{grh}
 L. Alp\"oge and Lean community contributors,
-Riemann hypothesis in Lean.
+A Lean proof of the Riemann hypothesis and of GRH for Dirichlet
+$L$-functions.
 \href{https://github.com/leanprover-community/riemann-hypothesis/tree/cd181234705059a5719c24808d66945e79a23cab}{Revision cd18123}, 2026.
 Theorem \code{LFunction_ne_zero_of_half_lt_re} in \code{src/Main.lean},
 statement in \code{src/Statements.lean}.
