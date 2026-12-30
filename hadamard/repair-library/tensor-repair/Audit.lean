@@ -177,3 +177,27 @@ import TensorRepair
 #print axioms TensorRepair.J8_four_law
 #print axioms TensorRepair.J8_four_translation_obstruction
 #print axioms TensorRepair.J8_four_translation_entry
+
+#print TensorRepair.FourWords.masks
+#print TensorRepair.FourWords.codes
+#print TensorRepair.FourWords.position
+#print TensorRepair.FourWords.word
+#print TensorRepair.FourWords.matrix
+#print TensorRepair.FourWords.total
+#print TensorRepair.FourWords.correlation
+#check @TensorRepair.FourWords.same_factor
+#print axioms TensorRepair.FourWords.same_factor
+#check @TensorRepair.FourWords.sums
+#print axioms TensorRepair.FourWords.sums
+#check @TensorRepair.FourWords.counts
+#print axioms TensorRepair.FourWords.counts
+#check @TensorRepair.FourWords.correlations
+#print axioms TensorRepair.FourWords.correlations
+#check @TensorRepair.FourWords.hadamard
+#print axioms TensorRepair.FourWords.hadamard
+#check @TensorRepair.FourWords.column
+#print axioms TensorRepair.FourWords.column
+#check @TensorRepair.FourWords.row
+#print axioms TensorRepair.FourWords.row
+#check @TensorRepair.FourWords.cost
+#print axioms TensorRepair.FourWords.cost

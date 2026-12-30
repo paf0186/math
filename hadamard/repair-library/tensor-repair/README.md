@@ -168,8 +168,14 @@ do not give a gap for this tensor infimum.
 Run `python3 verify_witness.py` with NumPy. It reconstructs the
 order-twelve factor and the order-96 witness from fixed data,
 checks both Grams and all tile line sums, and counts the edits.
-It verifies both the short two-tile witness in Lean and the
-independent four-word witness found by the search.
+Lean checks both the short two-tile witness and the independent
+four-word witness. In the namespace `FourWords`, `same_factor`
+identifies the outer factor, `correlations` and `hadamard` check
+orthogonality, and `column`, `row` and `counts` give 48 tiles of
+line sum four and 96 of line sum two after correcting their signs.
+The theorem `cost` gives 3072 edits. The proof uses the displayed
+masks directly and does not depend on the search history.
+
 `python3 search_goethals_seidel.py` reproduces the original
 independent Fourier search with a fixed seed. That search uses
 four complementary words on Z/3 times F2^3. Its frequency

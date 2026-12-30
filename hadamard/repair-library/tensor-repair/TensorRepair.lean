@@ -14,3 +14,4 @@ import TensorRepair.Translation
 import TensorRepair.Examples
 import TensorRepair.Permuted
 import TensorRepair.FourSlots
+import TensorRepair.FourWordProof
