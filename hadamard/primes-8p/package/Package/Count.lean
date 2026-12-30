@@ -254,14 +254,15 @@ private theorem count_prime (orig : BadCofactors .original)
     _ = (C+D)*rate .original x * (x/log x) := by ring
     _ <= _ := mul_le_mul_of_nonneg_right e pos
 
-/- The arithmetic large sieve from Farrell 2612.09452, Theorem 2.5,
-   needs only prime moduli here. Each divisor excludes residue zero. -/
-private theorem integer_avoidance {X : Nat} {T : Finset Nat}
-    (xp : 0 < X) (qp : 0 < Upper.limit X) (ht : SieveSet X T) :
-    ((avoids (Ico X (2*X)) T).card : Real) * massT T <= 72*X := by
+/- Apply Farrell 2612.09452, Theorem 2.5, with residue zero excluded
+   at the primes in T. -/
+theorem integer_sieve {X Q : Nat} {T : Finset Nat} (xp : 0 < X) (qp : 0 < Q) :
+    ((avoids (Ico X (2*X)) T).card : Real) *
+      ((Icc 1 Q).filter Squarefree).sum
+        (Sieve2.hfac fun p : Nat => if Membership.mem T p then 1 else 0) <=
+      36 * ((X : Real) + (Q : Real)^2) := by
   let B := avoids (Ico X (2*X)) T
   let A := B.image fun m : Nat => (m : Int)
-  let Q := Upper.limit X
   let w := fun p : Nat => if Membership.mem T p then 1 else 0
   have span : forall n, Membership.mem A n -> (X : Int)-1 < n /\ n <= (X : Int)-1+X := by
     intro n hn
@@ -299,6 +300,20 @@ private theorem integer_avoidance {X : Nat} {T : Finset Nat}
       omega
   have sieve := Sieve2.arith_large_sieve A ((X : Int)-1) (N := X) (Q := Q)
     span qp xp w (fun p pr _ => And.intro (wlt pr) (residues p pr))
+  have cardA : A.card = B.card := card_image_of_injective _ Nat.cast_injective
+  rw [cardA] at sieve
+  exact sieve
+
+private theorem integer_avoidance {X : Nat} {T : Finset Nat}
+    (xp : 0 < X) (qp : 0 < Upper.limit X) (ht : SieveSet X T) :
+    ((avoids (Ico X (2*X)) T).card : Real) * massT T <= 72*X := by
+  let B := avoids (Ico X (2*X)) T
+  let Q := Upper.limit X
+  let w := fun p : Nat => if Membership.mem T p then 1 else 0
+  have wlt {p : Nat} (pr : p.Prime) : w p < p := by
+    have := pr.two_le
+    unfold w
+    split <;> omega
   have included (p : Nat) (hp : Membership.mem T p) :
       Membership.mem ((Icc 1 Q).filter Squarefree) p := by
     have grid := ht p hp
@@ -314,20 +329,18 @@ private theorem integer_avoidance {X : Nat} {T : Finset Nat}
         prod_nonneg fun p hp => by
           have lt := wlt (Nat.prime_of_mem_primeFactors hp)
           exact div_nonneg (by positivity) (sub_nonneg.mpr (by exact_mod_cast lt.le)))
-  have cardA : A.card = B.card := card_image_of_injective _ Nat.cast_injective
-  rw [cardA] at sieve
   have bound : (Q : Real)^2 <= X := by
     exact_mod_cast (Nat.pow_le_pow_right qp (by decide : 2 <= 10)).trans (Upper.limit_pow X)
   calc
     _ <= (B.card : Real) * ((Icc 1 Q).filter Squarefree).sum (Sieve2.hfac w) :=
       mul_le_mul_of_nonneg_left low (by positivity)
-    _ <= 36 * ((X : Real) + (Q : Real)^2) := sieve
+    _ <= 36 * ((X : Real) + (Q : Real)^2) := integer_sieve xp qp
     _ <= _ := by linarith
 
 /- Charge every missed hit that has a divisor to a failed cofactor.
    The argument of PrimeOrders.Primes.block_charge uses the same
    cover for prime samples. -/
-private theorem integer_charge (cost : BadCofactors .extended) :
+theorem integer_charge (cost : BadCofactors .extended) :
     Filter.Eventually (fun X : Nat => Dyadic X -> forall T : Finset Nat,
       (forall p, Membership.mem T p -> Exists fun r => InScale .extended X p r) ->
       (((Ico X (2*X)).filter fun m => Not (PrimeOrders.Primes.hits .extended X m T)).card : Real) <=
@@ -387,7 +400,7 @@ private theorem integer_charge (cost : BadCofactors .extended) :
       linarith
     _ = _ := by field_simp; ring
 
-private def oddBlockMisses (b X : Nat) :=
+def oddBlockMisses (b X : Nat) :=
   (Ico X (2*X)).filter fun m => Odd m /\ Not (Hit b m)
 
 private theorem odd_block (orig : BadCofactors .original)
