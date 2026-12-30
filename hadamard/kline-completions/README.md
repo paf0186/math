@@ -34,6 +34,9 @@ section. The best completion allowing arbitrary new cores is open here.
 [Further calculations](TAILS.md) give a second obstruction for mixed
 directions when the first cores form a basis and the surplus is large.
 
+The [Lean inventory](../near-miss/levels/LEAN-STATUS.md) lists the audited statements,
+checked computations and remaining external inputs.
+
 ## Lean
 
 Use Lean `v4.38.0-rc2` and Mathlib `3b556f8`. The Lake manifest pins

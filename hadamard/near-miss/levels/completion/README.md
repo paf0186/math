@@ -12,6 +12,9 @@ pair of rows. These rows are mutually orthogonal. We ask for a
 Hadamard matrix agreeing with X on the chosen rows in their
 original positions. All other entries may change.
 
+The [Lean inventory](../LEAN-STATUS.md) lists the audited statements,
+checked computations and remaining external inputs.
+
 ## Counterexamples
 
 The table gives the maximum over every transversal of the indicated

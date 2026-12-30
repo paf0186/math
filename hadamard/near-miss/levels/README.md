@@ -11,6 +11,9 @@ squares of all entries of A, equally of B. Distance counts different
 entries in fixed labels. A claim about every Hadamard target does
 not assume that a target exists.
 
+The [Lean inventory](LEAN-STATUS.md) lists the audited statements,
+checked computations and remaining external inputs.
+
 ## General results
 
 Assume n >= 12. Each of the following results has a Lean proof.

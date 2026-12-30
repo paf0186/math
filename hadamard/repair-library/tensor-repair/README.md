@@ -19,6 +19,9 @@ available at every further Hadamard multiple by tensoring the repair
 and the input with the same Hadamard matrix. In particular the strict
 gain for J persists at every such multiple of twelve.
 
+The [Lean inventory](../../near-miss/levels/LEAN-STATUS.md) lists the audited statements,
+checked computations and remaining external inputs.
+
 ## The relaxation
 
 For any repaired Hadamard H of order tn, multiply its block H_pq by
