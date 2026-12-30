@@ -17,7 +17,7 @@ open Completions
 #print Had
 #print row
 #print choice
-#print residual
+#print Completions.residual
 #print separated
 #print Parameters
 #print scale

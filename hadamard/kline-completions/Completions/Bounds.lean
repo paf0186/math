@@ -35,18 +35,24 @@ lemma window_gap {N m x y : Real} (hn : 0 <= N) (hy : 0 <= y) (hl : 61*N <= 64*x
   have c := square_mono hx hu
   nlinarith [sq_nonneg N]
 
-theorem scaled_cross (B : Blocks h t s u) (hw : Sizes B w r e)
+/-- The last comparison for a single row needs no surplus or padding bounds. -/
+theorem scaled_cross (B : Blocks h t s u) (width : w = t*h + (s+u))
+    (left : h <= s) (right : h <= u)
+    (lam : 4*B.mu + (t:Int)*s = w) (lam' : 4*B.nu + (t:Int)*u = w)
     {a b : Fin h -> Int} (hab : choice a b) {y : Fin s -> Int} {z : Fin u -> Int}
     (hy : IsSignVec y) (hz : IsSignVec z) :
-    (t:Int)*sqn (B.A.mulVec (row B.v B.v' a b y z)) <= 8*(w:Int)^2 := by
-  have wid : (w:Int) = t*h + ((s:Int)+u) := by exact_mod_cast hw.width
-  have hs : (t:Int)*s <= w := by linarith [hw.lam, B.pm]
-  have hu : (t:Int)*u <= w := by linarith [hw.lam', B.pn]
+    (t:Int)*sqn (B.A.mulVec (row B.v B.v' a b y z)) <=
+      (t:Int)*(2*t*(4*B.mu*sqn a + 4*B.nu*sqn b + (s:Int)^2 + (u:Int)^2)) /\
+    (t:Int)*(2*t*(4*B.mu*sqn a + 4*B.nu*sqn b + (s:Int)^2 + (u:Int)^2)) <=
+      8*(w:Int)^2 := by
+  have wid : (w:Int) = t*h + ((s:Int)+u) := by exact_mod_cast width
+  have hs : (t:Int)*s <= w := by linarith [lam, B.pm]
+  have hu : (t:Int)*u <= w := by linarith [lam', B.pn]
   have ht : (t:Int)*h <= w := by linarith
-  have hl : (t:Int)*h <= (t:Int)*s := by gcongr; exact hw.left
-  have hr : (t:Int)*h <= (t:Int)*u := by gcongr; exact hw.right
-  have hm : 4*B.mu <= (s:Int)+u := by linarith [hw.lam]
-  have hn : 4*B.nu <= (s:Int)+u := by linarith [hw.lam']
+  have hl : (t:Int)*h <= (t:Int)*s := by gcongr
+  have hr : (t:Int)*h <= (t:Int)*u := by gcongr
+  have hm : 4*B.mu <= (s:Int)+u := by linarith [lam]
+  have hn : 4*B.nu <= (s:Int)+u := by linarith [lam']
   have ab : 4*B.mu*sqn a + 4*B.nu*sqn b <= ((s:Int)+u)*h := by
     rw [<- choice_norm hab, mul_add]
     exact add_le_add (mul_le_mul_of_nonneg_right hm (sqn_nonneg a))
@@ -55,8 +61,9 @@ theorem scaled_cross (B : Blocks h t s u) (hw : Sizes B w r e)
     mul_le_mul (by linarith) ht (by positivity) (by positivity)
   have hb := mul_le_mul_of_nonneg_left (cross_bound B (a := a) (b := b) hy hz)
     (show 0 <= (t:Int) by positivity)
-  linarith only [hb, mul_le_mul_of_nonneg_left ab (sq_nonneg (t:Int)), main,
-    square_mono (by positivity) hs, square_mono (by positivity) hu]
+  exact And.intro hb (by
+    linarith only [mul_le_mul_of_nonneg_left ab (sq_nonneg (t:Int)), main,
+      square_mono (by positivity) hs, square_mono (by positivity) hu])
 
 abbrev Extra (h t s u : Nat) := Matrix (Fin (s+u)) (Col h t s u) Int
 

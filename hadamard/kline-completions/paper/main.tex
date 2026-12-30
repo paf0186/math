@@ -116,7 +116,8 @@ Use the notation of Kline \cite[Sections 2 and 5]{K} and
 Here $P_j$ consists of $h$ rows of a Hadamard matrix of order $s_j$,
 so $P_jP_j\tr=s_jI_h$. The $v_0,v_1$ are orthogonal sign columns
 of length $t$. In Kline's coordinates $v_0$ is constant and $v_1$
-splits the block into two equal halves. For $j=0,1$ we have
+splits the block into two equal halves. For $j=0,1$ there are
+integer matrices $T_j$ satisfying
 \[
  S(a\otimes v_j)=(2T_ja)\otimes v_j,\qquad
  4T_j\tr T_j=4T_jT_j\tr=\lambda_j I_h,\qquad
@@ -326,7 +327,8 @@ Theorem~\ref{main} & Kolpakov.lean & \texttt{unrestricted} \\
  & Orders.lean & \texttt{kline\_completion}, \texttt{any\_tails}, \texttt{all\_orders} \\
 Proposition~\ref{corner} & Truncation.lean & \texttt{corner\_error}, \texttt{truncate} \\
  & Profile.lean & \texttt{corner\_pair}, \texttt{corner\_profile}, \texttt{corner\_row\_bound} \\
-Lemma~\ref{row} & Rows.lean & \texttt{cross\_identity}, \texttt{cross\_bound}, \texttt{separated\_lower} \\
+Lemma~\ref{row} & Rows.lean & \texttt{old\_new}, \texttt{cross\_identity}, \texttt{cross\_bound} \\
+ & Rows.lean & \texttt{separated\_lower} \\
  & Bounds.lean & \texttt{scaled\_cross} \\
 Proposition~\ref{finite} & Patterns.lean & \texttt{patterns} \\
  & Energy.lean & \texttt{stack\_energy}, \texttt{tensor\_energy} \\
@@ -371,7 +373,8 @@ checked and modified the completion argument, proved the separated
 lower bound, wrote the draft and integrated the Lean proofs.
 Codex agents (\texttt{gpt-6.2-sol}) contributed the pattern proof
 and the tail and surplus arguments and their Lean proofs.
-This draft has not had human expert review.
+A separate Codex agent (\texttt{gpt-6.3-astra}) compared the Lean
+statements with the paper. This draft has not had human expert review.
 
 \begin{thebibliography}{10}
 \raggedright

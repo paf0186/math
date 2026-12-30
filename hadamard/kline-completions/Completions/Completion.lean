@@ -68,7 +68,12 @@ theorem complete (hw : Sizes B w r e) (hc : Young.H h) (ht : Young.H (s+u+e)) :
     exact Exists.intro (a i) (Exists.intro (b i) (Exists.intro (y i) (Exists.intro (z i)
       (And.intro (hab i) (And.intro (hsep i) (And.intro (hy i) (And.intro (hz i) rfl)))))))
   next =>
-    apply total_upper B hw Z (fun i => scaled_cross B hw (hab i) (hy i) (hz i))
+    apply total_upper B hw Z
+    next =>
+      intro i
+      have pair := scaled_cross B hw.width hw.left hw.right hw.lam hw.lam'
+        (hab i) (hy i) (hz i)
+      exact pair.1.trans pair.2
     have he (i : Fin (s+u)) : Z i = row B.v B.v' (a i) (b i) (y i) (z i) := rfl
     simp only [energy, he, row_dot B.hv B.hv' B.ho]
     exact hp
