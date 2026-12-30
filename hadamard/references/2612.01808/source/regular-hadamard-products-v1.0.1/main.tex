@@ -1,0 +1,397 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=17pt,footskip=27pt]{geometry}
+\input glyphtounicode
+\pdfgentounicode=1
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142E45}
+\definecolor{sea}{HTML}{056559}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Regular Hadamard matrices from products of two prime powers},pdfauthor={Jeffery Kline}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Regular Hadamard matrices from products of two prime powers}
+\fancyhead[R]{\small\sffamily\color{sea}Version 1.0.1}
+\fancyfoot[C]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\one}{\mathbf1}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\parthead}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\textcolor{ink}{#1}}{#1}}}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\parskip}{2.5pt}
+\setlength{\parindent}{1.2em}
+\emergencystretch=1.2em
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+{\LARGE\bfseries\color{ink}Regular Hadamard matrices from products\\[4pt]of two prime powers\par}
+\vspace{10pt}
+{\large Jeffery Kline}\\[4pt]
+{\small December 13, 2026\quad Version 1.0.1\quad\href{https://doi.org/10.5281/zenodo.25166454}{doi:10.5281/zenodo.25166454}}
+\end{center}
+\begin{abstract}
+We construct regular Hadamard matrices of order $4(pr)^2$ whenever $p$ and $r$ are prime powers congruent to $3$ modulo $8$. The Kronecker product of regular matrices of orders $4p^2$ and $4r^2$ has order $16(pr)^2$, four times as large. We instead combine a concentrated system of $T$-matrices on one finite plane with four sign functions on another before forming the Hadamard matrix. One identity between cross-correlations of the four sign functions makes the construction work with every concentrated system on a finite abelian group. For this product formula the identity is also necessary when the system has odd order greater than one. This gives regular Hadamard matrices of order $4(tr)^2$ whenever $t$ admits a concentrated system and $r$ is a prime power congruent to $3$ modulo $8$, or $r=7$ or $23$. The values $t=23$ and $t=311$ are examples. For each prime power $q$ congruent to $3$ modulo $8$, the same data give weakly amicable $T$-matrices of order $q^2$ in the sense of Holzmann and Kharaghani, and hence orthogonal designs of order $8q^2$ in eight variables, each of weight $q^2$ (Plotkin arrays). Theorem~1 and the case $t=23$ give regular Hadamard matrices of order $4k^2$ for nine parameters $k$ between $209$ and $989$ that Xia, Xia and Seberry listed as undetermined in 2007; we found no later construction of these orders in the sources we searched, and we believe they are new. Among products of two distinct primes, the first construction covers an asymptotic fraction $1/16$. Theorem~1, and the six orders it gives among these nine, are formalized in Lean~4.
+\end{abstract}
+\sect{Introduction}
+We construct regular Hadamard matrices at composite parameters by combining two finite fields without increasing the power of two in the order. For example, our construction combines $11$ and $19$ to give order $4\cdot209^2=174\,724$. The same two tables work for every pair in the following theorem.
+
+A Hadamard matrix $H$ of order $n$ has entries $\pm1$ and satisfies $HH\tr=nI$. It is \emph{regular} if all row and column sums have a common value $s$. Then $s^2=n$. Allowing an overall change of sign, we take $s>0$. For $n>1$ we write $n=4k^2$ and call $k$ the \emph{Menon parameter}. Equivalently, $(J-H)/2$, with $J$ the all-ones matrix, is the incidence matrix of a symmetric $2$-$(4k^2,2k^2-k,k^2-k)$ design, with the usual trivial interpretation for $k=1$.
+
+Write $\Q$ for the set of prime powers congruent to $3$ modulo $8$.
+\begin{theorem}\label{main}
+For every $p,r\in\Q$ there is a regular Hadamard matrix of order $4(pr)^2$ with common sum $2pr$. The two prime powers may coincide.
+\end{theorem}
+For an abelian group $V$ of order $t^2$, a \emph{concentrated} system of $T$-matrices is specified by a function $U$ taking signed coordinate vectors in $\mathbb R^4$ as values, with
+\[
+ \sum_x U(x)=te_0,\qquad \sum_x U(x)\tr U(x+y)=t^2\mathbf1_{\{0\}}(y).
+\]
+The four matrices have entries $U_i(v-u)$ indexed by $u,v\in V$. Their supports partition $V\times V$.
+\begin{theorem}\label{second}
+Suppose $t$ admits such a system. Then there is a regular Hadamard matrix of order $4(tr)^2$ for every $r\in\Q\cup\{7,23\}$ and for every prime power $r\equiv1\pmod4$.
+\end{theorem}
+\noindent The last case is classical. For $r\in\Q$, the gain is that a single construction at $r$ works with any such $t$. Section~\ref{eight} supplies examples beyond $\Q$. Section~\ref{weaksec} uses the same four-class data to construct orthogonal designs. Section~\ref{sec:lean} describes the Lean formalization.
+
+\parthead{Orders believed to be new.} The products $209$, $473$, $649$, $737$, $817$ and $913$ given by Theorem~\ref{main} are all the products of two distinct primes greater than $3$ and congruent to $3$ modulo $8$ below $1000$; Theorem~\ref{second} with $t=23$ adds $253$, $437$ and $989$. Xia, Xia and Seberry list all nine among the undetermined parameters below $1000$~\cite[Section~4.2]{XXS07}. In the sources we searched (Section~\ref{comparison}) we found no later construction of these orders, from $4\cdot209^2=174\,724$ to $4\cdot989^2=3\,912\,484$, and we believe they are new. All nine are also among the $111$ values of $k<1000$ that Crnkovi\'c listed as undetermined in 2018~\cite[Section~5]{Crn}. Above $1000$ no list records which parameters are open. The larger parameters of Theorems~\ref{main} and~\ref{second}, such as $2177=7\cdot311$ and $7153=23\cdot311$, lie outside the earlier families compared in Section~\ref{comparison}, but we make no claim about them.
+\sect{What a product must preserve}\label{transfer}
+Regular matrices at parameters $p$ and $r$ give a regular matrix at $2pr$ by the Kronecker product. To reach $pr$ we work one step earlier, with four sign functions whose correlations cancel. We multiply the functions first and use the four-block array only once.
+
+\parthead{Earlier work.}
+Xia and Liu~\cite{XL} constructed supplementary difference sets for prime powers $q\equiv1\bmod4$. For $q\in\Q$, M.~Xia and T.~Xia~\cite{XX99} obtained $C$-partitions and $T$-matrices. Xia, Xia, Seberry and Zuo~\cite[Theorem~7]{XXSZ} gave another construction at $q^2$ using $q=x^2+2y^2$. Our left factor also gives four disjoint $T$-matrices; we have not compared it with theirs. The issue here is how to pair them with a second factor of the same congruence class.
+
+Xia, Xia and Seberry~\cite[Theorems~3 and~4]{XXS} combined concentrated $T$-matrices with symmetric inputs or with a particular identity on symmetric cross terms. Theorem~3 gives the $1\bmod4$ case of Theorem~\ref{second}. Their later paper~\cite[Corollary~3]{XXS07} gives $7r$ for $r\in\Q$. The author's earlier paper~\cite{K933} supplied $311$ for the product $933=311\cdot3$. Section~\ref{comparison} checks the two earlier hypotheses against our input.
+
+\parthead{Four functions.}
+For a finite abelian group $G$ we use the unnormalized transform $\widehat f(\chi)=\sum_{x\in G}\chi(x)f(x)$, entry by entry. Write $*$ for conjugate transpose. Call $F:G\to\{\pm1\}^4$ \emph{complementary} if
+\[
+ \sum_{x\in G}F(x)\tr F(x+t)=4|G|\mathbf1_{\{0\}}(t).
+\]
+By Fourier inversion this is equivalent to $\|\widehat F(\chi)\|^2=4|G|$ at every character. Vectors are columns and their indices run from $0$ to $3$.
+\begin{lemma}\label{gs}
+If $|G|=k^2$ and $F$ is complementary with $\sum_x F(x)=k\one$, then there is a regular Hadamard matrix of order $4k^2$.
+\end{lemma}
+\begin{proof}
+Let $(P_i)_{uv}=F_i(v-u)$ and let $S$ permute the elements of $G$ by inversion. Use the Goethals--Seidel array~\cite{GS} with its first block column negated,
+\[
+ \begin{pmatrix}
+ -P_0&P_1S&P_2S&P_3S\\
+ P_1S&P_0&-P_3\tr S&P_2\tr S\\
+ P_2S&P_3\tr S&P_0&-P_1\tr S\\
+ P_3S&-P_2\tr S&P_1\tr S&P_0
+ \end{pmatrix}.
+\]
+The $P_i$ and their transposes commute and $SP_i=P_i\tr S$. The off-diagonal Gram blocks therefore cancel in pairs. Each diagonal block is $\sum_iP_iP_i\tr=4k^2I$ by complementarity. Each block row and column has three sums $k$ and one sum $-k$.
+\end{proof}
+\sect{The cross-correlation test}\label{crit}
+Let $U$ be any concentrated system on $V$ as in the introduction. On an abelian group $G$ of order $r^2$ take a complementary sign quadruple $A$ with sum $r\one$. For a complex vector $w$ put $d_{ij}(w)=\Ima(\overline w_iw_j)$. The only extra condition we need on $A$ is
+\begin{equation}\label{right}
+             d_{02}(\widehat A(\psi))=d_{13}(\widehat A(\psi))\quad\text{for every }\psi .
+\end{equation}
+In matrix language this is a variant of amicability~\cite[Definition~1]{weak}. In fact, if $P_i$ is developed from $A_i$, it says that $P_0P_2\tr-P_1P_3\tr$ is symmetric. Equivalently, $(A_0+iA_2)/(1+i)$ and $(A_1-iA_3)/(1-i)$ form a periodic complementary pair taking fourth roots of unity as values. This follows by expanding their squared Fourier norms at $\psi$ and $\psi^{-1}$.
+
+\begin{proposition}\label{dot}
+Put $z=U_0+iU_1$, $w=U_2+iU_3$, $f=A_0+iA_2$ and $g=A_1-iA_3$. Define $F$ by
+\[
+ \binom{F_0+iF_2}{F_1-iF_3}(x,u)=
+ \begin{pmatrix}z(x)&w(x)\\-\overline{w(-x)}&\overline{z(-x)}\end{pmatrix}
+ \binom{f(u)}{g(u)} .
+\]
+Then $F$ is a sign quadruple of sum $tr\one$. Condition~\eqref{right} suffices for complementarity, and is necessary for this formula whenever $t>1$ is odd.
+\end{proposition}
+\begin{proof}
+Each row selects one input times a fourth root of unity. Summing the matrix gives $tI_2$. At $(\chi,\psi)$ the transformed matrix has orthogonal columns of squared norm $C(\chi)=|\widehat z|^2+|\widehat w|^2$. Write $S(\psi)=|\widehat f|^2+|\widehat g|^2$. To recover the energy of the four real functions, average the complex energy at the frequency and its inverse. Since $C(\chi)+C(\chi^{-1})=2t^2$ and $S(\psi)+S(\psi^{-1})=8r^2$, this gives
+\[
+ \|\widehat F\|^2=4t^2r^2+(C(\chi)-t^2)(S(\psi)-4r^2).
+\]
+The last factor is $-2(d_{02}-d_{13})(\widehat A)$. For odd $t>1$, $C$ cannot be constant. Otherwise the summed autocorrelation of $z,w$ vanishes at each nonzero shift. Its nonzero summands are Gaussian units. Their number is odd, since the two supports partition $V$ and the number of changes of part under a shift is even. Reduction modulo $1+i$ gives a contradiction.
+\end{proof}
+\noindent This is a complex form of the block substitution of Cooper and Wallis~\cite{CW}, which combines $T$-matrices with Williamson-type matrices; a circulant form is attributed to Seberry, Yamada and Turyn in~\cite[Theorem~6.6]{Chow}. Xia, Xia and Seberry~\cite[Theorems~3 and~4]{XXS} already keep the row sums constant in their product theorems. What is new here, as far as we know, is the single identity~\eqref{right}, which admits right inputs that are not symmetric, and its necessity for odd $t>1$.
+\sect{A Fourier calculation on a finite plane}\label{plane}
+We give one calculation for both tables. Let $q\equiv3\bmod4$ be a prime power. Write $q+1=hm$ with $m$ odd and $h$ a power of two. We use $h=4$ and $h=8$. On the plane $V_q=\F_{q^2}$ over $\F_q$ choose $g$ so that $v_j=g^j$, $0\le j\le q$, represent the $q+1$ lines through zero and $g^{q+1}$ is nonsquare in $\F_q$. Any primitive element works. Fix a basis for determinants and let $\eta$ be the quadratic character of $\F_q$, extended by zero.
+
+Take two lists of real vectors or matrices $H_j,Z_j$, $0\le j<h$, of the same shape. Set
+\begin{equation}\label{build}
+ f(0)=\sum_{j=0}^{h-1} H_j,\qquad
+ f(tv_{j+h\ell})=(-1)^\ell\bigl(H_j+\eta(t)Z_j\bigr),
+\end{equation}
+where $t\in\F_q^\times$ and $0\le\ell<m$. Each punctured line has two values, one on the squares and one on the nonsquares of its scalar coordinate. The alternating signs leave a single copy of every $H_j$ when we sum over $\ell$. Thus $\sum_xf(x)=q f(0)$.
+
+\begin{lemma}\label{trans}
+Define
+\[
+ W_j=\sum_{\ell=0}^{m-1}(-1)^\ell\eta(\det(1,g^{j+h\ell})),\qquad
+ K_{ij}=(-1)^i W_{j-i}\quad(0\le i,j<h).
+\]
+Then $W_{j+h}=-W_j$, $K\tr=-K$ and $K\tr K=qI_h$. Fix any nontrivial additive character $\psi$ of $\F_q$. At the character $x\mapsto\psi(c\det(v_{j+h\ell},x))$, $c\in\F_q^\times$, we have
+\begin{equation}\label{fourier}
+ \widehat f=(-1)^\ell\bigl(qH_j+G(KZ)_j\bigr),\qquad
+ G=\eta(c)\sum_{t\in\F_q}\eta(t)\psi(t).
+\end{equation}
+Here $(KZ)_j=\sum_i K_{ji}Z_i$, $\overline G=-G$ and $|G|^2=q$. These characters exhaust all nonprincipal frequencies.
+\end{lemma}
+\begin{proof}
+The functionals $x\mapsto\det(v,x)$ give all linear forms as $v$ varies. Composition with $\psi$ is injective on these forms, since each nonzero form is onto. This gives the character assertion. Negation proves $\overline G=-G$. Expanding the squared magnitude and grouping by the ratio of the two nonzero arguments gives $(q-1)-\sum_{s\ne0,1}\eta(s)=q$.
+
+Put $C_{ij}=\eta(\det(v_i,v_j))$ for $0\le i,j\le q$. This matrix is skew and $C\tr C=qI$. Indeed, each column has one zero, and the ratio of distinct determinant functionals takes each nonzero value once on the lines outside the two kernels. Define $(Ru)_{j+h\ell}=(-1)^\ell u_j$. The nonsquare norm and odd $m$ give $W_{j+h}=-W_j$ by shifting the sum. Multiplication by $g$ has determinant $g^{q+1}$. Factoring $g^i$ out of the determinant gives $CR=RK$. As $R\tr R=mI$, the claims for $K$ follow.
+
+Each punctured line contributes a character sum of $-1$ except the kernel line, which contributes $q-1$. Summing the constant terms cancels $f(0)$ and leaves $(-1)^\ell qH_j$. The quadratic terms are the corresponding row of $GCRZ=GRKZ$. This proves~\eqref{fourier}.
+\end{proof}
+\sect{Two variable factors}\label{two}
+For $q\in\Q$ we have $h=4$. Lemma~\ref{trans} gives, with $a=W_1$ and $b=W_2$,
+\[
+ K=\begin{pmatrix}0&a&b&-a\\-a&0&-a&-b\\-b&a&0&a\\a&b&-a&0\end{pmatrix},
+ \qquad 2a^2+b^2=q.
+\]
+Read each string as a column vector, with signs denoting units. The first two columns of data specify the right factor on $V_r$. The last two specify the left factor on $V_p$. Each field has its own $g,a,b,G$.
+\begin{center}
+\begin{tabular}{rcc@{\qquad}cc}\toprule
+$j$ & $B_j$ & $T_j$ & $Y_j$ & $X_j$\\\midrule
+0 & \texttt{+++0}&\texttt{000-}&\texttt{0--0}&\texttt{0-+0}\\
+1 & \texttt{0+++}&\texttt{+000}&\texttt{00+-}&\texttt{00++}\\
+2 & \texttt{+0--}&\texttt{0-00}&\texttt{+00+}&\texttt{-00+}\\
+3 & \texttt{--0+}&\texttt{00-0}&\texttt{++00}&\texttt{-+00}\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{lemma}\label{source}
+For $q\in\Q$, the data $(H,Z)=(B,T)$ in~\eqref{build} give a complementary sign quadruple $A$ of sum $q\one$ satisfying~\eqref{right}. The data $(H,Z)=(Y/2,X/2)$ give a concentrated system $U$.
+\end{lemma}
+\begin{proof}
+The entries of $B_j\pm T_j$ are signs and $\sum B_j=\one$. At a nonprincipal frequency put $v_j=(KT)_j$. The $T_j$ form a signed coordinate basis, so $\|v_j\|^2=q$. Since $\|B_j\|^2=3$, formula~\eqref{fourier} gives $\|\widehat A\|^2=3q^2+q^2$. The skew entries $d_{il}(\widehat A)$ are $q\Ima(G)$ times the upper entries of $B_jv_j\tr-v_jB_j\tr$. In the order $01,02,03,12,13,23$, with $s=a+b$ and $t=a-b$, the upper entries of the real skew matrices are the rows of
+\[
+ \begin{pmatrix}
+ -s&0&0&s&0&0\\0&0&0&-t&0&t\\0&0&s&0&0&-s\\-t&0&t&0&0&0
+ \end{pmatrix}.
+\]
+In particular $d_{02}=d_{13}=0$. The principal transform is $q\one$.
+
+Each $(Y_j\pm X_j)/2$ is a signed coordinate vector and $\sum Y_j=2e_0$. By direct multiplication $\|Y_j\|^2=2$ and $\|(KX)_j\|^2=2(2a^2+b^2)=2q$. Thus $\|\widehat U\|^2=(2q^2+2q^2)/4=q^2$ at nonprincipal frequencies. At the principal frequency $\widehat U=qe_0$. Fourier inversion proves the claim.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $U$ at $p$ and $A$ at $r$ in Lemma~\ref{source}. Proposition~\ref{dot} and Lemma~\ref{gs} give the result. The construction uses only the product of the two additive groups, so there is no coprimality restriction.
+\end{proof}
+\sect{An eight-class construction of left factors}\label{eight}
+\parthead{Left factors.}
+Let $\mathcal P$ consist of the prime powers $p\equiv7\bmod16$ passing the following test. Use Lemma~\ref{trans} with $h=8$. Skewness gives $(W_0,\ldots,W_7)=(0,a,b,c,d,-c,b,-a)$. The diagonal and $(0,2)$ entries of $K\tr K=pI$ give
+\[
+ p=2(a^2+b^2+c^2)+d^2,\qquad Q=a^2-c^2+2ac+2bd=0 .
+\]
+We require that for some choice of $g$ as in Section~\ref{plane},
+\begin{equation}\label{arithmetic}
+                   P=ab-bc+bd+cd=0 .
+\end{equation}
+\begin{lemma}\label{eightprop}
+Every $p\in\mathcal P$ admits a concentrated system.
+\end{lemma}
+\begin{proof}
+Use~\eqref{build} with $(H,Z)=(Y/2,X/2)$ and the following vectors.
+\begin{center}\small
+\begin{tabular}{rllllllll}\toprule
+$j$&0&1&2&3&4&5&6&7\\\midrule
+$Y_j$ &\texttt{0+-0}&\texttt{++00}&\texttt{+00-}&\texttt{+0+0}&\texttt{0--0}&\texttt{00++}&\texttt{-00-}&\texttt{0-0+}\\
+$X_j$ &\texttt{0++0}&\texttt{+-00}&\texttt{+00+}&\texttt{-0+0}&\texttt{0-+0}&\texttt{00-+}&\texttt{-00+}&\texttt{0-0-}\\\bottomrule
+\end{tabular}
+\end{center}
+Each $(Y_j\pm X_j)/2$ is a signed coordinate vector, $\sum Y_j=2e_0$, and each $\|Y_j\|^2=2$. Substituting the table gives
+\[
+ \|(KX)_j\|^2-2p=\begin{cases}4P-2Q&j\ \text{even},\\-4P&j\ \text{odd}.\end{cases}
+\]
+These quadratic identities can be checked on the four coordinate vectors and their six pairwise sums. Now apply~\eqref{fourier} as in Lemma~\ref{source}.
+\end{proof}
+The following primes pass the test in $\F_p[\iota]$, with $\iota^2=-1$, basis $1,\iota$ and $g=z^{-1}$.
+\begin{center}
+\begin{tabular}{rr@{\,}lrrrr}\toprule
+$p$&\multicolumn{2}{c}{$z$}&$a$&$b$&$c$&$d$\\\midrule
+7&1&$+2\iota$&1&$-1$&$-1$&$-1$\\
+23&1&$+2\iota$&$-1$&1&$-3$&1\\
+311&1&$+4\iota$&$-9$&$-7$&$-1$&7\\
+6,263&2,869&$+1599\iota$&33&7&$-3$&$-63$\\
+63,258,551&1&$+14\iota$&1,001&$-2,057$&4,719&$-2,873$\\\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility, start at $(x,y)=(1,0)$ and write $g=u+v\iota$. For $j=0,\ldots,p$ add $(-1)^{\lfloor j/8\rfloor}\eta(y)$ to an initially zero accumulator $W_{j\bmod8}$ and replace $(x,y)$ by $(ux-vy,vx+uy)$ modulo $p$. In each row the first return to $y=0$ occurs at $p+1$, with $\eta(x)=-1$. The accumulated values give the table, and substitution gives~\eqref{arithmetic}. The program \texttt{periods.cpp} performs precisely these finite checks, including primality.
+\parthead{Connection with the earlier test.}
+The generators are from the author's earlier work~\cite{K933}, building on the half-line constructions of Leung, Ma and Schmidt~\cite{LMS} and the period equations of Xia, Xia and Seberry~\cite{XXS21}. In the real-part convention of~\cite{K933} the folded vector is $(\alpha,\beta,\gamma,\delta,0,\delta,-\gamma,\beta)$. Multiplication by $z^{(p+1)/2}$ exchanges the real and imaginary coordinates up to signs and a common scalar, since its square is nonsquare in $\F_p$. Its exponent is $4$ modulo eight. Reversing exponents for $g=z^{-1}$ therefore gives $(a,b,c,d)=\pm(\delta,\gamma,\beta,\alpha)$. Thus $P$ is the negative of $\gamma(\beta-\delta)-\alpha(\beta+\gamma)$, the extra equation in~\cite{K933}. The new use of these data concerns the product with a second field.
+\sect{Proof of the general product theorem}\label{cert}
+\begin{proof}[Proof of Theorem~\ref{second}]
+By Proposition~\ref{dot} and Lemma~\ref{gs} it suffices to supply the right factor $A$. Lemma~\ref{source} does this for $r\in\Q$. For $r\equiv1\bmod4$ the symmetric input of~\cite[Theorem~3]{XXS} suffices. We give a direct verification here.
+
+Take $g$ primitive in $\F_{r^2}$ and $v_j=g^j$, $0\le j\le r$. Put $A(0)=\one$. For $u\in\F_r^\times$ write $b=(-1)^{\lfloor j/2\rfloor}$ and $c=b\eta(u)$. Set
+\[
+ A(uv_j)=\begin{cases}(c,-c,b,b)\tr & j\text{ even},\\
+ (b,b,c,-c)\tr & j\text{ odd}.\end{cases}
+\]
+Each parity class has odd length, so the constants give sum $r\one$. The functions are even and hence satisfy~\eqref{right}. Let $D_{ij}=\eta(\det(v_i,v_j))$. As in the proof of Lemma~\ref{trans}, $D\tr D=rI$, and $\sigma\tr D\sigma=-D$ for the signed cyclic shift $\sigma$ that sends $e_a$ to $e_{a+1}$ for $a<r$ and $e_r$ to $-e_0$. The two columns of $R$ supported on the two parities with entries $b$ span the $-1$ eigenspace of the squared shift. Thus $DR=RK$ with $K\tr K=rI_2$. At a nonprincipal frequency the constant part has two equal entries $\pm r$ and two zeros. The character part consists of two opposite pairs, scaled by a Gauss sum of modulus $\sqrt r$, with coefficients given by a row of $RK$ up to a common sign. The parts are orthogonal and have squared norms $2r^2$ each.
+
+For $r=7,23$ use the corresponding generators in the table of Section~\ref{eight} and the same vector data in~\eqref{build} for both fields.
+\begin{center}\small
+\begin{tabular}{rllllllll}\toprule
+$j$&0&1&2&3&4&5&6&7\\\midrule
+$H_j$ & \texttt{00+0}&\texttt{0000}&\texttt{0000}&\texttt{0+00}&\texttt{000+}&\texttt{0000}&\texttt{0000}&\texttt{+000}\\
+$Z_j$ & \texttt{--0+}&\texttt{----}&\texttt{-+-+}&\texttt{-0+-}&\texttt{-+-0}&\texttt{-++-}&\texttt{++--}&\texttt{0+++}\\\bottomrule
+\end{tabular}
+\end{center}
+Each $H_j\pm Z_j$ is a sign vector and $\sum H_j=\one$. For $v_j=(KZ)_j$ the squared norms are $r(3,4,4,3,3,4,4,3)$ in order. In rows $0,3,4,7$ the entries of $v_j$ in positions $0,3,1,2$, respectively, vanish. Thus both $d_{02}$ and $d_{13}$ vanish, and~\eqref{fourier} proves complementarity.
+\end{proof}
+\begin{corollary}
+For every $p\in\mathcal P$, the parameters $pr$ of Theorem~\ref{second} are attained. In particular $311\cdot7=2177$ and $311\cdot23=7153$ are both covered.
+\end{corollary}
+\sect{Weak amicability and orthogonal designs}\label{weaksec}
+The four-class left factor has another use. Holzmann and Kharaghani~\cite{HK} introduced weak amicability to construct orthogonal designs and conjectured that weakly amicable $T$-matrices exist at all odd orders; Xia, Seberry, Xia and Zhang restate the conjecture after their Appendix~\cite{weak}. Weakly amicable $T$-matrices are known at the odd orders up to $21$~\cite{HK}, as recorded in~\cite[Lemma~1]{weak}, and at $25$ and $49$~\cite[Appendix]{weak}. We use their type~1 convention for matrices developed over abelian groups. The next theorem gives infinitely many odd orders in this setting. It leaves the question for arbitrary odd orders and the additional restriction to cyclic groups open here.
+
+\begin{theorem}\label{weakt}
+For every $q\in\Q$ there exist weakly amicable concentrated $T$-matrices of order $n=q^2$. They give an orthogonal design of order $8n$ in eight variables, each of weight $n$.
+\end{theorem}
+\begin{proof}
+Let $U$ be as in Lemma~\ref{source}. Develop $(U_0,-U_2,U_1,-U_3)$ to obtain $T_1,\ldots,T_4$. Weak amicability means that
+\[
+ T_1(T_3+T_4)\tr+T_2(T_3-T_4)\tr
+\]
+is symmetric~\cite[Definition~3]{weak}. In Fourier coordinates this reads $d_{01}-d_{03}+d_{12}-d_{23}=0$ on $\widehat U$. For $y=Y_j$ and $v=(KX)_j$, write $m_{il}=y_i v_l-y_l v_i$. Direct substitution gives
+\[
+ (m_{01}-m_{23},\,m_{03}-m_{12})=2\epsilon_j(a,a),
+ \qquad \epsilon=(1,1,1,-1).
+\]
+This proves the identity by~\eqref{fourier}, including the real principal transform.
+
+For clarity we verify the design step. Use the eight forms in the proof of~\cite[Theorem~5]{weak}. For real indeterminates $x=(a,b,c,d)$ put
+\[
+ M(x)=\begin{pmatrix}a&b&c&d\\b&-a&d&-c\\c&-d&-a&b\\d&c&-b&-a\end{pmatrix},
+ \quad N(x)=\begin{pmatrix}-d&-c&b&a\\c&-d&-a&b\\a&b&c&d\\b&-a&d&-c\end{pmatrix}.
+\]
+Set $P=M(x)T$, $Q=N(y)T$ for a second set $y$ of four variables and the column $T$ of the four matrices. Both coefficient matrices are orthogonal up to scale. The upper entries of $M(x)\tr N(y)-N(y)\tr M(x)$ in lexicographic order are a common multiple of $(0,1,1,1,-1,0)$. Weak amicability therefore gives $\sum_i(P_iQ_i\tr-Q_iP_i\tr)=0$.
+
+Put $D_i=I_2\otimes P_i+\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\otimes Q_i$. Then $\sum D_iD_i\tr=n(\|x\|^2+\|y\|^2)I_{2n}$. These blocks commute with each other and their transposes. Conjugating by $\diag(1,-1)\otimes S$, with $S$ inversion on the group, transposes them. The array of Lemma~\ref{gs} now gives the design, since disjointness makes each entry one signed variable.
+\end{proof}
+\sect{How many parameters are obtained?}\label{density}
+Count each integer $k$ once, regardless of how it is factored or how many matrices the construction gives. Let $\mathcal A=\{pr:p,r\in\Q\}$, and let $\mathcal B$ be its subset obtained from two distinct primes in $\Q$. For a set $\mathcal S$ write $\mathcal S(X)=|\mathcal S\cap[1,X]|$.
+Let $\mathcal D=\{pr:p\in\mathcal P,\ r\in\Q\}$. This isolates the $7\bmod16$ test from the first family.
+\begin{theorem}\label{count}
+As $X\to\infty$,
+\[
+ \mathcal A(X)\sim\mathcal B(X)\sim\frac{X\log\log X}{16\log X}.
+\]
+Thus $\mathcal A$ has natural density zero. Among products of two distinct primes its relative density is $1/16$. The additional family satisfies
+\[
+ \mathcal D(X)\sim \frac{X}{4\log X}\sum_{p\in\mathcal P}\frac1p,
+ \qquad \mathcal D\cap\mathcal A=\varnothing .
+\]
+\end{theorem}
+\begin{proof}
+Write $\pi_3(y)$ for the number of primes up to $y$ congruent to $3$ modulo $8$. The smaller prime determines the order in which a product in $\mathcal B$ is counted. Thus
+\[
+ \mathcal B(X)=\sum_{\substack{p\le\sqrt X\\p\ \mathrm{prime},\ p\equiv3\ (8)}}
+             \bigl(\pi_3(X/p)-\pi_3(p)\bigr).
+\]
+The subtracted terms total $O(X/\log^2 X)$. By the prime number theorem in arithmetic progressions, $\pi_3(X/p)\sim X/(4p\log(X/p))$ uniformly in this range, since $X/p\ge\sqrt X$. Replacing $\log(X/p)$ by $\log X$ in the resulting main term costs
+\[
+ O\left(\frac{X}{\log^2 X}\sum_{p\le\sqrt X}\frac{\log p}{p}\right)
+      = O(X/\log X).
+\]
+The sums here are over primes. By partial summation,
+$\sum_{p\le\sqrt X,\ p\equiv3\ (8)}1/p\sim(\log\log X)/4$. This proves the asymptotic for $\mathcal B$. With the congruence restrictions removed the same argument gives leading constant one.
+
+It remains to control higher powers and repeated primes. A prime power in $\Q$ has base prime $3\bmod8$ and odd exponent. There are $O(y^{1/3}\log(2y))$ such powers of exponent at least three up to $y$, and their reciprocal sum converges. Also $\Q(y)=O(y/\log(2y))$ for $y\ge1$. If a higher power $u$ in the product is at most $\sqrt X$, summing $\Q(X/u)$ gives $O(X/\log X)$. For $u>\sqrt X$ the trivial bound $X/u$ and partial summation give $O(X^{2/3}\log X)$. The remaining repeated prime products are squares. Thus $\mathcal A(X)-\mathcal B(X)=O(X/\log X)$.
+
+The number of primes in $\mathcal P$ up to $y$ is $O(\log(2y))$. Indeed $(d,c,b,a)$ satisfies the three integer equations of~\cite[Theorem~7]{K933}, so its Corollary~8 applies. Higher powers have odd exponent at least three. Hence $\mathcal P(y)=O(y^{1/3}\log(2y))$ and $\sum_{p\in\mathcal P}1/p$ converges. Unique factorization distinguishes the two base primes by their residues $7$ and $3$ modulo eight. Thus $\mathcal D(X)=\sum_{p\in\mathcal P}\Q(X/p)$. For $p\le\sqrt X$ divide by $X/\log X$ and use dominated convergence, with bound $O(1/p)$ and pointwise limit $1/(4p)$. The tail is $O(X^{2/3}\log X)$ as above. The residues of $\mathcal D$ and $\mathcal A$ are $5$ and $1$ modulo eight.
+\end{proof}
+\parthead{Counting orders.}
+To count matrix orders at most $N$, substitute $X=\sqrt N/2$. In particular Theorem~\ref{main} gives $\sim\sqrt N\log\log N/(16\log N)$ distinct orders. Adjoining $\mathcal D$ leaves this leading term unchanged.
+\sect{Comparison with earlier constructions}\label{comparison}
+Two different questions arise. Does an earlier product accept the input in Lemma~\ref{source}? Does an earlier family cover the same parameters, perhaps by other means?
+
+\parthead{The input.}
+Theorem~3 of Xia, Xia and Seberry~\cite{XXS} is stated for prime powers $q\equiv1\bmod4$, and its proof uses symmetric Williamson-type matrices on the right. Our four developed matrices are not symmetric, since each coordinate changes sign under negation on its character lines. Their Theorem~4 has a different hypothesis. Besides $\sum_iA_iA_i\tr=4q^2I$ and a symmetry condition on each $A_i$ times a fixed monomial matrix, it requires, after designating one block to have negative sum,
+\[
+ A_1 A_2\tr+A_2 A_1\tr+A_3 A_4\tr+A_4 A_3\tr=0.
+\]
+Here the $A_i$ denote the four developed matrices in their notation.
+\begin{proposition}\label{separate}
+No permutation and choice of signs of the four functions of the right factor $A$ of Lemma~\ref{source} satisfies this identity for the corresponding developed matrices.
+\end{proposition}
+\begin{proof}
+At any nonprincipal frequency the identity requires a signed sum of
+$\Rea(\overline w_i w_j)$ and $\Rea(\overline w_k w_l)$ to vanish for a partition of the four indices into pairs. Write $w=\pm(rB+Gv)$ as in Lemma~\ref{source}. Then
+\[
+ \Rea(\overline w_i w_j)=r^2B_iB_j+r v_i v_j.
+\]
+Exactly three coordinates of $B$ are nonzero signs. Exactly one pair therefore contributes $\pm r^2$ from the first term. The other terms together have magnitude at most
+$r(|v_i v_j|+|v_k v_l|)\le r\|v\|^2/2=r^2/2$.
+\end{proof}
+\noindent This comparison allows signs and permutations of the four functions. It does not classify the resulting Hadamard matrices under signed equivalence.
+
+\parthead{The parameters.}
+For distinct primes $p,r>3$ both $3\bmod8$, the product $pr$ lies in none of the infinite families stated in the theorems and propositions of~\cite{XXS,XXS07}. It is neither a prime power nor divisible by $5,7,23$, or any prime congruent to $5\bmod8$. Its only prime power divisors greater than one are $p$ and $r$, both $3\bmod4$. The individual values listed in~\cite{XXS07} are primes. Neither $7\cdot311$ nor $23\cdot311$ lies in those families, since $311\equiv7\bmod8$ and $311$ itself is on the list of undetermined values~\cite[Section~4.2]{XXS07}. Turyn's product of abelian Menon difference sets applied at $p$ and $r$ would require such a set at each prime. McFarland's exclusion for primes greater than three precludes this route, as recalled in~\cite{MX}.
+
+The two constructions in Crnkovi\'c~\cite{Crn} start with a skew-incidence Hadamard design on $m\equiv3\bmod4$ points and produce parameters $m$ or $m+1$. Every parameter in $\mathcal A\cup\mathcal D$ is $1\bmod4$.
+
+
+\parthead{Conference matrices.}
+Wallis and Whiteman~\cite[Corollary~17]{WW} need a symmetric conference matrix of order $2k$, so $2k-1$ must be a sum of two squares~\cite{vLS}. This holds for a vanishing fraction of $\mathcal A$. Indeed, the count for $\mathcal B$ above gives equidistribution among units modulo any fixed odd modulus, by restricting the larger prime to one reduced class for each invertible smaller prime. Primes dividing the modulus cost $O(X/\log X)$ products. For each prime $\ell\equiv3\bmod4$ the fraction $1/\ell$ of units modulo $\ell^2$ with $\ell\Vert 2k-1$ is excluded. The Chinese remainder theorem gives the upper bound $\prod_\ell(1-1/\ell)$ over any finite selection, tending to zero as the selection grows.
+\sect{Examples and verification}\label{checks}
+The table lists the nine cases from the undetermined list in~\cite[Section~4.2]{XXS07} obtained from Theorem~\ref{main} and Theorem~\ref{second} at $t=23$. The multiplier $311$ also recovers the previously treated $933$~\cite{K933}. We believe these nine orders are new; see the end of the introduction for the basis of that belief and its limits.
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+Factors & $k$ & Order $4k^2$ & Common sum & Shifts $k^2$\\\midrule
+$11\cdot19$&209&174,724&418&43,681\\
+$11\cdot43$&473&894,916&946&223,729\\
+$11\cdot59$&649&1,684,804&1,298&421,201\\
+$11\cdot67$&737&2,172,676&1,474&543,169\\
+$19\cdot43$&817&2,669,956&1,634&667,489\\
+$11\cdot83$&913&3,334,276&1,826&833,569\\\midrule
+$23\cdot11$&253&256,036&506&64,009\\
+$23\cdot19$&437&763,876&874&190,969\\
+$23\cdot43$&989&3,912,484&1,978&978,121\\\bottomrule
+\end{tabular}
+\end{center}
+For each row we constructed the four sign functions, checked the sums, and verified every frequency modulo a prime greater than twice the matrix order. The prime field contains roots of unity for every cyclic coordinate. Pairing each frequency with its inverse gives the transform of the summed autocorrelations. Inversion and the integer bound $4k^2$ on their magnitudes make this an exact check. We also checked a nonprime field at $27\cdot11$ and formed the full matrix and its Gram matrix at $3\cdot3$.
+
+\parthead{What the literature establishes.}
+Chapter~7 of Seberry and Yamada~\cite{SY} treats Menon difference sets. In particular their Theorem~7.4 gives $k=2^a3^b m^2$, $a,b\in\{0,1\}$. None of the nine parameters has that form. The prime-power construction in Xia, Zuo, Xia and Seberry~\cite[Theorem~3.2]{X23} supplies supplementary difference sets at $q\in\Q$. Using them in Proposition~\ref{dot} would additionally require~\eqref{right}.
+
+All nine rows above, and $933$, are among the $111$ values of $k<1000$ listed as undetermined in~\cite[Section~5]{Crn}. Our belief that these orders are new rests on the comparisons in Section~\ref{comparison} and on the searches recorded with this paper.
+
+\parthead{Further questions.}
+A concentrated system at $71$ would give $213$ by Theorem~\ref{second}. A different route is to construct a right input satisfying~\eqref{right} at $71$ and use $t=3$. Either would go beyond the existence of a regular matrix at $71$ itself. A further question is whether one can preserve~\eqref{right} through multiplication so that the construction can be iterated.
+\sect{Lean formalization}\label{sec:lean}
+The directory \texttt{lean/} of the release repository contains a proof of Theorem~\ref{main} in Lean~4 with Mathlib~\cite{lean4,mathlib}. Its statement takes no hypotheses beyond those of Theorem~\ref{main}: for all prime powers $p,r\equiv3\pmod8$ it gives an integer matrix of order $4(pr)^2$ with entries $\pm1$, $HH\tr=4(pr)^2I$ and every row and column sum equal to $2pr$. Six further statements give this for the orders $4k^2$ with $k=209$, $473$, $649$, $737$, $817$ and $913$, written as numerals. The formal statements also cover Lemma~\ref{gs}, Proposition~\ref{dot} in both directions, the reduction at the start of Section~\ref{cert} for every concentrated system and every right factor, Lemma~\ref{trans} for $h=4$, and Lemma~\ref{source}. Condition~\eqref{right} is used in its matrix form. In the formal version of~\eqref{fourier} the Gauss-sum term has the opposite sign, because the characters are paired the other way (see below), and the facts $\overline G=-G$ and $|G|^2=q$ are not restated; the formalization proves $G^2=-q$. Theorem~\ref{second} is not stated in Lean; its case of a prime power $r\equiv3\pmod8$ follows from the reduction and Lemma~\ref{source}. Its other cases, Section~\ref{eight}, Theorems~\ref{weakt} and~\ref{count}, Proposition~\ref{separate} and the computations of Section~\ref{checks} are not formalized.
+
+The formalization writes $\F_{q^2}$ as pairs over $\F_q$ with $i^2=-1$ and pairs functions with the characters $y\mapsto\psi(\det(y,d))$. Its proof of Proposition~\ref{dot} does not use the Fourier transform. The autocorrelation of the product function at a shift $(y,v)$ equals $a_U(y)a_A(v)-c(y)e(v)$, where $a_U$ and $a_A$ are the autocorrelations of $U$ and $A$ and $c$ and $e$ are explicit cross-correlations; $e=0$ is equivalent to~\eqref{right}. For odd $t>1$ a parity count shows that $c(y)$ is odd for every $y\ne0$, which gives the converse. Its proof of Lemma~\ref{trans} obtains $K$ without the matrix $R$: it sums $\eta(\det(g^a,g^b))$ with alternating signs over the classes $b\equiv j\pmod4$, shows that the result is skew and satisfies $W_{j+4}=-W_j$, and reads $2a^2+b^2=q$ from the $(0,0)$ entry of $K^2$. Each formal theorem depends only on Lean's standard axioms.
+\parthead{Role of AI.}
+AI assisted the derivations, the computer verification, the formalization, the literature search and the exposition under the author's direction. The Lean kernel checks the formal proofs; process-separated AI reviews compared the formal statements with this paper. Process-separated AI reviews checked the proofs and certificates; they are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{Chow} S.~M.~E.~K. Chowdhury, \href{https://opus.uleth.ca/server/api/core/bitstreams/3d1a82fb-5e71-4ea5-ac7d-1eedbbafbedb/content}{Amicable matrices and orthogonal designs}, MSc thesis, University of Lethbridge, 2015, Theorem~6.6.
+\bibitem{HK} W.~H. Holzmann and H. Kharaghani, \href{https://doi.org/10.1002/jcd.20123}{Weak amicable $T$-matrices and Plotkin arrays}, J. Combin. Des. \textbf{16} (2008), 44--52.
+\bibitem{SY} J. Seberry and M. Yamada, \href{https://doi.org/10.1002/9781119520252.ch7}{Menon Hadamard difference sets and regular Hadamard matrices}, in \emph{Hadamard Matrices}, Wiley, 2020, Chapter~7.
+\bibitem{X23} T. Xia, G. Zuo, M. Xia and J. Seberry, \href{https://ajc.maths.uq.edu.au/pdf/85/ajc_v85_p220.pdf}{Constructions of new families for supplementary difference sets}, Australas. J. Combin. \textbf{85} (2023), 220--227.
+\setlength{\itemsep}{3pt}
+\bibitem{CW} J.~Cooper and J.~Wallis, \href{https://doi.org/10.1017/S0004972700045019}{A construction for Hadamard arrays}, Bull.\ Austral.\ Math.\ Soc.\ \textbf{7} (1972), 269--277.
+\bibitem{Crn} D.~Crnkovi\'c, \href{https://doi.org/10.1016/j.disc.2017.09.020}{Regular Hadamard matrices constructed from Hadamard 2-designs and conference graphs}, Discrete Math.\ \textbf{341} (2018), 520--524.
+\bibitem{GS} J.~M.~Goethals and J.~J.~Seidel, \href{https://doi.org/10.1017/S144678870000673X}{A skew Hadamard matrix of order 36}, J.~Austral. Math. Soc. \textbf{11} (1970), 343--344.
+\bibitem{K933} J.~Kline, \href{https://doi.org/10.5281/zenodo.24377124}{A regular Hadamard matrix of order $4\cdot933^2$}, preprint and verification code, version 0.1.0 (2026), doi:10.5281/zenodo.24377124.
+\bibitem{LMS} K.~H.~Leung, S.~L.~Ma and B.~Schmidt, \href{https://doi.org/10.1016/j.jcta.2005.07.011}{New Hadamard matrices of order $4p^2$ obtained from Jacobi sums of order 16}, J.\ Combin.\ Theory Ser.~A \textbf{113} (2006), 822--838.
+\bibitem{MX} K.~Momihara and Q.~Xiang, \href{https://doi.org/10.1016/j.ffa.2019.101601}{Generalized constructions of Menon--Hadamard difference sets}, Finite Fields Appl.\ \textbf{61} (2020), 101601.
+\bibitem{lean4} L.~de~Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean~4 theorem prover and programming language}, CADE-28, Lecture Notes in Comput. Sci. \textbf{12699} (2021), 625--635.
+\bibitem{mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, CPP 2020, 367--381.
+\bibitem{vLS} J.~H.~van Lint and J.~J.~Seidel, Equilateral point sets in elliptic geometry, Indag.\ Math.\ \textbf{28} (1966), 335--348.
+\bibitem{WW} J.~Wallis and A.~L.~Whiteman, \href{https://doi.org/10.1017/S0004972700044993}{Some classes of Hadamard matrices with constant diagonal}, Bull.\ Austral.\ Math.\ Soc.\ \textbf{7} (1972), 233--249.
+\bibitem{XL} M.~Y.~Xia and G.~Liu, \href{https://www.sciencedirect.com/science/article/pii/009731659190065O}{An infinite class of supplementary difference sets and Williamson matrices}, J.~Combin. Theory Ser.~A \textbf{58} (1991), 310--317.
+\bibitem{XX99} M.~Xia and T.~Xia, A family of $C$-partitions and $T$-matrices, J.\ Combin.\ Des.\ \textbf{7} (1999), 269--281.
+\bibitem{XXSZ} M.~Xia, T.~Xia, J.~Seberry and G.~Zuo, \href{https://documents.uow.edu.au/~jennie/WEBPDF/2005_11.pdf}{A new method for constructing $T$-matrices}, Australas. J.~Combin. \textbf{32} (2005), 61--78.
+\bibitem{weak} T.~Xia, J.~Seberry, M.~Xia and S.~Zhang, \href{https://ajc.maths.uq.edu.au/pdf/55/ajc_v55_p121.pdf}{Some new constructions of orthogonal designs}, Australas. J.~Combin. \textbf{55} (2013), 121--130.
+\bibitem{XXS} T.~Xia, M.~Xia and J.~Seberry, \href{https://ajc.maths.uq.edu.au/pdf/27/ajc_v27_p263.pdf}{Regular Hadamard matrix, maximum excess and SBIBD}, Australas.\ J.\ Combin.\ \textbf{27} (2003), 263--275.
+\bibitem{XXS07} T.~Xia, M.~Xia and J.~Seberry, \href{https://documents.uow.edu.au/~jennie/WEBPDF/2007_01.pdf}{Some new results of regular Hadamard matrices and SBIBD II}, Australas.\ J.\ Combin.\ \textbf{37} (2007), 117--125.
+\bibitem{XXS21} T.~Xia, M.~Xia and J.~Seberry, \href{https://doi.org/10.1007/s41980-020-00402-9}{The construction of regular Hadamard matrices by cyclotomic classes}, Bull.\ Iranian Math.\ Soc.\ \textbf{47} (2021), 601--625.
+\end{thebibliography}
+\endgroup
+\end{document}

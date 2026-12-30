@@ -1,0 +1,664 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=.88in,top=.85in,bottom=.8in,headheight=14pt,headsep=15pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor,booktabs}
+\usepackage[expansion=false]{microtype}
+\ifdefined\pdfgentounicode\input{glyphtounicode}\pdfgentounicode=1\fi
+\definecolor{ink}{HTML}{184965}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={A Hadamard matrix is determined by a vanishing fraction of its entries},pdfauthor={Jeffery Kline}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}A Hadamard matrix is determined by a vanishing fraction of its entries}
+\fancyhead[R]{\small\color{ink}Version 1.1.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Hn}{\mathcal H_n}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=9000\widowpenalty=9000\displaywidowpenalty=9000
+
+\title{\vspace{-2.15em}\bfseries A Hadamard matrix is determined by a vanishing fraction of its entries}
+\author{Jeffery Kline}
+\date{December 20, 2026\\[3pt]\small Version 1.1.0\quad\href{https://doi.org/10.5281/zenodo.25452098}{doi:10.5281/zenodo.25452098}}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\maketitle
+\begin{abstract}
+A Hadamard matrix is determined by a vanishing fraction of its entries. Write $N=n^2/\log n$. For each fixed Hadamard matrix of order $n$, a uniformly random set of $O(N)$ entries determines it among all Hadamard matrices of order $n$ with probability tending to one. This matches the scale of Blackthorn's upper bound $\exp(O(N))$ on their number. By the pigeonhole principle, recovering a positive fraction of the Hadamard matrices of every large order from $o(N)$ random entries would improve that bound.
+
+The recovery results follow from a local counting theorem: for $n\ge2$, every Hamming ball of radius $d$ with $n\le d\le n^2$ about an $n\times n$ sign matrix contains at most $\exp(O(d/\log n))$ Hadamard matrices. The proof combines Blackthorn's determinant-potential method with an entropy argument for sums of sparse integer vectors.
+
+Predicting a single unseen entry characterizes when Blackthorn's bound can be improved. Choose a Hadamard matrix of order $n$ uniformly at random. Along any infinite set of orders at which such matrices exist, their number is $\exp(o(N))$ exactly when revealing its entries in $o(N)$ uniformly chosen cells suffices to predict a random unseen entry with error probability tending to zero.
+
+At every order $n\ge2$ admitting a Hadamard matrix, any fixed set of cells that distinguishes all Hadamard matrices of order $n$ has more than $n^2/4$ cells, yet $O(N)$ adaptive queries identify every one of them with certainty. More generally, suppose that for every codeword of a binary code of length $\ell$, observing each coordinate independently with probability $p$ leaves an expected number of competing codewords at most $1/2$. Then $O(p\ell)$ deterministic adaptive queries identify every codeword. For example, for $t\ge1$ and $m\ge2$, $O(t2^t\log m)$ such queries identify every function computed by a decision tree of depth $t$ on $m$ variables, improving Bshouty's deterministic bound $O(t4^t\log m)$.
+
+The local counting theorem, the adaptive identification theorem and their main consequences are formally verified in Lean~4, incorporating lattice results from Blackthorn's formalization.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+A \emph{Hadamard matrix} of order $n$ is an $n\times n$ matrix $H$ with entries $\pm1$ and $HH^{\mathsf T}=nI$. Hadamard matrices exist only for $n=1$, $n=2$ and multiples of $4$, and conjecturally for every multiple of $4$. How many of the $n^2$ entries of a Hadamard matrix must one observe to determine it? The entries are far from independent: any $n-1$ rows determine the last one up to sign, because it is orthogonal to all of them. We show that a vanishing fraction of the entries suffices. About $n^2/\log n$ uniformly random entries determine a fixed Hadamard matrix with high probability (Theorem~\ref{cor:recovery}). If the entries may be chosen in batches, each batch depending on the answers so far, the same order of entries determines every Hadamard matrix of order $n$, with no probability of error (Corollary~\ref{cor:adaptive}). This is the scale of Blackthorn's upper bound on the number of Hadamard matrices. By the pigeonhole principle, any asymptotic improvement of our sample size would also improve that bound.
+
+The number of Hadamard matrices has been studied in its own right. Blackthorn~\cite[Theorem~3.1]{Bl} proved that there are at most $\exp(Cn^2/\log(3n))$ of order $n$, for an absolute constant $C$, improving the bound $2^{(1/2-c)n^2}$ of Ferber, Jain and Zhao~\cite[Theorem~1.2]{FJZ}. In the other direction, Stepaniants~\cite{St} proved $|\mathcal H_{2m}|\ge m!\,|\mathcal H_m|^2$, which gives $\log_2|\Hn|\ge(1/4+o(1))\,n(\log_2n)^2$ on powers of two~\cite[$\S$6]{Bl} and refutes the conjecture $|\Hn|=2^{O(n\log n)}$ of~\cite[Conjecture~1.3]{FJZ}; so on powers of two the best bounds we know of for $\log|\Hn|$ differ by a factor of order $n/\log^3n$. Blackthorn asks whether $\log|\Hn|\ge cn^2/\log n$ for infinitely many $n$~\cite[$\S$6]{Bl}; his partial Hadamard matrices of height about $n/\log n$ attain that scale~\cite[Theorem~4.4]{Bl}. Counting and recovery are linked: given a set of at most $b$ cells chosen independently of the target, the observed signs have at most $2^b$ possible patterns, so if they determine a uniformly random Hadamard matrix with probability $p$, there are at most $2^b/p$ Hadamard matrices. Recovery from few entries therefore forces a small count, and a large count forces many entries.
+
+Throughout, $\Hn$ is the set of Hadamard matrices of order $n$; all counts are labelled, so rows and columns are not permuted or negated before counting. Logarithms are natural, and $N_n=n^2/\log n$.
+
+\subsection{Main results}
+\begin{theorem}[Recovery]\label{cor:recovery}
+There is an absolute constant $C'$ with the following property. Let $n\ge2$, let $H\in\Hn$ be fixed, and let $q\in[C'/\log n,1]$. Observe the entries of $H$ in a random set of cells chosen in any of the following ways, independently of $H$: a uniformly random set of $\lceil qn^2\rceil$ cells; each cell independently with probability $q$; or $\lceil qn^2\rceil$ independent uniform draws with replacement. Then the probability that some $Y\in\Hn$ with $Y\ne H$ agrees with $H$ on every observed cell is at most $n^2e^{-qn/2}$.
+\end{theorem}
+
+In particular, for $n\ge e^{C'}$, $\lceil C'N_n\rceil$ uniformly random entries determine each preselected Hadamard matrix of order $n$ among all of $\Hn$, with probability at least $1-n^2e^{-C'n/(2\log n)}$. The statement is for each fixed target, and the proof gives no efficient decoder.
+
+Theorem~\ref{cor:recovery} follows from a local form of Blackthorn's bound, which is the main technical result of the paper. For an $n\times n$ \emph{sign matrix} $H$, that is, any matrix with entries $\pm1$, and for $d\ge0$, let
+\[
+ N_H(d)=\#\{Y\in\Hn:\ Y\text{ and }H\text{ differ in at most }d\text{ entries}\}.
+\]
+
+\begin{theorem}[Local count]\label{thm:main}
+There is an absolute constant $C$ such that for every $n\ge2$, every $n\times n$ sign matrix $H$ and every $d$ with $n\le d\le n^2$,
+\begin{equation}\label{eq:main}
+ \log\max(1,N_H(d))\le C\,\frac{d}{\log n}.
+\end{equation}
+\end{theorem}
+
+At $d=n^2$, Theorem~\ref{thm:main} is Blackthorn's bound. For a Hadamard center, distinct Hadamard matrices differ in at least $n$ entries (Lemma~\ref{lem:dist}, also~\cite[Theorem~4]{OW}), so the range $d\ge n$ covers every competitor, and a union bound over $d$ gives Theorem~\ref{cor:recovery}. The bound is uniform in the center: it applies to centers that are not orthogonal, such as a predicted matrix built from partial information (Corollary~\ref{cor:predict}). A direct localization of Blackthorn's argument loses a factor $\log(en^2/d)$ (Remark~\ref{rem:direct}); removing it is the main work of the paper.
+
+\subsection{Recovery, counting and prediction}\label{sec:rcp}
+The restriction to a fixed target in Theorem~\ref{cor:recovery} is necessary:
+
+\begin{proposition}[All targets at once]\label{prop:all}
+Let $n\ge2$ be an order for which Hadamard matrices exist. For every set $M$ of at most $n^2/4$ cells there are distinct $Y,Y'\in\Hn$ that agree on $M$. Hence no set of at most $n^2/4$ cells, fixed or random, determines every Hadamard matrix of order $n$.
+\end{proposition}
+
+The two matrices differ in exactly $n$ entries, the least possible by Lemma~\ref{lem:dist}.
+
+The pigeonhole principle (Proposition~\ref{prop:pigeon} below) explains why any asymptotic improvement of Theorem~\ref{cor:recovery} would also improve Blackthorn's bound. Our bounds leave the true recovery threshold undetermined; it is of order $N_n$ at any orders where Blackthorn's bound is attained up to a constant factor:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Entries & Source & Bound via Prop.~\ref{prop:pigeon}\\
+\midrule
+$O(n^2\log\log n/\log n)$ & Remark~\ref{rem:direct} (sketch) & $O(n^2\log\log n/\log n)$\\
+$O(n^2/\log n)$ & Theorem~\ref{cor:recovery} & $O(n^2/\log n)$, Blackthorn's bound\\
+$o(n^2/\log n)$ for a positive fraction & open & $o(n^2/\log n)$, improving~\cite{Bl}\\
+\midrule
+$>n^2/4$ needed for all targets at once & Proposition~\ref{prop:all} & ---\\
+$O(n^2/\log n)$ adaptive, all targets at once & Corollary~\ref{cor:adaptive} & ---\\
+\bottomrule
+\end{tabular}
+\normalsize
+\end{center}
+
+The first two rows give sufficient sample sizes for each fixed target. The third describes a hypothetical guarantee for a positive fraction of targets. The fourth gives a necessary condition for one fixed set of cells to distinguish all targets, and the last shows that cells chosen adaptively need only the scale of Theorem~\ref{cor:recovery}. The first two rows are consistency checks: Theorem~\ref{thm:main} at $d=n^2$ already contains Blackthorn's bound. Of the first three rows, only the third would be new. Thus the remaining gap between recovery and an improvement of Blackthorn's bound is a single vanishing factor in the number of observations. In the other direction:
+
+\begin{proposition}[Pigeonhole]\label{prop:pigeon}
+Let $\cF$ be a nonempty family of $n\times n$ sign matrices, let $X$ be uniform on $\cF$, let $M$ be a random set of at most $b$ cells independent of $X$, and let $B\ge1$. Then
+\[
+ \PP\bigl(\#\{Y\in\cF:\ Y=X\text{ on }M\}\le B\bigr)\le\frac{2^bB}{|\cF|}.
+\]
+Consequently:
+\begin{enumerate}
+\item[\textup{(i)}] if for some fixed $p>0$ and some $b_n=o(N_n)$, for all sufficiently large $n$ with $\Hn\ne\emptyset$ a random set of $b_n$ cells, independent of $X$, determines a uniformly random $X\in\Hn$ with probability at least $p$, then $\log|\Hn|=o(N_n)$;
+\item[\textup{(ii)}] if $\log|\Hn|\ge cN_n$ for all $n$ in an infinite set $\mathcal N$, then for $n\in\mathcal N$ every random set of at most $cN_n/(2\log2)$ cells, independent of $X$, determines a uniformly random $X\in\Hn$ with probability at most $e^{-cN_n/2}$. On $\mathcal N$, Theorem~\ref{cor:recovery} is optimal up to the value of the constant.
+\end{enumerate}
+\end{proposition}
+
+A softer version replaces exact recovery by prediction of a single unseen entry.
+
+\begin{corollary}[Prediction]\label{cor:predict}
+Let $n\ge2$, let $\cF\subseteq\Hn$ be nonempty, let $X$ be uniform on $\cF$, and let $0\le b<n^2$. Reveal $X$ on a uniformly random set $M$ of $b$ cells, independent of $X$. Let $e_b$ be the least possible probability of error, averaged over a uniformly random unrevealed cell, when predicting the entry of $X$ there from $(M,X|_M)$. Then, with $C$ from Theorem~\ref{thm:main},
+\[
+ \log|\cF|\le b\log2+\log(n^2+1)+C\,\frac{n+(n^2-b)e_b}{\log n}.
+\]
+\end{corollary}
+
+So a positive normalized count $\log|\cF|\ge cN_n$ forces $e_b\ge c/(2C)$ once $b\le cN_n/(4\log 2)$ and $n$ is large enough in terms of $c$: after a small proportional budget of observations, the best predictor errs on a constant fraction of the remaining entries, on average. With the direct localization of Remark~\ref{rem:direct} in place of Theorem~\ref{thm:main}, Jensen's inequality gives a last term of order at most $n^2z\log(e/z)/\log n+n^{39/20}$, where $z=\min\{1,(n+(n^2-b)e_b)/n^2\}$; the factor $\log(e/z)$ is the cost of locating the prediction errors.
+
+The converse also holds, so prediction and counting are equivalent at the scale $N_n$.
+
+\begin{corollary}[Counting is prediction]\label{cor:equiv}
+Let $\mathcal N$ be an infinite set of orders $n$ with $\Hn\ne\emptyset$, and write $e_b(n)$ for the quantity $e_b$ of Corollary~\ref{cor:predict} with $\cF=\Hn$. Then $\log|\Hn|=o(N_n)$ as $n\to\infty$ in $\mathcal N$ if and only if there are $b_n=o(N_n)$ with $e_{b_n}(n)\to0$ as $n\to\infty$ in $\mathcal N$.
+\end{corollary}
+
+Taking $\mathcal N$ to be the set of all Hadamard orders: Blackthorn's question has a negative answer exactly when $o(N_n)$ uniformly random entries of a uniformly random Hadamard matrix suffice to predict one more random entry with error tending to zero.
+
+Assign random signs to random cells and ask whether some Hadamard matrix agrees with them. Each Hadamard matrix realizes one sign pattern, so the probability is at most $|\Hn|2^{-m}$; at the scale of Theorem~\ref{cor:recovery} this trivial bound is sharp.
+
+\begin{corollary}[Random signs]\label{cor:signs}
+Let $n\ge2$ be an order with $\Hn\ne\emptyset$, let $q\in[C'/\log n,1]$ with $C'$ from Theorem~\ref{cor:recovery}, and put $m=\lceil qn^2\rceil$ and $\delta_n=n^2e^{-qn/2}$. Assign independent uniformly random signs to a uniformly random set of $m$ cells, and let $p_n$ be the probability that some member of $\Hn$ agrees with them. Then
+\[
+ (1-\delta_n)\,|\Hn|\,2^{-m}\le p_n\le|\Hn|\,2^{-m},
+\]
+and, given that some member of $\Hn$ agrees with the signs, exactly one does with probability at least $1-\delta_n$. In particular, if $\delta_n\le1/2$, then $\log_2|\Hn|=m+\log_2p_n+\theta_n$ with $0\le\theta_n\le2\delta_n$. With $C$ from Theorem~\ref{thm:main} and the value $C'=2C$ given by the proof of Theorem~\ref{cor:recovery}, $p_n\le\exp(-(2\log2-1)CN_n)$.
+\end{corollary}
+
+So, with probability tending to one, the revealed entries of a Hadamard matrix determine it, random signs on the same cells admit no Hadamard completion, and a completion, when one exists, is unique. Corollary~\ref{cor:signs} restates the counting problem at this scale: estimating $p_n$ within a factor $e^{o(N_n)}$ is the same as estimating $|\Hn|$ within that factor. It gives no computational shortcut: naive sampling needs about $1/p_n\ge e^{(2\log2-1)CN_n}$ trials, each of which asks whether a partial sign matrix has a Hadamard completion.
+
+\begin{remark}[Noise]\label{rem:noise}
+In the setting of Theorem~\ref{cor:recovery}, if each observation is independently flipped with probability $\eta<1/2$ (each draw separately, in the model with replacement), then $H$ uniquely minimizes, over $\Hn$, the number of disagreements with the observations, with probability at least $1-n^2e^{-q(1-2\eta)^2n/8}$, once $q(1-2\eta)^2\ge 8C/\log n$ with $C$ from Theorem~\ref{thm:main}. See Section~\ref{sec:consequences}.
+\end{remark}
+
+\subsection{Adaptive identification}\label{sec:adapt-intro}
+Proposition~\ref{prop:all} rules out a single set of at most $n^2/4$ cells that determines every target. If each query may depend on the answers to earlier ones, the scale of Theorem~\ref{cor:recovery} suffices for every target, with no probability of error. This is an instance of a general fact about codes. A \emph{binary code} of length $\ell$ is a set $\mathcal X\subseteq\{\pm1\}^\ell$ with $|\mathcal X|\ge2$; $d$ is Hamming distance and $\Delta$ is the least distance between distinct codewords. A \emph{deterministic adaptive strategy} queries coordinates of an unknown $x\in\mathcal X$ in rounds, each round a set of coordinates chosen from the answers to earlier rounds, and names $x$ when it stops. Its \emph{cost} is the largest number of queries over $x\in\mathcal X$.
+
+\begin{theorem}[Adaptive identification]\label{thm:adaptive}
+There is an absolute constant $K$ with the following property. Let $\mathcal X$ be a binary code of length $\ell$, and let $0<p\le1$ satisfy
+\begin{equation}\label{eq:adapt}
+ \sum_{y\in\mathcal X,\ y\ne x}(1-p)^{d(x,y)}\le\frac12\qquad\text{for every }x\in\mathcal X.
+\end{equation}
+Then a deterministic adaptive strategy of cost at most $Kp\ell$ identifies every codeword, in at most $(h+1)^2$ rounds, where $h=1+\lfloor\log_2(\ell/\Delta)\rfloor$.
+\end{theorem}
+
+The left side of~\eqref{eq:adapt} is the expected number of codewords other than $x$ that agree with $x$ on a random set of coordinates, each kept independently with probability $p$. So~\eqref{eq:adapt} is the union bound which shows that such a set determines each fixed codeword with probability at least $1/2$. Theorem~\ref{thm:adaptive} turns this guarantee for each fixed target into a deterministic guarantee for all targets at once, at the same cost up to a constant factor. The proof (Section~\ref{sec:adaptive}) chooses the queries by a potential over walks in the code, in place of the random sample. The strategy exists by an averaging argument; we do not consider its computational cost. Theorem~\ref{thm:adaptive} and its application to decision trees (Corollary~\ref{cor:dt}) have complete formal proofs in Lean, described at the end of the paper.
+
+\begin{corollary}[Adaptive identification of Hadamard matrices]\label{cor:adaptive}
+There is an absolute constant $K'$ such that for every $n\ge2$ with $\Hn\ne\emptyset$, a deterministic adaptive strategy identifies every member of $\Hn$ with at most $K'n^2/\log n$ entry queries, in $O(\log^2n)$ rounds.
+\end{corollary}
+
+By Proposition~\ref{prop:all}, a strategy that fixes its cells in advance needs more than $n^2/4$ of them. Any deterministic strategy has binary answers and at least $|\Hn|$ outcomes, so its cost is at least $\log_2|\Hn|$. As in Proposition~\ref{prop:pigeon}, an adaptive strategy of cost $o(N_n)$ at all large orders would improve Blackthorn's bound.
+
+Theorem~\ref{thm:adaptive} also applies outside Hadamard matrices. Section~\ref{sec:adaptive} shows that, for $t\ge1$ and $m\ge2$, every Boolean function on $m$ variables computed by a decision tree of depth $t$ can be identified from $O(t2^t\log m)$ deterministic adaptive membership queries (Corollary~\ref{cor:dt}). For adaptive strategies this improves the deterministic bound $O(t4^t\log m)$ of Bshouty~\cite[Theorem~8]{Bs} by a factor $2^t$ and, for $1\le t\le m/2$, leaves a gap of $O(t)$ to the lower bound $\Omega(2^t\log m)$; Bshouty asks for the gap to be closed~\cite[Problem~6.1]{Bs}. The same number of queries was known, even for nonadaptive strategies, for the smaller class of functions of at most $t$ variables~\cite[Theorem~1]{BC}.
+
+\subsection{Method}\label{sec:method}
+Blackthorn encodes a realization of a Gram matrix row by row. A few rows, the \emph{anchors}, are recorded first. With $W$ the orthogonal complement of the anchors and $U$ the largest minimizer of the determinant potential $\log\det(V\cap\Z^m)-\dim(V)\log R$ over rational subspaces $V\subseteq W$, each remaining row splits into three parts: its projection onto $W^\perp$, fixed by the Gram matrix; its projection onto $U$, which has few possibilities once every remaining row causes only a small potential increase and a small drop in minimizer dimension; and its projection onto $W\cap U^\perp$, which lies in one translate of an $R$-weakly stable lattice. Anchors are selected at doubling scales $R$, and the potential bounds their number by about $m\log R/\log m$ for $m$ rows.
+
+In a Hamming ball of radius $u$ about a row center, Blackthorn's lattice-point bound (Lemma~\ref{lem:ball}) counts the last part in $O((u/R^2)\log(3mR^2/u))$ nats (Lemma~\ref{lem:quot}), which is small once $R^2$ is large compared with $\log(em/u)$. The difficulty is the anchors. An anchor that differs from its center in $u$ of $m$ positions costs about $u\log(em/u)$ nats to describe, because the positions of its changes must be specified. A direct localization pays this location cost and loses the factor $\log(en^2/d)$ in Theorem~\ref{thm:main} (Remark~\ref{rem:direct}).
+
+We remove the location cost by counting \emph{sums} of change vectors. A row differing from its center in at most $u$ entries has a change vector in $\{0,\pm1\}^m$ with at most $u$ nonzero entries. A signed sum of $k$ change vectors from the current candidate lists has support up to $ku$, and when $ku$ is close to $m$, the location cost disappears and Blackthorn's argument counts such sums directly. Count only sums $y$ with $\|y\|_2^2\le ku$, and let $H_k$ be the logarithm of their number divided by $ku$. For $u\ge m^{9/10}$ and $a$ sufficiently large, the \emph{one-level inequality} (Proposition~\ref{prop:level}) states that after one round of anchors the output lists, on the left, compare with the input lists, on the right, as
+\[
+ 1+H_k\le\bigl(1+Ca^{-1/3}\bigr)\bigl(1+H_{kc}\bigr),\qquad a=\log(em/(ku)),\quad c=\lfloor e^{a/2}\rfloor.
+\]
+Along the levels $k=1,c_0,c_0c_1,\ldots$ toward dense sums, $a$ drops geometrically, the losses $a^{-1/3}$ have a bounded sum, and the product of the factors is bounded independently of the number of levels. At a fixed stage such as $t'=1$ (Section~\ref{sec:rows}) this gives $H_1=O(1)$ for the candidate lists. The first stage pays the full location cost for few anchors, later stages pay with indices into preceding lists, and summing the costs yields Theorem~\ref{thm:rows}; the saving of the factor $\log(em/u)$ holds in aggregate, not for every anchor.
+
+The one-level inequality has two ingredients. The first is an entropy argument. Draw $c$ independent families of sums and one member of each, and add them with signs that keep the total short. Given the types, the signed total and auxiliary messages, the decoder recovers the members: outside a dense coordinate set it predicts each coordinate as zero or as the signed total, and it corrects the values at pivot coordinates, whose number is bounded by a rank estimate (Lemma~\ref{lem:rank}). Lemma~\ref{lem:experiment} bounds the entropy of the corrections and of the other auxiliary information, so the information in the $c$ members is at most the information in their sum plus a small loss. The second ingredient is a finite minimax argument. It converts this average-case statement into a single law on coordinate sets, fixed before any new anchor is chosen and determined by the current lists, under which every family of sums that is too large fails a low-rank test with probability above a threshold. After Blackthorn's anchor selection is run with that law, with cheapness tested on random coordinate restrictions, a controlled loss in log size yields a subfamily of surviving sums that passes the test with high probability. No randomness is assumed of the matrix being counted.
+
+Theorem~\ref{thm:main} for $d\ge n^2/\log^4n$ follows by applying the row bound (Theorem~\ref{thm:rows}) to alternately smaller row and column blocks. For smaller $d$ a direct sampling argument suffices (Proposition~\ref{prop:sparse}).
+
+\sub{Earlier work} The lattice inputs are Blackthorn's: weakly stable lattices, his binomial bound on lattice points in a ball~\cite[Proposition~2.3]{Bl}, which rests on Letwin, Reis and Rothvoss~\cite{LRR}, the determinant potential and its largest minimizer~\cite[$\S$3]{Bl}, which use Stuhler's inequality~\cite{Stu} (Blackthorn cites it as~\cite[Lemma~2.4]{RSD}), and the short-vector catalogue in Step~3 of his Theorem~3.1, which uses the reverse Minkowski theorem of Regev and Stephens-Davidowitz~\cite{RSD} and Banaszczyk's tail bound~\cite{Ba}. Blackthorn reports that his Lean supplement~\cite{BlLean} formalizes every numbered result of Sections~2--5 of~\cite{Bl} except Remarks~2.5, 3.2 and~4.5, including Proposition~2.3 and the existence direction of Theorem~1.1 of~\cite{LRR}, using only Lean's standard axioms. Version~1.1 of our formalization includes a copy of the part it uses, adapted to a newer version of Mathlib, and checks the results it uses. Blackthorn's preprint is not refereed; its hosting record describes the text as primarily AI-generated and states that none of it ``has been checked and understood by any human''. Lemma~\ref{lem:cheap} applies a step inside the proof of~\cite[Theorem~3.1]{Bl} to arbitrary rational subspaces; that use is not covered by~\cite{BlLean}; our formalization derives it from the dual volume identity and results proved there. Entropy inequalities for sums are classical in additive combinatorics; see Tao~\cite{Tao}. Recovering a matrix from a few of its entries is the subject of matrix completion, studied for instance in the low-rank model of Cand\`es and Recht~\cite{CR}; a Hadamard matrix has full rank, and here the structure is orthogonality. We are not aware of an earlier local count, of a recovery statement from $o(n^2)$ random entries of a Hadamard matrix, or of the combination of entropy decoding of sums with minimax selection of restriction laws used here. The author's earlier paper~\cite{Kl} shows that one can expect to recover a Hadamard matrix after $O(n^2/\log n)$ of its entries are deleted at random; Theorem~\ref{cor:recovery} concerns the opposite regime, in which only $O(n^2/\log n)$ entries are observed. Trades in Hadamard matrices, sets of entries whose change gives another Hadamard matrix, are studied by \'O Cath\'ain and Wanless~\cite{OW}; Theorem~\ref{thm:main} bounds the number of trades of size at most $d$ in a fixed Hadamard matrix. A \emph{defining set} of a matrix is a set of its entries that determines it within a given class. Bodkin, Liebenau and Wanless~\cite{BLW} show that, under conditions on the shape, the margins and the density, almost every $m\times n$ binary matrix with prescribed row and column sums and density $\alpha\le1/2$ bounded away from zero has no defining set of size less than $\alpha mn-O(m^{7/4+\varepsilon})$ within its class. By Theorem~\ref{cor:recovery}, every Hadamard matrix of large order $n$ has a defining set within $\Hn$ of size $O(n^2/\log n)$. For identification by adaptive queries, the general bound in terms of the extended teaching dimension, credited to Heged\H{u}s and Moshkov~\cite[Lemma~3]{Bs}, gives $O((p\ell)^2/\log(2+p\ell))$ queries under the hypothesis of Theorem~\ref{thm:adaptive}, for codes with at least three codewords, when combined with the estimates of Remark~\ref{rem:moshkov}; we are not aware of an earlier bound of order $p\ell$. For exact learning of decision trees of depth $t$ on $m$ variables from membership queries, the deterministic bounds we know are $O(t4^t\log m)$~\cite[Theorem~8]{Bs} and, in polynomial time, $2^{5.83t}+2^{2t+o(t)}\log m$~\cite{BHZ}; a randomized polynomial-time algorithm uses $\tilde O(4^t)+2^t\log m$ queries~\cite{BHZ}.
+
+\sub{Organization} Section~\ref{sec:lattice} collects the lattice facts. Section~\ref{sec:level} proves the one-level inequality. Section~\ref{sec:rows} proves the row bound, Section~\ref{sec:matrices} deduces Theorem~\ref{thm:main}, Section~\ref{sec:consequences} proves Theorem~\ref{cor:recovery} and the results of Section~\ref{sec:rcp}, and Section~\ref{sec:adaptive} proves Theorem~\ref{thm:adaptive} and Corollary~\ref{cor:adaptive} and applies Theorem~\ref{thm:adaptive} to decision trees.
+
+\sub{Notation} For a finite set $J\subseteq[m]=\{1,\ldots,m\}$ let $E_J=\{x\in\R^m:\supp x\subseteq J\}$. For a subspace $V\subseteq\R^m$, $\pi_V$ is orthogonal projection onto $V$ and $\Lambda(V)=V\cap\Z^m$. A subspace is \emph{rational} if it is spanned by rational vectors. The covolume of a lattice $\Lambda$ in its span is $\det\Lambda$, with $\det\{0\}=1$. For sign vectors, $\dist$ is Hamming distance. $\Ent$ denotes Shannon entropy in nats. Constants $C,c,C_1,\ldots$ are absolute unless stated otherwise.
+
+\section{Lattice facts}\label{sec:lattice}
+\begin{definition}[{\cite[Definition~2.1]{Bl}}]
+For $D>0$, a lattice $\Lambda\subset\R^m$ is \emph{$D$-weakly stable} if every nonzero sublattice $\Lambda'\subseteq\Lambda$ satisfies $\det(\Lambda')^{1/\operatorname{rank}\Lambda'}\ge D$; it is \emph{weakly stable} if this holds with $D=1$.
+\end{definition}
+Every sublattice of a $D$-weakly stable lattice is $D$-weakly stable, and every sublattice of $\Z^m$ is weakly stable.
+
+\begin{lemma}[{\cite[Proposition~2.3, (2.1)]{Bl}}]\label{lem:ball}
+Let $h\ge1$, $D\ge1$, $N\ge0$, $A_*\ge0$. If $\Lambda\subset\R^m$ is $D$-weakly stable of rank at most $hN$, then every closed ball of radius at most $A_*\sqrt N$ contains $M$ points of any translate of $\Lambda$, where
+\[
+ \log\max(1,M)\le\bigl(1+(8\pi e+12)A_*^2\bigr)\frac{N}{D^2}\log(3hD^2).
+\]
+\end{lemma}
+
+For $R\ge1$ and rational $V$ put $P_R(V)=\log\det\Lambda(V)-\dim(V)\log R$. For a rational subspace $W$ let $\Phi_R(W)=\min\{P_R(V):V\subseteq W\text{ rational}\}$ and let $U_R(W)$ be the largest minimizer.
+
+\begin{lemma}[{\cite[$\S$3]{Bl}}]\label{lem:potential}
+Let $R\ge1$ and let $W$ be rational.
+\begin{enumerate}
+\item[\textup{(a)}] The minimum exists, the largest minimizer exists and is unique, and $-\dim U_R(W)\log R\le\Phi_R(W)\le0$.
+\item[\textup{(b)}] If $W'\subseteq W$ is rational, then $\Phi_R(W')\ge\Phi_R(W)$ and $U_R(W')\subseteq U_R(W)$.
+\item[\textup{(c)}] With $U=U_R(W)$, the projection $\pi_{W\cap U^\perp}\Lambda(W)$ is $R$-weakly stable. Hence every sublattice of $\Lambda(W\cap U^\perp)$ is $R$-weakly stable.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Parts (a)--(b) and the first claim of (c) are in~\cite[$\S$3, the paragraphs before Theorem~3.1]{Bl}; the arguments there are stated for $W=W_S$ but use only Stuhler's inequality for arbitrary rational subspaces, so they apply to every rational $W$; the lower bound in (a) holds because $\det\Lambda(V)\ge1$ for $V\ne0$. For the second claim of (c), $\Lambda(W\cap U^\perp)\subseteq\pi_{W\cap U^\perp}\Lambda(W)$ since $\pi_{W\cap U^\perp}$ fixes $W\cap U^\perp$.
+\end{proof}
+
+\begin{lemma}[Quotient count]\label{lem:quot}
+Let $R\ge1$, let $S\subseteq\R^m$ be rational, $U=U_R(S)$, and let $F\subset\Z^m$ be a finite set of vectors of norm at most $r$, $1\le r^2\le m$, whose pairwise differences lie in $S$. Then $\{\pi_{S\cap U^\perp}y:y\in F\}$ has at most $\exp\bigl(c_1(r^2/R^2)\log(3mR^2/r^2)\bigr)$ elements, where $c_1=1+4(8\pi e+12)$. Two members of $F$ with the same projection differ by a vector of $U$.
+\end{lemma}
+
+\begin{proof}
+Fix $y_0\in F$. For $y\in F$, $y-y_0\in\Lambda(S)$, so $\pi_{S\cap U^\perp}y$ lies in $\pi_{S\cap U^\perp}y_0+Q$ with $Q=\pi_{S\cap U^\perp}\Lambda(S)$, which is $R$-weakly stable of rank at most $m$ by Lemma~\ref{lem:potential}(c), and within distance $\|y-y_0\|\le2r$ of $\pi_{S\cap U^\perp}y_0$. Apply Lemma~\ref{lem:ball} with $N=r^2$, $h=m/r^2$, $D=R$, $A_*=2$. The last claim holds because a difference lies in $S$ and has zero projection on $S\cap U^\perp$.
+\end{proof}
+
+\begin{lemma}[Fibres]\label{lem:fibre}
+If the pairwise differences of a finite set $F\subset\Z^m$ lie in a subspace of dimension $r$ and all entries are at most $b$ in absolute value, then $|F|\le(2b+1)^r$.
+\end{lemma}
+
+\begin{proof}
+Choose $r$ coordinates whose coordinate functionals are linearly independent on the subspace; restriction to them is injective on $F$.
+\end{proof}
+
+\begin{definition}
+Let $2\le R\le2\log^2(3m)$, let $W$ be rational and $x\in\Z^m$. Then $x$ is \emph{$R$-cheap on $W$} if
+\[
+ \Phi_R(W\cap x^\perp)-\Phi_R(W)<\tfrac{1}{10}\log m\quad\text{and}\quad \dim U_R(W)-\dim U_R(W\cap x^\perp)<\lfloor m^{1/10}\rfloor .
+\]
+\end{definition}
+
+\begin{lemma}[Cheap projections, {\cite[Theorem~3.1, Step~3]{Bl}}]\label{lem:cheap}
+There are absolute constants $m_0$ and $C_\nu$ such that for $m\ge m_0$, $2\le R\le2\log^2(3m)$ and rational $W\subseteq\R^m$ there is a set $\cC_R(W)\subset\R^m$, determined by $(m,R,W)$, with $\log|\cC_R(W)|\le\nu_m:=C_\nu m^{2/5}\log^4(3m)$, that contains $R\,\pi_{U_R(W)}x$ for every $x\in\Z^m$ with $\|x\|\le\sqrt m$ that is $R$-cheap on $W$.
+\end{lemma}
+
+\begin{proof}
+This is the third bullet of Step~3 in the proof of~\cite[Theorem~3.1]{Bl}, with $n=m$ and $K=1$, where $W=W_{S_*}$ and $W\cap x^\perp=W_{S_*\cup\{i\}}$. That argument uses only that $W$ is rational, that $U=U_R(W)\supseteq U'=U_R(W\cap x^\perp)$ by Lemma~\ref{lem:potential}(b), that $x$ is integral with $\|x\|\le\sqrt m$, and the two bounds defining cheapness: $R\pi_Ux$ lies in $\Gamma=R\Lambda(U)^*\cap U'^\perp$, of rank below $\lfloor m^{1/10}\rfloor$ and covolume $\exp(\Phi_R(W\cap x^\perp)-\Phi_R(W))<m^{1/10}$, so $\Gamma$ is spanned by vectors of $R\Lambda(U)^*$ of norm $O(m^{3/20}\log m)$, and these are counted by the first assertion of~\cite[Proposition~2.3]{Bl}; within each resulting span, the at most $(1+2R\sqrt m)^{\lfloor m^{1/10}\rfloor}$ points of $R\Lambda(U)^*$ of norm at most $R\sqrt m$ are listed, and both counts are absorbed in $\nu_m$ for large $m$. It does not use that $W$ is cut out by rows of a realization, nor any information about $\pi_{W^\perp}x$.
+\end{proof}
+
+\begin{remark}
+Banaszczyk's transference theorem gives a simpler route to a weaker but sufficient bound. Write $k=\operatorname{rank}\Gamma$ and $\Delta=\det\Gamma$; the case $k=0$ is immediate, so suppose $k\ge1$. Weak stability of $\Delta\Gamma^*$ (shown in~\cite[Step~3]{Bl}) gives $\lambda_1(\Gamma^*)\ge1/\Delta$, hence $\lambda_k(\Gamma)\le k/\lambda_1(\Gamma^*)\le k\Delta<m^{1/5}$, which leads to $\nu'_m=O(m^{1/2}\log m)$. Every use of $\nu_m$ below needs only $\nu_m=O(m^{3/5})$.
+\end{remark}
+
+\begin{lemma}[Rank under coordinate extension]\label{lem:rank}
+Let $R>1$, let $V\subseteq\R^m$ be rational, let $J\subseteq K\subseteq[m]$ with $|K\setminus J|\le w$, and suppose $\dim U_R(V\cap E_J)\le d_0$. Then $U'=U_{\sqrt R}(V\cap E_K)$ has dimension at most $2(w+d_0)$.
+\end{lemma}
+
+\begin{proof}
+Let $r=\dim U'$. Minimality and $P_{\sqrt R}(\{0\})=0$ give $\det\Lambda(U')\le R^{r/2}$. Let $p:\R^m\to\R^{K\setminus J}$ be the coordinate projection. On $U'$ its kernel is $U'\cap E_J$, so $\Lambda(U')\cap\ker p=\Lambda(U'\cap E_J)$, of rank at least $r-w$. Quotient coarea gives $\det\Lambda(U')=\det\Lambda(U'\cap E_J)\cdot\det\pi\Lambda(U')$, where $\pi$ is orthogonal projection, inside $U'$, onto the complement of $U'\cap E_J$. Since $p=p\circ\pi$ on $U'$, $p$ is injective on the range of $\pi$, and $\|p\|\le1$, we get $\det\pi\Lambda(U')\ge\det p\Lambda(U')\ge1$, the last because $p\Lambda(U')\subseteq\Z^{K\setminus J}$. Since $U'\cap E_J\subseteq V\cap E_J$, Lemma~\ref{lem:potential}(a) gives
+\[
+ \log\det\Lambda(U'\cap E_J)\ge\dim(U'\cap E_J)\log R+\Phi_R(V\cap E_J)\ge(r-w-d_0)\log R .
+\]
+Hence $(r/2)\log R\ge(r-w-d_0)\log R$, so $r\le2(w+d_0)$.
+\end{proof}
+
+\sub{Anchor selection under a fixed law} Let $m\ge2$ and fix rows $a_1,\ldots,a_t\in\Z^m$ and write $W_S=\{v:\langle v,a_j\rangle=0\ \forall j\in S\}$ for $S\subseteq[t]$. Let $2\le R\le2\log^2(3m)$, let $\mu$ be a probability law on subsets of $[m]$, and $0<\eps<1$. Starting from any $S_0\subseteq[t]$, the \emph{$(R,\mu,\eps)$-round} repeatedly adds to $S$ the least $i\in[t]\setminus S$ with
+\[
+ \PP_{J\sim\mu}\bigl(a_i\text{ is not $R$-cheap on }W_S\cap E_J\bigr)>\eps,
+\]
+and stops when there is none. At the end, every $i\notin S$ has $a_i$ $R$-cheap on $W_S\cap E_J$ with $\mu$-probability at least $1-\eps$.
+
+\begin{lemma}\label{lem:anchors}
+An $(R,\mu,\eps)$-round adds at most $\eps^{-1}\,\E_\mu|J|\,\bigl(10\log R/\log m+1/\lfloor m^{1/10}\rfloor\bigr)$ rows.
+\end{lemma}
+
+\begin{proof}
+Let $i_1,i_2,\ldots,i_N$ be the added rows and $S_j=S_0\cup\{i_1,\ldots,i_j\}$; this sequence depends on $\mu$ and the rows, not on a sample $J$. Fix $J$. Since $W_{S_j}\cap E_J=(W_{S_{j-1}}\cap E_J)\cap a_{i_j}^\perp$, Lemma~\ref{lem:potential} shows that $\Phi_R(W_{S_j}\cap E_J)$ is nondecreasing in $j$ within $[-|J|\log R,0]$ and $\dim U_R(W_{S_j}\cap E_J)$ is nonincreasing within $[0,|J|]$. So at most $10|J|\log R/\log m+|J|/\lfloor m^{1/10}\rfloor$ indices $j$ have $a_{i_j}$ not cheap on $W_{S_{j-1}}\cap E_J$. Averaging over $J\sim\mu$ and using that each addition is not cheap with probability above $\eps$ gives $\eps N\le\E_\mu|J|(10\log R/\log m+1/\lfloor m^{1/10}\rfloor)$.
+\end{proof}
+
+\section{The one-level inequality}\label{sec:level}
+\sub{The row problem} Fix $m\ge2$, $t\le m$, a symmetric $G\in\Z^{t\times t}$, centers $h_1,\ldots,h_t\in\{\pm1\}^m$ and a cap $u\ge1$. Let $\cA$ be the set of $t\times m$ sign matrices $A$ with $AA^{\mathsf T}=G$ and $\dist(a_i,h_i)\le u$ for every row $a_i$. Throughout this section $A\in\cA$ is fixed, $S\subseteq[t]$ is a current set of anchors, and
+\[
+ \cK_i(S)=\{x\in\{\pm1\}^m:\ \dist(x,h_i)\le u,\ \langle x,a_j\rangle=G_{ij}\ \forall j\in S\}\qquad(i\notin S).
+\]
+A \emph{list system} is a family $\cC=(\cC_i)_{i\in[t]\setminus S}$ with $\cC_i\subseteq\cK_i(S)$. Let $\mathcal Z(\cC)=\{0\}\cup\{(x-h_i)/2:\ i\notin S,\ x\in\cC_i\}\subseteq\{0,\pm1\}^m$, a set of vectors of support size at most $u$. For $k\ge1$ let
+\[
+ \cY_k(\cC)=\Bigl\{y=\sum_{\ell=1}^k\sigma_\ell z_\ell:\ \sigma_\ell=\pm1,\ z_\ell\in\mathcal Z(\cC),\ \|y\|_2^2\le ku\Bigr\},\qquad H_k(\cC)=\frac{\log|\cY_k(\cC)|}{ku}.
+\]
+Repetitions are allowed. Members of $\cY_k$ are integer vectors with $\|y\|_1\le\|y\|_2^2\le ku$, and $0\in\cY_k$. If $\cC'_i\subseteq\cC_i$ for all remaining labels, then $H_k(\cC')\le H_k(\cC)$. Since $x\mapsto(x-h_i)/2$ is injective, $\log|\cC_i|\le uH_1(\cC)$.
+
+\begin{proposition}[One level]\label{prop:level}
+There are absolute constants $a_0\ge3$ and $C_2$ with the following property. In the row problem let $u\ge m^{9/10}$, $k\ge1$, $w=ku$, and suppose $a=\log(em/w)\ge a_0$. Put $R=2a^2$, $\eps=a^{-6}$, $c=\lfloor e^{a/2}\rfloor$. For every list system $\cC$ there is a probability law $\mu$ on subsets of $[m]$ with $\E_\mu|J|\le3em\,e^{-a/4}$, determined by $(m,G,(h_i),u,S,(a_j)_{j\in S},\cC,k)$, such that the following holds. Run the $(R,\mu,\eps)$-round from $S$, ending at $S'$. Then $|S'\setminus S|\le C_2m\,a^{-4}/\log m$. For $i\notin S'$ let $\cC'_i$ consist of the $x\in\cC_i$ that satisfy $\langle x,a_j\rangle=G_{ij}$ for all $j\in S'$ and are $R$-cheap on $W_{S'}\cap E_J$ with $\mu$-probability at least $1-\eps$. Then $a_i\in\cC'_i$ whenever $a_i\in\cC_i$, and
+\begin{equation}\label{eq:level}
+ H_k(\cC')\le\bigl(1+C_2a^{-1/3}\bigr)H_{kc}(\cC)+C_2a^{-1/3}.
+\end{equation}
+\end{proposition}
+
+Note that $a\le\log(em/u)\le1+\frac1{10}\log m$, so $a\ge a_0$ forces $m\ge e^{10(a_0-1)}$; we take $a_0$ large enough that all statements ``for large $m$'' below hold, in particular $m\ge m_0$. Also $c\ge2$ and $kcu\le e\,m\,e^{-a/2}\le m$.
+
+\subsection{Types and the low-rank test}
+Fix the data of Proposition~\ref{prop:level} and put
+\[
+ \beta=a^{-3},\qquad d_0=km^{4/5},\qquad P=H_{kc}(\cC).
+\]
+Since $u\ge m^{9/10}$, $d_0\le w\,m^{-1/10}$. A \emph{type} $\tau$ is a nonempty set $F\subseteq\cY_k(\cC)$ together with one representation $y=\sum_\ell\sigma_\ell z_\ell$ of each $y\in F$ as in the definition of $\cY_k(\cC)$. Its \emph{rate} is $r(\tau)=w^{-1}\log|F|$. For $I\subseteq[k]$ and $y\in F$ let $b_I(y)=\sum_{\ell\in I}\sigma_\ell z_\ell$; for each value $b$ let $F_{I,b}=\{y\in F:b_I(y)=b\}$ and let $V_{I,b}$ be the span of the differences of members of $F_{I,b}$. These rational spaces depend only on $\tau$, $I$ and $b$. The type $\tau$ is \emph{good on} $J\subseteq[m]$ if for some $I\subseteq[k]$ with $|I|\le2\beta k$,
+\begin{equation}\label{eq:good}
+ \dim U_R(V_{I,b}\cap E_J)\le d_0\quad\text{for every nonempty class }F_{I,b},
+\end{equation}
+and \emph{bad on} $J$ otherwise. A set $J$ is \emph{permitted} if $|J|\le3cwe^{a/4}$; note $cwe^{a/4}\le e\,m\,e^{-a/4}$. There are finitely many types and permitted sets.
+
+\begin{lemma}[Entropy experiment]\label{lem:experiment}
+There is an absolute constant $C_3$ such that, if $a\ge a_0$ and $\nu$ is a probability distribution on types with $\PP_{T\sim\nu}(T\text{ is bad on }J)\le\beta$ for every permitted $J$, then $\E_{T\sim\nu}r(T)\le(1+C_3a^{-1/3})P+C_3a^{-1/3}$.
+\end{lemma}
+
+Lemma~\ref{lem:experiment} is proved in Section~\ref{sec:experiment}. Assuming it, we choose the law.
+
+\begin{lemma}[The law]\label{lem:law}
+Let $C_1=C_3+1$ and call a type \emph{large} if $r(\tau)>\Theta:=(1+C_1a^{-1/3})P+C_1a^{-1/3}$. There is a law $\mu$ on permitted sets such that every large type is bad on $J\sim\mu$ with probability greater than $\beta$.
+\end{lemma}
+
+\begin{proof}
+If there are no large types, take $\mu$ to be the point mass at $\emptyset$. Otherwise consider the finite zero-sum game in which one player picks a permitted $J$, the other a large type $\tau$, and the payoff is $\mathbf 1[\tau\text{ bad on }J]$. If no law $\mu$ has the property, the value of the game is at most $\beta$, so by the minimax theorem~\cite{vN} some distribution $\nu$ on large types satisfies $\PP_\nu(\text{bad on }J)\le\beta$ for every permitted $J$. Lemma~\ref{lem:experiment} then gives $\E_\nu r(T)\le(1+C_3a^{-1/3})P+C_3a^{-1/3}<\Theta$, contradicting $r>\Theta$ on the support of $\nu$.
+\end{proof}
+
+The laws with the property of Lemma~\ref{lem:law} form a nonempty subset of the simplex of laws on permitted sets defined by finitely many strict linear inequalities, hence relatively open in the simplex; since rational points are dense in the simplex, it contains laws with rational weights; we take the first one in a fixed enumeration. Thus $\mu$ is determined by the data listed in Proposition~\ref{prop:level}, and $\E_\mu|J|\le3em\,e^{-a/4}$.
+
+\subsection{Proof of Lemma~\ref{lem:experiment}}\label{sec:experiment}
+Let $T_1,\ldots,T_c$ be independent with law $\nu$, and given the types let $Y_1,\ldots,Y_c$ be independent, $Y_i$ uniform on the set $F_i$ of $T_i$. Put $L=\E_\nu r(T)=\Ent(Y_i\mid T_i)/w$. Let $p_j=\PP(Y_1(j)\ne0)$, so $\sum_jp_j=\E|\supp Y_1|\le w$, and
+\[
+ D=\{j:\ p_j>e^{-a/4}/c\},\qquad J_i=D\cup\bigcup_{h\ne i}\supp Y_h,\qquad K=D\cup\bigcup_h\supp Y_h .
+\]
+Then $|D|\le cwe^{a/4}$, so $|J_i|\le cwe^{a/4}+cw$ and $J_i$ is permitted. $J_i$ is independent of $(T_i,Y_i)$, $J_i\subseteq K$ and $|K\setminus J_i|\le|\supp Y_i|\le w$. Call $i$ \emph{bad} if $T_i$ is bad on $J_i$; by the hypothesis and independence, the expected number of bad indices is at most $\beta c$.
+
+Choose signs $\tau_1=1$ and successively $\tau_i\in\{\pm1\}$ with $\langle\tau_iY_i,\sum_{h<i}\tau_hY_h\rangle\le0$, and let $Z=\sum_i\tau_iY_i$. Then $\|Z\|^2\le\sum_i\|Y_i\|^2\le cw$, and concatenating the representations shows $Z\in\cY_{kc}(\cC)$. We bound $cwL=\Ent(Y_1,\ldots,Y_c\mid T_1,\ldots,T_c)$ by the entropy, given the types, of the following messages, from which the $Y_i$ are decoded. Every message is a function of the types and the draws.
+
+\begin{enumerate}
+\item[(M1)] The vector $Z$: entropy at most $\log|\cY_{kc}(\cC)|=cwP$.
+\item[(M2)] The signs $\tau_i$ and the bad flags: at most $2c\log2$.
+\item[(M3)] The set $E$ of coordinates $j\notin D$ with $Z(j)=0$ but $Y_h(j)\ne0$ for some $h$. Then $K=D\cup\supp Z\cup E$, and $D$ is determined by $\nu$. Each $j\in E$ has at least two $h$ with $Y_h(j)\ne0$, so $\E|E|\le\sum_{j\notin D}c^2p_j^2\le cwe^{-a/4}=:\bar s$. By subadditivity and concavity (note $\bar s\le m/2$), $\Ent(E)\le\bar s\log(em/\bar s)$. Since $cw\ge\frac e2me^{-a/2}$, this is at most $cw\,a\,e^{-a/4}$.
+\item[(M4)] Each bad $Y_i$ explicitly. Integer vectors in $\Z^m$ with $\ell^1$ norm at most $s\le m$ number at most $(4em/s)^s$, so this costs at most $\beta c\cdot w\log(4em/w)\le2cwa^{-2}$ in expectation.
+\item[(M5)] For each good $i$, the lexicographically first $I_i$ witnessing~\eqref{eq:good} for $T_i$ on $J_i$, and $b_i=b_{I_i}(Y_i)$. Since $\|b_i\|_1\le2\beta w$, the cost is at most $k\log2+2\beta w\log(2ema^3/w)\le k\log 2+4wa^{-2}$ per index, since $\log(2a^3)\le a$ for $a\ge a_0$ ($a_0\ge7$ suffices here). The class $F_{I_i,b_i}$, which contains $Y_i$, and its space $V_i=V_{I_i,b_i}$ are now known; the set $J_i$ is never transmitted.
+\item[(M6)] For each good $i$, the projection of $Y_i$ off $U'_i=U_{\sqrt R}(V_i\cap E_K)$, as an index among the projections of members of $F_{I_i,b_i}$ supported in $K$. These members have norm at most $\sqrt w$ and differences in $V_i\cap E_K$, so by Lemma~\ref{lem:quot} at scale $\sqrt R$ the cost is at most $c_1(w/R)\log(3mR/w)\le c_1w(a+\log(6a^2))/(2a^2)$. Afterwards $Y_i$ lies in a known translate $y_i^0+U'_i$ with $y_i^0$ supported in $K$. By~\eqref{eq:good} for $J_i$, $J_i\subseteq K$, $|K\setminus J_i|\le w$ and Lemma~\ref{lem:rank}, $\dim U'_i\le2(w+d_0)\le4w$.
+\item[(M7)] Pivot corrections. List the coordinates $j\notin D$ in increasing order and call $j$ a \emph{pivot} of $i$ if the functional $v\mapsto v(j)$ on $U'_i$ is not a linear combination of the functionals of earlier coordinates outside $D$. There are at most $4w$ pivots, and at a nonpivot $j$ the value $Y_i(j)$ is determined by $y_i^0$ and the values $Y_i(j')$ at earlier $j'\notin D$. At pivots, send $Y_i(j)-\widehat Y_i(j)$, where $\widehat Y_i(j)=0$ if $q_{ij}<\rho:=e^{-a/8}$ and $\widehat Y_i(j)=\tau_iZ(j)$ otherwise, and
+\[
+ q_{ij}=\PP\bigl(Y(j)\ne0\ \big|\ Y(j')=Y_i(j')\text{ for all }j'<j,\ j'\notin D\bigr)\quad\text{for $Y$ uniform on }F_i .
+\]
+The decoder knows $T_i$ and, inductively, the earlier values, so it computes $q_{ij}$ and $\widehat Y_i(j)$. Arrange the corrections in an integer array $X$ with $\lfloor4w\rfloor$ slots per index, padded with zeros and with zero rows for bad indices.
+\item[(M8)] The entries of good $Y_i$ in $D$. Given the values outside $D$, the members of $F_{I_i,b_i}$ with those values differ by vectors of $V_i\cap E_D$. Since $D\subseteq J_i$, Lemma~\ref{lem:potential}(b) and~\eqref{eq:good} give $\dim U_R(V_i\cap E_D)\le d_0$. Lemma~\ref{lem:quot} at scale $R$ and Lemma~\ref{lem:fibre} bound the cost by $c_1(w/R^2)\log(3mR^2/w)+d_0\log(3\sqrt m)$.
+\end{enumerate}
+
+\sub{The corrections are cheap} We bound $\E\|X\|_1$ by the expected total error $\sum_i\sum_{j\notin D}|Y_i(j)-\widehat Y_i(j)|$ over all coordinates. Fix $i$.
+
+When $q_{ij}<\rho$ the error is $|Y_i(j)|$. Let $N_i$ be the number of $j\notin D$ with $q_{ij}<\rho$ and $Y_i(j)\ne0$. By the tower property, the chain rule over coordinates outside $D$, and $h(q)\ge q\log(1/q)\ge q\log(1/\rho)$ for the binary entropy $h$ and $q<\rho$,
+\[
+ \E N_i=\E\sum_{j\notin D}q_{ij}\mathbf 1[q_{ij}<\rho]\le\frac{8}{a}\,\E\sum_{j\notin D}h(q_{ij})\le\frac{8}{a}\Ent(Y_i\mid T_i)=\frac{8wL}{a}.
+\]
+By Cauchy--Schwarz the expected error of this kind is at most $\E[\sqrt{N_i}\,\|Y_i\|_2]\le w\sqrt{8L/a}$.
+
+When $q_{ij}\ge\rho$ the error is $|\sum_{h\ne i}\tau_i\tau_hY_h(j)|\le\sum_{h\ne i}|Y_h(j)|$. The event $q_{ij}\ge\rho$ is a function of $(T_i,Y_i)$, hence independent of the other draws, and $\PP(q_{ij}\ge\rho)\le\E q_{ij}/\rho=p_j/\rho$. For $j\notin D$, $(c-1)p_j/\rho\le e^{-a/8}$, so the expected error of this kind is at most $\sum_{j\notin D}e^{-a/8}\E|Y_1(j)|\le e^{-a/8}w$.
+
+Hence $\E\|X\|_1\le cw(\sqrt{8L/a}+e^{-a/8})$. For an integer array $X$ of length $N$ and $\lambda>0$, comparison with the distribution proportional to $e^{-\lambda\|x\|_1}$ gives $\Ent(X)\le\lambda\E\|X\|_1+N\log\frac{1+e^{-\lambda}}{1-e^{-\lambda}}$. With $\lambda=\log a$ and $N=c\lfloor4w\rfloor\le4cw$,
+\[
+ \Ent(X)\le cw\Bigl[(\log a)\bigl(\sqrt{8L/a}+e^{-a/8}\bigr)+\frac{12}{a}\Bigr].
+\]
+
+\sub{Conclusion} Since $k\log2\le w\,m^{-9/10}\log2$, $d_0\log(3\sqrt m)\le w\,m^{-1/10}\log(3\sqrt m)$ and $a\le1+\frac1{10}\log m$, all costs other than (M1) and (M7) are at most $C_4cw/a$ for large $m$. Dividing by $cw$,
+\[
+ L\le P+\frac{C_4}{a}+(\log a)\Bigl(\sqrt{\tfrac{8L}{a}}+e^{-a/8}\Bigr)+\frac{12}{a}\le P+C_5(1+L)a^{-1/3},
+\]
+using $\sqrt L\le1+L$. For $a$ large, $x=C_5a^{-1/3}\le1/2$ and $L\le(P+x)/(1-x)\le(1+2x)P+2x$. This proves Lemma~\ref{lem:experiment} with $C_3=2C_5$.\qed
+
+\subsection{Proof of Proposition~\ref{prop:level}}
+Take $\mu$ from Lemma~\ref{lem:law}. The bound on $|S'\setminus S|$ follows from Lemma~\ref{lem:anchors}: $\eps^{-1}\E_\mu|J|(10\log R/\log m+1/\lfloor m^{1/10}\rfloor)\le3e\,a^6e^{-a/4}m\,(10\log(2a^2)/\log m+2m^{-1/10})\le C_2ma^{-4}/\log m$ for $a\ge a_0$. If $i\notin S'$, the true row satisfies the anchor equations, and at the end of the round it is cheap with probability at least $1-\eps$; so $a_i\in\cC'_i$ when $a_i\in\cC_i$.
+
+Let $W=W_{S'}$ and $U_J=U_R(W\cap E_J)$. Fix one representation of each $y\in\cY_k(\cC')$, together with a label $i_\ell\notin S'$ for each nonzero summand, using summands from $\mathcal Z(\cC')\subseteq\mathcal Z(\cC)$. Pass to a largest subfamily on which the labels of the summands (or the fact that a summand is zero) and the signs are fixed; this costs at most $k\log(2t+2)$. For each nonzero position $\ell$ with label $i_\ell$, the summand is $(x_\ell-h_{i_\ell})/2$ with $x_\ell\in\cC'_{i_\ell}$; two choices of $x_\ell$ differ by a vector of $W$, because both satisfy the anchor equations of $S'$. Start with $V_\ell=W$ for nonzero positions and $V_\ell=0$ for zero positions. For each nonzero position, while
+\[
+ \PP_{J\sim\mu}\bigl(\dim\pi_{U_J}V_\ell>m^{4/5}\bigr)>2\eps,
+\]
+pick $J$ in this event such that $x_\ell$ is $R$-cheap on $W\cap E_J$ for at least an $\eps$ fraction of the current family. Such $J$ exists: if $B$ is the event, then $\mu(B)>2\eps$ and the expected fraction of members not cheap is at most $\eps$, so the average over $J\in B$ of the cheap fraction exceeds $1-\eps/\mu(B)>1/2\ge\eps$. Restrict to those members, then to a largest class of the value $R\pi_{U_J}x_\ell\in\cC_R(W\cap E_J)$ (Lemma~\ref{lem:cheap}), and replace $V_\ell$ by $V_\ell\cap U_J^\perp$. The family's summands at position $\ell$ still differ by vectors of $V_\ell$, the dimension of $V_\ell$ drops by $\dim\pi_{U_J}V_\ell>m^{4/5}$, and the step costs at most $\log(1/\eps)+\nu_m$. There are at most $m^{1/5}$ steps per position, so the total cost is at most $k\log(2t+2)+km^{1/5}(\nu_m+\log(1/\eps))\le C_6w/a$ for large $m$, because $u\ge m^{9/10}$.
+
+The resulting family, with its representations (labels forgotten), is a type $\tau$ with $\log|F|\ge\log|\cY_k(\cC')|-C_6w/a$. We claim $\tau$ is bad with $\mu$-probability at most $\beta$, so by Lemma~\ref{lem:law} it is not large. For $J\subseteq[m]$ let $I(J)=\{\ell:\dim\pi_{U_J}V_\ell>m^{4/5}\}$. Then $\E_\mu|I(J)|\le2\eps k$, and by Markov's inequality $|I(J)|\le2\beta k$ except with probability at most $\eps/\beta=\beta$. For such $J$ take $I=I(J)$. In every class $F_{I,b}$ the differences are $\sum_{\ell\notin I}\sigma_\ell(z_\ell-z'_\ell)$, so $V_{I,b}\subseteq X:=\sum_{\ell\notin I}V_\ell\subseteq W$. By Lemma~\ref{lem:potential}(b), $U_R(V_{I,b}\cap E_J)\subseteq U_J$, and it lies in $V_{I,b}\subseteq X$. A subspace contained in both $U_J$ and $X$ equals its own projection onto $U_J$, hence
+\[
+ \dim U_R(V_{I,b}\cap E_J)\le\dim\pi_{U_J}X\le\sum_{\ell\notin I}\dim\pi_{U_J}V_\ell\le km^{4/5}=d_0 .
+\]
+So $\tau$ is good on $J$, proving the claim. Therefore $w^{-1}\log|\cY_k(\cC')|\le\Theta+C_6/a$, which is~\eqref{eq:level} for any $C_2\ge C_1+C_6$; we take $C_2=\max(C_1+C_6,C_A)$, where $C_A$ is the constant in the anchor bound.\qed
+
+\section{The row bound}\label{sec:rows}
+\begin{theorem}[Rows near centers]\label{thm:rows}
+There is an absolute constant $C$ such that in the row problem of Section~\ref{sec:level}, for every $m\ge2$, $t\le m$, $G$, $(h_i)$ and $0\le u\le m$,
+\[
+ \log\max(1,|\cA|)\le C\Bigl(\frac{mu}{\log m}+m^{39/20}\Bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+If $u<m^{9/10}$, then $|\cA|\le\bigl(\sum_{s\le u}\binom ms\bigr)^t\le\exp(m\cdot m^{9/10}\log(em))$, which is within the bound; likewise for $m$ below any fixed absolute threshold. Assume $u\ge m^{9/10}$ and $m$ large. Put $A_0=\log(em/u)\in[1,1+\frac1{10}\log m]$ and $B_0=\log(eA_0)$. We encode $A\in\cA$; the decoder knows $m,t,G,(h_i),u$, and every list, law and catalogue below is a deterministic function of these and of the anchors decoded so far. Fix an absolute constant $D_*\ge a_0$, large enough for the estimates below.
+
+\sub{Stages} The stages are indexed by dyadic $t'=2^{-\lceil\log_2A_0\rceil},\ldots,2^{\lceil\log_2B_0\rceil}$, so $t'\le2B_0$. Stage $t'$ does the following.
+\begin{enumerate}
+\item \emph{Opening.} If $t'\ge1$, run an $(R_0,\delta_{[m]},\frac12)$-round with $R_0=2e^{t'/4}$, where $\delta_{[m]}$ is the point mass at $[m]$; let $W_0$ be the anchor complement afterwards and $U_0=U_{R_0}(W_0)$, and let $\cC_i=\{x\in\cK_i(S):x\text{ is $R_0$-cheap on }W_0\}$. If $t'<1$, skip the round, put $R_0=1$, $W_0=W_S$, $U_0=\{0\}$ and $\cC_i=\cK_i(S)$. For $t'\ge1$ we have $2\le R_0<2(e(1+\log m))^{1/2}\le2\log^2(3m)$.
+\item \emph{Levels.} Put $k_0=1$ and $a_i=\log(em/(k_iu))$. With $T=D_*\max(t'^{-1/2},e^{t'/8})$, while $a_i\ge T$ let $c_i=\lfloor e^{a_i/2}\rfloor$ and $k_{i+1}=c_ik_i$; stop at the first $s$ with $a_s<T$. Then apply Proposition~\ref{prop:level} successively with $k=k_{s-1},k_{s-2},\ldots,k_0$, each time to the current lists, replacing them by the lists $\cC'$ it produces.
+\end{enumerate}
+Since $a_{i+1}=a_i-\log c_i\in[a_i/2,\,a_i/2+\log2]$ and $a_i\ge T\ge D_*$, we have $a_{i+1}\le\frac34a_i$ for $i<s$. Hence $s=O(1+\log A_0)$ and $\sum_{i<s}a_i^{-p}\le T^{-p}/(1-(3/4)^p)$ for fixed $p>0$. Every level satisfies the hypotheses of Proposition~\ref{prop:level}.
+
+\sub{The densest sums} After the opening, fix the labels, signs and zero positions of the summands of members of $\cY_{k_s}(\cC)$, at cost $k_s\log(2t+2)$, and, if $t'\ge1$, the values $R_0\pi_{U_0}x_\ell\in\cC_{R_0}(W_0)$ of the summands, at cost $k_s\nu_m$ (Lemma~\ref{lem:cheap}). The remaining members differ by vectors of $\Lambda(W_0\cap U_0^\perp)$, which for $t'\ge1$ is $R_0$-weakly stable by Lemma~\ref{lem:potential}(c) and for $t'<1$ is a sublattice of $\Z^m$, hence weakly stable. They lie in a ball of radius $2\sqrt{k_su}$, so Lemma~\ref{lem:ball} with $N=k_su$, $h=m/(k_su)$, $A_*=2$, $D=R_0$ gives
+\[
+ H_{k_s}(\cC)\le\frac{\nu_m+\log(2t+2)}{u}+c_1R_0^{-2}(a_s+3+t')\le C_7(1+t'+t'^{-1/2})e^{-t'/4},
+\]
+using $a_s<T$, $(\nu_m+\log(2t+2))/u\le Cm^{-1/2}\log^4(3m)$ (as $u\ge m^{9/10}$) and $e^{-t'/4}\ge(eA_0)^{-1/2}\ge(e(1+\log m))^{-1/2}$. The constant $C_7$ depends on $D_*$, which is absolute.
+
+\sub{All levels} By~\eqref{eq:level}, $1+H_{k_i}\le(1+C_2a_i^{-1/3})(1+H_{k_{i+1}})$ for the lists before and after each level, and $\prod_{i<s}(1+C_2a_i^{-1/3})\le\exp(C_8T^{-1/3})$. Since $T^{-1/3}\le D_*^{-1/3}\min(t'^{1/6},e^{-t'/24})$, and $(1+H_{k_s})(e^{C_8T^{-1/3}}-1)\le C(1+H_{k_s})T^{-1/3}$ is $O(t'^{-1/3})$ for $t'<1$ and $O(e^{-t'/24})$ for $t'\ge1$, the terminal lists $\cC^{(t')}$ of stage $t'$ satisfy
+\begin{equation}\label{eq:stage}
+ H_1(\cC^{(t')})\le\eta(t'):=C_9\bigl[(1+t'+t'^{-1/2})e^{-t'/4}+e^{-t'/24}\bigr].
+\end{equation}
+By Lemma~\ref{lem:anchors} and Proposition~\ref{prop:level}, stage $t'$ adds at most $C_{10}(mt'/\log m+m^{9/10})$ anchors: the opening adds at most $m(10\log R_0/\log m+2m^{-1/10})$ (by the proof of Lemma~\ref{lem:anchors} with $J=[m]$ fixed), and the levels add at most $C_2m\sum_ia_i^{-4}/\log m\le C\,mT^{-4}/\log m\le C\,mt'/\log m$.
+
+\sub{Closing rounds} After the last stage, run $(R'_j,\delta_{[m]},\frac12)$-rounds at $R'_j=4A_0\cdot2^j$ for $j=0,1,\ldots$ up to the first $j=J$ with $R'_J\ge\log^2(3m)$; these scales lie in $[2,2\log^2(3m)]$. The round at $R'_j$ adds, by the same argument, at most $m(10\log R'_j/\log m+2m^{-1/10})\le C(m(B_0+j+1)/\log m+m^{9/10})$ anchors. At its end, the full list of a remaining label, $\{x\in\cK_i(S):x\text{ is $R'_j$-cheap on }W_S\}$, has log size at most $\nu_m+c_1(u/R_j'^2)\log(3mR_j'^2/u)$. Indeed a member is determined by its projection onto $W_S^\perp$, which is common to all members, its value in $\cC_{R'_j}(W_S)$, and its projection off $U_{R'_j}(W_S)$, counted by Lemma~\ref{lem:quot} applied to the vectors $(x-h_i)/2$ of norm at most $\sqrt u$.
+
+\sub{The code} Record the ordered labels of all anchors and the lengths of all rounds, at total cost $O(m\log(3m)+\log^4(3m))$. Record each anchor added in the first stage by its changes from its center, at cost at most $uA_0$ each. Record each anchor added in a later stage, or in the first closing round, by its index in its own list among the terminal lists of the preceding stage, and each anchor of a later closing round by its index in its list at the end of the preceding round. Every such row was unanchored at that time, and its true value lies in its list. Finally record each row that is still unanchored by its index in its full list after the last closing round. Given the earlier anchors, every list is computable, so this code is injective.
+
+\sub{Cost} The first stage has $t'\le1/A_0$, hence costs $C_{10}(m/(A_0\log m)+m^{9/10})uA_0\le C(mu/\log m+m^{19/10}\log m)$. A later stage $t'$ costs at most $C_{10}(mt'/\log m+m^{9/10})(u\eta(t'/2)+1)$. Since $\sum_{t'}t'\eta(t'/2)$ is bounded over all dyadic $t'>0$, and $\sum_{t'\ge1/(2A_0)}\eta(t'/2)\le CA_0^{1/2}$, the stages cost $C(mu/\log m+m^{9/10}u\log^{1/2}m+m)$. The first closing round costs $C(mB_0/\log m+m^{9/10})(u\eta(t'_{\max})+1)$ with $t'_{\max}\ge B_0$, and $B_0\eta(t'_{\max})$ is bounded. A later closing round $j+1$ costs at most
+\[
+ C\Bigl(\frac{m(B_0+j+2)}{\log m}+m^{9/10}\Bigr)\Bigl(\nu_m+1+\frac{2c_1u(A_0+2+2j)}{16A_0^2 4^j}\Bigr),
+\]
+and summing over $j$ with $B_0\le A_0$ gives $C(mu/\log m+m\nu_m+m^{19/10})$. The final rows cost at most $m\bigl(\nu_m+1+c_1(u/R_J'^2)(A_0+1+2\log R'_J)\bigr)\le C(m\nu_m+mu/\log^3(3m))$, since $R'_J\ge\log^2(3m)$. All terms are within $C(mu/\log m+m^{39/20})$.
+\end{proof}
+
+\begin{remark}[Direct localization]\label{rem:direct}
+If the stages and levels are omitted and only full rounds at $R_j=2^{j+1}$ are run, recording the anchors of the first round by their changes, the same accounting gives $C(mu\log(em/u)/\log m+m^{39/20})$. Combined with Section~\ref{sec:matrices} and Jensen's inequality this gives $\log\max(1,N_H(d))\le C(d\log(en^2/d)/\log n+n^{39/20})$, hence the sample size $O(n^2\log\log n/\log n)$ in the table of Section~\ref{sec:intro}. The factor $\log(em/u)$ is the location cost removed by Section~\ref{sec:level}.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:matrices}
+\begin{lemma}[Distance]\label{lem:dist}
+Distinct $H,Y\in\Hn$ differ in at least $n$ entries.
+\end{lemma}
+\begin{proof}
+Let $\mathcal R$ be the set of rows where they differ, $r=|\mathcal R|\ge1$. For $i\in\mathcal R$ put $x=y_i-h_i\in\{0,\pm2\}^n$. For $j\notin\mathcal R$, $\langle x,h_j\rangle=\langle y_i,y_j\rangle-\langle h_i,h_j\rangle=0$, so $x$ lies in the span of $\{h_j:j\in\mathcal R\}$, whose orthogonal projector $P=n^{-1}\sum_{j\in\mathcal R}h_jh_j^{\mathsf T}$ has diagonal entries $r/n$. Hence $2\le\|x\|_\infty\le\sqrt{r/n}\,\|x\|_2=\sqrt{r/n}\cdot2|\supp x|^{1/2}$, so $|\supp x|\ge n/r$. Summing over $\mathcal R$ gives at least $n$ differences.
+\end{proof}
+
+\begin{proposition}[Sparse range]\label{prop:sparse}
+There is an absolute constant $C$ such that for every $n\times n$ sign matrix $H$ and $n\le d\le n^2$, with $\delta=d/n^2$ and $L=\log(e/\delta)$, $\log\max(1,N_H(d))\le Cd\sqrt\delta L^2$.
+\end{proposition}
+
+\begin{proof}
+Fix $Y\in\Hn$ within distance $d$ of $H$. Let $T=\lceil\sqrt d\rceil$ and $s=\lceil120TL\rceil$. A row of $Y$ is \emph{heavy} if it differs from the corresponding row of $H$ in more than $T$ entries; there are at most $d/T\le T$ heavy rows.
+
+For a nonheavy row $i$ put $x=(y_i-h_i)/2\in\{0,\pm1\}^n$, so $\|x\|_2^2\le T$. For every row index $j$, $b_j=\langle y_j,x\rangle=(n\mathbf 1[j=i]-\langle y_j,h_i\rangle)/2$ is computable from $y_j$ and $h_i$. For $J$ uniform in $[n]$ and every coordinate $c$, $Y^{\mathsf T}Y=nI$ gives $\E[b_JY_{Jc}]=x_c$ and $\E[b_J^2]=\|x\|_2^2\le T$, and $|b_J|\le\|x\|_1\le T$. Draw $s$ independent uniform row indices, average $b_JY_{Jc}$ over them, and round to the nearer of the two possible values $0$ and $-h_{ic}$ of $x_c$, breaking ties in favor of $0$. By Bernstein's inequality the rounded value differs from $x_c$ with probability at most $2\exp(-3s/(32T))\le2e^{-10L}$. The same rule, transposed, uses sampled columns (again rounding to the two possible values). Each recorded error position therefore determines its entry.
+
+The code consists of: the heavy row indices; $s$ sampled row indices and $s$ sampled column indices; the entries of $Y$ in the sampled rows and columns, as changes from $H$; the positions where the row rule errs on nonheavy rows; and, after replacing the nonheavy rows of $H$ by the corrected rows of $Y$, so that every column differs from $Y$ in at most $T$ entries, the positions where the column rule errs. This determines $Y$. Averaging over the samples, the expected number of changes recorded in the sampled lines is at most $2sd/n$, and the expected number of errors is at most $4n^2e^{-10L}$. By Markov's inequality some choice of samples has at most $8sd/n$ changes and $16n^2e^{-10L}$ errors. With $\log\binom{M}{\le k}\le k\log(eM/k)$ for $k\le M$ (and $\le M\log2$ otherwise), the cost is $O\bigl((sd/n)L+n^2\delta^{10}L+(s+T)\log(2n)\bigr)$. Each term is $O(d\sqrt\delta L^2)$; for the last use $d\log(en^2/d)\ge n\log(en)$ for $n\le d\le n^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $d\le n^2/\log^4n$, Proposition~\ref{prop:sparse} suffices: $\delta\mapsto\sqrt\delta\log^2(e/\delta)$ is increasing for $\delta\le e^{-3}$, and at $\delta=\log^{-4}n$ it is $O((\log\log n)^2/\log^2n)$. (For bounded $n$ the claim is trivial.)
+
+Let $d\ge n^2/\log^4n$ and fix $Y\in\Hn$ within distance $d$ of $H$. Order the rows by decreasing distance $a_1\ge a_2\ge\cdots$ from the corresponding rows of $H$, and the columns by decreasing distances $b_1\ge b_2\ge\cdots$, breaking ties by index; record both permutations and both lists at cost $O(n\log(3n))$, and permute $H$ the same way. Suppose only the leading $m\times m$ block of $Y$ is still unknown, starting with $m=n$, and let $l=\lceil m/2\rceil$. Rows $l+1,\ldots,m$ of the block, restricted to the first $m$ columns, have known Gram matrix: the entry for rows $i,j$ is $n\mathbf 1[i=j]-\sum_{c>m}Y_{ic}Y_{jc}$, and the columns $c>m$ are known. Each such row differs from the corresponding restricted row of $H$ in at most $\min(a_{l+1},m)$ entries; encode them by Theorem~\ref{thm:rows}. Then columns $l+1,\ldots,m$ restricted to the first $l$ rows have known Gram matrix, since all other rows are known, and caps $\min(b_{l+1},l)$; encode them by Theorem~\ref{thm:rows} with width $l$. The unknown block is now $l\times l$. Stop when $m\le\sqrt n$ and record the last block directly, at cost $O(n)$.
+
+Every width used exceeds $\sqrt n/2$, so its logarithm is at least $\frac12\log n-1$. The indices $\lceil l/2\rceil+1,\ldots,l$ number $\lfloor l/2\rfloor$ and have $a_i\ge a_{l+1}$; these intervals are disjoint for successive widths. Hence $\sum_mm\min(a_{l+1},m)\le C\sum_ia_i\le Cd$, and likewise for columns. The terms $m^{39/20}$ sum geometrically to $O(n^{39/20})$. So $\log\max(1,N_H(d))\le C(d/\log n+n^{39/20}+n\log n)$, and for $d\ge n^2/\log^4n$ the last two terms are $O(d/\log n)$.
+\end{proof}
+
+\section{Proofs of the consequences}\label{sec:consequences}
+\begin{proof}[Proof of Theorem~\ref{cor:recovery}]
+Let $Y\ne H$ be at distance $d$, so $d\ge n$ by Lemma~\ref{lem:dist}. The probability that no observed cell lies among the $d$ differing cells is $(1-q)^d$ for independent cells and at most $(1-d/n^2)^{\lceil qn^2\rceil}$ in the other two models; in all cases it is at most $e^{-qd}$. With $C$ from Theorem~\ref{thm:main} and $C'=2C$, a union bound gives failure probability at most $\sum_{d=n}^{n^2}N_H(d)e^{-qd}\le\sum_{d=n}^{n^2}e^{Cd/\log n-qd}\le\sum_{d=n}^{n^2}e^{-qd/2}\le n^2e^{-qn/2}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:all}]
+Let $r_i$ be the number of cells of $M$ in row $i$. The two rows $i\ne j$ with the smallest values satisfy $r_i+r_j\le2|M|/n\le n/2$, so the set $S$ of columns of cells of $M$ in rows $i$ and $j$ has $|S|\le n/2$. Rows $i$ and $j$ of any $Y_0\in\Hn$ agree in exactly $n/2$ columns, because they are orthogonal. Permuting the columns of $Y_0$ gives $Y\in\Hn$ whose rows $i$ and $j$ agree on every column of $S$. Let $Y'$ be $Y$ with rows $i$ and $j$ interchanged. Then $Y'\in\Hn$, and $Y'\ne Y$ because distinct rows of a Hadamard matrix are orthogonal, hence unequal. The two matrices coincide outside rows $i$ and $j$, and every cell of $M$ in those rows lies in a column of $S$, where the two rows agree. So $Y$ and $Y'$ agree on $M$; they differ in the $n$ cells of rows $i$ and $j$ outside the agreement set. A random $M$ is handled by applying this to each value.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:pigeon}]
+Condition on $M=\mu$. The matrices in $\cF$ fall into at most $2^b$ classes according to their entries on $\mu$, and the classes of size at most $B$ contain at most $2^bB$ members, so the conditional probability is at most $2^bB/|\cF|$. Average over $M$. For (i), take $B=1$: $p|\Hn|\le2^{b_n}$, so $\log|\Hn|\le b_n\log2+\log(1/p)=o(N_n)$. For (ii), take $B=1$ and $b\le cN_n/(2\log2)$: the probability is at most $2^b/|\Hn|\le e^{-cN_n/2}$. Theorem~\ref{cor:recovery} succeeds with probability tending to one for every target, hence for a uniformly random one, with $\lceil C'N_n\rceil$ cells.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:predict}]
+Given $(M,X|_M)$, let $\widehat H$ agree with $X$ on $M$ and take a most likely value at every unrevealed cell. Its distance $D'$ from $X$ is the number of unrevealed cells predicted wrongly, so $\E D'=(n^2-b)e_b$. Given $(M,X|_M,D')$, the matrix $X$ is a Hadamard matrix within distance $\max(n,D')$ of the known sign matrix $\widehat H$. Since $X$ is independent of $M$,
+\[
+ \log|\cF|=\Ent(X\mid M)\le\Ent(X|_M\mid M)+\Ent(D')+\E\log\max\bigl(1,N_{\widehat H}(\max(n,D'))\bigr),
+\]
+and Theorem~\ref{thm:main} bounds the last term by $C\,\E\max(n,D')/\log n\le C(n+(n^2-b)e_b)/\log n$. The first two terms are at most $b\log2$ and $\log(n^2+1)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:equiv}]
+If $e_{b_n}(n)\to0$ with $b_n=o(N_n)$, Corollary~\ref{cor:predict} with $\cF=\Hn$ gives $\log|\Hn|\le b_n\log2+\log(n^2+1)+C(n+n^2e_{b_n}(n))/\log n=o(N_n)$.
+
+Conversely, suppose $\log|\Hn|=o(N_n)$. Put $\eps_n=\max(\log|\Hn|/N_n,1/\log n)$ and $b=\lceil\sqrt{\eps_n}N_n\rceil$, so $\eps_n\to0$, $b=o(N_n)$ and $1\le b<n^2$ for large $n$. Let $X$ be uniform on $\Hn$ and let $c_1,\ldots,c_{n^2}$ be a uniformly random ordering of the cells, independent of $X$. For $j<b$, the set $\{c_1,\ldots,c_j\}$ is a uniformly random set of $j$ cells and $c_{j+1}$ is uniform among the remaining cells, so $e_j=\E\min(p_j,1-p_j)$, where $p_j$ is the conditional probability that $X_{c_{j+1}}=1$ given $c_1,\ldots,c_{j+1}$ and $X_{c_1},\ldots,X_{c_j}$. The binary entropy satisfies $h(p)\ge2\log2\cdot\min(p,1-p)$ by concavity, so
+\begin{align*}
+ 2\log2\sum_{j<b}e_j&\le\sum_{j<b}\mathsf H\bigl(X_{c_{j+1}}\bigm| c_1,\ldots,c_b,X_{c_1},\ldots,X_{c_j}\bigr)\\
+ &=\mathsf H\bigl(X_{c_1},\ldots,X_{c_b}\bigm| c_1,\ldots,c_b\bigr)\le\mathsf H(X)=\log|\Hn|.
+\end{align*}
+Here conditioning on $c_{j+2},\ldots,c_b$ changes nothing, since given $c_1,\ldots,c_{j+1}$ they are independent of $X$; the equality is the chain rule; and the last inequality uses that $X$ is independent of the ordering. Hence some $b_n<b$ has $e_{b_n}(n)\le\log|\Hn|/(2b\log2)\le\sqrt{\eps_n}/(2\log2)\to0$, and $b_n=o(N_n)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:signs}]
+Fix the set $M$ of cells. The signs are uniform over the $2^m$ patterns on $M$, and some member of $\Hn$ agrees with them exactly when they lie in the set $P_M$ of restrictions to $M$ of members of $\Hn$. Hence the conditional probability is $|P_M|2^{-m}\le|\Hn|2^{-m}$. Let $\mathcal G_M$ be the set of $H\in\Hn$ that are the only member of $\Hn$ with their restriction to $M$, and let $\mathcal U_M$ be the set of patterns in $P_M$ with exactly one completion in $\Hn$. Distinct members of $\mathcal G_M$ have distinct restrictions, each with exactly one completion, so $|P_M|\ge|\mathcal U_M|\ge|\mathcal G_M|$. By Theorem~\ref{cor:recovery}, in the model with a uniformly random set of $\lceil qn^2\rceil$ cells, each $H\in\Hn$ lies outside $\mathcal G_M$ with probability at most $\delta_n$, so $\E|\mathcal G_M|\ge(1-\delta_n)|\Hn|$. Averaging over $M$ gives the two bounds on $p_n$. If $\delta_n\ge1$, the conditional claim is trivial. Otherwise the probability that exactly one member of $\Hn$ agrees with the signs is $\E|\mathcal U_M|2^{-m}\ge(1-\delta_n)|\Hn|2^{-m}\ge(1-\delta_n)p_n$; divide by $p_n>0$. For the logarithmic form, $\theta_n=\log_2(|\Hn|2^{-m}/p_n)\in[0,\log_2(1/(1-\delta_n))]$, and $\log_2(1/(1-x))\le2x$ for $0\le x\le1/2$ by convexity. For the last bound, Theorem~\ref{thm:main} with $d=n^2$ and any center $H\in\Hn$ gives $\log|\Hn|\le CN_n$, while $m\log2\ge2C\log2\,N_n$.
+\end{proof}
+
+\begin{proof}[Proof of Remark~\ref{rem:noise}]
+A competitor $Y\ne H$ at distance $d$ ties or beats $H$ only if at least half of the $X$ observed cells where they differ were flipped. Given the sample, Hoeffding's inequality~\cite{Ho} bounds this by $\exp(-X(1-2\eta)^2/2)$. For sampling without replacement, $\E e^{-\theta X}$ is at most its value for sampling with replacement~\cite[Theorem~4]{Ho}, and in all three models $\E e^{-\theta X}\le\exp(-qd(1-e^{-\theta}))\le\exp(-qd\theta/2)$ for $0\le\theta\le1$. With $\theta=(1-2\eta)^2/2$, a competitor wins with probability at most $\exp(-qd(1-2\eta)^2/4)$, and the union bound with Theorem~\ref{thm:main} gives the claim when $q(1-2\eta)^2\ge8C/\log n$.
+\end{proof}
+
+\section{Adaptive identification}\label{sec:adaptive}
+Throughout this section $\mathcal X$ is a binary code of length $\ell$ with minimum distance $\Delta$. For $x,y\in\mathcal X$ let $D(x,y)\subseteq[\ell]$ be the set of coordinates where they differ, so $d(x,y)=|D(x,y)|$. Assume~\eqref{eq:adapt} with $p\le1/2$; for $p>1/2$, querying every coordinate costs $\ell<2p\ell$. Put $\lambda=-\log(1-p)$, so that $0<\lambda\le2p$ and
+\begin{equation}\label{eq:lam}
+ \sum_{y\in\mathcal X,\ y\ne x}e^{-\lambda d(x,y)}\le\frac12\qquad\text{for every }x\in\mathcal X.
+\end{equation}
+Three consequences are used. For codewords $x\ne y$ with $d(x,y)=\Delta$, the term of $y$ in~\eqref{eq:lam} gives $e^{-\lambda\Delta}\le1/2$, that is,
+\begin{equation}\label{eq:lamDelta}
+ \lambda\Delta\ge\log2.
+\end{equation}
+For $x\in\mathcal X$ and $\rho\ge0$, at most $e^{\lambda\rho}$ codewords lie within distance $\rho$ of $x$: for $\rho<\Delta$ only $x$ does, and for $\rho\ge\Delta$,~\eqref{eq:lam} bounds their number by $1+e^{\lambda\rho}/2\le e^{\lambda\rho}$, by~\eqref{eq:lamDelta}. Finally, by~\eqref{eq:lam},
+\begin{equation}\label{eq:lamsq}
+ \sum_{y\ne x}e^{-2\lambda d(x,y)}\le\Bigl(\sum_{y\ne x}e^{-\lambda d(x,y)}\Bigr)^2\le\frac14 .
+\end{equation}
+A \emph{walk} is a sequence $x_0,\ldots,x_s$ in $\mathcal X$ with $s\ge1$ and $x_{e-1}\ne x_e$ for each step $e$; write $D_e=D(x_{e-1},x_e)$.
+
+\begin{lemma}[Sampling along walks]\label{lem:walks}
+Let $R\subseteq\mathcal X$ be nonempty, let $T\ge1$ and $0<q\le1$. Pairwise disjoint sets $B_1,\ldots,B_T\subseteq[\ell]$ are presented one at a time, each chosen arbitrarily after the earlier ones. Then one can choose sets $P_t\subseteq B_t$ with $|P_t|=\lceil q|B_t|\rceil$, each a function of $B_1,\ldots,B_t$, with the following property. Let $t_0\le T$, and let $x_0,\ldots,x_s$ be a walk with $x_0\in R$ and deadlines $1\le t_1\le\cdots\le t_s\le t_0$ such that $D_e$ is disjoint from $P_1\cup\cdots\cup P_{t_e}$ for every $e$. Then, with $B_{\le t}=B_1\cup\cdots\cup B_t$,
+\begin{equation}\label{eq:walks}
+ q\,\Bigl|\bigcup_e\bigl(D_e\cap B_{\le t_e}\bigr)\Bigr|\le2\lambda\sum_e|D_e|+T\log2+\log|R|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A \emph{labelled walk} $\omega$ is a walk with $x_0\in R$ together with nondecreasing deadlines in $[T]$. Give it the initial weight $w_0(\omega)=|R|^{-1}2^{-T}\exp(-2\lambda\sum_e|D_e|)$. For a walk of length $s$ there are $\binom{s+T-1}{s}\le2^{s+T-1}$ deadline sequences, and by~\eqref{eq:lamsq}, for each $x_0$ the sum of $\prod_ee^{-2\lambda|D_e|}$ over $x_1,\ldots,x_s$ is at most $4^{-s}$. Hence $\sum_\omega w_0(\omega)\le\sum_{s\ge1}2^{-T}2^{s+T-1}4^{-s}=1/2$.
+
+At time $t$ put $U_t(\omega)=B_t\cap\bigcup_{e:\,t_e\ge t}D_e$ and, once $P_t$ is chosen, $w_t(\omega)=w_{t-1}(\omega)\,\mathbf 1[P_t\cap U_t(\omega)=\emptyset]\,e^{q|U_t(\omega)|}$. If $B_t=\emptyset$, then $P_t=\emptyset$ and $w_t=w_{t-1}$. Otherwise let $b=|B_t|$ and $k=\lceil qb\rceil\le b$. For a uniformly random $k$-subset $P$ of $B_t$ and a fixed $U\subseteq B_t$ of size $u$, $\PP(P\cap U=\emptyset)\le(1-u/b)^k\le e^{-qu}$, so the expected factor is at most $1$. Summing over $\omega$ (the terms are nonnegative), some $k$-subset $P_t$ satisfies $\sum_\omega w_t(\omega)\le\sum_\omega w_{t-1}(\omega)$; take the first in a fixed order. The weights, and hence $P_t$, depend only on $B_1,\ldots,B_t$, and $\sum_\omega w_t(\omega)\le1/2$ for every $t$.
+
+Now let $\omega$ be as in the statement. For $t\le t_0$ the set $U_t(\omega)$ lies in the union of the $D_e$ with $t_e\ge t$, all of which miss $P_t$, so every indicator equals $1$ and $w_{t_0}(\omega)=w_0(\omega)\exp(q\sum_{t\le t_0}|U_t(\omega)|)\le1/2$. The sets $U_t(\omega)$ are disjoint, and since every $t_e\le t_0$, their union over $t\le t_0$ is $\bigcup_e(D_e\cap B_{\le t_e})$. Taking logarithms gives~\eqref{eq:walks}.
+\end{proof}
+
+\sub{The strategy} Put $\rho_i=\ell2^{-i}$, $\eps_j=1/(32(j+1)^2)$ and $q_j=\min\{1,16\lambda/\eps_j\}$, and let $j^*$ be the least $j$ with $q_j=1$. Then $2\sum_{j\ge0}\eps_j=\pi^2/96<1/8$. Let $h=1+\lfloor\log_2(\ell/\Delta)\rfloor$, so that $\rho_h<\Delta$ and $2^{h-1}\Delta\le\ell$. The strategy maintains the \emph{version space} $\mathcal V$, the set of codewords consistent with all answers so far (initially $\mathcal X$), and coordinate sets $[\ell]=A_0\supseteq A_1\supseteq A_2\supseteq\cdots$, with $A_j=\emptyset$ initially for $j\ge1$; each $A_j$ only grows. It runs phases $i=0,1,\ldots,h-1$. Phase $i$ processes layers $j=0,1,\ldots,\min\{i,j^*\}$ in this order. Layer $j$ has its own copy of Lemma~\ref{lem:walks}, started at the beginning of phase $j$ with $R$ the version space at that moment, $T=h-j$ and $q=q_j$; phase $t\ge j$ is its time $t-j+1$. In phase $i$, layer $j$ does the following.
+\begin{enumerate}
+\item[(a)] Present to the copy, as its next block, the set of coordinates of $A_j$ not in an earlier block of layer $j$; query the cells of the returned set $P$, in one round, and restrict $\mathcal V$.
+\item[(b)] If $j=j^*$, end the phase. Otherwise let $x_{j,i}$ be the first member of $\mathcal V$ in a fixed order. While some $y\in\mathcal V$ satisfies $|D(x_{j,i},y)\cap(A_j\setminus A_{j+1})|>\eps_j\rho_i$, take the first such $y$ and add $D(x_{j,i},y)\cap(A_j\setminus A_{j+1})$ to $A_{j+1}$. This step asks no queries.
+\end{enumerate}
+If phase $i$ was not ended at layer $j^*$, it ends with
+\begin{enumerate}
+\item[(c)] query, in one round, a set $Q\subseteq A_{i+1}$ that meets $D(y,y')$ for every pair $y,y'\in\mathcal V$ with $d(y,y')>\rho_i/2$, of size at most $\lceil12\lambda|A_{i+1}|\rceil$, the first such set in a fixed order; it exists by the proof below.
+\end{enumerate}
+Within a phase, $A_j$ changes only at step~(b) of layer $j-1$, and $A_{j+1}$ only at step~(b) of layer $j$. So once layer $j$ is done, $A_j\setminus A_{j+1}$ does not change for the rest of the phase, and all of $A_j$ has then been presented to the copy of layer $j$. The hidden codeword always lies in $\mathcal V$.
+
+\begin{lemma}\label{lem:adaptive}
+On every branch of the strategy:
+\begin{enumerate}
+\item[\textup{(i)}] at the beginning of phase $i$, any two members of $\mathcal V$ are within distance $\rho_i$;
+\item[\textup{(ii)}] for $j<j^*$, $|A_{j+1}|\le\eps_j\rho_j/2$ at all times.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) This holds for $i=0$. Assume it at the beginning of phase $i$. After step~(b) of a layer $j<j^*$ in phase $i$, every $y\in\mathcal V$ satisfies $|D(x_{j,i},y)\cap(A_j\setminus A_{j+1})|\le\eps_j\rho_i$, and this remains true for the rest of the phase, because $\mathcal V$ only shrinks and $A_j\setminus A_{j+1}$ no longer changes. Hence any two members of $\mathcal V$ differ in at most $2\eps_j\rho_i$ coordinates of $A_j\setminus A_{j+1}$.
+
+If the phase ends at layer $j^*\le i$, then every block of layer $j^*$ was queried in full, because $q_{j^*}=1$; so all of $A_{j^*}$ has been queried and the members of $\mathcal V$ agree on it. Since $[\ell]=A_{j^*}\cup\bigcup_{j<j^*}(A_j\setminus A_{j+1})$, any two members of $\mathcal V$ are within distance $2\rho_i\sum_j\eps_j<\rho_i/8$.
+
+Otherwise $i<j^*$, and likewise any two members of $\mathcal V$ differ in fewer than $\rho_i/8$ coordinates outside $A_{i+1}$. A pair at distance more than $\rho_i/2$ therefore differs in more than $\rho_i/4$ coordinates of $A_{i+1}$. Let $a=|A_{i+1}|$ and $k=\lceil12\lambda a\rceil$. If $k\ge a$, take $Q=A_{i+1}$. Otherwise a uniformly random $k$-subset of $A_{i+1}$ misses a given set of $u>\rho_i/4$ of its coordinates with probability at most $(1-u/a)^k\le e^{-12\lambda u}<e^{-3\lambda\rho_i}$. By the induction hypothesis and the ball bound after~\eqref{eq:lamDelta}, $|\mathcal V|\le e^{\lambda\rho_i}$ at the beginning of the phase, so there are fewer than $e^{2\lambda\rho_i}$ pairs, and some $k$-subset meets all the far pairs. After step~(c) any two members of $\mathcal V$ are within distance $\rho_i/2=\rho_{i+1}$. This proves (i).
+
+(ii) Fix $j<j^*$. The set $A_{j+1}$ grows only at step~(b) of layer $j$; consider a moment just after such an addition, in phase $i\ge j$, and let $W=|A_{j+1}|$. For $j\le t\le i$ write $x_t=x_{j,t}$, and let $Y_t$ be the list of codewords $y$ used in step~(b) of layer $j$ in phase $t$, up to this moment. Form a walk starting at $x_j$: for $t=j,\ldots,i$ in turn, take the two steps $x_t\to y\to x_t$ for each $y\in Y_t$, and then, if $t<i$ and $x_{t+1}\ne x_t$, the step $x_t\to x_{t+1}$. Give every step taken in phase $t$ the deadline $t-j+1$.
+
+The root $x_j$ lies in the version space at the beginning of phase $j$, which is $R$ for this copy. The endpoints of every step with deadline $t-j+1$ lay in $\mathcal V$ after step~(a) of layer $j$ in phase $t$, so they agree on every cell queried by then, and $D_e$ misses the first $t-j+1$ sets $P$ of the copy. Both endpoints lay in the version space during phase $t$, so by (i) every step with this deadline has length at most $\rho_t$. The connecting steps therefore have total length at most $\sum_{t\ge j}\rho_t\le2\rho_j$. Each $y\in Y_t$ added more than $\eps_j\rho_t$ new coordinates to $A_{j+1}$, and these sets are disjoint with union $A_{j+1}$, so the round trips have total length at most $\sum2\rho_t<2W/\eps_j$. A coordinate added by $y\in Y_t$ lies in $D(x_t,y)$ and in $A_j$, all of which had been presented to the copy by step~(a) of phase $t$; so the union in~\eqref{eq:walks} contains $A_{j+1}$. By (i) and the ball bound, $\log|R|\le\lambda\rho_j$, and by~\eqref{eq:lamDelta} and $2^{h-1}\Delta\le\ell$,
+\[
+ T\log2=(h-j)\log2\le2^{h-j-1}\log2\le\lambda\Delta2^{h-j-1}\le\lambda\rho_j .
+\]
+Now~\eqref{eq:walks} gives $q_jW\le2\lambda(2\rho_j+2W/\eps_j)+2\lambda\rho_j=6\lambda\rho_j+4\lambda W/\eps_j$, and $q_j=16\lambda/\eps_j$ gives $W\le\eps_j\rho_j/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:adaptive}]
+By Lemma~\ref{lem:adaptive}(i) and the case analysis in its proof, after the last phase any two members of $\mathcal V$ are within distance $\rho_h<\Delta$, so $\mathcal V$ consists of the hidden codeword alone, and the strategy names it. Steps~(a) take at most $\sum_{i<h}(i+1)=h(h+1)/2$ rounds and steps~(c) at most $h$, in all at most $(h+1)^2$. A refinement of the sampling argument may reduce the number of rounds to $O(h)$, which would give $O(\log n)$ rounds in Corollary~\ref{cor:adaptive}. We do not pursue this refinement here, and nothing in this paper depends on it.
+
+Queries. Step~(a) of layer $j$ queries at most $q_j|B|+1$ cells of a block $B$, and step~(c) at most $12\lambda|A_{i+1}|+1$; we count the additive terms, one per round, separately. The blocks of layer $j$ are disjoint subsets of the final $A_j$. Layer $0$ asks at most $q_0\ell\le512\lambda\ell$ queries in all; this also covers $j^*=0$, where $q_0=1\le16\lambda/\eps_0$. For $1\le j<j^*$, Lemma~\ref{lem:adaptive}(ii) and $\eps_{j-1}\le4\eps_j$ give $q_j|A_j|\le(16\lambda/\eps_j)(\eps_{j-1}\rho_{j-1}/2)\le32\lambda\rho_{j-1}$, which sums to at most $64\lambda\ell$. If $j^*\ge1$, layer $j^*$ queries at most $|A_{j^*}|\le\eps_{j^*-1}\rho_{j^*-1}/2\le2\eps_{j^*}\ell\le32\lambda\ell$ cells, since $16\lambda\ge\eps_{j^*}$. Step~(c) in phase $i<j^*$ queries at most $12\lambda|A_{i+1}|\le6\lambda\eps_i\rho_i$ cells, which sums to at most $\lambda\ell$. The additive terms total at most $h(h+1)/2+h\le2h^2$, and $h^2\le4\cdot2^{h-1}\le4\lambda\ell/\log2<6\lambda\ell$ by~\eqref{eq:lamDelta}. The total is at most $(512+64+32+1+12)\lambda\ell<1250\,p\ell$, using $\lambda\le2p$. With the case $p>1/2$, $K=1250$ suffices; we have not tried to optimize it.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:adaptive}]
+View $\Hn$ as a binary code of length $\ell=n^2$; by Lemma~\ref{lem:dist} its minimum distance is at least $n$. Let $C$ be the constant of Theorem~\ref{thm:main}. If $n\le\max\{20,e^{C+1}\}$, query all $n^2\le\max\{\log20,C+1\}\,n^2/\log n$ entries. Otherwise put $p=(C+1)/\log n<1$. For $H\in\Hn$, at most $N_H(d)\le e^{Cd/\log n}$ members of $\Hn$ are at distance exactly $d$ from $H$, none other than $H$ is at distance less than $n$, and $(1-p)^d\le e^{-pd}$, so
+\[
+ \sum_{Y\ne H}(1-p)^{d(H,Y)}\le\sum_{d=n}^{n^2}e^{Cd/\log n-(C+1)d/\log n}\le n^2e^{-n/\log n}\le\frac12
+\]
+for $n\ge21$. Theorem~\ref{thm:adaptive} gives cost at most $K(C+1)n^2/\log n$ in at most $(h+1)^2$ rounds, with $h\le1+\log_2n$.
+\end{proof}
+
+\begin{remark}[Comparison with general bounds]\label{rem:moshkov}
+For a class of functions, the \emph{extended teaching dimension} $\mathrm{ETD}$ is the largest, over all assignments $g\in\{\pm1\}^\ell$, of the least size of a set of coordinates on which at most one codeword agrees with $g$. The bound in~\cite[Lemma~3]{Bs}, credited there to Heged\H{u}s and Moshkov, states that the optimal deterministic cost is at most $(\mathrm{ETD}/\log_2\mathrm{ETD})\log_2|\mathcal X|+\mathrm{ETD}$, and Moshkov's examples~\cite[p.~20]{Bs} show that it is best possible up to a constant factor for general classes. The expression requires $\mathrm{ETD}\ge2$; $\mathrm{ETD}=1$ only when $|\mathcal X|=2$, and then one query suffices. Under~\eqref{eq:adapt} with $p\le1/2$ both parameters are $O(p\ell)$. The ball bound at $\rho=\ell$ gives $\log|\mathcal X|\le\lambda\ell\le2p\ell$. For $g\in\{\pm1\}^\ell$ let $x^*$ be a codeword nearest to $g$; then $d(g,y)\ge d(x^*,y)/2$ for every codeword $y$, and a random set of coordinates, each kept with probability $\min\{1,2p\}$, misses $D(g,y)$ with probability at most $(1-p)^{d(x^*,y)}$. So the expected number of codewords $y\ne x^*$ agreeing with $g$ on it is at most $1/2$, its expected size is at most $2p\ell$, and Markov's inequality yields a set of size at most $8p\ell$ on which only $x^*$ can agree with $g$: $\mathrm{ETD}\le8p\ell$. When $\mathrm{ETD}\ge2$, these estimates turn the general bound into $O((p\ell)^2/\log(2+p\ell))$ queries; for $\Hn$ they give $O(n^4/\log^3n)$, weaker than querying all $n^2$ entries. Theorem~\ref{thm:adaptive} gives $O(p\ell)$, which by the lower bound $\log_2|\mathcal X|$ is the right order whenever $\log|\mathcal X|$ is of order $p\ell$. Arunachalam, Gilani and Mande recently proved a randomized analogue of the general bound with a fractional teaching dimension in place of $\mathrm{ETD}$~\cite[Theorem~4.12]{AGM}; it keeps the factor $\log|\mathcal X|$.
+\end{remark}
+
+\sub{A second application: decision trees} A \emph{decision tree} over $m$ Boolean variables is a rooted binary tree whose internal nodes query one variable and whose leaves are labelled $0$ or $1$; it computes a function $\{0,1\}^m\to\{0,1\}$. Let $\mathrm{DT}_t(m)$ be the set of functions computed by trees of depth at most $t$. We identify each function with its truth table, a code word of length $2^m$; a coordinate query is then a membership query. For functions $F,g$ on $\{0,1\}^m$ let $\mu(F,g)$ be the fraction of points at which they differ.
+
+\begin{lemma}\label{lem:dtcount}
+Let $m\ge1$ and $t\ge0$. Distinct members of $\mathrm{DT}_t(m)$ satisfy $\mu\ge2^{-t}$. For every $F:\{0,1\}^m\to\{0,1\}$ and every integer $k\ge0$, at most $(2(6m)^t)^k$ functions $g\in\mathrm{DT}_t(m)$ satisfy $\mu(F,g)<(k+1)2^{-t-1}$.
+\end{lemma}
+
+\begin{proof}
+Over $\mathbb F_2$, a tree of depth at most $t$ computes the sum, over its leaves labelled $1$, of the product along the path of the literals $x_i$ or $1+x_i$, because the paths partition the cube. So it is a polynomial of degree at most $t$, and so is the difference of two members of $\mathrm{DT}_t(m)$. Reducing modulo $x_i^2=x_i$ changes no value on the cube and does not raise the degree, so the difference of two distinct members is a nonzero multilinear polynomial of degree at most $t$. A nonzero multilinear polynomial of degree at most $t$ in $m$ variables is nonzero at no fewer than $2^{m-t}$ points (the Reed--Muller bound; it follows by induction on $m$, writing the polynomial as $h+x_mg$ with $\deg g\le t-1$). This proves the first claim.
+
+For the second, put $A_t=2(6m)^t$. We show, by induction on $t$, that for every $m'\le m$, every $F$ on $\{0,1\}^{m'}$ and every $k\ge0$, the number $N_t(F,k)$ of $g\in\mathrm{DT}_t(m')$ with $\mu(F,g)<(k+1)2^{-t-1}$ is at most $A_t^k$. If $k=0$, two such functions $g,g'$ satisfy $\mu(g,g')<2^{-t}$, so they are equal by the first claim (applied with $m'$ variables) and $N_t(F,0)\le1$. If $t=0$ or $m'=0$, only the two constants are available, and $2\le A_t^k$ for $k\ge1$. Let $t,m'\ge1$ and $k\ge1$. Apart from the two constants, each $g\in\mathrm{DT}_t(m')$ is computed by a tree whose root queries some $x_i$, and then $g$ is determined by $i$ and by its restrictions $g_0,g_1\in\mathrm{DT}_{t-1}(m'-1)$ to the subcubes $x_i=0$ and $x_i=1$. Let $F_0,F_1$ be the restrictions of $F$ and $\mu_b=\mu(F_b,g_b)$, so that $\mu(F,g)=(\mu_0+\mu_1)/2$. Put $k_b=\lfloor2^t\mu_b\rfloor$. Then $\mu_b<(k_b+1)2^{-t}$, which is the threshold at depth $t-1$, and $k_0+k_1\le2^{t+1}\mu(F,g)<k+1$, so $k_0+k_1\le k$. By induction, and since $A_{t-1}\ge2$,
+\[
+ N_t(F,k)\le2+m\sum_{k_0+k_1\le k}A_{t-1}^{k_0+k_1}\le2+m(k+1)\sum_{s\le k}A_{t-1}^s\le\bigl(1+2m(k+1)\bigr)A_{t-1}^k\le(6mA_{t-1})^k=A_t^k,
+\]
+using $1+2m(k+1)\le(6m)^k$ for $m,k\ge1$.
+\end{proof}
+
+\begin{corollary}\label{cor:dt}
+Let $m,t\ge1$. A deterministic adaptive strategy identifies every $f\in\mathrm{DT}_t(m)$ from at most $\min\{2^m,\,2^{t+1}K(t\log(6m)+\log4)\}$ membership queries, in at most $(t+2)^2$ rounds, where $K\ge1$ is the constant of Theorem~\ref{thm:adaptive} (enlarged to $1$ if necessary). In particular $O(t2^t\log m)$ queries suffice for $m\ge2$.
+\end{corollary}
+
+\begin{proof}
+Put $p=2^{t+1-m}(t\log(6m)+\log4)$. If $p>1$, query all $2^m$ points in one round. Otherwise let $f\in\mathrm{DT}_t(m)$ and $g\ne f$ in $\mathrm{DT}_t(m)$. By Lemma~\ref{lem:dtcount}, $\mu(f,g)\ge2^{-t}$, so $k=\lfloor2^{t+1}\mu(f,g)\rfloor\ge2$ and $\mu(f,g)<(k+1)2^{-t-1}$, and at most $A_t^k$ functions $g$ have a given $k$. Since $2^m\mu(f,g)\ge k2^{m-t-1}$ and $p2^{m-t-1}=\log A_t+\log2$,
+\[
+ \sum_{g\ne f}(1-p)^{2^m\mu(f,g)}\le\sum_{k\ge2}A_t^k\,e^{-pk2^{m-t-1}}=\sum_{k\ge2}2^{-k}=\frac12 .
+\]
+So~\eqref{eq:adapt} holds for the code $\mathrm{DT}_t(m)$ of length $\ell=2^m$, which has at least two words. Its least distance is at least $2^{m-t}$, so $h\le t+1$, and Theorem~\ref{thm:adaptive} gives cost at most $Kp2^m$ in at most $(t+2)^2$ rounds. Since querying all points costs $2^m$ in one round, the stated minimum follows.
+\end{proof}
+
+In our notation, Bshouty~\cite[Theorem~8]{Bs} shows that the optimal deterministic costs of learning $\mathrm{DT}_t(m)$ from membership queries satisfy $\Omega(2^t\log m)\le\mathrm{OPT}_{\mathrm{AD}}\le\mathrm{OPT}_{\mathrm{NAD}}\le O(t4^t\log m)$, for adaptive and nonadaptive strategies respectively, and asks for the gap to be closed~\cite[Problem~6.1]{Bs}. The lower bound needs a range of $t$: for $t=m$ the class contains every Boolean function on $m$ variables, and identifying one takes $2^m$ queries. It holds for $1\le t\le m/2$. The trees that query a fixed set of $t-1$ variables and, at each of the $2^{t-1}$ ends, output one of the other $m-t+1$ variables compute $(m-t+1)^{2^{t-1}}$ distinct functions, so every strategy needs at least $2^{t-1}\log_2(m-t+1)\ge2^{t-2}\log_2m$ queries. In this range Corollary~\ref{cor:dt} reduces the gap for adaptive strategies to a factor $O(t)$. For the smaller class of functions that depend on at most $t$ variables, Bshouty and Costa~\cite[Theorem~1]{BC} give $O(t2^t\log m)$ deterministic nonadaptive queries; a tree of depth $t$ can depend on $2^t-1$ variables. The best deterministic polynomial-time algorithm we know uses $2^{5.83t}+2^{2t+o(t)}\log m$ queries, and a randomized polynomial-time algorithm uses $\tilde O(4^t)+2^t\log m$, both due to Bshouty and Haddad-Zaknoon~\cite{BHZ}, where $\tilde O$ hides a factor polynomial in $t$. Our bound is the smaller one when $\log m$ is small compared with $2^t/t$, and the randomized bound is the smaller one when $\log m$ is large compared with $2^t$ times that factor. As in Theorem~\ref{thm:adaptive}, we do not consider the running time of the strategy.
+
+\section*{Formal verification}
+The release repository contains a Lean~4 formalization with Mathlib (directory \texttt{lean/}). It contains no unproved statement, and every formal proof uses only Lean's standard axioms.
+
+Theorem~\ref{thm:adaptive} is proved in full, with $\Delta$ allowed to be any positive integer lower bound for the least distance; the formal proof gives $K=1188$. Lemma~\ref{lem:dtcount} and Corollary~\ref{cor:dt} are proved in full; the formal corollary asserts a constant $K\ge1$ that does not depend on $m$ or $t$. Proposition~\ref{prop:sparse} is proved in full, with a counting form of Chernoff's bound in place of Bernstein's inequality. Proposition~\ref{prop:all} is proved in full, and so is Proposition~\ref{prop:pigeon} apart from its last sentence.
+
+Theorem~\ref{thm:main} is proved in this paper and formally verified without conditions. Version~1.0 of the formalization derived it from five lattice facts, taken as hypotheses: three properties of the Gram determinant $H(V)$ of the lattice $V\cap\Z^m$ of a rational subspace $V$, namely $H\ge1$, $H=1$ on coordinate subspaces, and Stuhler's inequality $H(V\cap W)H(V+W)\le H(V)H(W)$~\cite{Stu}; the volume identities for the projection of $V\cap\Z^m$ along a subspace $T\le V$ and for its dual; the lattice-point bound of Lemma~\ref{lem:ball}; and the short-vector catalogue bound from Step~3 of the proof of~\cite[Theorem~3.1]{Bl}. Version~1.1 proves all five. The properties of $H$ and the two volume identities are proved directly. The lattice-point bound and the catalogue bound are derived from results of Blackthorn's Lean formalization~\cite{BlLean}; a copy of the part we use is included (363 files, among them the reverse Minkowski formalization that it bundles), and 19 of these files were adapted to the version of Mathlib used here, following renamed or changed Mathlib definitions, and no result in it changed its meaning. Our formalization derives the bound of Lemma~\ref{lem:cheap}, for arbitrary rational subspaces, from the dual volume identity and the catalogue bound. Theorem~\ref{cor:recovery}, in all three observation models, and Corollaries~\ref{cor:predict}, \ref{cor:equiv}, \ref{cor:signs} and~\ref{cor:adaptive} are then verified without conditions.
+
+The formal proofs follow the paper with these changes of route: Lemma~\ref{lem:dist} is proved without projections, by Parseval's identity and Cauchy--Schwarz; the coordinate step in Lemma~\ref{lem:rank} comes from Stuhler's inequality; the entropy inequalities are used in finite form; in the proof of Lemma~\ref{lem:experiment} a pointwise AM--GM bound replaces a use of Cauchy--Schwarz; Theorem~\ref{thm:rows} uses a shorter dyadic schedule of stages; and Section~\ref{sec:matrices} splits at $d=n^2/\log^6n$ rather than $n^2/\log^4n$ and uses a recursion over decreasing sums.
+
+\section*{Role of AI}
+AI assisted the derivations, the computer verification, the literature search and the exposition under the author's direction. Process-separated AI reviews checked the proofs and certificates; they are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{AGM} S.~Arunachalam, A.~S.~Gilani and N.~S.~Mande, Optimal quantum-classical separations for exact learning, preprint (2026), \href{https://arxiv.org/abs/2609.38073}{arXiv:2609.38073}.
+\bibitem{Ba} W.~Banaszczyk, New bounds in some transference theorems in the geometry of numbers, \emph{Math. Ann.} \textbf{296} (1993), 625--635. \href{https://doi.org/10.1007/BF01445125}{doi:10.1007/BF01445125}.
+\bibitem{Bl} B.~Blackthorn, An upper bound of $\exp(O(n^2/\log n))$ on the number of Hadamard matrices, Hexagon preprint \href{https://hexagonmath.org/pdf/2612.00850v1}{hexagon:2612.00850v1} (December 2026).
+\bibitem{BlLean} B.~Blackthorn, Lean 4 proofs for ``An upper bound of $\exp(O(n^2/\log n))$ on the number of Hadamard matrices'', version~1.1.0, GitHub repository \href{https://github.com/benblackthorn/formalizations}{benblackthorn/formalizations}, directory \texttt{hadamard-counting}; \href{https://doi.org/10.5281/zenodo.24952985}{doi:10.5281/zenodo.24952985}.
+\bibitem{BLW} C.~Bodkin, A.~Liebenau and I.~M.~Wanless, Most binary matrices have no small defining set, \emph{Discrete Math.} \textbf{343} (2020), 112035. \href{https://doi.org/10.1016/j.disc.2020.112035}{doi:10.1016/j.disc.2020.112035}; \href{https://arxiv.org/abs/1908.01267}{arXiv:1908.01267}.
+\bibitem{Bs} N.~H.~Bshouty, Exact learning from an honest teacher that answers membership queries, preprint (2017), \href{https://arxiv.org/abs/1706.03935}{arXiv:1706.03935}.
+\bibitem{BC} N.~H.~Bshouty and A.~Costa, Exact learning of juntas from membership queries, preprint (2017), \href{https://arxiv.org/abs/1706.06934}{arXiv:1706.06934}.
+
+\bibitem{BHZ} N.~H.~Bshouty and C.~A.~Haddad-Zaknoon, Adaptive exact learning of decision trees from membership queries, preprint (2019), \href{https://arxiv.org/abs/1901.07750}{arXiv:1901.07750}.
+\bibitem{CR} E.~J.~Cand\`es and B.~Recht, Exact matrix completion via convex optimization, \emph{Found. Comput. Math.} \textbf{9} (2009), 717--772. \href{https://doi.org/10.1007/s10208-009-9045-5}{doi:10.1007/s10208-009-9045-5}.
+\bibitem{FJZ} A.~Ferber, V.~Jain and Y.~Zhao, On the number of Hadamard matrices via anti-concentration, \emph{Combin. Probab. Comput.} \textbf{31} (2022), 455--477. \href{https://doi.org/10.1017/S0963548321000377}{doi:10.1017/S0963548321000377}.
+\bibitem{Ho} W.~Hoeffding, Probability inequalities for sums of bounded random variables, \emph{J. Amer. Statist. Assoc.} \textbf{58} (1963), 13--30.
+\bibitem{Kl} J.~Kline, Geometric search for Hadamard matrices, \emph{Theoret. Comput. Sci.} \textbf{778} (2019), 33--46. \href{https://doi.org/10.1016/j.tcs.2019.01.025}{doi:10.1016/j.tcs.2019.01.025}.
+\bibitem{LRR} B.~Letwin, V.~Reis and T.~Rothvoss, Strongly log-concave measures and lattices, \href{https://arxiv.org/abs/2610.29238v2}{arXiv:2610.29238v2} (2026).
+\bibitem{OW} P.~\'O Cath\'ain and I.~M.~Wanless, Trades in complex Hadamard matrices, in: \emph{Algebraic Design Theory and Hadamard Matrices}, Springer Proc. Math. Stat. (2015), 213--221. \href{https://doi.org/10.1007/978-3-319-17729-8_18}{doi:10.1007/978-3-319-17729-8\_18}; \href{https://arxiv.org/abs/1502.02353}{arXiv:1502.02353}.
+\bibitem{RSD} O.~Regev and N.~Stephens-Davidowitz, A reverse Minkowski theorem, \emph{Ann. of Math.} \textbf{199} (2024), 1--49. \href{https://doi.org/10.4007/annals.2024.199.1.1}{doi:10.4007/annals.2024.199.1.1}.
+\bibitem{St} G.~Stepaniants, FR-12: a matching-indexed doubling counterexample, research note in \emph{Open Problems in Numerical Linear Algebra}, version~1 (12 September 2026), \href{https://clopen.solutions/submissions/openproblemsinnla-fr-12-solution/v1/}{clopen.solutions}; Lean submission at \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/e375a6fc0a12df52c4f5a38b53df78b837e1c390}{OpenProblemsInNLA, commit e375a6f}.
+\bibitem{Stu} U.~Stuhler, Eine Bemerkung zur Reduktionstheorie quadratischer Formen, \emph{Arch. Math.} \textbf{27} (1976), 604--610. \href{https://doi.org/10.1007/BF01224726}{doi:10.1007/BF01224726}.
+\bibitem{Tao} T.~Tao, Sumset and inverse sumset theory for Shannon entropy, \emph{Combin. Probab. Comput.} \textbf{19} (2010), 603--639. \href{https://doi.org/10.1017/S0963548309990642}{doi:10.1017/S0963548309990642}; \href{https://arxiv.org/abs/0906.4387}{arXiv:0906.4387}.
+\bibitem{vN} J.~von Neumann, Zur Theorie der Gesellschaftsspiele, \emph{Math. Ann.} \textbf{100} (1928), 295--320. \href{https://doi.org/10.1007/BF01448847}{doi:10.1007/BF01448847}.
+\end{thebibliography}
+\end{document}

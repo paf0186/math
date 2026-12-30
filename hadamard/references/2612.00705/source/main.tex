@@ -1,0 +1,361 @@
+\documentclass[10pt]{article}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}\pdfgentounicode=1
+\fi
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,hmargin=1in,top=0.84in,bottom=0.86in]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{url}
+\def\UrlBreaks{\do\_\do-\do/\do.}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Ryser's conjecture when the order divides the group order},
+ pdfauthor={Jeffery Kline}}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\DeclareTextSymbol{\textsection}{OMS}{120}\DeclareTextSymbolDefault{\textsection}{OMS}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\review}[1]{\textcolor{red!70!black}{\textsf{[review: #1]}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cO}{\mathcal O}
+\linespread{1.05}
+\setlength{\emergencystretch}{1.2em}
+\title{Ryser's conjecture when the order\\divides the group order}
+\author{Jeffery Kline}
+\date{Version 0.3.0, 7 December 2026\\[3pt]
+  \small\href{https://doi.org/10.5281/zenodo.24916608}{DOI 10.5281/zenodo.24916608}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A difference set in a cyclic group of order $v$, with parameters $(v,k,\lambda)$, has order $n=k-\lambda$. Ryser conjectured that $v$ and $n$ are coprime for every cyclic difference set with $1<k<v-1$. We prove that $n$ does not divide $v$. The case $v=4n$ is the circulant Hadamard conjecture, which OpenAI proved in 2026; the theorem also excludes cyclic difference sets with McFarland parameters $(m^2(m+2),m(m+1),m)$ for every $m\ge2$. If $n$ divides $v$, then $n=m^2$. For odd $m$, each prime $p$ dividing $m$ carries a sign, according as $k\equiv m$ or $k\equiv-m$ modulo the $p$-part of $v$, and an alternating product of character values, built on OpenAI's local comparison lemma, forces the signs to agree. They agree only at Menon parameters, which the circulant Hadamard theorem excludes, and at McFarland parameters, where a prime of $m+2$ carries the opposite sign. Turyn's parity argument excludes even $m$. The comparison needs only a cyclic quotient of the group. With Giraudin's theorem on Menon parameters, it gives the conclusion of Lander's conjecture for abelian groups with $n\mid v$ whose Sylow subgroups at the primes of $n$ are cyclic. In Gordon's La Jolla Difference Set Repository it excludes 60 cyclic parameter sets listed as open, and 417 open cases in noncyclic abelian groups. Theorem~\ref{th:main} and the McFarland corollary are formalized in Lean~4, building on OpenAI's formalization of the circulant Hadamard theorem.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G$ be a group of order $v$. A $(v,k,\lambda)$ \emph{difference set} in $G$ is a $k$-subset $D$ such that every nonidentity element of $G$ is $xy^{-1}$ for exactly $\lambda$ pairs $x,y\in D$. Its \emph{order} is $n=k-\lambda$. It is \emph{nontrivial} if $1<k<v-1$; then $n>1$, because $n=1$ forces $k\in\{1,v-1\}$. Counting pairs gives $\lambda(v-1)=k(k-1)$.
+
+\medskip\noindent\textbf{Ryser's conjecture} (in the form stated in \cite{bg}). A nontrivial difference set in a cyclic group satisfies $\gcd(v,n)=1$.
+
+\medskip
+Lander's conjecture \cite{lander} strengthens this: if an abelian group with a difference set of order $n$ has a cyclic Sylow $p$-subgroup, then $p\nmid\gcd(v,n)$. Turyn \cite{turyn} introduced self-conjugacy and proved many cases, among them a parity argument at the prime $2$ (his corollary to Theorem~8). Leung, Ma and Schmidt proved Lander's conjecture when $n$ is a power of a prime $p>3$ \cite{lms}. Schmidt's field descent \cite{schmidt,leungschmidt} excludes many further parameters, one set or one family at a time. Baumert and Gordon tabulated the open cyclic cases with $k\le300$ \cite{bg}, and Gordon's repository records the current status of parameter sets far beyond that range \cite{gordon}.
+
+The most studied case is $v=4n$, the Menon or Hadamard parameters $(4u^2,2u^2-u,u^2-u)$, where Ryser's conjecture is the circulant Hadamard conjecture. In September 2026 OpenAI released a proof \cite{openai}. Its key tool is a local comparison of character values on a cyclic Sylow subgroup (Lemma~\ref{lem:openai} below), combined with Kronecker's theorem on an alternating product of these values over the primes of $u$. OpenAI's repository also contains a Lean~4 formalization of the proof, including the comparison lemma and the main theorem \cite{openailean}. Giraudin extended the argument to Menon parameters in other groups with a cyclic odd quotient \cite{giraudin}.
+
+Here we ask what the same comparison gives for general parameters. The answer is a clean statement about orders that divide the group order.
+
+\begin{theorem}\label{th:main}
+Let $D$ be a nontrivial difference set in a cyclic group of order $v$, with order $n>1$. Then $n\nmid v$.
+\end{theorem}
+
+Menon parameters have $v=4n$, so Theorem~\ref{th:main} contains the circulant Hadamard theorem; we use that theorem at one endpoint of the proof rather than reprove it. McFarland's parameters $(q^2(q+2),q(q+1),q)$ also have $n\mid v$. McFarland built difference sets with these parameters in noncyclic groups when $q$ is a prime power \cite{mcfarland}.
+
+\begin{corollary}\label{cor:mcfarland}
+For every integer $m\ge2$ there is no cyclic difference set with parameters $(m^2(m+2),m(m+1),m)$.
+\end{corollary}
+
+When $m$ is a prime power $p^a$ with $p>3$, Corollary~\ref{cor:mcfarland} follows from Leung--Ma--Schmidt. For other $m$, Turyn's self-conjugacy tests exclude many values but not all: for $m\le3000$, 264 values of $m$ that are not prime powers pass both of Turyn's tests and the Leung--Schmidt field-descent bound (Section~\ref{sec:mcfarland}). Gordon's repository lists the cyclic group as open at $m=33,35,57$.
+
+The proof rests on a sign attached to each prime. Suppose $n=m^2$, and let $r$ be an odd prime dividing $v$ with $r^{e}\parallel v$ and $2\nu_r(m)\le e$. Say $r$ has \emph{sign} $s\in\{1,-1\}$ if $r^{e}\mid k-sm$. At most one sign works, and if $r\nmid m$ exactly one does (Lemma~\ref{lem:signs}).
+
+\begin{theorem}\label{th:signs}
+Let $D$ be a cyclic difference set of order $n=m^2>1$. Let $S$ be a set of odd primes dividing $v$ such that each $r\in S$ has a sign $s_r$, and every prime dividing $m$ but not in $S$ has a power congruent to $-1$ modulo $\prod_{r\in S}r$. Then all the signs $s_r$, $r\in S$, are equal.
+\end{theorem}
+
+The self-conjugacy condition is empty when $S$ contains every prime of $m$, and that is the case used for Theorem~\ref{th:main}. For two primes it gives a test that is easy to apply to tables (Corollary~\ref{cor:pair}). In Gordon's data it excludes 60 cyclic parameter sets listed as open, 34 of them with $\gcd(v,n)>1$ (Section~\ref{sec:tables}).
+
+\paragraph{Beyond cyclic groups.}
+The proof of Theorem~\ref{th:signs} sees the group only through its images in cyclic groups, so it extends to every finite group with a large enough cyclic quotient (Theorem~\ref{th:groups} in Section~\ref{sec:groups}). Passing to the image in a cyclic quotient is classical \cite{turyn}, and Giraudin combined it with OpenAI's lemma for Menon parameters \cite{giraudin}. For orders dividing the group order, Theorem~\ref{th:groupsdiv} shows that a cyclic Sylow $2$-subgroup forces $m$ to be odd, and that for odd $m$ a cyclic quotient of order $m^2$ leaves only Menon and McFarland parameters up to complements, in any finite group. For abelian groups this gives the following.
+
+\begin{corollary}\label{cor:lander}
+Let $G$ be an abelian group of order $v$ and let $n>1$ divide $v$. Suppose that for every odd prime $p\mid n$ the Sylow $p$-subgroup of $G$ has exponent at least $p^{\nu_p(n)}$, and that the Sylow $2$-subgroup is cyclic if $n$ is even. Then $G$ contains no difference set of order $n$ with $1<k<v-1$. In particular, if the Sylow subgroups of $G$ at all primes dividing $n$ are cyclic, there is no such difference set.
+\end{corollary}
+
+Lander's conjecture asks for a cyclic Sylow subgroup at one prime of $\gcd(v,n)$; the last sentence of Corollary~\ref{cor:lander} needs one at every prime of $n$. When $n$ is a power of a prime $p>3$ and the Sylow $p$-subgroup is cyclic, the corollary follows from Leung--Ma--Schmidt \cite{lms}. At the Menon endpoint the proof uses the circulant Hadamard theorem and Giraudin's theorem that $C_2\times C_2\times C_{u^2}$ contains no Menon difference set \cite[Corollary~3]{giraudin}. Giraudin's note has not been refereed; we checked the proof of that corollary line by line.
+
+\paragraph{How the pieces fit.}
+If $n\mid v$ then $n=m^2$ and $\lambda=mA$ with $A$ coprime to $m$, $A\mid m^2-1$ and $m\mid A^2-1$ (Lemma~\ref{lem:param}). Up to complements, $1\le A\le m-1$. For odd $m$ the sign at a prime $p\mid m$ is the residue of $A$ modulo the $p$-part of $m$. If $1<A<m-1$ the Chinese remainder theorem forces two different signs, which Theorem~\ref{th:signs} forbids. The endpoint $A=m-1$ is Menon, where every sign is $-1$; there the sign comparison is silent, and the circulant Hadamard theorem is needed. The endpoint $A=1$ is McFarland, where every prime of $m$ has sign $+1$ but every odd prime of $m+2$ has sign $-1$. Even $m$ falls to Turyn's parity argument.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Write $C_v$ for the cyclic group of order $v$ and identify $D$ with $\sum_{d\in D}d$ in the group ring $\Z[C_v]$. For $x=\sum x_g g$ put $x^*=\sum\overline{x_g}\,g^{-1}$, and let $J$ be the sum of all group elements. The difference set condition is
+\begin{equation}\label{eq:ds}
+ DD^*=n+\lambda J .
+\end{equation}
+Every nonprincipal character $\chi$ kills $J$, so $|\chi(D)|^2=n$; the principal character gives $k^2=n+\lambda v$, which is $\lambda(v-1)=k(k-1)$. For a divisor $w$ of $v$, the image of $D$ in $\Z[C_w]$ has coefficients in $[0,v/w]$ summing to $k$, and the image of \eqref{eq:ds} is $D_wD_w^*=n+\lambda(v/w)J_w$.
+
+We use OpenAI's local lemma. Let $p$ be a prime and $\eta$ a root of unity of order prime to $p$. Let $A$ be the localization of $\Z[\eta]$ at a maximal ideal containing $p$; it is a discrete valuation ring with maximal ideal $pA$ \cite[Lemma~2.1]{openai}.
+
+\begin{lemma}[{\cite[Lemma~3.1]{openai}}]\label{lem:openai}
+Let $e\ge1$ and $F,K\in A[C_{p^e}]$ with $FK=p^eb$ for a unit $b\in A$. For a primitive $p$-th root of unity $\rho$, the ratios $F(\rho)/F(1)$ and $K(\rho)/K(1)$ are units of $A[\rho]$ with residue $1$.
+\end{lemma}
+
+\begin{corollary}\label{cor:openai}
+Let $e\ge1$ and $F\in\Z[\eta][C_{p^e}]$ with $FF^*=c$, where $c\in\Z[\eta]$ and $c=p^fb$ in $A$ with $b$ a unit and $0\le f\le e$. Then $F(\rho)/F(1)$ is a unit of $A[\rho]$ with residue $1$.
+\end{corollary}
+\begin{proof}
+The coefficients of $F$ and $F^*$ lie in $\Z[\eta]\subset A$, even when complex conjugation moves the maximal ideal. Apply Lemma~\ref{lem:openai} to $F$ and $K=p^{e-f}F^*$, whose product is $p^eb$.
+\end{proof}
+
+\begin{lemma}\label{lem:kronecker}
+Let $z$ be an algebraic integer all of whose conjugates have absolute value $1$. Then $z$ is a root of unity (Kronecker \cite{kronecker}). If moreover $z\equiv1$ modulo a prime ideal above $p$, its order is a power of $p$.
+\end{lemma}
+\begin{proof}
+For the second claim, let $\xi$ be the prime-to-$p$ part of $z$, of order $d$. Then $\xi\equiv1$, and if $d>1$, reducing $0=1+\xi+\dots+\xi^{d-1}$ gives $d\equiv0$, which is false in characteristic $p$.
+\end{proof}
+
+\section{Orders dividing the group order}\label{sec:param}
+
+\begin{lemma}\label{lem:param}
+Let $(v,k,\lambda)$ be integers with $1<k<v-1$, $\lambda(v-1)=k(k-1)$ and $n=k-\lambda>1$. Suppose $n\mid v$. Then:
+\begin{enumerate}
+\item $n=m^2$ for an integer $m>1$, and $k=mu$ with $\gcd(u,m)=1$;
+\item $\lambda=mA$ with $A=u-m\ge1$ and $\gcd(A,m)=1$;
+\item $A\mid m^2-1$, $m\mid A^2-1$, and $v=m\big((m+A)^2-1\big)/A$, $k=m(m+A)$;
+\item the complementary parameters $(v,v-k,v-2k+\lambda)$ have the same $n$ and $A'=(m^2-1)/A$, and exactly one of $A,A'$ lies in $[1,m-1]$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+From $\lambda(v-1)=k(k-1)$ we get $\lambda v=k^2-n$. Put $c=v/n$; then $k^2=n(1+c\lambda)$. A prime dividing $n$ divides $k$, hence divides $\lambda=k-n$, so $\gcd(n,1+c\lambda)=1$. Two coprime positive integers with square product are squares, which gives (1). Then $\lambda=k-m^2=m(u-m)$, and $\gcd(A,m)=\gcd(u,m)=1$; $\lambda\ge1$ because $\lambda=0$ forces $k\le1$. For (3), $\lambda v=k^2-m^2=m^2(u^2-1)$ gives $v=m(u^2-1)/A$. Since $\gcd(A,m)=1$, $A\mid u^2-1$, and $u\equiv m\pmod A$ gives $A\mid m^2-1$. Next $m^2\mid v$ is equivalent to $m\mid u^2-1$, and $u\equiv A\pmod m$. For (4), $v-2k+\lambda=m\big[(u^2-1)/A-u-m\big]=m(m^2-1)/A$ after substituting $u=m+A$. Finally $AA'=m^2-1$: both factors at least $m$ would give a product at least $m^2$, and both at most $m-1$ a product below $m^2-1$; neither factor equals $m$, since both divide $m^2-1$ and so are coprime to $m$.
+\end{proof}
+
+The complement of a cyclic difference set is a cyclic difference set, so we may assume $1\le A\le m-1$. The endpoints are
+\[
+ A=1:\ (m^2(m+2),\,m(m+1),\,m)\ \text{(McFarland)},\qquad
+ A=m-1:\ (4m^2,\,m(2m-1),\,m(m-1))\ \text{(Menon)}.
+\]
+Interior values occur: $m=8$, $A=3$ gives $(320,88,24)$, and $m=15$, $A=4$ gives $(1350,285,60)$. All of them are described by the following recurrence.
+
+\begin{proposition}\label{prop:recurrence}
+For $h\ge2$ let $U_0=0$, $U_1=1$ and $U_{j+1}=hU_j-U_{j-1}$. The pairs $(A,m)$ with $m>1$, $1\le A\le m-1$, $\gcd(A,m)=1$, $A\mid m^2-1$ and $m\mid A^2-1$ are exactly the pairs $(U_j,U_{j+1})$ with $j\ge1$ and $h\ge2$. For such a pair, $v=(h+2)m^2$.
+\end{proposition}
+\begin{proof}
+Since $A$ and $m$ are coprime and both divide $m^2+A^2-1$, we have $m^2+A^2-1=hAm$ for an integer $h$, and $h\ge2$ because $hAm>m^2-1\ge Am$. Conversely, this identity with $\gcd(A,m)=1$ gives both divisibilities. For fixed $h$ the identity is invariant under $(A,m)\mapsto\big((A^2-1)/m,\,A\big)=(hA-m,\,A)$, and $0\le(A^2-1)/m<A$. Descending, we reach a pair with first entry $0$, which must be $(0,1)$. Reversing the steps gives $(U_j,U_{j+1})$. Conversely, the identity $U_j^2+U_{j+1}^2-1=hU_jU_{j+1}$ holds at $j=0$ and is preserved by each step, consecutive terms are coprime by induction, and $U_j<U_{j+1}$ for $h\ge2$; so each pair $(U_j,U_{j+1})$ with $j\ge1$ satisfies the conditions. Finally $v=m((m+A)^2-1)/A=m(hAm+2Am)/A=(h+2)m^2$.
+\end{proof}
+
+The case $h=2$ gives $U_j=j$ and the Menon parameters; the pair $(U_1,U_2)=(1,h)$ gives the McFarland parameters with $m=h$. The first interior pairs are $(3,8)$ for $h=3$ and $(4,15)$ for $h=4$.
+
+\section{Signs and the alternating product}\label{sec:signs}
+
+\begin{lemma}\label{lem:signs}
+Let $n=m^2$ and let $r$ be an odd prime dividing $v$, with $r^e\parallel v$ and $2\nu_r(m)\le e$. At most one $s\in\{1,-1\}$ satisfies $r^e\mid k-sm$. If $r\nmid m$, exactly one does, and it is determined by $k\equiv sm\pmod r$.
+\end{lemma}
+\begin{proof}
+If both signs work then $r^e\mid2m$, so $e\le\nu_r(m)$, which together with $2\nu_r(m)\le e$ forces $\nu_r(m)=e=0$, a contradiction. If $r\nmid m$, then $r$ divides exactly one of $k\pm m$, since it cannot divide their difference $2m$; and $r^e$ divides $(k-m)(k+m)=\lambda v$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:signs}]
+We may assume $|S|\ge2$; otherwise there is nothing to prove. For $r\in S$ write $e_r=\nu_r(v)$ and $f_r=2\nu_r(m)\le e_r$, and choose a character $\chi_r$ of $C_v$ of order $r$. Let $N=\prod_{r\in S}r$ and $K=\Q(\zeta_N)$. Put
+\[
+ x_\varnothing=m,\qquad x_T=D\Big(\prod_{r\in T}\chi_r\Big)\ (\varnothing\ne T\subseteq S),\qquad
+ \Delta=\prod_{T\subseteq S}x_T^{(-1)^{|T|}} .
+\]
+Each nonempty $T$ gives a nonprincipal character, so $|\sigma(x_T)|=m$ for every embedding $\sigma$ of $K$; since the exponents sum to zero, every conjugate of $\Delta$ has absolute value $1$.
+
+\emph{Residues at $r\in S$.} Fix $r\in S$ and a prime $\mathfrak P$ of $K$ above $r$. Group the factors of $\Delta$ in pairs $T$, $T\cup\{r\}$ with $r\notin T$:
+\[
+ \Delta=\prod_{T\subseteq S\setminus\{r\}}\Big(\frac{x_T}{x_{T\cup\{r\}}}\Big)^{(-1)^{|T|}} .
+\]
+Write $C_v=C_{r^{e_r}}\times H$. For nonempty $T\subseteq S\setminus\{r\}$, evaluate the $H$-component of $D$ and $D^*$ at the restriction of $\prod_{t\in T}\chi_t$, keeping $C_{r^{e_r}}$ as a group. This gives $F,F'\in\Z[\zeta_{N/r}][C_{r^{e_r}}]$ with $F'=F^*$, and \eqref{eq:ds} becomes $FF^*=m^2$ because the character is nontrivial on $H$ and kills $J$. Corollary~\ref{cor:openai}, with $\eta=\zeta_{N/r}$ and $f=f_r$, shows that $x_{T\cup\{r\}}/x_T=F(\rho)/F(1)$ is a unit with residue $1$ in $A[\rho]$, where $A$ is the localization of $\Z[\zeta_{N/r}]$ at the prime below $\mathfrak P$. Since $A[\rho]$ is local with maximal ideal $(\rho-1)$ \cite[Lemma~2.1]{openai}, this is the residue at $\mathfrak P$. For $T=\varnothing$, let $B$ be the image of $D$ in $\Z[C_{r^{e_r}}]$ and put $F=B-uJ_r$ with $u=(k-s_rm)/r^{e_r}\in\Z$. By the image of \eqref{eq:ds}, $FF^*=m^2+\big(\lambda v-2ku r^{e_r}+u^2r^{2e_r}\big)r^{-e_r}J_r=m^2$, since $(k-ur^{e_r})^2=m^2$ and $\lambda v=k^2-m^2$. Also $F(1)=s_rm$ and $F(\rho)=x_{\{r\}}$, so Corollary~\ref{cor:openai} makes $x_{\{r\}}/(s_rm)$ a unit of residue $1$. Hence $\Delta$ is a unit at $\mathfrak P$ with residue $s_r$.
+
+\emph{Other primes.} At a prime of $K$ not above $m$ or $S$, every $x_T$ is a unit by the norm. Let $\ell\mid m$ with $\ell\notin S$. By hypothesis some power of $\ell$ is $-1$ modulo $N$, so complex conjugation lies in the decomposition group of every prime $\mathfrak L$ of $K$ above $\ell$, and $\nu_{\mathfrak L}(x_T)=\nu_{\mathfrak L}(\overline{x_T})$. From $x_T\overline{x_T}=m^2$ we get $\nu_{\mathfrak L}(x_T)=\nu_{\mathfrak L}(m)$ for every $T$, and the alternating sum vanishes.
+
+Thus $\Delta$ is a unit at every prime of $K$, an algebraic integer with all conjugates of absolute value $1$. By Lemma~\ref{lem:kronecker} it is a root of unity, and $\Delta^2\equiv1$ at primes above two distinct primes of $S$, so the order of $\Delta^2$ is a power of each; hence $\Delta=\pm1$. Its residue at a prime above $r\in S$ is $s_r$, and $1\not\equiv-1$ in odd characteristic, so $s_r=\Delta$ for every $r\in S$.
+\end{proof}
+
+\begin{corollary}\label{cor:pair}
+Let $D$ be a cyclic difference set of order $m^2>1$, and let $p\ne q$ be odd primes dividing $v$ that have signs $s_p,s_q$ in the sense of Lemma~\ref{lem:signs}. If every prime dividing $m$ other than $p,q$ has a power congruent to $-1$ modulo $pq$, then $s_p=s_q$.
+\end{corollary}
+
+When neither $p$ nor $q$ divides $m$, Corollary~\ref{cor:pair} needs only classical self-conjugacy. Its new cases are those in which $p$ or $q$ divides $m$: there the residue comes from Lemma~\ref{lem:openai}. For example, at $(38115,5016,660)$, with $m=66$, the prime $3$ has sign $+1$ since $9\mid5016-66$, and $11$ has sign $-1$ since $121\mid5016+66$; the only other prime of $m$ is $2$, and $2^5\equiv-1\pmod{33}$. No cyclic difference set has these parameters. Here $3$ has odd order $5$ modulo $11$, so Turyn's self-conjugacy argument does not apply at characters of order $11$.
+
+\section{Proof of Theorem~\ref{th:main}}\label{sec:proof}
+
+\begin{lemma}[Turyn {\cite[corollary to Theorem~8]{turyn}}]\label{lem:turyn}
+Let $D$ be a difference set in $C_v$ of order $m^2$. Suppose $\nu_2(k)=\nu_2(m)=t\ge1$ and $\nu_2(v)=e\ge t$. (Then $\nu_2(\lambda)=t$ too, since $\lambda=k-m^2$.) Then no such $D$ exists.
+\end{lemma}
+\begin{proof}
+We give Turyn's argument in the present notation. Let $B_j(i)$ be the coefficients of the image of $D$ in $\Z[C_{2^j}]$. For $1\le j\le e$ and a primitive $2^j$-th root $\xi$, there is one prime above $2$ in $\Z[\xi]$ and conjugation fixes it, so $|B_j(\xi)|^2=m^2$ gives $2^t\mid B_j(\xi)$. Expanding in the integral basis $1,\xi,\dots,\xi^{2^{j-1}-1}$ shows $B_j(i)\equiv B_j(i+2^{j-1})\pmod{2^t}$. Since $B_{j-1}(i)=B_j(i)+B_j(i+2^{j-1})$, if all $B_j(i)$ are divisible by $2^a$ with $a<t$ then all $B_{j-1}(i)$ are divisible by $2^{a+1}$. Descending $t$ levels from $j=e$ gives $B_s(i)=2^tz_i$ with $s=e-t$ and integers $z_i$. Then $\sum z_i=k/2^t$ is odd, while the identity coefficient of the image of \eqref{eq:ds} in $\Z[C_{2^s}]$ gives
+\[
+ \sum z_i^2=(m/2^t)^2+(\lambda/2^t)(v/2^e),
+\]
+a sum of two odd numbers. This contradicts $z_i^2\equiv z_i\pmod2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Suppose $D$ exists with $n\mid v$. Replacing $D$ by its complement if necessary, Lemma~\ref{lem:param} gives $n=m^2$, $\lambda=mA$ and $k=m(m+A)$ with $1\le A\le m-1$, $\gcd(A,m)=1$ and $m^2\mid v$.
+
+\emph{Even $m$.} Then $A$ is odd, so $m+A$ is odd and $\nu_2(k)=\nu_2(\lambda)=\nu_2(m)=t\ge1$, while $\nu_2(v)\ge2t$. Lemma~\ref{lem:turyn} excludes $D$.
+
+\emph{Odd $m$.} Let $p^a\parallel m$, $p$ odd, and $e=\nu_p(v)\ge2a$. Since $p^a\mid A^2-1$ and $(\Z/p^a)^\times$ is cyclic, $A\equiv s\pmod{p^a}$ for exactly one $s\in\{1,-1\}$. We claim $s$ is the sign of $p$. Indeed $k\pm m=m(m+A\pm1)$, and $m+A+s\equiv2s\pmod p$, so $\nu_p(k+sm)=a$. As $\nu_p(\lambda)=a$ and $(k-m)(k+m)=\lambda v$, we get $\nu_p(k-sm)=e$.
+
+Let $S$ be the set of primes of $m$. The self-conjugacy condition of Theorem~\ref{th:signs} is empty. If $1<A<m-1$, the signs cannot all be equal: a common sign $s$ would give $A\equiv s\pmod m$ by the Chinese remainder theorem, so $A\in\{1,m-1\}$. Theorem~\ref{th:signs} excludes $D$. If $A=m-1$, the parameters are $(4m^2,2m^2-m,m^2-m)$ with $m>1$, and the circulant Hadamard theorem \cite[Theorem~1.1]{openai} excludes $D$: a cyclic difference set with these parameters gives a circulant Hadamard matrix of order $4m^2$, with entries $-1$ on $D$ and $+1$ elsewhere \cite[\S1]{openai}. If $A=1$, the parameters are McFarland's; every odd prime $q\mid m+2$ is prime to $m$ and divides $k+m=m(m+2)$ to the full power $\nu_q(v)$, so its sign is $-1$, while the primes of $m$ have sign $+1$. Since $m\ge3$ is odd, both $m$ and $m+2$ have odd prime factors. Apply Theorem~\ref{th:signs} to $S$ together with one odd prime of $m+2$; again the condition on outside primes is empty, and the signs disagree.
+\end{proof}
+
+Corollary~\ref{cor:mcfarland} is the case $A=1$. For McFarland parameters, Theorem~\ref{th:signs} alone excludes every odd $m\ge3$, and Lemma~\ref{lem:turyn} excludes every even $m$.
+
+\section{Groups with a cyclic quotient}\label{sec:groups}
+
+Let $G$ be a finite group of order $v$ and $D\subseteq G$ a $(v,k,\lambda)$ difference set. In $\Z[G]$ write $D^{(-1)}=\sum_{d\in D}d^{-1}$ and let $J$ be the sum of all elements; then $DD^{(-1)}=n+\lambda J$. A \emph{cyclic quotient of order $w$} is a surjective homomorphism $G\to C_w$. If $G$ has one, it has one of every order dividing $w$. An abelian group has a cyclic quotient of order $r^f$, for a prime $r$, exactly when its Sylow $r$-subgroup has exponent at least $r^f$.
+
+\begin{lemma}\label{lem:images}
+Let $c\colon G\to C_w$ be a cyclic quotient and $\chi$ a linear character of $G$ with values in $\Z[\zeta_M]$. The map $g\mapsto\chi(g)c(g)$ extends to a ring homomorphism $\theta\colon\Z[G]\to\Z[\zeta_M][C_w]$ with $\theta(D^{(-1)})=\theta(D)^*$, and $\theta(D)\theta(D)^*=n+\lambda\theta(J)$. Here $\theta(J)=(v/w)J_w$ if $\chi$ is trivial, and $\theta(J)=0$ if $\chi$ is nontrivial on $\ker c$.
+\end{lemma}
+\begin{proof}
+The map is a homomorphism from $G$ to the units of a commutative ring, and $\chi(g^{-1})=\overline{\chi(g)}$. Each fibre of $c$ is a coset $g\ker c$, over which $\chi$ sums to $\chi(g)\sum_{h\in\ker c}\chi(h)$.
+\end{proof}
+
+\begin{theorem}\label{th:groups}
+Let $D$ be a difference set of order $n=m^2>1$ in a finite group $G$ of order $v$. Let $S$ be a set of odd primes dividing $v$ such that each $r\in S$ has a sign $s_r$, and every prime dividing $m$ but not in $S$ has a power congruent to $-1$ modulo $\prod_{r\in S}r$. If $G$ has a cyclic quotient of order $\prod_{r\in S}r^{\max(1,2\nu_r(m))}$, then all the signs $s_r$, $r\in S$, are equal.
+\end{theorem}
+
+For cyclic $G$ the quotient always exists, and Theorem~\ref{th:groups} is Theorem~\ref{th:signs}.
+
+\begin{proof}
+We follow the proof of Theorem~\ref{th:signs}. Assume $|S|\ge2$ and put $f_r=\max(1,2\nu_r(m))$. For $r\in S$ fix a cyclic quotient $c_r\colon G\to C_{r^{f_r}}$, a character $\rho_r$ of $C_{r^{f_r}}$ of order $r$, and put $\chi_r=\rho_r\circ c_r$, a linear character of $G$ of order $r$. For $T\subseteq S$ the character $\chi_T=\prod_{t\in T}\chi_t$ has order $\prod_{t\in T}t$. Define $x_T=\chi_T(D)$ for $T\ne\varnothing$, $x_\varnothing=m$ and $\Delta$ as before. Lemma~\ref{lem:images} with $w=1$ gives $x_T\overline{x_T}=m^2$ for $T\ne\varnothing$, so every conjugate of $\Delta$ has absolute value $1$.
+
+Fix $r\in S$ and $T\subseteq S\setminus\{r\}$. If $T\ne\varnothing$, the character $\chi_T$ is nontrivial on $\ker c_r$, since otherwise it would factor through $C_{r^{f_r}}$ and its order would be a power of $r$. Lemma~\ref{lem:images}, applied to $c_r$ and $\chi_T$, gives $F=\theta(D)$ with $FF^*=m^2$, $F(1)=x_T$ and $F(\rho_r)=x_{T\cup\{r\}}$, where $F(\rho_r)$ applies $\rho_r$ to the group elements. If $T=\varnothing$, the image $B$ of $D$ under $c_r$ satisfies $BB^*=m^2+\lambda(v/r^{f_r})J_r$. As $r^{f_r}$ divides $v$, it divides $k-s_rm$, and with $u=(k-s_rm)/r^{f_r}$ the computation in the proof of Theorem~\ref{th:signs} gives $(B-uJ_r)(B-uJ_r)^*=m^2$, with values $s_rm$ at $1$ and $x_{\{r\}}$ at $\rho_r$. In both cases Corollary~\ref{cor:openai} applies with $e=f_r\ge2\nu_r(m)$. So $\Delta$ is a unit with residue $s_r$ at every prime above $r$. The argument at the other primes and the appeal to Lemma~\ref{lem:kronecker} are unchanged.
+\end{proof}
+
+A ring homomorphism from $\Z[G]$ to a commutative ring factors through the abelianization of $G$, so the method sees only the cyclic quotients of $G$. For example, the nonabelian group $C_7\rtimes C_3$ has a cyclic Sylow $7$-subgroup but no character of order $7$.
+
+\begin{lemma}[Turyn]\label{lem:turyngroups}
+Let $D$ be a difference set of order $m^2$ in a finite group $G$ whose Sylow $2$-subgroup is cyclic. If $\nu_2(k)=\nu_2(m)=t\ge1$ and $\nu_2(v)\ge t$, then no such $D$ exists.
+\end{lemma}
+\begin{proof}
+Let $P$ be a cyclic Sylow $2$-subgroup. Then $N_G(P)/C_G(P)$ embeds in the $2$-group $\mathrm{Aut}(P)$ and has odd order, since $P\le C_G(P)$; so $P$ is central in its normalizer, and Burnside's normal complement theorem gives a normal subgroup $O$ with $G/O\cong C_{2^e}$, $e=\nu_2(v)$. The proof of Lemma~\ref{lem:turyn} uses only the images of $D$ in $\Z[C_{2^j}]$ for $j\le e$, their equations $B_jB_j^*=m^2+\lambda(v/2^j)J$, and the oddness of $v/2^e$. Lemma~\ref{lem:images}, applied to the quotients of $G/O$, supplies them.
+\end{proof}
+
+Turyn stated this with characters for abelian groups. The hypothesis cannot be weakened to a cyclic quotient of order $2^{\nu_2(v)-1}$: Gordon's repository lists Menon difference sets $(16,6,2)$ in $C_2\times C_8$ \cite{gordon}, with $m=2$, $\nu_2(k)=1$ and a cyclic quotient of order $8$.
+
+\begin{theorem}\label{th:groupsdiv}
+Let $D$ be a nontrivial difference set in a finite group $G$ of order $v$ with $n\mid v$, and write $n=m^2$ as in Lemma~\ref{lem:param}.
+\begin{enumerate}
+\item If the Sylow $2$-subgroup of $G$ is cyclic, then $m$ is odd.
+\item If $m$ is odd and $G$ has a cyclic quotient of order $m^2$, then $D$ or its complement has Menon or McFarland parameters. If $m$ is a prime power, this holds without any hypothesis on $G$.
+\item If $m$ is odd and $G$ has a cyclic quotient of order $m^2q$ for a prime $q$ dividing $m+2$, then neither $D$ nor its complement has McFarland parameters. For abelian $G$, a cyclic quotient of order $m^2$ suffices.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The complement of a difference set in $G$ is a difference set in $G$, so Lemma~\ref{lem:param} lets us assume $\lambda=mA$ and $k=m(m+A)$ with $1\le A\le m-1$. The sign computations in the proof of Theorem~\ref{th:main} use the parameters alone.
+
+(a) If $m$ is even, that proof gives $\nu_2(k)=\nu_2(m)=t\ge1$ and $\nu_2(v)\ge2t$, and Lemma~\ref{lem:turyngroups} applies.
+
+(b) For odd $m$, each prime $p\mid m$ has the sign $s$ with $A\equiv s\pmod{p^{\nu_p(m)}}$. If $m$ is a power of $p$, then $A\equiv\pm1\pmod m$, so $A\in\{1,m-1\}$. Otherwise apply Theorem~\ref{th:groups} to the set of primes of $m$: the condition on outside primes is empty, and the quotient condition is a cyclic quotient of order $m^2$. If $1<A<m-1$, the signs are not all equal, as in the proof of Theorem~\ref{th:main}.
+
+(c) For $A=1$, the primes of $m$ have sign $+1$ and $q$ has sign $-1$. Apply Theorem~\ref{th:groups} to the primes of $m$ together with $q$. If $G$ is abelian, then $q\mid v$ gives a cyclic quotient of order $q$, and with one of order $m^2$, coprime to $q$, a cyclic quotient of order $m^2q$.
+\end{proof}
+
+For example, $(1350,285,60)$ has $m=15$ and $A=4$, so $3$ has sign $+1$ and $5$ has sign $-1$. Theorem~\ref{th:groupsdiv} excludes it in the nonabelian group $S_3\times C_{225}$. The cyclic quotient in Theorem~\ref{th:groups} cannot be replaced by one of order $\prod_{r\in S}r^{\max(1,\nu_r(m))}$: McFarland difference sets $(45,12,3)$ exist in $C_3\times C_{15}$ \cite{mcfarland,gordon}, where $m=3$, the prime $3$ has sign $+1$, the prime $5$ has sign $-1$, and the largest cyclic quotient has order $15$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:lander}]
+Suppose $D$ exists, and write $n=m^2$. If $n$ is even, the Sylow $2$-subgroup is cyclic, which contradicts Theorem~\ref{th:groupsdiv}(a). So $m$ is odd, and the exponent hypothesis gives a cyclic quotient of order $p^{2\nu_p(m)}$ for each $p\mid m$, hence one of order $m^2$. By Theorem~\ref{th:groupsdiv}(b) and (c), $D$ or its complement has Menon parameters, so $v=4m^2$. Each Sylow $p$-subgroup with $p\mid m$ then has order and exponent $p^{2\nu_p(m)}$ and is cyclic, so $G\cong E\times C_{m^2}$ with $|E|=4$. If $E\cong C_4$, the group is cyclic and the circulant Hadamard theorem excludes $D$ \cite[Theorem~1.1]{openai}. If $E\cong C_2\times C_2$, Giraudin's Corollary~3 excludes it \cite{giraudin}. A cyclic Sylow $p$-subgroup has exponent $p^{\nu_p(v)}\ge p^{\nu_p(n)}$, which gives the last sentence.
+\end{proof}
+
+\section{McFarland parameters and the classical tests}\label{sec:mcfarland}
+
+Turyn's Corollary~1 to Theorem~6 \cite{turyn} gives, for a cyclic group, the bound $t\le2^{j-1}v/w$ whenever $w\mid v$, $t\mid m$, $\gcd(w,t)>1$, every prime of $t$ is self-conjugate modulo the corresponding prime-free part of $w$, and $j$ is the number of distinct primes of $\gcd(w,t)$. Gordon's repository marks 86 cyclic McFarland parameter sets with $m\le90$ as nonexistent. This bound together with Lemma~\ref{lem:turyn} reproduces 74 of them. Gordon attributes the other 12 to Schmidt's field-descent tests or to \cite[Theorem~VI.14.19]{bjl}; Theorem~\ref{th:signs} excludes each of the 12, with a pair of primes for seven of them and with three primes for $m=15,21,55,63,65$.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+$2\le m\le3000$ & total & Turyn excludes & Turyn misses & Turyn and Leung--Schmidt miss\\
+\midrule
+prime power & 466 & 405 & 61 & 0\\
+not a prime power & 2533 & 1919 & 614 & 264\\
+\bottomrule
+\end{tabular}
+\caption{Cyclic McFarland parameters. The last column counts values of $m$ that pass both of Turyn's tests and the field-descent bound of \cite[Theorem~4.3]{leungschmidt}. Corollary~\ref{cor:mcfarland} excludes every row.}
+\label{tab:mcf}
+\end{table}
+
+\section{Exclusions in the tables}\label{sec:tables}
+
+We applied Corollary~\ref{cor:pair} to every cyclic parameter set with square order in Gordon's repository \cite{gordon}. No known cyclic difference set violates it: 41 known sets, all with Singer parameters and $\gcd(v,n)=1$, satisfy its hypotheses for at least one pair. It excludes the 60 parameter sets listed as open in Table~\ref{tab:excl}, 34 of them with $\gcd(v,n)>1$. In 35 of the 60 neither prime of the pair divides $m$; those exclusions need only classical self-conjugacy and are listed for completeness. In the other 25, marked with an asterisk, a prime of the pair divides $m$ and the residue comes from Lemma~\ref{lem:openai}. The smallest of these with $\gcd(v,n)>1$ are $(31977,2856,255)$ and $(38115,5016,660)$.
+
+Gordon's repository also records the status of each parameter set in each abelian group. We applied Theorem~\ref{th:groups} to every noncyclic abelian group in it, reading the largest cyclic quotients from the invariant factors and allowing up to six primes in $S$. It excludes 417 pairs of a parameter set and a noncyclic abelian group listed as open, for 80 parameter sets, and none of the 1116 pairs, cyclic or not, listed as known to exist. For 148 of the 417, every applicable $S$ contains a prime of $m$, so the residue comes from Lemma~\ref{lem:openai}. Eighteen pairs, for six parameter sets, have $n\mid v$. For 53 of the 417 the exclusion also follows from Leung--Ma--Schmidt or from Turyn's self-conjugacy bound in a cyclic quotient; among the others are the 13 pairs with $n\mid v$ and $m=75$, $88$ or $195$. Lemma~\ref{lem:turyngroups} excludes no further open pair. The release repository lists all 80 parameter sets.
+
+\begin{table}[ht]\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{rrrrrcc@{\hspace{14pt}}c@{\hspace{14pt}}rrrrrcc}
+\toprule
+$v$ & $k$ & $\lambda$ & $m$ & $(v,n)$ & $p,q$ & $s_ps_q$ && $v$ & $k$ & $\lambda$ & $m$ & $(v,n)$ & $p,q$ & $s_ps_q$\\
+\midrule
+% Generated by code/exclusions_table.py from evidence/sign_table.log; do not edit.
+13923 & 6961 & 3480 & 59 & 1 & 3,7 & $-$$+$ && 396865 & 55809 & 7848 & 219 & 1 & 5,29 & $+$$-$\\
+31977$^*$ & 2856 & 255 & 51 & 153 & 3,11 & $-$$+$ && 408828 & 190907 & 89146 & 319 & 1 & 3,31 & $-$$+$\\
+38115$^*$ & 5016 & 660 & 66 & 1089 & 3,11 & $+$$-$ && 414681 & 179201 & 77440 & 319 & 1 & 3,47 & $-$$+$\\
+46284 & 8959 & 1734 & 85 & 1 & 3,7 & $+$$-$ && 420750$^*$ & 180321 & 77280 & 321 & 9 & 3,11 & $+$$-$\\
+105336$^*$ & 42135 & 16854 & 159 & 9 & 3,19 & $+$$-$ && 423035 & 186922 & 82593 & 323 & 19 & 5,61 & $-$$+$\\
+111555 & 55777 & 27888 & 167 & 1 & 5,37 & $+$$-$ && 440895 & 220447 & 110223 & 332 & 1 & 5,13 & $+$$-$\\
+134355$^*$ & 8866 & 585 & 91 & 169 & 5,13 & $+$$-$ && 443555 & 221777 & 110888 & 333 & 1 & 5,29 & $-$$+$\\
+141505 & 68608 & 33264 & 188 & 1 & 5,13 & $+$$-$ && 445445 & 166753 & 62424 & 323 & 1 & 7,11 & $-$$+$\\
+146965 & 36741 & 9185 & 166 & 1 & 5,13 & $+$$-$ && 448800$^*$ & 118105 & 31080 & 295 & 25 & 3,5 & $+$$-$\\
+174135 & 49303 & 13959 & 188 & 47 & 5,13 & $+$$-$ && 464436 & 64061 & 8836 & 235 & 1 & 3,7 & $-$$+$\\
+177555 & 68290 & 26265 & 205 & 5 & 3,7 & $+$$-$ && 466956$^*$ & 78081 & 13056 & 255 & 153 & 3,7 & $-$$+$\\
+206115 & 103057 & 51528 & 227 & 1 & 3,7 & $-$$+$ && 467754$^*$ & 170093 & 61852 & 329 & 49 & 3,7 & $+$$-$\\
+208075$^*$ & 34680 & 5780 & 170 & 25 & 5,29 & $-$$+$ && 495755 & 243712 & 119808 & 352 & 1 & 13,29 & $+$$-$\\
+209440 & 77571 & 28730 & 221 & 17 & 7,11 & $+$$-$ && 502945 & 190464 & 72128 & 344 & 1 & 5,61 & $+$$-$\\
+216909 & 74273 & 25432 & 221 & 1 & 7,11 & $-$$+$ && 507471 & 245551 & 118815 & 356 & 1 & 3,19 & $-$$+$\\
+220899 & 110449 & 55224 & 235 & 1 & 3,7 & $+$$-$ && 513855$^*$ & 70071 & 9555 & 246 & 9 & 3,19 & $-$$+$\\
+243100$^*$ & 108045 & 48020 & 245 & 25 & 5,13 & $+$$-$ && 549900$^*$ & 157115 & 44890 & 335 & 25 & 5,13 & $-$$+$\\
+263466$^*$ & 116841 & 51816 & 255 & 153 & 3,7 & $+$$-$ && 551551 & 139726 & 35397 & 323 & 19 & 7,11 & $-$$+$\\
+264537$^*$ & 99201 & 37200 & 249 & 9 & 3,7 & $-$$+$ && 572319$^*$ & 45183 & 3567 & 204 & 9 & 3,11 & $-$$+$\\
+267605 & 66901 & 16725 & 224 & 1 & 5,13 & $-$$+$ && 574218$^*$ & 246093 & 105468 & 375 & 9 & 3,23 & $+$$-$\\
+276675 & 138337 & 69168 & 263 & 1 & 3,31 & $-$$+$ && 586755 & 293377 & 146688 & 383 & 1 & 5,13 & $-$$+$\\
+281589 & 133825 & 63600 & 265 & 53 & 3,23 & $+$$-$ && 596275$^*$ & 212955 & 76055 & 370 & 25 & 5,61 & $-$$+$\\
+283731 & 75106 & 19881 & 235 & 1 & 3,7 & $+$$-$ && 607011 & 72721 & 8712 & 253 & 1 & 3,31 & $+$$-$\\
+294525 & 50780 & 8755 & 205 & 25 & 3,7 & $-$$+$ && 665808 & 237847 & 84966 & 391 & 1 & 3,13 & $+$$-$\\
+304645 & 76161 & 19040 & 239 & 1 & 5,11 & $-$$+$ && 690480$^*$ & 109023 & 17214 & 303 & 9 & 3,7 & $+$$-$\\
+314925$^*$ & 147245 & 68845 & 280 & 25 & 5,13 & $-$$+$ && 700050$^*$ & 36085 & 1860 & 185 & 25 & 5,13 & $+$$-$\\
+318696$^*$ & 34321 & 3696 & 175 & 49 & 3,7 & $+$$-$ && 713115 & 78970 & 8745 & 265 & 265 & 3,23 & $+$$-$\\
+319158$^*$ & 90933 & 25908 & 255 & 153 & 3,7 & $-$$+$ && 720291 & 151640 & 31924 & 346 & 1 & 3,11 & $-$$+$\\
+344400 & 48995 & 6970 & 205 & 1025 & 3,7 & $-$$+$ && 734679$^*$ & 66543 & 6027 & 246 & 369 & 3,11 & $-$$+$\\
+380205$^*$ & 95052 & 23763 & 267 & 9 & 3,5 & $-$$+$ && 735471$^*$ & 220641 & 66192 & 393 & 9 & 3,11 & $+$$-$\\
+\bottomrule
+\end{tabular}
+\caption{Cyclic parameter sets listed as open in Gordon's repository and excluded by Corollary~\ref{cor:pair}, with $n=m^2$, the pair $p,q$ and its signs. An asterisk marks the 25 sets in which $p$ or $q$ divides $m$.}
+\label{tab:excl}
+\end{table}
+
+\section{Where the method stops}\label{sec:limits}
+
+\begin{enumerate}
+\item \emph{Equal signs.} At Menon parameters every prime of $m$ has sign $-1$, so Theorem~\ref{th:signs} says nothing. For example $(900,435,210)$, $m=15$, has sign $-1$ at both $3$ and $5$. OpenAI's proof needs a separate $2$-adic step there.
+\item \emph{One odd prime.} If $v$ has only one odd prime with a sign, Theorem~\ref{th:signs} is empty.
+\item \emph{Split outside primes.} The self-conjugacy hypothesis cannot simply be dropped from Corollary~\ref{cor:pair}. In $\Q(\sqrt{-35})\subset\Q(\zeta_{35})$ the element $y=(1+\sqrt{-35})/6$ has $y\bar y=1$, residue $+1$ above $5$ and $-1$ above $7$, and is not integral at one of the two primes above $3$, which splits in $\Q(\sqrt{-35})$. So the proof cannot dispense with the hypothesis: integrality at such primes is exactly what it supplies.
+\end{enumerate}
+
+\section{Lean formalization}\label{sec:lean}
+The directory \texttt{lean/} of the release repository contains a proof of Theorem~\ref{th:main} and Corollary~\ref{cor:mcfarland} in Lean~4 with Mathlib \cite{lean4,mathlib}. It works in $\Z/v\Z$ and defines a cyclic difference set by counting ordered differences. The formal statements cover Lemma~\ref{lem:param}, the complement, Lemma~\ref{lem:turyn}, Theorem~\ref{th:signs} in the case used in Section~\ref{sec:proof}, and Theorem~\ref{th:main} with its corollary. In that case $S$ consists of the primes of an odd $m$, possibly with one further odd prime not dividing $m$. The self-conjugate form of Theorem~\ref{th:signs}, the results of Section~\ref{sec:groups} and the exclusions of Sections~\ref{sec:mcfarland} and~\ref{sec:tables} are not formalized. The formal proof of Lemma~\ref{lem:turyn} centres twice the dyadic projection and applies the halving and mod-eight lemmas of \cite{openailean}, instead of Turyn's descent. At the Menon endpoint the formal proof uses OpenAI's Lean proof of the circulant Hadamard theorem \cite{openailean}, whose files are included unmodified. Each formal theorem depends only on Lean's standard axioms.
+
+\section{Computations}\label{sec:comp}
+
+Every count in Sections~\ref{sec:mcfarland} and~\ref{sec:tables} is reproduced by scripts in the release repository, which read Gordon's data at revision \texttt{e936aaba} (SHA-256 \texttt{94324d16\ldots}). The scripts implement the sign test of Corollary~\ref{cor:pair} and of Theorem~\ref{th:groups} for abelian groups, both of Turyn's tests and the Leung--Schmidt bound, which is checked against the published example in \cite{leungschmidt}. A further script enumerates all parameter sets with $n\mid v$ and $v\le200000$ and confirms the shape given by Lemma~\ref{lem:param} and Proposition~\ref{prop:recurrence}; it finds 291 up to complements. Gordon's repository has 540 cyclic parameter sets with $n\mid v$: 536 marked nonexistent, none known to exist, and four open, namely McFarland parameters with $m=33,35,57$ and Menon parameters with $m=165$. Theorem~\ref{th:main} settles all four. The theorems themselves do not depend on any computation.
+
+\section*{Role of AI}
+AI assisted the derivations, the computer verification, the formalization, the literature search and the exposition under the author's direction. The Lean kernel checks the formal proofs; a process-separated AI review compared the formal statements with this paper. Process-separated AI reviews checked the proofs and certificates; they are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.
+
+\begin{thebibliography}{99}
+\bibitem{bg} L.~D. Baumert and D.~M. Gordon, On the existence of cyclic difference sets with small parameters, in \emph{High Primes and Misdemeanours}, Fields Inst. Commun. \textbf{41}, Amer. Math. Soc., 2004, 61--68.
+\bibitem{bjl} T.~Beth, D.~Jungnickel and H.~Lenz, \emph{Design Theory}, 2nd ed., Cambridge Univ. Press, 1999.
+\bibitem{giraudin} D.~Niedbala Giraudin, Hadamard difference sets in groups with a cyclic odd quotient, Hexagon 2611.00102 (2026).
+\bibitem{gordon} D.~M. Gordon, La Jolla Difference Set Repository, \url{https://github.com/dmgordo/difference-sets}, revision \texttt{e936aaba}, November 2026.
+\bibitem{kronecker} L.~Kronecker, Zwei S\"atze \"uber Gleichungen mit ganzzahligen Coefficienten, \emph{J. Reine Angew. Math.} \textbf{53} (1857), 173--175.
+\bibitem{lander} E.~S. Lander, \emph{Symmetric Designs: An Algebraic Approach}, London Math. Soc. Lecture Note Ser. \textbf{74}, Cambridge Univ. Press, 1983.
+\bibitem{lean4} L. de Moura and S. Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean~4 theorem prover and programming language}, CADE-28, Lecture Notes in Comput. Sci. 12699 (2021).
+\bibitem{leungschmidt} K.~H. Leung and B.~Schmidt, The field descent method, \emph{Des. Codes Cryptogr.} \textbf{36} (2005), 171--188.
+\bibitem{lms} K.~H. Leung, S.~L. Ma and B.~Schmidt, Nonexistence of abelian difference sets: Lander's conjecture for prime power orders, \emph{Trans. Amer. Math. Soc.} \textbf{356} (2004), 4343--4358.
+\bibitem{mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, CPP 2020.
+\bibitem{mcfarland} R.~L. McFarland, A family of difference sets in non-cyclic groups, \emph{J. Combin. Theory Ser. A} \textbf{15} (1973), 1--10.
+\bibitem{openai} OpenAI, The circulant Hadamard conjecture, preprint, 23 September 2026, \url{https://github.com/openai/math/tree/main/preprints/The-circulant-Hadamard-conjecture-September-23-2026}.
+\bibitem{openailean} OpenAI, Lean~4 formalization of the circulant Hadamard theorem, \texttt{lean/OAI/LinearAlgebra/CirculantHadamard} in \url{https://github.com/openai/math}, commit \texttt{fd4aeeb}, 2026.
+\bibitem{schmidt} B.~Schmidt, Cyclotomic integers and finite geometry, \emph{J. Amer. Math. Soc.} \textbf{12} (1999), 929--952.
+\bibitem{turyn} R.~J. Turyn, Character sums and difference sets, \emph{Pacific J. Math.} \textbf{15} (1965), 319--346.
+\end{thebibliography}
+\end{document}

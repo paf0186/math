@@ -1,0 +1,615 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1in,vmargin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\graphicspath{{paper/}{./}}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\hypersetup{pdftitle={Hadamard matrices of order 2\textasciicircum s q\textasciicircum 2 for prime powers q = 3 mod 4},pdfauthor={Jeffery Kline}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HK}{\mathbb H_K}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\Dbar}{\leavevmode\rlap{\kern-0.07em\raise0.62ex\hbox{\vrule height 0.085ex depth 0pt width 0.36em}}D}
+\newcommand{\OC}{\'O Cath\'ain}
+\title{Hadamard matrices of order $2^sq^2$\\for prime powers $q\equiv3\pmod 4$}
+\author{Jeffery Kline}
+\date{Version 0.2.0, 10 December 2026\quad\small\href{https://doi.org/10.5281/zenodo.25078834}{doi:10.5281/zenodo.25078834}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $q\equiv3\pmod4$ be a prime power, and let $2^s$ be the largest power of two dividing $q+1$. We construct a Hadamard matrix of order $2^sq^2$. Xia and Liu constructed Hadamard matrices of order $4q^2$ for every prime power $q\equiv1\pmod4$ and every $q\equiv3\pmod8$; the latter is our case $s=2$. For $q\equiv7\pmod8$, Xia, Xia and Seberry obtained order $4q^2$ for the odd powers of 7 and of 23, and Leung, Ma and Schmidt for primes $q\equiv7\pmod{16}$ satisfying a Jacobi-sum condition; the latter noted that the cyclotomic approach seems to get harder as $s$ grows. The best order for all such $q$ that we found is Kolpakov's $2^{2^s-2}q^2$, from the difference families of Leung, Ma and Schmidt: $64q^2$ for $q\equiv7\pmod{16}$, where ours is $8q^2$. Many orders $2^sq^2$ were known individually; what is new is one explicit construction for all $q$. Its proof rests on one identity: on the $q+1$ lines of $\F_{q^2}$, the matrix of quadratic characters of determinants sends a function $Y$ with values in a generalized quaternion group to $Y\mu$, with $\mu$ a pure quaternion of norm $q$. Consequently $\tau(q^2)\le\max(2,v_2(q+1))$ for every odd prime power $q$, where $\tau(m)$ is the least $t$ with a Hadamard matrix of order $2^tm$ and $2^{v_2(n)}$ is the largest power of two dividing $n$. We checked the matrix by computer at eight orders up to 941192, and the construction and the proof of Theorem~\ref{th:main} are formalized in Lean~4.
+\end{abstract}
+
+\section{Introduction}
+
+A Hadamard matrix of order $n$ is an $n\times n$ matrix $H$ with entries
+$\pm1$ and $H\tr H=nI$. For odd $m$ let $\tau(m)$ be the least $t\ge0$ for
+which a Hadamard matrix of order $2^tm$ exists; the Hadamard conjecture
+says $\tau(m)\le2$. Seberry Wallis showed that $\tau(m)\le2\log_2m+O(1)$~\cite{Wallis}.
+Craigen lowered the factor~2 using signed
+groups~\cite{Craigen}; it was reduced in stages to $3/8$~\cite{deLauney},
+and Livinskyi reduced it further~\cite{Livinskyi}. Egan, Kotsireas, London
+and \OC{} survey these results and ask whether $\tau$ is
+bounded~\cite[Problem~13]{EKLO}. Kolpakov recently proved
+$\tau(m)\le C\cdot3^{\log^*m}$~\cite{KolpakovStar}. Building on
+Kolpakov's method and assuming the generalized Riemann hypothesis for
+Dirichlet $L$-functions, Kline~\cite{BaseTwo} lowered the base to~2.
+
+Squares of prime powers have their own history. Xia and Liu constructed
+Hadamard matrices of order $4q^2$ for every prime power $q\equiv1\pmod4$ and
+every $q\equiv3\pmod8$~\cite{XL91,XL96}; see also~\cite[Introduction]{LMS}. So $\tau(q^2)\le2$ for these $q$.
+Write $v_2(n)$ for the exponent of the largest power of~2 dividing $n$. For
+$q\equiv3\pmod4$ put $s=v_2(q+1)$; then $s\ge2$, with $s=2$ exactly when
+$q\equiv3\pmod8$. Xia, Xia and Seberry~\cite{XXS03} obtained regular
+Hadamard matrices of order $4q^2$ for $q=7^r$ and $q=23^r$, every $r\ge1$;
+for odd $r$ these $q$ are $\equiv7\pmod{16}$, so $s=3$. Leung, Ma and Schmidt~\cite{LMS} built difference families
+in $(\F_{q^2},+)$ from the lines and half-lines of Xiang~\cite{Xiang} for
+every prime power $q\equiv3\pmod4$, and turned them into regular Hadamard
+matrices of order $4q^2$ for primes $q\equiv7\pmod{16}$ that satisfy a
+condition on Jacobi sums of order~16. They remark that the cyclotomic
+approach seems to get harder as $s$ grows, and that, to their knowledge,
+order $4q^2$ had no general construction for $q\equiv7\pmod8$. In 2023 Xia,
+Zuo, Xia and Seberry recorded that the supplementary difference sets that
+give order $4q^2$ have been constructed for prime powers $q\equiv1$ and $3\pmod4$
+except $q\equiv7\pmod8$~\cite{XZXS}. Kolpakov~\cite{KolpakovSq} assembled
+the difference families of Leung, Ma and Schmidt with a substitution array
+and proved $\tau(q^2b)\le\max\{2^s-2,\,s+\tau(b)\}$ for every odd $b$; at
+$b=1$ this gives order $2^{2^s-2}q^2$, for instance $64q^2$ when
+$q\equiv7\pmod{16}$.
+
+\begin{theorem}\label{th:main}
+Let $q\equiv3\pmod4$ be a prime power and $s=v_2(q+1)$. There is a
+Hadamard matrix of order $2^sq^2$.
+\end{theorem}
+
+For $s\ge3$, Theorem~\ref{th:main} lowers the exponent of Kolpakov's bound from $2^s-2$
+to $s$ and needs no lower bound on $q$. For $q\equiv7\pmod{16}$ it gives
+order $8q^2$; for $q\equiv15\pmod{32}$, order $16q^2$. At $s=2$ it gives
+order $4q^2$, the order of Xia and Liu; we have not compared the two
+matrices. The orders $2^sq^2$ are not claimed to be new individually:
+Hadamard matrices of many such orders are known by other constructions.
+What is new is one explicit construction for all $q$, the same for every
+$s$; Section~\ref{sec:construction} states it in full
+(Theorem~\ref{th:explicit}).
+
+\begin{corollary}\label{cor:tau}
+For every odd prime power $q$ and every odd $b$,
+\[
+\tau(q^2)\le\max\bigl(2,v_2(q+1)\bigr)\quad\text{and}\quad
+\tau(q^2b)\le\max\bigl(2,v_2(q+1)\bigr)+\tau(b).
+\]
+For every odd prime $p$ and every $j\ge1$, $\tau(p^{2j})\le\max(2,v_2(p+1))$.
+\end{corollary}
+
+\begin{proof}
+If $q\equiv1\pmod4$ use Xia and Liu; otherwise use
+Theorem~\ref{th:main}. The second inequality follows by the Kronecker
+product with a Hadamard matrix of order $2^{\tau(b)}b$. For the third put
+$q=p^j$. If $p\equiv1\pmod4$ or $j$ is even then $q\equiv1\pmod4$. If
+$p\equiv3\pmod4$ and $j$ is odd then $(p^j+1)/(p+1)$ is odd, so
+$v_2(p^j+1)=v_2(p+1)$.
+\end{proof}
+
+Kolpakov~\cite{KolpakovSq} put $T(p)=\sup_{j\ge1}\tau(p^{2j})$ and showed
+that the proportion of primes $p$ in $(X,cX]$ with $T(p)>L$ is
+$O_c(1/L)$. By Corollary~\ref{cor:tau}, $T(p)>L$ for an integer $L\ge2$
+forces $p\equiv-1\pmod{2^{L+1}}$, one of the $2^L$ odd classes modulo
+$2^{L+1}$. For fixed $L$ its upper limit as $X\to\infty$ is therefore at most
+$2^{-L}$, by the prime number theorem for arithmetic progressions, and by the Brun--Titchmarsh inequality it is $O_c(2^{-L})$ uniformly
+for $2^L\le X^{1/2}$ and $X\ge X_0(c)$~\cite{MV}.
+
+Theorem~\ref{th:main} does not bound $\tau$. For a Mersenne prime
+$q=2^s-1$ it gives exponent $s=\log_2(q+1)$, and for large $s$ the general
+bounds above are smaller. It also does not decide whether Hadamard matrices
+of order $4q^2$ exist for every $q\equiv7\pmod8$.
+
+\paragraph{The idea.}
+Let $C$ be the $(q+1)\times(q+1)$ matrix $C_{xy}=\eta(\det(x,y))$, where
+$x,y$ run over representatives of the lines of $\F_{q^2}$ and $\eta$ is the
+quadratic character of $\F_q$. It satisfies $C\tr=-C$ and $C^2=-qI$.
+Section~\ref{sec:eigen} exhibits a function $Y$ on the lines, with values in
+the generalized quaternion group of order $2^{s+1}$, and a pure quaternion
+$\mu$ of norm $q$ with $CY=Y\mu$. In the Fourier transform of each block of
+our matrix, $C$ appears next to a Gauss sum $g$ with $g^2=-q$, so
+$CY=Y\mu$ lets every transform be computed in closed form; $g$ and $\mu$
+cancel in a cross term that vanishes because two fixed quaternions are
+orthogonal. The quaternions live over $K=\Q(\cos(2\pi/2^s))$, of degree
+$2^{s-2}$, so the quaternion algebra over $K$ has dimension $2^s$ over
+$\Q$. A trace form makes this algebra isometric to $\Q^{2^s}$ with the dot
+product, and the coordinates of a suitable family of quaternions are all
+$\pm1$. The factor $2^s$ in the order is this dimension. Kolpakov's
+operator-identity proofs for Butson Hadamard
+matrices~\cite{KolpakovButson} suggested looking for such an identity.
+
+Section~\ref{sec:quaternions} sets up the quaternions and the trace form,
+Section~\ref{sec:eigen} proves the identity, Section~\ref{sec:construction}
+gives the construction and the proof of Theorem~\ref{th:main}, and
+Section~\ref{sec:computation} records computer checks, and
+Section~\ref{sec:lean} describes the Lean formalization.
+
+\section{Quaternions over a real cyclotomic field}\label{sec:quaternions}
+
+Fix $s\ge2$ and put $N=2^{s-1}$, $\zeta=e^{\pi\sqrt{-1}/N}$ (a primitive
+$2^s$-th root of unity) and $K=\Q(\zeta+\zeta^{-1})$, so $[K:\Q]=N/2$. Let
+$\HK$ be the quaternions $x_0+x_1i+x_2j+x_3k$ with $x_r\in K$, with
+conjugation $\bar v$, real part $\Re v$, norm $\Nm(v)=v\bar v\in K$ and
+$\langle v,w\rangle=\Re(\bar vw)$. Then $\Re(vw)=\Re(wv)$ and
+$\Re(\bar a\bar v wa)=\Nm(a)\Re(\bar vw)$.
+
+The subalgebra $K(j)=K+Kj$ is a field, and $j\mapsto\zeta^{N/2}$ (a square
+root of $-1$) identifies it with $\Q(\zeta)$; quaternion conjugation becomes
+complex conjugation. We use this identification throughout and write
+$\varepsilon$ for $\zeta$ regarded as a quaternion. Every quaternion is
+uniquely $z_1+z_2i$ with $z_1,z_2\in\Q(\zeta)$, and $iz=\bar zi$. The
+group $\Gamma=\langle\varepsilon,i\rangle$ is the generalized quaternion
+group of order $4N=2^{s+1}$; its elements are $\varepsilon^ai^b$. (Here
+$\varepsilon=\cos(\pi/N)+j\sin(\pi/N)$, and $\sin(\pi/N)\in K$ because it
+is real and lies in $\Q(\zeta)$.)
+
+Put
+\[
+\gamma=\frac{(1+\zeta)(1+\zeta^{-1})}{N}\in K,\qquad
+b_m=\frac{\zeta^m+\zeta^{1-m}}{1+\zeta}\in K\quad(1\le m\le N/2),
+\]
+and $B(v,w)=\Tr_{K/\Q}(\gamma\langle v,w\rangle)$ for $v,w\in\HK$.
+
+\begin{lemma}\label{lem:basis}
+The elements $b_1,\dots,b_{N/2}$ form a basis of $K$, orthonormal for the
+form $(x,y)\mapsto\Tr_{K/\Q}(\gamma xy)$. Let $\Phi:\HK\to\Q^{2^s}$ list
+the coordinates of a quaternion in the basis $\{b_me\}$, where
+$1\le m\le N/2$ and $e\in\{1,i,j,k\}$. Then $\Phi(v)\cdot\Phi(w)=B(v,w)$,
+and $B(uva,uwa)=\Nm(u)\Nm(a)B(v,w)$ when $\Nm(u),\Nm(a)\in\Q$.
+\end{lemma}
+
+\begin{proof}
+Each $b_m$ is fixed by $\zeta\mapsto\zeta^{-1}$, so $b_m\in K$. For
+$1\le m,n\le N/2$,
+\[
+\gamma b_mb_n=\frac{(\zeta^m+\zeta^{1-m})(\zeta^{-n}+\zeta^{n-1})}{N}
+=\frac{\zeta^{m-n}+\zeta^{m+n-1}+\zeta^{1-m-n}+\zeta^{n-m}}{N}.
+\]
+The trace from $\Q(\zeta)$ to $\Q$ of $\zeta^a$ is $N$ if $\zeta^a=1$, $-N$
+if $\zeta^a=-1$ and $0$ otherwise. Here $|m-n|<N/2$ and
+$1\le m+n-1\le N-1$, so only $\zeta^{\pm(m-n)}$ can equal $\pm1$, and only
+when $m=n$, where both equal $1$. Thus
+$\Tr_{\Q(\zeta)/\Q}(\gamma b_mb_n)=2\delta_{mn}$ and
+$\Tr_{K/\Q}(\gamma b_mb_n)=\delta_{mn}$. Orthonormal elements are linearly
+independent, and there are $[K:\Q]$ of them. Writing $v$ and $w$ in the
+$K$-basis $1,i,j,k$ gives $\Phi(v)\cdot\Phi(w)=B(v,w)$. Finally
+$\Re(\overline{uva}\,uwa)=\Nm(u)\Nm(a)\Re(\bar vw)$.
+\end{proof}
+
+A \emph{sign polynomial} is an element $P=\sum_{m\in S}p_m\zeta^m$ of
+$\Q(\zeta)$ with $p_m\in\{\pm1\}$, where $S$ is either the set of even or
+the set of odd integers in $\{0,\dots,N-1\}$. If $P$ is a sign polynomial,
+so are $-P$, $\zeta P$ (using $\zeta^N=-1$) and $\bar P$ (since $N$ is even,
+$\zeta^{-m}=-\zeta^{N-m}$ and $N-m\equiv m\pmod2$).
+
+\begin{lemma}\label{lem:signs}
+If $P_1,P_2$ are sign polynomials and $\rho=2(1+\varepsilon)^{-1}(P_1+P_2i)$,
+then every coordinate of $\Phi(\rho)$ is $\pm1$.
+\end{lemma}
+
+\begin{proof}
+Write $z=2P/(1+\zeta)=x+yj$ with $x,y\in K$, where $P$ is a sign polynomial.
+Since $\bar z=2\zeta\bar P/(1+\zeta)$,
+\[
+x=\frac{z+\bar z}{2}=\frac{P+\zeta\bar P}{1+\zeta}
+=\sum_{m\in S}p_m\frac{\zeta^m+\zeta^{1-m}}{1+\zeta}.
+\]
+The map $a\mapsto1-a$ on $\Z/2N$ has no fixed point, and with
+$a\mapsto a+N$ (which changes the sign of $\zeta^a$) it groups the residues
+modulo $2N$ into $N/2$ classes $\{a,1-a,a+N,1-a+N\}$. The class of $a$
+contains exactly one $m\in\{1,\dots,N/2\}$, and
+$(\zeta^a+\zeta^{1-a})/(1+\zeta)=\pm b_m$. Two elements of $S$ differ by an
+even number less than $N$, while $1-a$ and $1-a+N$ have parity opposite to
+$a$; so distinct elements of $S$ lie in distinct classes. Since $|S|=N/2$,
+each $b_m$ occurs exactly once in the sum, with coefficient $\pm1$.
+Similarly, with $\zeta^{N/2}$ in place of $j$,
+\[
+y=\frac{z-\bar z}{2\zeta^{N/2}}
+=-\sum_{m\in S}p_m\frac{\zeta^{m+N/2}+\zeta^{1-m-N/2}}{1+\zeta},
+\]
+using $\zeta^{-N/2}=-\zeta^{N/2}$; the exponents $m+N/2$, $m\in S$, again
+have a common parity, so every $b$-coordinate of $y$ is $\pm1$. Finally
+$\rho=z_1+z_2i$ with $z_r=2P_r/(1+\zeta)=x_r+y_rj$ equals
+$x_1+x_2i+y_1j-y_2k$.
+\end{proof}
+
+\section{An eigen-identity on the lines of \texorpdfstring{$\F_{q^2}$}{F(q\textasciicircum 2)}}\label{sec:eigen}
+
+Let $q\equiv3\pmod4$ be a prime power, $s=v_2(q+1)\ge2$, $N=2^{s-1}$ and
+$\nu=(q+1)/2^s$, which is odd. Let $F=\F_{q^2}$, a plane over $\F_q$, and fix
+a nonzero $\delta\in F$ with $\delta^q=-\delta$. Then
+$\det(x,y)=(x^qy-xy^q)/\delta$ is a nondegenerate alternating
+$\F_q$-bilinear form on $F$. Let $\eta$ be the quadratic character of
+$\F_q$ (with $\eta(0)=0$); $\eta(-1)=-1$. Fix a generator $z$ of $F^\times$.
+The norm $z^{q+1}$ generates $\F_q^\times$, so $\eta(z^{q+1})=-1$, and the
+elements $z^r$, $0\le r\le q$, represent the $q+1$ lines through~$0$.
+
+A function $f$ on $F^\times$ (with values in a real vector space) is
+\emph{odd} if $f(cx)=\eta(c)f(x)$ for $c\in\F_q^\times$. Writing
+$f(r)=f(z^r)$, odd functions are the sequences with $f(r+q+1)=-f(r)$
+(such a sequence has period $q^2-1$ because $q-1$ is even). For odd $f$ put
+\[
+(Cf)(y)=\sum_{r=0}^{q}\eta(\det(y,z^r))\,f(z^r).
+\]
+The summand does not change if $z^r$ is replaced by $cz^r$, and $Cf$ is odd.
+Let $(Tf)(r)=f(r+1)$.
+
+\begin{lemma}\label{lem:C}
+$C$ is a real skew-symmetric matrix in the basis of representatives,
+$C^2=-qI$, and $CT=-TC$.
+\end{lemma}
+
+\begin{proof}
+Skew symmetry follows from $\eta(-1)=-1$. For independent $a,b\in F$,
+write a point of a line as $\alpha a+\beta b$; then
+$\eta(\det(a,x)\det(x,b))=\eta(\alpha\beta)$, whose sum over the $q+1$
+lines is $\sum_{\alpha\in\F_q}\eta(\alpha)=0$. For $b=a$ each of the $q$
+lines other than $\F_qa$ contributes $\eta(-\det(a,x)^2)=-1$. So $C^2=-qI$.
+Multiplication by $z$ is $\F_q$-linear on $F$ with determinant $z^{q+1}$,
+so $\det(zx,zy)=z^{q+1}\det(x,y)$ and
+\[
+(Cf)(r+1)=\sum_{r'=0}^{q}\eta(\det(z^{r+1},z^{r'+1}))f(r'+1)
+=-\sum_{r'=0}^{q}\eta(\det(z^{r},z^{r'}))f(r'+1)=-(CTf)(r),
+\]
+where the first equality reindexes the representatives by
+$z^{r'}\mapsto z^{r'+1}$ (the last one, $z^{q+1}$, lies on the line of
+$z^0$, and the summand does not depend on the representative).
+\end{proof}
+
+Let $\varepsilon=\cos(\pi/N)+j\sin(\pi/N)$ as in
+Section~\ref{sec:quaternions}, and define the odd function
+\[
+Y(z^r)=\varepsilon^{\lfloor r/2\rfloor}i^{\,r\bmod2}\in\Gamma\qquad(r\in\Z).
+\]
+It is well defined and odd: replacing $r$ by $r+q+1$ multiplies $Y$ by
+$\varepsilon^{(q+1)/2}=\varepsilon^{N\nu}=(-1)^\nu=-1$.
+
+\begin{proposition}\label{prop:eigen}
+There is a pure quaternion $\mu\in\HK$ with $\Nm(\mu)=q$ and $CY=Y\mu$.
+\end{proposition}
+
+\begin{proof}
+Since $\zeta=e^{\pi\sqrt{-1}/N}$, the field $K$ lies in $\mathbb R$ and
+$\HK$ in the real quaternions $\mathbb H$. Work in $\mathbb H$ and identify $\mathbb R[j]$ with
+$\mathbb C$. Put $\theta=\pi/2^s$, $\chi(r)=e^{j\theta r}$,
+$\kappa(r)=(-1)^r$, $w=e^{-j\theta}i$, $a=(1+w)/2$ and $b=(1-w)/2$. Since
+$\theta(q+1)=\pi\nu$, both $\chi$ and $\kappa\chi$ are odd. We have
+$wc=\bar cw$ for $c\in\mathbb R[j]$, $w^2=-1$, $ab=ba=1/2$, and
+$Y=\chi a+\kappa\chi b$: for even $r$ this reads $Y(z^r)=\chi(r)$, and for
+odd $r$ it reads $\chi(r)w=\chi(r-1)i$.
+
+Since $C$ is real it commutes with multiplication by constant quaternions on
+either side. On odd functions with values in $\mathbb R[j]$, $T$ has the
+$q+1$ distinct eigenvalues $e^{j\pi l/(q+1)}$, $l$ odd modulo $2(q+1)$, each
+with a one-dimensional eigenspace; $T\chi=\chi e^{j\theta}$ and
+$T(\kappa\chi)=-\kappa\chi e^{j\theta}$. By Lemma~\ref{lem:C}, $C$ maps the
+first eigenspace to the second, so $C\chi=\kappa\chi e$ for some
+$e\in\mathbb R[j]$. As $C\tr C=qI$, $|e|^2=q$, and
+$C(\kappa\chi)=C^2\chi e^{-1}=-\chi\bar e$. Hence
+\[
+CY=\kappa\chi\,ea-\chi\,\bar eb,
+\]
+and $CY=Y\mu$ holds if $b\mu=ea$ and $a\mu=-\bar eb$. Write $e=x+yj$
+($x,y\in\mathbb R$) and put $\mu=yj+xw$, a pure quaternion of norm
+$x^2+y^2=q$. Using $wc=\bar cw$ and $w^2=-1$ one finds
+$2aea=yj+xw=-2b\bar eb$, so $b\mu=2bae a=ea$ and
+$a\mu=-2ab\bar eb=-\bar eb$. Finally $\mu=Y(z^0)^{-1}(CY)(z^0)=(CY)(z^0)$
+is an integer combination of elements of $\Gamma$, so $\mu\in\HK$.
+\end{proof}
+
+Applying $C$ twice also shows directly that any $\mu$ with $CY=Y\mu$ satisfies
+$\mu^2=-q$, hence is pure of norm $q$.
+
+\section{The construction}\label{sec:construction}
+
+Keep the notation of Sections~\ref{sec:quaternions} and~\ref{sec:eigen}.
+Put
+\[
+\tau_0=1+2(1+\varepsilon)^{-1}i,\qquad
+a_0=(1-\varepsilon)(1+\varepsilon)^{-1},\qquad
+\Sigma=2(1-\varepsilon)^{-1}(1+i).
+\]
+Let $h$ run over the rows of a Hadamard matrix of order $N/2$, say
+Sylvester's, and let $\mathcal G$ be the set of the $N$ sign polynomials
+$h(\zeta^2)$ and $\zeta h(\zeta^2)$, where $h(X)=\sum_mh_mX^m$. Let
+$V=\{G,\ Gi: G\in\mathcal G\}$, a set of $2N=2^s$ quaternions.
+
+The lines through $0$ fall into $2N$ classes according to $r\bmod2N$, and on
+the class $c$ we have $Y(z^{2Nm+c})=(-1)^mY_c$ with
+$Y_c=\varepsilon^{\lfloor c/2\rfloor}i^{\,c\bmod2}$. Each class has $\nu$
+lines, an odd number. Choose $\sigma(z^r)=\pm1$ for $0\le r\le q$ so that
+\[
+\sum_{r=0}^{q}\sigma(z^r)Y(z^r)=\sum_{c=0}^{2N-1}Y_c=\Sigma,
+\]
+for example $\sigma(z^{2Nm+c})=(-1)^m$ for $m<(\nu+1)/2$ and $-(-1)^m$
+otherwise, and extend $\sigma$ to an odd function on $F^\times$. (That the
+sum is $\Sigma$ is $\sum_{m=0}^{N-1}\varepsilon^m=2(1-\varepsilon)^{-1}$.)
+
+\begin{theorem}\label{th:explicit}
+For $v\in V$ define $F_v:F\to\HK$ by
+\[
+F_v(x)=Y(x)\,v\,(\tau_0+\sigma(x)a_0)\quad(x\ne0),\qquad F_v(0)=\Sigma va_0.
+\]
+Then the matrix $H$ with rows indexed by $(x,c)\in F\times\{1,\dots,2^s\}$,
+columns indexed by $(x',v)\in F\times V$ and entries
+$H_{(x,c),(x',v)}=\Phi_c(F_v(x'-x))$ is a Hadamard matrix of order
+$2^sq^2$.
+\end{theorem}
+
+The proof occupies the rest of this section. Note that each function
+$\Phi_c\circ F_v$ is constant on each half-line $\{cx:\eta(c)=\pm1\}$, as in
+the constructions of Xiang and of Leung, Ma and Schmidt.
+
+\paragraph{Entries.}
+From $i c=\bar c i$ and $(1+\bar\varepsilon)^{-1}=\varepsilon(1+\varepsilon)^{-1}$,
+\[
+\tau_0+a_0=2(1+\varepsilon)^{-1}(1+i),\qquad
+\tau_0-a_0=2(1+\varepsilon)^{-1}(\varepsilon+i),
+\]
+and for $G\in\mathcal G$,
+\begin{align*}
+G(\tau_0+a_0)&=2(1+\varepsilon)^{-1}(G+Gi), &
+G(\tau_0-a_0)&=2(1+\varepsilon)^{-1}(\varepsilon G+Gi),\\
+Gi(\tau_0+a_0)&=2(1+\varepsilon)^{-1}(-\varepsilon G+\varepsilon Gi), &
+Gi(\tau_0-a_0)&=2(1+\varepsilon)^{-1}(-\varepsilon G+Gi),\\
+\Sigma Ga_0&=2(1+\varepsilon)^{-1}(G-\bar Gi), &
+\Sigma Gia_0&=-2(1+\varepsilon)^{-1}(\bar G+Gi),
+\end{align*}
+where the last line uses $ia_0=-a_0i$. Each value has the form $2(1+\varepsilon)^{-1}(P_1+P_2i)$
+with sign polynomials $P_1,P_2$. Left multiplication by $\varepsilon$ sends
+$(P_1,P_2)$ to $(\zeta P_1,\zeta P_2)$, and left multiplication by $i$ sends
+it to $(-\zeta\bar P_2,\zeta\bar P_1)$, because
+$i\cdot2(1+\varepsilon)^{-1}=2\varepsilon(1+\varepsilon)^{-1}i$; both
+preserve the form. Since $Y(x)\in\Gamma$, Lemma~\ref{lem:signs} shows that
+every entry of $H$ is $\pm1$.
+
+\paragraph{Orthogonality of $V$.}
+For $v,v'\in V$, $\Tr_{K/\Q}\Re(\bar vv')=(N^2/4)\,\delta_{vv'}$. Indeed, if
+$v=G$, $v'=G'$ then $\Re(\bar GG')\in K$ and
+$\Tr_{K/\Q}\Re(\bar GG')=\tfrac12\Tr_{\Q(\zeta)/\Q}(\bar GG')$, which is
+$N/2$ times the constant coefficient of $\bar GG'$, that is, $N/2$ times the
+dot product of the coefficient vectors; this is $(N/2)^2\delta_{GG'}$ by the
+orthogonality of the rows $h$ and the disjoint supports of $h(\zeta^2)$ and
+$\zeta h'(\zeta^2)$. If $v=Gi$, $v'=G'i$ then $\Re(\overline{Gi}G'i)=\Re(\bar GG')$.
+If exactly one of $v,v'$ involves $i$ then $\bar vv'\in\Q(\zeta)i$ has real
+part $0$.
+
+\paragraph{Norms.}
+Put $\lambda=\Nm(1-\varepsilon)=2-\zeta-\zeta^{-1}$, so that
+$\Nm(1+\varepsilon)=4-\lambda=N\gamma$. Then $\Nm(a_0)=\lambda/(4-\lambda)$,
+$\Nm(\tau_0)=1+4/(4-\lambda)$ and $\Nm(\Sigma)=8/\lambda$, so
+\[
+\gamma\bigl(\Nm(\tau_0)+\Nm(a_0)\bigr)=\gamma\,\Nm(\Sigma)\Nm(a_0)=\frac8N.
+\]
+Moreover $\langle\tau_0,a_0\rangle=0$, since
+$a_0\in Kj$ (as $\overline{a_0}=-a_0$) is orthogonal to $1$ and to
+$\Q(\zeta)i$.
+
+\paragraph{Fourier transform.}
+Let $\psi$ be a nontrivial additive character of $\F_q$ and
+$g=\sum_{t\in\F_q}\eta(t)\psi(t)$, so $g^2=\eta(-1)q=-q$. We adjoin complex
+scalars that commute with $\HK$ and extend $B$ to be conjugate-linear in the
+first argument (conjugating the complex scalars, not the quaternions). For a function $f:F\to\HK$ put
+\[
+\hat f(y)=\sum_{x\in F}\psi(\det(y,x))f(x);
+\]
+as $y$ runs over $F$, $\psi(\det(y,\cdot))$ runs over all characters of $(F,+)$.
+
+Write $F_v=\ell_v+h_v$ on $F^\times$, with $\ell_v(x)=\sigma(x)Y(x)va_0$ and
+$h_v(x)=Y(x)v\tau_0$. The function $h_v$ is odd. The function $\ell_v$ is
+constant on each line minus $0$, and $\sum_{r}\ell_v(z^r)=\Sigma va_0$. For
+$y\ne0$,
+\[
+\sum_{x\ne0}\psi(\det(y,x))\,h_v(x)
+=\sum_{r=0}^{q}\sum_{c\in\F_q^\times}\eta(c)\psi(c\det(y,z^r))\,h_v(z^r)
+=g\,(Ch_v)(y)=g\,Y(y)\mu v\tau_0
+\]
+by Proposition~\ref{prop:eigen}, and
+\[
+\sum_{x\ne0}\psi(\det(y,x))\,\ell_v(x)=q\,\ell_v(y)-\Sigma va_0,
+\]
+because $\sum_{c\ne0}\psi(c\det(y,z^r))$ is $q-1$ on the line of $y$ and $-1$
+elsewhere. Adding $F_v(0)=\Sigma va_0$,
+\[
+\hat F_v(y)=Y(y)\bigl(q\sigma(y)va_0+g\mu v\tau_0\bigr)\quad(y\ne0),
+\qquad\hat F_v(0)=q\,\Sigma va_0,
+\]
+the latter because $h_v$ sums to $0$ and $\ell_v$ sums to $(q-1)\Sigma va_0$.
+
+\paragraph{Flatness.}
+By Lemma~\ref{lem:basis} the entry of $H\tr H$ in the columns $(x_1,v)$ and
+$(x_2,v')$ is
+\[
+R_{vv'}(d)=\sum_{x\in F}B\bigl(F_v(x),F_{v'}(x+d)\bigr),\qquad d=x_2-x_1,
+\]
+and $\sum_d\psi(\det(y,d))R_{vv'}(d)=B(\hat F_v(y),\hat F_{v'}(y))$. It suffices
+to show that this equals $2^sq^2\delta_{vv'}$ for every $y$, since then
+$R_{vv'}(d)=2^sq^2\delta_{vv'}[d=0]$ and $H\tr H=2^sq^2I$.
+
+Let $y\ne0$. Left multiplication by $Y(y)$, which has norm $1$, does not
+change $B$. Using $|g|^2=q$, $\bar g=-g$, $\Nm(\mu)=q$ and
+$\Re(\bar a\bar vwa)=\Nm(a)\Re(\bar vw)$ inside the trace,
+\begin{align*}
+B(\hat F_v(y),\hat F_{v'}(y))
+&=q^2B(va_0,v'a_0)+qB(\mu v\tau_0,\mu v'\tau_0)
++gq\sigma(y)\bigl[B(va_0,\mu v'\tau_0)-B(\mu v\tau_0,v'a_0)\bigr]\\
+&=q^2\Tr_{K/\Q}\bigl(\gamma(\Nm(a_0)+\Nm(\tau_0))\Re(\bar vv')\bigr)
++gq\sigma(y)\,\Tr_{K/\Q}\bigl(\gamma\,\Re(\bar v\mu v'(\tau_0\bar a_0+a_0\bar\tau_0))\bigr).
+\end{align*}
+For the bracket we used $\bar\mu=-\mu$ and $\Re(xy)=\Re(yx)$:
+$-\Re(\bar\tau_0\bar v\bar\mu v'a_0)=\Re(\bar v\mu v'a_0\bar\tau_0)$ and
+$\Re(\bar a_0\bar v\mu v'\tau_0)=\Re(\bar v\mu v'\tau_0\bar a_0)$. Now
+$\tau_0\bar a_0+a_0\bar\tau_0=2\langle\tau_0,a_0\rangle=0$, so the second
+term vanishes, and the first is
+$q^2\cdot\tfrac8N\cdot\tfrac{N^2}4\delta_{vv'}=2Nq^2\delta_{vv'}=2^sq^2\delta_{vv'}$.
+At $y=0$,
+\[
+B(\hat F_v(0),\hat F_{v'}(0))=q^2\Tr_{K/\Q}\bigl(\gamma\Nm(\Sigma)\Nm(a_0)\Re(\bar vv')\bigr)=2^sq^2\delta_{vv'}.
+\]
+This proves Theorem~\ref{th:explicit}, and hence Theorem~\ref{th:main}. \qed
+
+\begin{remark}
+The proof uses only that $\mu$ is pure with $\Nm(\mu)=q$, and that
+$\langle\tau_0,a_0\rangle=0$; neither $\tau_0$ nor $a_0$ needs to be pure or
+central. Any Hadamard matrix of order $N/2$ may replace Sylvester's, and
+$\sigma$ may be any odd sign function with $\sum_r\sigma(z^r)Y(z^r)=\Sigma$.
+\end{remark}
+
+\section{Computation}\label{sec:computation}
+
+The script \texttt{evidence/verify.py} in the release repository implements
+Theorem~\ref{th:explicit} with Sylvester's matrix and the sign function
+$\sigma$ given above. For $2\le s\le8$ it checks in exact integer arithmetic
+in $\Z[\zeta]$ that $\Phi$ is an isometry (Lemma~\ref{lem:basis}), the
+identities of the paragraphs ``Orthogonality of $V$'' and ``Norms'', and
+that every value $\Phi(uv(\tau_0\pm a_0))$ ($u\in\Gamma$, $v\in V$) and
+$\Phi(\Sigma va_0)$ has all coordinates $\pm1$. Table~\ref{tab:checks} lists
+the end-to-end checks of $H\tr H=2^sq^2I$. A negative control, in which
+$\sigma$ is negated on one class of lines at $q=7$, fails as it should.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrl}
+\toprule
+$s$ & $q$ & order & check\\
+\midrule
+2 & 3, 11, 19 & 36, 484, 1444 & $H\tr H$ computed exactly\\
+3 & 7, 23 & 392, 4232 & $H\tr H$ computed exactly\\
+3 & $343=7^3$ & 941192 & all frequencies, floating point\\
+4 & 47 & 35344 & all frequencies, floating point\\
+5 & 31 & 30752 & all frequencies, floating point\\
+6 & 191 & 2334784 & exact correlations at 4 shifts\\
+7 & 127 & 2064512 & exact correlations at 3 shifts\\
+\bottomrule
+\end{tabular}
+\caption{End-to-end checks. ``All frequencies'' means that for every
+character of $(\F_{q^2},+)$ the $2^s\times2^s$ Gram matrix of the
+transformed blocks equals $2^sq^2I$ to within $10^{-6}$; ``exact
+correlations'' means the integer block correlations at the zero shift and
+at fixed nonzero shifts.}
+\label{tab:checks}
+\end{table}
+
+Figure~\ref{fig:matrices} shows the matrices of orders 36 and 392. In the
+order of Theorem~\ref{th:explicit} their structure appears irregular,
+because each point $x$ contributes $2^s$ consecutive rows, one for each
+coordinate $c$. The structure is a block structure, visible when the rows
+are grouped by $c$ and the columns by $v$:
+the matrix becomes a $2^s\times2^s$ array of $q^2\times q^2$ blocks, and
+the block in position $(c,v)$ is $[f(x'-x)]_{x,x'}$ for the function
+$f=\Phi_c\circ F_v$ on $\F_{q^2}$, which takes one value at $0$ and is
+constant on each half-line $\{tx:\eta(t)=1\}$ and $\{tx:\eta(t)=-1\}$.
+For prime $q$, with the points listed by coordinates, each block is a
+block-circulant matrix with circulant blocks. Within a block the pattern
+is still irregular: the $2(q+1)$ half-lines through $0$ cut across the
+coordinate order, and the values on them come from the quaternions
+$Y(x)v(\tau_0\pm a_0)$.
+
+\begin{figure}[ht]
+\centering
+{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{.4pt}%
+\fbox{\includegraphics[width=.32\textwidth]{H36.png}}\hspace{.06\textwidth}%
+\fbox{\includegraphics[width=.32\textwidth]{H392.png}}}
+\caption{The Hadamard matrices of orders $36=2^2\cdot3^2$ (left) and
+$392=2^3\cdot7^2$ (right) given by Theorem~\ref{th:explicit}; black is
+$+1$. Row $(x,c)$ and column $(x',v)$ are in the order
+of the theorem, with the points of $\F_{q^2}=\F_q[X]/(f)$ listed by their
+coordinates. Both matrices were checked to satisfy $H\tr H=nI$ exactly.}
+\label{fig:matrices}
+\end{figure}
+
+\section{Lean formalization}\label{sec:lean}
+
+The directory \texttt{lean/} of the release repository contains a proof of
+Theorem~\ref{th:main} in Lean~4 with Mathlib \cite{lean4,mathlib}. Its
+statement takes no hypotheses beyond those of Theorem~\ref{th:main}: for
+every prime power $q\equiv3\pmod4$ it gives an integer matrix of order
+$2^{v_2(q+1)}q^2$ that satisfies Mathlib's definition of a Hadamard matrix.
+The formal statements also cover Lemmas~\ref{lem:basis}, \ref{lem:signs}
+and~\ref{lem:C}, Proposition~\ref{prop:eigen}, and
+Theorem~\ref{th:explicit} for every Hadamard matrix of order $N/2$ and
+every odd sign function $\sigma$ with $\sum_{r=0}^{q}\sigma(z^r)Y(z^r)=\Sigma$,
+as in the remark after its proof. Corollary~\ref{cor:tau} and the
+computations of Section~\ref{sec:computation} are not formalized. The
+formalization writes $\F_{q^2}$ as pairs over $\F_q$, $\Q(\zeta)$ as
+$\Q[X]/(X^N+1)$, and a quaternion over $K$ as a pair of elements of
+$\Q(\zeta)$, as in Section~\ref{sec:quaternions}. Its proof of
+Proposition~\ref{prop:eigen} does not use eigenspaces of $T$. Put
+$\mu=(CY)(1)$. The symmetry
+$\eta(\det(1,z^{q+1-r}))=(-1)^r\eta(\det(1,z^r))$ shows that $\mu$ is pure
+and gives a second conjugation property of $\mu$; with these, $CT=-TC$
+yields $(CY)(z^r)=Y(z^r)\mu$ by induction on $r$. Finally $C^2=-qI$ gives
+$\Nm(\mu)=q$. Each formal theorem depends
+only on Lean's standard axioms.
+
+\section*{Role of AI}
+
+AI assisted the derivations, the computer verification, the formalization,
+the literature search and the exposition under the author's direction. The
+Lean kernel checks the formal proofs; process-separated AI reviews compared
+the formal statements with this paper. Process-separated
+AI reviews checked the proofs and certificates; they are not independent
+expert peer review, and no independent human expert has examined the
+proofs. The release repository records the sources, the reviews and their
+dispositions.
+
+\begin{thebibliography}{99}
+\bibitem{Craigen} R.~Craigen, Signed groups, sequences, and the asymptotic
+existence of Hadamard matrices, \emph{J. Combin. Theory Ser. A} 71 (1995),
+241--254.
+\bibitem{deLauney} W.~de~Launey, On the asymptotic existence of Hadamard
+matrices, \emph{J. Combin. Theory Ser. A} 116 (2009), 1002--1008.
+\bibitem{EKLO} R.~Egan, I.~S.~Kotsireas, S.~London and P.~\OC, Recent
+progress in the construction of Hadamard matrices, arXiv:2610.27175v2, 2026.
+\bibitem{KolpakovSq} A.~Kolpakov, Prime-square multipliers from cyclotomic
+difference families, note in the repository
+\url{https://github.com/sashakolpakov/butson_towers},
+file \texttt{theory/proofs/cyclotomic\_prime\_square\_multipliers.md},
+commit \texttt{1ce1912}, December 2026.
+\bibitem{KolpakovStar} A.~Kolpakov, Hadamard orders in short intervals,
+Hexagon preprint hexagon:2612.00445, 2026.
+\bibitem{KolpakovButson} A.~Kolpakov, Butson Hadamard matrices of order $8q$
+from finite fields, Hexagon preprint hexagon:2612.01002, 2026.
+\bibitem{BaseTwo} J.~Kline, A base-two iterated-logarithm bound for Hadamard
+orders, version 0.1.0, 2026, \href{https://doi.org/10.5281/zenodo.24873383}{doi:10.5281/zenodo.24873383}.
+\bibitem{LMS} K.~H.~Leung, S.~L.~Ma and B.~Schmidt, New Hadamard matrices of
+order $4p^2$ obtained from Jacobi sums of order 16, \emph{J. Combin. Theory
+Ser. A} 113 (2006), 822--838.
+\bibitem{Livinskyi} I.~Livinskyi, Asymptotic existence of Hadamard matrices,
+M.Sc. thesis, University of Manitoba, 2012.
+\bibitem{mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, CPP 2020, 367--381.
+\bibitem{MV} H.~L.~Montgomery and R.~C.~Vaughan, The large sieve,
+\emph{Mathematika} 20 (1973), 119--134.
+\bibitem{lean4} L.~de~Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean~4 theorem prover and programming language}, CADE-28, Lecture Notes in Comput. Sci. \textbf{12699} (2021), 625--635.
+\bibitem{Wallis} J.~S.~Wallis, On the existence of Hadamard matrices,
+\emph{J. Combin. Theory Ser. A} 21 (1976), 188--195.
+\bibitem{XL91} M.~Y.~Xia and G.~Liu, An infinite class of supplementary
+difference sets and Williamson matrices, \emph{J. Combin. Theory Ser. A} 58
+(1991), 310--317.
+\bibitem{XL96} M.~Y.~Xia and G.~Liu, A new family of supplementary
+difference sets and Hadamard matrices, \emph{J. Statist. Plann. Inference}
+51 (1996), 283--291.
+\bibitem{XXS03} T.~Xia, M.~Xia and J.~Seberry, Regular Hadamard matrix,
+maximum excess and SBIBD, \emph{Australas. J. Combin.} 27 (2003), 263--275.
+
+\bibitem{XZXS} T.~Xia, G.~Zuo, M.~Xia and J.~Seberry, Constructions of new
+families for supplementary difference sets, \emph{Australas. J. Combin.}
+85 (2023), 220--227.
+\bibitem{Xiang} Q.~Xiang, Difference families from lines and half lines,
+\emph{European J. Combin.} 19 (1998), 395--400.
+\end{thebibliography}
+\end{document}

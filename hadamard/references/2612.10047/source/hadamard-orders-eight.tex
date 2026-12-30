@@ -1,0 +1,1524 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{inkblue}{RGB}{24,65,103}
+\usepackage[colorlinks=true,allcolors=inkblue,bookmarksnumbered,
+  pdftitle={Almost all multiples of eight are Hadamard orders},
+  pdfauthor={Caden Young},
+  pdfkeywords={Hadamard matrices, weighing matrices, lower density, primes, sieve methods}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\T}{\mathsf T}
+\newcommand{\step}[1]{\par\smallskip\noindent\emph{#1}\enspace}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\widowpenalty=6000
+\clubpenalty=6000
+\title[Hadamard orders divisible by eight]{Almost all multiples of eight\\ are Hadamard orders}
+\author{Caden Young}
+\date{}
+
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\A}{\mathcal A}
+
+\begin{document}
+\begin{abstract}
+We prove that almost all multiples of eight are orders of real
+Hadamard matrices. More precisely, all but
+$O(X(\log\log X)^{-1+o(1)})$ integers $m\le X$ admit a Hadamard
+matrix of order $8m$. Thus the lower density of Hadamard orders
+is at least $1/8$. We label the columns of a weighing matrix so
+that each row sees half the labels. We pair rows that see
+complementary sets. To make each set occur as often as its
+complement we add matrices in which the labels can be exchanged
+independently in many groups of columns. We count the orders by
+averaging a short interval prime sum over the prime divisors of $m$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Write $H(v)$ if some $A\in\{-1,1\}^{v\times v}$ satisfies
+$AA^\T=vI_v$, and put
+\[
+                       D(x)=\#\{1\le v\le x:H(v)\}.
+\]
+Every Hadamard order greater than two is divisible by four.
+How many of the multiples of four are Hadamard orders?
+
+\begin{theorem}\label{thm:main}
+As $X\to\infty$,
+\begin{equation}\label{eq:main}
+       \#\{1\le m\le X:H(8m)\ \text{fails}\}
+                  \ll X(\log\log X)^{-1+o(1)} .
+\end{equation}
+In particular
+\[
+                      \liminf_{x\to\infty}\frac{D(x)}x\ge\frac18 .
+\]
+\end{theorem}
+
+Thus three doublings suffice for almost every odd integer. To
+obtain $D(x)\sim x/4$ it remains to show that two suffice for
+almost every odd integer. Even this would allow infinitely many
+exceptions to the Hadamard conjecture.
+
+In~\cite{Y} we proved that $H(64m)$ holds for a positive lower
+proportion of odd $m$. Farrell~\cite{F64} obtained $H(64m)$ for
+almost all $m$ and subsequently~\cite{F16} obtained $H(16m)$
+for almost all $m$. We use the addition of widths from~\cite{Y}
+and a fourth moment argument following Farrell~\cite{F16}. The
+prime estimates we use are unconditional.
+
+\subsection{The last factor of two}
+Suppose that in a weighing matrix of weight $n$ each row sees
+$n$ distinct labels on its nonzero entries, drawn from a fixed set
+of $2n$ labels. If two rows see complementary sets, their sum and
+difference each see all $2n$ labels, once apiece. If we can pair
+all the rows in this way we have doubled the weight without
+changing the order.
+
+We want the order to be $8nd$ with $d$ odd, so we cannot
+afford to double it. We start with two matrices of different
+orders. In the first, a row omits a small set of labels on
+its own side and
+sees just one label on the other side. For a row of the second
+matrix to complete the pair, it must supply exactly the omitted
+set and miss exactly that one label. The numbers of rows of the
+two kinds agree in each of many groups, but the sets need not match.
+
+We count the excess of each set over its complement. The
+incidences of one and two labels in these counts allow us to
+write the excesses as sums of simple differences. Each difference
+can be canceled by adding a bounded number of direct sums,
+each of order divisible by $16n$. We can correct all but one
+group at once, using the maximum of their separate requirements.
+In the remaining group the rows have so many labels in common
+that we need only work with the few that vary.
+
+\subsection{Counting the orders}
+Write the prescribed odd integer as $m=rn$, where $r$ is prime.
+After pairing we have a matrix of weight $2n$ in which each label
+occurs on $4d'$ columns for some odd $d'$. We can increase this
+number to $4r$ when $r$ is sufficiently large compared with $d'$.
+A Hadamard matrix of order $4r$ then gives order $8m$.
+
+How often can we do this for at least one prime divisor $r$ of
+$m$? The construction asks for a prime a little below $m/r$.
+For larger $r$ we may look for this prime in a longer interval. Consider two prime divisors $r,s$ and write
+$m=rsk$. As $r$ varies in a fixed dyadic interval with $s,k$
+fixed, the prime interval at $m/r=sk$ stays the same.
+If $s$ is sufficiently large compared with $r$, the interval at
+$m/s=rk$ is long enough to average the second prime count over
+$r$. The pairs too close for this argument have small total
+weight in the second moment.
+
+All logarithms are natural except that $\log^*$ counts binary
+logarithms down to a value at most two. A dyadic integer is a
+power of two, including one.
+
+\section{Adding widths}\label{sec:widths}
+
+A \emph{weighing matrix} of weight $t$ is a square matrix $W$
+over $\{0,1,-1\}$ with $WW^\T=tI$. Write $R(t,b)$ if there is such a matrix
+of order $tb$ whose columns carry $t$ labels, with one sign
+of each label in each row. Since $W^\T W=tI$, counting signs of any
+one label gives $b$ columns of that label. We call $b$ the
+\emph{width}. A \emph{conference matrix} of order $a$ is a
+weighing matrix of weight $a-1$ with zero diagonal.
+
+At fixed weight we can add widths by taking direct sums with
+the same labels. Also $R(t,b)$ and $H(b)$ give $H(tb)$.
+Indeed, right multiply each class of columns by a Hadamard
+matrix of order $b$. Just one sign contributes to each entry
+and the row Gram matrix is multiplied by $b$.
+
+For a matrix of weight $n$ with $2n$ labels, all distinct in
+each row support, call the set seen by a row its \emph{pattern}.
+The counts are \emph{balanced} if complementary patterns occur
+equally often. At order $2nb$ this gives $R(2n,b)$ by the row
+pairing above. The supports of paired rows are disjoint, and
+applying $\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$
+to every pair multiplies the Gram matrix by two.
+
+\subsection{A common packet order}
+We recall Kolpakov's packets~\cite{K}. Put $P^*(z)=P(z^{-1})^\T$.
+A packet of length $l$ and order $b$ is a polynomial matrix
+\[
+              P(z)=\sum_{i=0}^{l-1}P_i z^i,\qquad
+                     PP^*=P^*P=2lI_b .
+\]
+Give the indices two colors in equal numbers. In each $P_i$,
+each row has one sign in each column color and each column has
+one sign in each row color, with zeros elsewhere.
+
+Fix a sufficiently large real $X$. By~\cite[Lemma~A.1]{Y}
+we may use the same dyadic order $B\ge8$ for all positive
+lengths through $4X$, with
+\[
+                         \log B=O(11^{\log^* X}).
+\]
+Indeed the smaller dyadic orders can be increased by direct sums.
+Substitution of a cyclic shift of order $n$ in a packet of length
+$n$ gives
+\begin{equation}\label{eq:dyadic}
+                          R(2n,B/2)\qquad(n\le4X).
+\end{equation}
+Label each column by its position in the cycle and its color.
+Every block row sees every coefficient once, and the transpose
+of the shift is its inverse.
+
+Put
+\begin{equation}\label{eq:powers}
+       g=16^{6B},\qquad G=64g,\qquad D=2gG,\qquad M=Dg .
+\end{equation}
+Here $D$ without an argument is a parameter. We have
+$M=(\log\log X)^{o(1)}$. Indeed $11^{\log^* y}=o(y)$, as
+one sees by iterating $11\log_2 y\le y/2$ down to a fixed
+threshold. Applying this after four logarithms gives
+$\log B=o(\log\log\log\log X)$, so $B=o(\log\log\log X)$.
+
+\subsection{The other width}
+The following is the matrix result we need.
+
+\begin{theorem}\label{thm:width}
+Let $L=De$ for an odd positive integer $e$, and let $w=QL\le4X$
+with $g\mid Q$ and $Q>0$. For an odd positive integer $u$ put
+\[
+             n=w-u,\qquad v=L-u,\qquad p=w-2u-1.
+\]
+Suppose $p$ is prime,
+\[
+       \min(u,v)\ge8gG^2,\qquad L\ge100(u+1),\qquad
+                         L\ge u\log^3 u .
+\]
+For all sufficiently large $u$ we have
+\[
+                 R(2n,4d'),\qquad d'\ \text{odd},\qquad
+                           d'\ll B^2 L^{14}.
+\]
+\end{theorem}
+
+We prove Theorem~\ref{thm:width} in
+Sections~\ref{sec:skew}--\ref{sec:last}. To see how the
+widths will be used, let $r\le X$ be a prime congruent to
+$1\bmod M$. A skew conference matrix of order $r-1$ exists by
+Lemma~\ref{lem:skew} below. Adding the identity gives $H(r-1)$,
+so $H(4r)$ follows by~\cite[Lemma~3.3]{Y}.
+
+Write $b_0=B/2$. If $d'b_0\le r$, choose
+$0\le i<b_0/4$ with $d'i\equiv r\pmod{b_0/4}$, possible
+since $d'$ is odd. Then
+\[
+                       4d'i+b_0j=4r
+\]
+for some integer $j\ge0$. By \eqref{eq:dyadic} and
+Theorem~\ref{thm:width} we have $R(2n,4r)$. Filling the
+classes gives $H(8rn)$.
+
+\section{Two skew matrices}\label{sec:skew}
+
+We need a skew conference matrix at one order and a skew weighing
+matrix of a prescribed weight at another. The same construction
+gives both. Write $W_h$ for the Sylvester matrix of order $h$
+with $W_2=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$
+and put $J_2=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+
+\begin{lemma}\label{lem:skew}
+\begin{enumerate}
+\item[(i)] If $g\mid a$ and $1\le a\le4X$, there is a skew
+conference matrix of order $a$.
+\item[(ii)] Let $L=De\le4X$ with $e$ odd, $u$ a positive odd
+integer and $v=L-u$. If $\min(u,v)\ge8gG^2$, there are a skew
+weighing matrix $T$ of weight $(v-1)/2$ and a symmetric Hadamard
+matrix $H_\ell$, both of order $\ell=L/2$, with
+$TH_\ell=-H_\ell T$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\step{The matrices of order $g$.}
+We use the construction of Verma~\cite[Lemmas~3.1 and~3.2]{V}.
+At order $s=16^b$ it gives a skew conference matrix $N$, a
+symmetric Hadamard matrix $E$ and $b$ sign matrices $L_i$ with
+\[
+                L_i^2=0,\qquad
+                L_iL_i^\T+L_i^\T L_i=2sI.
+\]
+Distinct members of the list $N,E,L_1,\ldots,L_b$ anticommute
+even if either or both are transposed.
+
+For completeness we give the finite data. Each word below is one
+row in hexadecimal, with the high bit first and a one denoting
+$+1$. A zero denotes $-1$ except on the diagonal of $U$, which we
+set to zero.
+\begin{center}
+\small\ttfamily
+\begin{tabular}{ll}
+U & 7ffd 159b 46a8 23d0 70e3 1a85 4949 2cce\\
+  & 027f 6415 5746 2f23 1c70 7a1a b649 312c\\
+P & 3e3b 46f7 a78f 8ada 945d ec91 f216 20bc\\
+  & 75da 588f c13b dfbc b9f7 6b5d f2e9 ec6e\\
+C & 73d9 ea6d f4ea bff4 5e8c 38c7 d9bf 92a1\\
+  & bf0b f415 7326 925e ea92 5e73 26bf c7c7\\
+F & df5e a7ea 466d 948c 8af4 f2bf ecc7 c126\\
+  & a1a2 1508 92bc 733b 0b70 4025 3891 d916
+\end{tabular}
+\end{center}
+By direct multiplication $U$ is skew conference, $P,C$ are
+commuting symmetric Hadamard matrices, $U$ anticommutes with
+$P,C,F$, and
+\[
+       PF=FP,\quad CF=-FC,\quad F^2=0,\quad FF^\T+F^\T F=32I .
+\]
+Start with $N=[0]$, $E=[1]$. At each step use
+\[
+  U\otimes I_s+P\otimes N,\qquad C\otimes E,\qquad
+  F\otimes E,\quad P\otimes L_i\quad(1\le i\le b)
+\]
+in that order. The first two summands have disjoint supports
+since $N$ has zero diagonal. They anticommute and their weights
+add to $15+16(s-1)$. Among the terms beginning with $P$, the
+second factors give anticommutation, also against the terms
+beginning with $C$ or $F$ since $P$ commutes with both. The two
+terms ending in $E$ anticommute by $CF=-FC$. These checks still
+hold on transposing factors, and the two identities for the sign
+matrices follow by tensor multiplication. Take $b=6B$.
+
+\step{Splitting the shifts.}
+For odd $q\le4X$ divide $1,\ldots,(q-1)/2$ into at most three
+consecutive intervals of lengths $m_j$. On each interval we can
+put sign polynomials $f_i$ on disjoint consecutive pieces covering
+it, with
+\[
+             \sum_{i\ \mathrm{in}\ j} f_i(z)f_i(z^{-1})=m_j .
+\]
+Indeed, write $m_j=Bd+r$, $0\le r<B$. If $d>0$, right multiply
+a packet of length $d$ and order $B$ by two diagonal blocks
+$W_{B/2}$ on its column colors. In any row all $B$ entries are
+sign polynomials of length $d$, since at each degree one sign
+occurs in each color before multiplication. For these entries the sum
+of $f_i(z)f_i(z^{-1})$ is $(B/2)2d=Bd$.
+Translate the polynomials to consecutive pieces, which leaves
+each product unchanged, and use $r$ singletons for the rest.
+Thus fewer than $6B$ polynomials suffice in total.
+
+Evaluate $f_i$ at the cyclic shift of order $q$ to get $A_i$,
+using a different $L_i$ for each polynomial. Put
+\[
+ \begin{aligned}
+ B_i^\pm&=A_i\otimes L_i\ \pm A_i^\T\otimes L_i^\T,\\
+ K_0&=I_q\otimes N,\qquad K_j=\sum_{i\ \mathrm{in}\ j} B_i^-,
+       \qquad H_*=I_q\otimes E+\sum_i B_i^+ .
+ \end{aligned}
+\]
+The positive and negative shifts are disjoint and exhaust the
+nonzero shifts. The terms at different indices anticommute
+because circulants commute, including their transposes. At one
+index, $L_i^2=0$ gives $B_i^+B_i^-=-B_i^-B_i^+$ and
+\[
+              B_i^\pm(B_i^\pm)^\T=2g A_i A_i^\T\otimes I_g .
+\]
+Consequently $K_0$ and the $K_j$ are pairwise anticommuting skew
+matrices with disjoint supports and weights $g-1$ and $2gm_j$.
+They all anticommute with the symmetric Hadamard matrix $H_*$,
+whose weight is $g+2g\sum_j m_j=qg$. Their sum is skew conference.
+Taking $q$ to be the odd part of $a$ proves (i) by repeated
+doubling, since $C'\otimes W_2+I\otimes J_2$ is skew conference
+whenever $C'$ is, by $W_2J_2=-J_2W_2$.
+
+\step{Choosing the weight.}
+For (ii) write by division
+\[
+   (v-1)/2=c+4g m_1+2gGm_2,\qquad 0\le c<4g,\quad 0\le m_1<G/2 .
+\]
+Since $m_2\le e/2-(u+1)/(4gG)$, we have $m_1+m_2\le(e-1)/2$.
+Use $q=e$ and take a third interval for the remaining shifts.
+
+Put $h=G/4$. At order $h$ take the sum $R$ of the matrices
+\[
+      I_{h/2^{i+1}}\otimes J_2\otimes W_{2^i}
+                  \qquad(0\le i<\log_2 h)
+\]
+for the set bits $2^i$ of $c<h$. These matrices have disjoint
+supports, since the first binary coordinate at which the row and
+column differ is the position of $J_2$. They are skew of weights
+$2^i$, anticommute in pairs and anticommute with $W_h$. In each
+comparison just one $J_2$ meets a $W_2$. Thus $R$ has weight $c$.
+Set
+\[
+   Z=J_2\otimes J_2\otimes R,\qquad Y=W_2\otimes I_{2h}.
+\]
+Then $Z$ is skew and anticommutes with both $Y$ and $W_G$, which
+commute with each other. Now take
+\[
+   T=I_{eg}\otimes Z+K_1\otimes Y+K_2\otimes W_G,\qquad
+   H_\ell=H_*\otimes W_G .
+\]
+The three terms of $T$ use disjoint shifts, including zero for the
+first. They are skew, anticommute in pairs and anticommute with
+$H_\ell$. Their weights add to $c+4gm_1+2gGm_2$, as required.
+\end{proof}
+\section{The first two matrices}\label{sec:start}
+
+Use the hypotheses of Theorem~\ref{thm:width}. Put
+\[
+      a=p+1=n-u,\quad k=u+1,\quad t=k/2,\quad
+      \ell=L/2,\quad j=\ell-u .
+\]
+Thus $w=n+u$, $w+a=2n$ and $v-1=L-k$. We shall use
+$2d$ copies of a matrix of order $2w$ and one of order $4ad$,
+where $d$ is odd. Both matrices will have weight $n$.
+
+\subsection{The labels}
+Take disjoint sets $A,A',E$ of sizes $a,a,2u$. Put
+$\A=A\cup E$, $\A'=A'\cup E$. Split $A$ into $Q-1$ groups
+$A_i$ of size $L$ and one group $A_0$ of size $2j=L-2u$.
+Do the same on the primed side. This partitions $\A,\A'$ into
+$Q$ groups each of size $L$ on adjoining $E$ to both groups
+numbered zero. The labels of $E$ have the same positions on
+both sides. We call group zero exceptional.
+
+In an ordinary group $i$ the two patterns we wish to pair are
+\begin{equation}\label{eq:patterns}
+             (\A\setminus S)\cup\{b\},\qquad
+             (A'\setminus\{b\})\cup S,\qquad
+             S\subset A_i,\quad |S|=k,\quad b\in A'_i .
+\end{equation}
+Call $b$ the marker. Write $f(S,b)$ for the number of rows of
+the first type less the number of rows of the second. We have
+a second array $f'$ on interchanging the two sides. The rows
+in group zero will see all ordinary labels on one side and none
+on the other.
+
+\subsection{The first matrix}
+Let $C$ be a skew conference matrix of order $Q$ and use
+$T,H_\ell$ from Lemma~\ref{lem:skew}. Put
+\[
+   H_L=H_\ell\otimes W_2,\quad
+   P=C\otimes H_L+I_Q\otimes T\otimes W_2,\qquad
+   W^{(1)}=\begin{pmatrix}P&I_w\\I_w&-P^\T\end{pmatrix}.
+\]
+The summands of $P$ are disjoint, skew and anticommuting.
+Their weights add to $(Q-1)L+v-1=n-1$, so $W^{(1)}$ has
+weight $n$. Label its halves by $\A,\A'$, once each. Within a
+group use $\ell$ pairs of positions, one pair per index of $T$.
+Each row sees the other groups of its half in full and misses
+$k$ labels in its own group. Both positions of its own pair are
+missed since $T$ is skew. Thus the opposite label supplied by
+the identity never occurs twice, even for a label in $E$.
+This gives the first patterns in \eqref{eq:patterns} and their
+primed versions in all ordinary groups.
+
+\subsection{Four squares}
+To supply the $k$ labels in the second pattern we use
+Lagrange's four-square theorem to write
+$k=r_1^2+\cdots+r_4^2$ with $r_i$ nonnegative integers. We
+first record the small matrices needed for this purpose.
+
+\begin{lemma}\label{lem:square}
+For every integer $r\ge1$ there is a symmetric weighing matrix
+of weight $r^2$ and odd order $b(r)\le4r^2(1+\log r)$.
+\end{lemma}
+
+\begin{proof}
+For each exact odd prime power divisor $h$ of $r$, take one
+nonzero representative of each one-dimensional subspace of
+$\mathbb F_h^3$. Use the quadratic character of the dot product
+as the entry, with character zero at zero. The order is
+$h^2+h+1$ and each row vanishes on $h+1$ points. For two
+different rows the two linear forms are independent, so the
+product sum over all vectors is zero. The product is constant
+on nonzero multiples of a vector, giving the same conclusion
+on the representatives.
+
+For $2^\nu\parallel r$, $\nu>0$, put $F=\mathbb F_{2^{2\nu+1}}$
+and $\psi(x)=(-1)^{\operatorname{Tr}_{F/\mathbb F_2}(x)}$. Set
+\[
+        f_0(x)=2^{-\nu-1}\sum_{y\in F}\psi(y^3+xy),\qquad
+        W_{ij}=f_0(ij)\quad(i,j\in F^\times).
+\]
+Cubing permutes $F$, so $f_0(0)=0$. In the square of the
+sum use $y,y+h$ for the two variables. Under the trace the
+terms $hy^2+h^2y$ have linear coefficient $h^{2^{2\nu}}+h^2$.
+This vanishes just at $0,1$, as is seen by squaring. Hence
+\[
+            f_0(x)^2=\tfrac12(1+\psi(1+x)).
+\]
+Thus $W$ has entries $0,\pm1$ and row weight $4^\nu$.
+For $c\in F^\times$, $c\ne1$, expanding
+$\sum_x f_0(x)f_0(cx)$ gives a constant times
+$\sum_y\psi((1+c^3)y^3)=0$. This proves orthogonality.
+
+Tensor these matrices, taking $[1]$ for $r=1$. The ratio of
+the order to $r^2$ is at most
+\[
+       2\prod_{p\mid r}(1-1/p)^{-1}
+       \le 2\zeta(2)\sum_{m\mid r}1/m\le4(1+\log r).
+\]
+\end{proof}
+
+For a zero summand use $[0]$ and $b(0)=1$. Put $b_i=b(r_i)$,
+$b_*=\max_i b_i$ and $d=\prod_i b_i$. Thus $d$ is odd,
+$b_*\ll u\log u$, $2b_*\le j$ and $d\ll L^4$ for large $u$,
+by $L\ge u\log^3 u$. On the product of the four index sets
+let $P_i$ act by the $i$th matrix on coordinate $i$ and by
+identity on the others. The $P_i$ are symmetric and commute.
+Define real matrices $D_0,D_1$ of order $2d$ by
+\[
+         D_0+\mathrm iD_1=
+         \begin{pmatrix}
+          P_1+\mathrm iP_2&P_3+\mathrm iP_4\\
+          -P_3+\mathrm iP_4&P_1-\mathrm iP_2
+         \end{pmatrix}.
+\]
+Both complex Gram matrices are $\sum P_i^2=kI$ on each
+diagonal block and zero off the diagonal. In particular
+\begin{equation}\label{eq:four}
+\begin{gathered}
+ D_0D_0^\T+D_1D_1^\T=D_0^\T D_0+D_1^\T D_1=kI,\\
+ D_0D_1^\T=D_1D_0^\T,\qquad D_0^\T D_1=D_1^\T D_0 .
+\end{gathered}
+\end{equation}
+
+\subsection{The second matrix}
+Since $p=w-2u-1\equiv1\bmod4$, there is a symmetric
+Paley conference matrix $C_p$ of order $a$~\cite{Paley} and a skew signed
+permutation $J$ anticommuting with it. To see both assertions
+in the same construction,
+choose representatives $v_x$ of the projective line over
+$\mathbb F_p$. With $\chi$ the quadratic character put
+$(C_p)_{xy}=\chi(\det(v_x,v_y))$. The same argument with two
+linear forms as in Lemma~\ref{lem:square} proves orthogonality.
+For a nonsquare $c$ use $P_c=\left(\begin{smallmatrix}0&c\\1&0
+\end{smallmatrix}\right)$. When $P_cv_x=\lambda v_y$ put
+$Je_x=\chi(\lambda)e_y$. Then $J^2=\chi(c)I=-I$ and
+$J^\T C_pJ=\chi(-c)C_p=-C_p$.
+
+Set
+\[
+\begin{aligned}
+ U&=C_p\otimes I_{2d},&
+ V&=I_a\otimes D_0+J\otimes D_1,\\
+ W^{(2)}&=\begin{pmatrix}U&V\\V'&-U\end{pmatrix},&
+ V'&=I_a\otimes D_0^\T+J\otimes D_1^\T .
+\end{aligned}
+\]
+In $V$ the two terms are disjoint because $J$ has zero
+diagonal. The same holds in $V'$, and $|V'|=|V|^\T$ entrywise.
+By \eqref{eq:four} both have weight $k$. Also
+$U(V')^\T=U(I_a\otimes D_0-J\otimes D_1)=VU$.
+Thus $W^{(2)}$ has weight $p+k=n$.
+
+Use the pairs of $J$ as pairs of positions in $A$ and in $A'$.
+In a group of size $2m$, $m=\ell$ or $j$, write a position as
+$(x,\delta)$ with $x$ modulo $m$ and a tag $\delta=0,1$. Call an
+index of the inner factor of order $2d$ a channel. It has
+coordinates $(c,z_1,\ldots,z_4)$, where $c=0,1$ is the block
+index and $0\le z_i<b_i$. In this channel give the column at
+$(x,\delta)$ the label
+\[
+      \left(x+cb_*+\left(\sum_i z_i\bmod b_*\right),\delta\right),
+\]
+reducing the first coordinate modulo $m$. Label the two halves
+by $A,A'$ respectively. At fixed channel these are bijections
+in each group, so a row of $U$ misses exactly the label of the
+column at its own index.
+
+In a row of $V$ the two terms use different tags $\delta$.
+For a given tag and column bit $c$, just one of the four
+coordinates $z_i$ can vary, and its values are distinguished
+by the sum modulo $b_*$. The two bits use disjoint intervals
+before translation since $2b_*\le m$. The same holds in $V'$.
+This proves that the $k$ labels are distinct and gives the
+second patterns in \eqref{eq:patterns} and their primed versions.
+
+\subsection{The differences in one group}
+In the direct sum of $2d$ copies of $W^{(1)}$ and one of
+$W^{(2)}$ the order is $4d(w+a)=8nd$. Each label occurs on
+$4d$ columns, including the labels of $E$ which occur in both
+halves of $W^{(1)}$. There are $O(dL)$ rows in each group,
+including group zero.
+
+Fix $i>0$. We have $\|f\|_1+\|f'\|_1\le8dL$. For $f$ the
+following hold, and likewise for $f'$.
+\begin{enumerate}
+\item The total at each marker is zero. Each marker is supplied
+by the identity $2d$ times and missed by the dense block $-U$
+once per channel.
+\item Each point $x\in A_i$ has degree zero, summing $f(S,b)$
+over $S\ni x$ and all $b$. It is omitted $k$ times per copy
+in the first matrix, and supplied by $2d$ columns of weight
+$k$ in $V'$.
+\item Each pair of distinct points in $A_i$ has even degree.
+The first contribution has the factor $2d$. Any two columns of
+$V'$ meet in an even number of rows by orthogonality. Sum over
+the columns of the two labels, using distinctness in each row.
+\end{enumerate}
+Finally the two arrays have the same mixed counts over the integers,
+\begin{equation}\label{eq:mixed}
+       C_{xb}=\sum_{S\ni x} f(S,b)=\sum_{S'\ni b} f'(S',x)
+                       \quad(x\in A_i,\ b\in A'_i).
+\end{equation}
+Indeed the first counts use the zeros of the same diagonal
+group of $P$ and $P^\T$. The second use opposite ends of the
+same entries of $|V|$ and $|V'|=|V|^\T$, since the label
+missed by $U$ is the label at the row index.
+
+\section{Differences of sets}\label{sec:diff}
+
+We first work with counts alone. For each marker in an ordinary
+group we shall apply the first part of the next lemma. We need
+the second part only after summing over markers, since this is
+where we have the parity of the pair degrees.
+
+For a $k$-subset $S$ of a finite set $\Omega$ let $e_S$ denote
+its basis vector. Write $U+x$ for $U\cup\{x\}$. Put
+\[
+\begin{aligned}
+ \Delta_U(a,x;b,y)&=e_{U+a+b}-e_{U+x+b}-e_{U+a+y}+e_{U+x+y},\\
+ \Gamma_V(a,x;b,y;c,z)&=\Delta_{V+c}(a,x;b,y)-\Delta_{V+z}(a,x;b,y).
+\end{aligned}
+\]
+The displayed points are distinct and outside the indicated
+sets $U,V$ of sizes $k-2,k-3$ respectively. Call $\Delta$ a
+rectangle. The degree of a point or pair in $\sum h_S e_S$
+is the sum of $h_S$ over sets containing it.
+
+\begin{lemma}\label{lem:sets}
+Let $k\ge3$, $|\Omega|\ge k+3$ and let $h$ be an integral vector
+on the $k$-subsets with all point degrees zero.
+\begin{enumerate}
+\item It is a sum of $O(k^2\|h\|_1)$ signed rectangles.
+\item If all pair degrees are even, it is a sum of
+$O(k^3\|h\|_1)$ signed copies of $2\Delta$ and $\Gamma$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix a $k$-set $S_0$. The total coefficient is zero by summing
+the degrees. Expand each $e_S-e_{S_0}$ along a path of at most
+$k$ single exchanges. Each step has the form
+$e_{U+a}-e_{U+x}$ with $|U|=k-1$. Changing $U$ by one exchange
+changes this step by a rectangle.
+
+Fix a point $o$. When neither endpoint is $o$, first remove $o$
+from $U$ if necessary by one exchange, then split the step at
+$e_{U+o}$. For each endpoint $a\ne o$ choose one fixed set of
+$k-1$ points avoiding $a,o$. Move every step between $a$ and
+$o$ to this set by at most $k-1$ exchanges. Its net coefficient
+is now zero by the degree of $a$, since the rectangles put
+aside have zero point degrees. This proves the first assertion.
+
+Work modulo $2\Delta$ and $\Gamma$. A rectangle can be put on
+any other allowed set $U$ by at most $k-2$ third differences,
+and its sign can be changed using one doubled rectangle.
+We may therefore write $[a,x;b,y]$ for its class, ignoring
+order within and between the pairs and counting modulo two.
+We use
+\[
+\begin{aligned}
+ \relax[a,x;b,y]&=[a,x;b,z]+[a,x;z,y],\\
+ [o,a;b,c]+[o,b;a,c]+[o,c;a,b]&=0 .
+\end{aligned}
+\]
+Take a common $U$ avoiding the four or five displayed points.
+The first identity telescopes, and the second holds over the
+integers with signs $+,-,+$. Thus either identity costs $O(k)$
+generators, including the changes of $U$ and sign.
+
+Split through $o$ to reduce every rectangle to at most two terms
+$W(a;b,c)=[o,a;b,c]$. Fix distinct points $j,l$ other than $o$.
+For $a\notin\{o,j,l\}$ put
+\[
+           T_{ja}=T_{aj}=W(j;a,l),\qquad T_{jl}=T_{lj}=0 ,
+\]
+where the last definition covers the pair $j,l$.
+For distinct $a,b$ outside $\{o,j\}$ put
+\[
+                       T_{ab}=W(a;b,j)+T_{ja}.
+\]
+Then $T_{ab}=T_{ba}$, since
+\[
+       W(a;b,j)+W(b;a,j)=W(j;a,b)=T_{ja}+T_{jb}.
+\]
+Splitting through $j$ now gives
+\[
+                       W(a;b,c)=T_{ab}+T_{ac}
+\]
+for all triples. When $a=j$ split through $l$ instead, and
+when $b$ or $c$ equals $j$ use the definition directly.
+
+The rectangle $W(a;b,c)$ has odd degree at precisely
+$ob,oc,ab,ac$, of which only $ab,ac$ avoid $o$. Passing to the
+quotient preserves pair degrees modulo two, since the pair
+degrees of $\Delta_U$ are independent of $U$. Thus every
+unordered $T_{ab}$ occurs an even number of times in the
+resulting expression. Each abbreviates at most two rectangles.
+Order the subscripts and cancel the copies in pairs. This
+uses a bounded number of identities per original rectangle,
+each costing $O(k)$ generators, as asserted.
+\end{proof}
+
+\subsection{Using only positive numbers of copies}\label{sec:positive}
+To realize a difference by matrices, we must be able to obtain
+both signs by adding copies. We give the argument once for the
+two applications below.
+
+Start with a labeling giving zero in the counts under
+consideration. Choose at most three disjoint pairs of columns
+and exchange labels within any subset of the pairs. Write $D_J$
+for the counts after the exchanges in $J$, so $D_\varnothing=0$.
+For nonempty $I$ put
+\begin{equation}\label{eq:inclusion}
+       F_I=\sum_{J\subseteq I}(-1)^{|I|-|J|}D_J,\qquad
+       D_I=\sum_{\varnothing\ne J\subseteq I}F_J .
+\end{equation}
+Only terms involving a column of every pair in $I$ survive in
+$F_I$, by cancellation in any unused exchange.
+
+In each application we check that on these terms a common
+transposition of the two labels of a pair in $I$ acts just as
+toggling that exchange. Thus it negates $F_I$. We may realize
+$F_I$ by taking one copy for $D_I$ and adding realizations of
+$-F_J$ for all nonempty proper subsets $J$ of $I$. Transposing
+the two labels throughout this sum gives $-F_I$. Starting at
+$|I|=1$ gives costs of at most $1,3,13$ copies for the three
+sizes. In particular no subtraction of a matrix is needed.
+
+\section{Correcting the ordinary groups}\label{sec:ordinary}
+
+We next construct two more matrices. Initially the counts
+$f,f'$ of Section~\ref{sec:start} for these matrices vanish
+in every ordinary group. We will exchange labels on a few
+columns to obtain the differences we want.
+
+\subsection{Two intervals of shifts}
+Write $Z_m$ for the cyclic shift with row $x$ meeting column
+$x+1$ modulo $m$. For a packet of length $l\le m$ and order
+$c$ put
+\begin{equation}\label{eq:interval}
+    Q(r)=\sum_{h=0}^{l-1}Z_m^{r+h}\otimes P_h,\qquad
+    K(r)=\begin{pmatrix}0&Q(r)\\Q(r)^\T&0\end{pmatrix}.
+\end{equation}
+Then $K(r)$ is symmetric of weight $2l$ and order $2mc$.
+A row in half $\sigma=\pm1$ at position $x$ sees both colors
+once at each position $x+\sigma(r+h)$ in the opposite half.
+Here we use the column condition on the packet as well as the
+row condition.
+
+For length $t=k/2$ we need to distinguish two rows meeting
+the same column. We describe a special packet of order $4B$
+using the insertion in~\cite[Lemma~4]{K}. Write $t=2a_1+a_2$
+with $a_2=1$ or $2$ and $a_1\ge1$. Take a packet $P$ of length
+$a_1$ and order $B$. For length $a_2$ take $P'=W_2$ or
+$W_2\operatorname{diag}(1,z)W_2$, respectively. With $D_0,D_1$
+the projections on the two colors of $P$ in color order, put
+\[
+\begin{aligned}
+ C_0&=W_2\otimes I_{B/2},&
+ U_0&=\big(C_0(D_0+z^{a_1+a_2}D_1)P\big)\otimes I_2,\\
+ V_0&=I_B\otimes z^{a_1}P',&
+ F^\#&=z^{t-1}F^* .
+\end{aligned}
+\]
+Use
+\begin{equation}\label{eq:special}
+                   \begin{pmatrix}U_0&V_0\\-V_0^\#&U_0^\#\end{pmatrix}.
+\end{equation}
+The two factors $U_0,V_0$ commute, giving zero mixed Gram
+block. Their Gram scalars $4a_1,2a_2$ add to $2t$.
+Color by the sum modulo two of the two tensor colors, ignoring
+the outer block. At each exterior degree only the diagonal
+blocks occur. In $C_0D_iP_h$ each row uses one row of $P_h$
+of color $i$. Each column is met by a unique row of that color
+before applying $C_0$, which copies it once into each color.
+The second coordinate stays fixed. In the middle interval only
+the off-diagonal blocks occur and $P'$ supplies both colors.
+This checks the two color conditions, also after reversal and
+transposition.
+
+Use \eqref{eq:interval} twice, with the following choices.
+\[
+\begin{array}{c|c|c|c|c}
+       &l&r&m&c\\ \hline
+ K_s &t&0&\operatorname{lcm}(\ell,j)&4B\\
+ K_l &\ell-t&t&\ell&B
+\end{array}
+\]
+Use \eqref{eq:special} in $K_s$. Increase the order of $K_l$
+by direct sums to the order
+\[
+                   b=8B\operatorname{lcm}(\ell,j)\ll BL^2
+\]
+of $K_s$. Both orders before equalization are divisible by four.
+
+\subsection{The two matrices}
+Use the same $C,C_p,H_L$ as in Section~\ref{sec:start}. Put
+\[
+     P=C\otimes H_L\otimes I_b+I_w\otimes K_l,\qquad
+     U=C_p\otimes I_b,\qquad V=I_a\otimes K_s .
+\]
+Take the direct sum of
+\begin{equation}\label{eq:unit}
+          \begin{pmatrix}P&I\\I&-P^\T\end{pmatrix},\qquad
+          \begin{pmatrix}U&V\\V&-U\end{pmatrix}.
+\end{equation}
+Call this one copy. In $P$ the two terms are disjoint and
+commute, one skew and the other symmetric. Their weights add
+to $(Q-1)L+v-1=n-1$. The matrices $U,V$ are symmetric and
+commute, with weights $p,k$. Thus both matrices in
+\eqref{eq:unit} have weight $n$. Their total order is $4nb$.
+
+Use $\A,\A'$ on the first matrix and $A,A'$ on the second.
+Within a group of size $2m_0$ use positions $z$ modulo $2m_0$.
+In the respective inner matrices $K_l,K_s$ a channel now has
+a half $\sigma$, a cyclic index $x$, a color $\delta=0,1$ and
+a remaining index including any copy number. At a fixed channel
+give the column at $z$ the label
+\[
+                         z+2x+\delta\pmod{2m_0}.
+\]
+The periods are multiples of $m_0$ in each case. Align the
+shared positions of $E$ in the two halves of the first matrix.
+Every label occurs on $2b$ columns.
+
+A row of the first matrix sees the other groups in its half in
+full. In its own group the labels it misses are precisely
+\begin{equation}\label{eq:omitted}
+                z+2(x+\sigma h)+\epsilon
+                 \quad(0\le h<t,\ \epsilon=0,1)
+\end{equation}
+modulo $L$, since $K_l$ uses the complementary shifts modulo
+$\ell$. The marker on the other side is $z+2x+\delta$, among
+these omissions, so a shared label cannot be repeated.
+In the second matrix a row misses $z+2x+\delta$ on its own
+side and sees \eqref{eq:omitted} on the other side. These
+labels are distinct even modulo $2j$, since $j>t$.
+
+In every ordinary group the counts agree exactly. For each
+$\sigma,\delta$ there are $b/4$ channels in either matrix.
+As $z$ varies, the marker runs through the group and the
+set relative to it is always
+$\{2\sigma h+\epsilon-\delta:0\le h<t,\ \epsilon=0,1\}$.
+This proves $f=f'=0$ for the new copy.
+
+\subsection{Exchanges in one group}
+Fix $i>0$. We can permute $A_i,A'_i$ separately throughout
+\eqref{eq:unit}. We can also exchange the labels of two
+columns in just one channel of one half of the second matrix,
+provided the $k$ labels seen in the sparse part remain distinct.
+The dense part still sees its whole side except for the label
+at the row index. In other groups the permuted group is seen
+in full or missed in full. Thus the choices are independent
+between groups.
+
+View the support of $V$ as a bipartite graph on the column
+indices of the two halves. A vertex on the primed side is the
+center of a star with $k$ leaves on the unprimed side. The
+column at the row index is absent from the dense support.
+Its label, the label of the center, is the missing marker.
+The leaf labels form the set $S$ in the second pattern
+of \eqref{eq:patterns}. Such a star contributes $-e_{S,b_1}$
+to $f$ if the marker is $b_1$, where $e_{S,b_1}$ denotes
+the basis vector at $(S,b_1)$. Reading the same edges in
+reverse gives the contributions to $f'$. Every vertex of a
+star has the same physical position $z$, since $V=I_a\otimes K_s$.
+
+Choose a primed center at $z=x=0$, with $\sigma=+1$ and
+packet index in the upper block of \eqref{eq:special}. Take
+one leaf at shift $0$, one at $t-1$ and one in the middle
+interval of the packet. The first two leaves have exactly two
+common centers. Indeed a cyclic interval of $t$ positions
+containing $0,t-1$ has unique start $0$ since the period is
+greater than $2t$. Any common center must therefore have $x=0$,
+$\sigma=+1$. There are at most two choices by the column
+condition at shift zero, and an even number by orthogonality
+of the two columns. One is the chosen center.
+
+These two indices are the two copies made by $C_0$ in the
+first coefficient of $U_0$. They differ in the first tensor
+color and have the same second coordinate. Thus their marker
+labels differ. The middle leaf meets just the chosen center
+of the two, since $V_0$ fixes the first tensor index. Notice
+also that the two centers have \emph{the same set of leaf
+labels}, namely $\{0,\ldots,k-1\}$ by \eqref{eq:omitted}.
+
+Use up to three of the chosen vertices in a calculation.
+Exchange each with a column in its own half and channel at
+a different one of $z=4k,8k,12k$. The initial labels at
+$z=0$ lie in $[0,k-1]$. The new labels are farther than $k$
+from this interval and from one another cyclically, since
+$L\ge100k$. The leaf labels of every star initially lie in a
+cyclic interval of length $k$, also for $\sigma=-1$. Hence a
+star containing a physical endpoint as a leaf never contains
+the other label of the exchange on that side. The same is
+automatic at a center. Every subset of the exchanges is valid.
+
+Apply \eqref{eq:inclusion} to the two arrays of counts. In a
+surviving star every indicated exchange acts as the corresponding
+transposition of labels on its side. A common transposition
+throughout both matrices therefore negates the difference.
+For two or more exchanges a surviving star can involve only
+the chosen vertices at zero, since the other positions are
+distinct and nonzero.
+
+\subsection{The available differences}
+For distinct $a_1,x\in A_i$ and $b_1,y\in A'_i$ put
+\[
+ J_U(a_1,x;b_1,y)=e_{U+a_1,b_1}-e_{U+x,b_1}
+                       -e_{U+a_1,y}+e_{U+x,y},
+\]
+where $|U|=k-1$ and $U\subset A_i$ avoids $a_1,x$.
+Write $J'$ for the primed version, and use a subscript
+on parentheses to place a rectangle or third difference at
+one marker. We obtain either sign of each of the following
+with a bounded number of copies of \eqref{eq:unit}.
+\begin{enumerate}
+\item One leaf and the center give
+$J_U(a_1,x;b_1,y)+J'_{U'}(b_1,y;a_1,x)$.
+There is one star in each direction on this edge, and they
+enter the counts with the same sign. The other leaves on
+the two sides can be prescribed independently by permuting
+$A_i,A'_i$.
+\item The first and last leaves and the center give
+$(\Delta_U)_{b_1}-(\Delta_U)_y$. There is only the chosen
+star, since in the reverse direction two centers would be
+needed.
+\item The three leaves give $(\Gamma_V)_{b_1}$ by the middle
+leaf property. The first and last leaves alone give
+$(\Delta_U)_{b_1}+(\Delta_U)_{b_2}$ at the two common centers.
+The sets $U$ agree by \eqref{eq:omitted}. Adding a difference
+from part 2 gives $(2\Delta_U)_{b_1}$.
+\end{enumerate}
+Permuting the labels gives any allowed choices of points and
+sets in parts 2 and 3. By symmetry we have the primed versions
+as well.
+
+\subsection{How many copies are needed?}
+Put $N=\|f\|_1+\|f'\|_1$ for the original counts in one group.
+The mixed matrix \eqref{eq:mixed} has all row and column sums
+zero. Fix a root on each side. For each entry off the root row
+and column use the rectangle with that entry and the two roots,
+with coefficient the entry itself. The zero sums determine
+the entries on the root row and column, so these rectangles give
+the whole matrix. There are at most $kN$ signed terms, since
+each $(S,b_1)$ contributes to $k$ mixed counts. Indeed the change
+$J_U(a_1,x;b_1,y)$ adds
+\[
+             (e_{a_1}-e_x)(e_{b_1}-e_y)^\T
+\]
+to the mixed matrix, independently of $U$, and the primed
+change adds the same matrix when read in the order of
+\eqref{eq:mixed}. Thus part 1 cancels the mixed counts on
+both sides at once. Each change has zero marker and point
+degrees and sums to zero over markers as a vector on sets.
+
+The remaining norm is $O(kN)$. At each marker separately the
+point degrees are now zero by \eqref{eq:mixed}. Decompose
+into $O(k^3N)$ rectangles in total by Lemma~\ref{lem:sets}(1).
+Use part 2 above to move all rectangles on each side to one
+marker there. The vector at this marker is exactly the original
+sum over markers, of norm at most $N$. It has zero point
+degrees and even pair degrees. By Lemma~\ref{lem:sets}(2) and
+part 3 above, $O(k^3N)$ copies suffice to cancel it.
+
+Take the maximum of the required numbers of copies over the
+ordinary groups, leaving a group unchanged in any extra copy.
+Since $N\le8dL$, we have used $O(dL^4)$ copies in all.
+Every ordinary row now has a complementary partner. Set these
+pairs aside.
+
+\section{The exceptional group}\label{sec:last}
+
+The remaining rows see one side of the ordinary groups in full.
+This allows us to apply Lemma~\ref{lem:sets} with $v$ in place
+of $n$. A factor of $n$ in the number of copies here would
+already make the resulting width too large.
+
+\subsection{Orienting the patterns}
+Consider all rows before setting the pairs aside. Each label
+occurs on the same number of columns, hence in half the rows
+by the column weights and distinctness on every row. Each pair
+of labels occurs in an even number of rows, by summing the
+even intersection sizes over the corresponding pairs of
+columns. The total order is divisible by four.
+
+Fix a label $z\in A\setminus A_0$. Keep each pattern containing
+$z$ with coefficient $+1$. Replace each other pattern by its
+complement with coefficient $-1$. This cancels the ordinary
+pairs. The signed vector has total zero and all point degrees
+zero, since the number seeing both $x,z$ equals the number
+seeing neither. Its pair degrees are even. Indeed, writing
+$I_x$ for presence of $x$ in the original row, the degree at
+distinct $x,y$ modulo two is
+\[
+        \sum_{\rm rows} I_xI_y+
+        \sum_{\rm rows}(1-I_z)(1+I_x+I_y)=0\pmod2
+\]
+by the half counts and even pair counts.
+
+Every remaining oriented pattern consists of $A\setminus A_0$
+and a $v$-subset of $\Omega=A_0\cup A'_0\cup E$, where
+$|\Omega|=2v$. The signed vector on these subsets retains
+zero point degrees and even pair degrees. Its norm is at most
+the number of exceptional rows. There are $O(dL)$ to start
+with and $O(bL)$ in each copy of \eqref{eq:unit}, giving
+\begin{equation}\label{eq:residual}
+               O\big(L(d+dL^4b)\big)=O(dBL^7).
+\end{equation}
+Apply Lemma~\ref{lem:sets}(2) on $\Omega$ and adjoin the
+fixed set $A\setminus A_0$ to the common set of each
+difference. It remains to realize signed copies of $2\Delta$
+and $\Gamma$ on $n$-sets at bounded cost in copies,
+independently of $n$.
+
+\subsection{Isolating one row}
+Work with pattern counts modulo balanced vectors, that is,
+with $e_S+e_{S^c}=0$. A vector is zero in this quotient
+exactly when its coefficients agree on complementary pairs.
+In particular the orientation just used preserves its class.
+
+Write $n=2h+1$. In \eqref{eq:interval} use a packet of length
+$h$ and order $B$ with $m=n$, $r=1$. Put
+\[
+            W=\begin{pmatrix} I&Q(1)\\Q(1)^\T&-I\end{pmatrix}.
+\]
+Then $W^2=nI$ and the order is $2nB$. Index the $2n$ labels
+by a position modulo $n$ and a color. At an index with half
+$\sigma$, position $x$ and color $\delta$, put label
+$(x,\delta)$ on the column. The pattern of the row is
+\begin{equation}\label{eq:cycle}
+         (x,\delta),\qquad (x+\sigma i,0),(x+\sigma i,1)
+                                  \quad(1\le i\le h).
+\end{equation}
+These patterns are balanced by changing the half and color
+at fixed position and remaining index.
+
+No row meeting this particular column sees either label
+at position $x-\sigma h$. For a positive column the possible
+rows are its own and negative rows at $x+1,\ldots,x+h$.
+Their positions in \eqref{eq:cycle} all lie between $x+1-h$
+and $x+h$. Negating the positions proves the other case.
+
+Take four copies of $W$ as one unit. In the first copy
+choose a positive row at position zero with color zero.
+Choose its own column and the two negative columns of color
+zero that it meets at $h$ and $h-1$. Pair each of these with a
+column of color zero in a different one of the other copies,
+as follows. The letters also denote the initial labels.
+\[
+ \begin{array}{c|cc|c|cc}
+      &\text{half}&\text{position}&&\text{half}&\text{position}\\ \hline
+    a&+&0&x&-&h+1\\
+    b&-&h&y&+&2h\\
+    c&-&h-1&z&+&2h-1
+ \end{array}
+\]
+All six labels are distinct. By the exclusion just proved at
+both endpoints, every subset of the exchanges preserves
+distinctness, and a transposition of the two labels acts on
+surviving rows as the exchange. Thus \eqref{eq:inclusion}
+applies in the quotient.
+
+Only the first copy contributes to $F_{12}$ and $F_{123}$.
+Columns $a,b$ occur together in exactly rows $a,b$ by the
+identity blocks and symmetry. Of these only row $a$ meets
+column $c$. Hence $F_{123}$ is a signed third difference, and
+\[
+             F_{12}=\Delta_{U_1}(a,x;b,y)+\Delta_{U_2}(a,x;b,y)
+\]
+where $U_1,U_2$ are the other labels of the two rows.
+They agree on both colors at positions $1,\ldots,h-1$.
+Their one further label has color one at $h$ and at zero,
+respectively. For instance, at $n=7$ the two rows have patterns
+\[
+  \{0_0,1_0,1_1,2_0,2_1,3_0,3_1\},\qquad
+  \{0_0,0_1,1_0,1_1,2_0,2_1,3_0\},
+\]
+writing $i_\delta$ for $(i,\delta)$. With $a=0_0$ and
+$b=3_0$ removed we exchange $3_1$ for $0_1$.
+Thus in general the two rectangles differ by a single
+third difference. A common permutation of the labels gives any
+third difference, so by adding one we obtain $2\Delta_{U_1}$.
+Relabel again to obtain any doubled rectangle. Either sign
+therefore costs at most $13$ units for $\Gamma$ and $3+13$
+for $2\Delta$.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:width}]
+By \eqref{eq:residual} we can cancel the residual with
+$O(v^3dBL^7)=O(dBL^{10})$ units. The resulting counts are
+nonnegative and balanced, so we can pair actual rows.
+
+Dividing the total order by $2n$, the starting matrices give
+$4d$, each copy of \eqref{eq:unit} adds $2b$ and each final
+unit adds $4B$. Both increments are divisible by eight.
+The width is therefore four times an odd integer $d'$ with
+\[
+          d'\ll d+dL^4b+dB^2L^{10}\ll B^2L^{14},
+\]
+since $d\ll L^4$. This proves the theorem.
+\end{proof}
+
+\section{Choosing a prime divisor}\label{sec:test}
+
+Take $m$ odd in $[X,2X]$ and put $\LL=\log X$. Use the
+parameters in \eqref{eq:powers}. Let $R$ run over powers of
+two with
+\[
+               \exp(\LL^{9/10})\le R,\qquad 2R\le X^{1/10}.
+\]
+Write $\PP_R$ for the primes in $(R,2R]$ congruent to
+$1\bmod M$. Put
+\[
+          N_R=X/R,\qquad Y_R=R^{1/100},\qquad
+                       H_R=\lfloor Y_R/\LL^4\rfloor .
+\]
+When $R$ is fixed we omit the subscripts. In particular
+$Y,H$ exceed every fixed power of $\LL$ uniformly in $R$.
+
+Suppose $r\in\PP_R$ divides $m$. Set $n=m/r$, so
+$N/2\le n\le2N$. Use the same interval of primes for all $n$
+in a block of length $H$, putting
+\[
+          z=H\lfloor n/H\rfloor,\qquad I_z=[z-4H,z-3H).
+\]
+It suffices to find primes $p,e$ such that
+\begin{equation}\label{eq:test}
+       p\in I_z,\qquad Y<e\le2Y,\qquad Me\mid w=2n-1-p .
+\end{equation}
+Indeed, set $L=De$ and $Q=w/L$. Then $g\mid Q$ and
+$u=w-n=n-1-p$ is odd with $3H\le u\le5H-2$.
+Also $p=w-2u-1$ and $w\le4X$. Since $L/u\gg D\LL^4$
+and $gG^2=(\log\log X)^{o(1)}$, all the size conditions of
+Theorem~\ref{thm:width} hold uniformly. Its bound gives
+\[
+               d'\ll B^2(2DY)^{14}\le R^{1/3}
+\]
+for large $X$. In particular $d'B/2<r$, so the addition of
+widths in Section~\ref{sec:widths} gives $H(8m)$.
+
+\section{Removing the divisor condition}\label{sec:divisor}
+
+Put
+\[
+              \PP=\bigcup_R\PP_R,\qquad
+              \mu=\sum_{r\in\PP}\frac1r .
+\]
+We will find a divisor $r\in\PP$ for which $n=m/r$ satisfies
+\eqref{eq:test}, for all but $O(X/\mu)$ odd $m$ in $[X,2X]$.
+There are two averages. At a fixed $R$ we average over $n$ to
+remove the condition $e\mid w$. This leaves a count of primes in
+a short interval. We then average this count over the prime
+divisors of $m$.
+
+For the first average write $N=N_R$, $Y=Y_R$, $H=H_R$.
+Let $\varphi$ denote Euler's totient function. Put
+$\lambda(p)=\log p$ for $p$ prime and $\lambda(p)=0$ otherwise.
+Let $\mathcal E$ be the primes in $(Y,2Y]$ and put
+$\rho=\sum_{e\in\mathcal E}1/e\asymp1/\log Y$ by the prime
+number theorem. With $z=H\lfloor n/H\rfloor$ and $w=2n-1-p$,
+put
+\[
+\begin{aligned}
+ F_R(n)&=\frac{\varphi(M)}{H\rho}
+       \sum_{p\in I_z}\lambda(p)\ind_{M\mid w}
+                  \sum_{e\in\mathcal E}\ind_{e\mid w},\\
+ f_R(n)&=\frac{\varphi(M)}H
+       \sum_{\substack{p\in I_z\\p\equiv 2n-1\bmod M}}\lambda(p).
+\end{aligned}
+\]
+Thus $F_R(n)>0$ precisely when \eqref{eq:test} has a solution,
+since the primes $e$ are odd. All estimates below are uniform
+in the chosen scales.
+
+\begin{lemma}\label{lem:remove}
+For every fixed $A>0$,
+\[
+        \sum_{N/2\le n\le 2N}|F_R(n)-f_R(n)|^2
+                           \ll_A N\LL^{-A}.
+\]
+\end{lemma}
+
+\begin{proof}
+Take all blocks $[z,z+H)$ meeting $[N/2,2N]$, with $z$ a
+multiple of $H$. On the cyclic group of order $16H$ put
+\[
+ \Delta_z(j)=\ind_{M\mid z+j}
+          \sum_{e\in\mathcal E}\left(\ind_{e\mid z+j}-1/e\right)
+                       \qquad(2H\le j<7H)
+\]
+and put $\Delta_z(j)=0$ elsewhere. We use the unnormalized
+Fourier transform. For each frequency $\xi$ we claim that
+\begin{equation}\label{eq:fourth}
+       \mathbb E_z|\widehat\Delta_z(\xi)|^4\ll Y^2 ,
+\end{equation}
+where we average over the blocks.
+
+Fix $z/H$ modulo $M$. For each $j$ the first indicator is now
+constant. As the blocks in this class run in order, the
+contribution of $e$ to $\widehat\Delta_z(\xi)$ has period $e$
+and mean zero over a period, since $(HM,e)=1$. Its absolute value
+is at most two, since $5H<e$. In the fourth power a term in
+which some prime occurs just once has mean zero over a full
+period by the Chinese remainder theorem. Only $O(Y^2)$ tuples
+have no such prime. Each period is at most $(2Y)^4$ and each
+class contains $\gg N/(HM)$ blocks. The total error from
+incomplete periods is therefore $O(Y^8HM/N)=o(1)$, since
+$Y\le X^{1/1000}$ and $N\ge X^{9/10}$. This proves
+\eqref{eq:fourth}. Summing over frequencies gives
+\[
+    \mathbb E_z\max_\xi|\widehat\Delta_z(\xi)|^2
+      \le\left(\sum_\xi\mathbb E_z|\widehat\Delta_z(\xi)|^4\right)^{1/2}
+      \ll Y\sqrt H .
+\]
+
+Put $a_z(i)=\lambda(z+i)$ for $-4H\le i<-3H$ and zero elsewhere
+on the same group. For $n$ in the block we have
+\[
+ \frac{H\rho}{\varphi(M)}(F_R(n)-f_R(n))
+       =(a_z*\Delta_z)(2(n-z)-1).
+\]
+Indeed $w-z=2(n-z)-1-i$ lies in $[2H,7H)$ for these $i$.
+The $H$ output positions are distinct modulo $16H$. By Parseval
+the sum of squares of the right hand side on the block is
+$\ll H\LL^2\max_\xi|\widehat\Delta_z(\xi)|^2$. Thus
+\[
+ \frac1N\sum_{N/2\le n\le2N}|F_R(n)-f_R(n)|^2
+          \ll\frac{\varphi(M)^2\LL^2Y}{\rho^2H^{3/2}}
+          \ll_A\LL^{-A},
+\]
+since $H\asymp Y/\LL^4$ and $Y$ exceeds every fixed power of
+$\LL$.
+\end{proof}
+
+\subsection{A second moment on multiples}
+Write $g_R(n)=f_R(n)-1$. In expanding the square of a sum over
+divisors of $m$, we will need a bound for $g_R(m/r)$ when a
+second prime divides $m/r$.
+
+\begin{lemma}\label{lem:multiples}
+Let $d$ be one or a prime at most $X^{1/10}$. If
+$K\asymp X/(Rd)$, then
+\[
+                    \sum_{K\le k\le2K}|g_R(dk)|^2\ll K ,
+\]
+with the constant depending only on the comparison constants.
+\end{lemma}
+
+\begin{proof}
+It suffices to bound the second moment of $f_R(dk)$. For each
+$k$ enlarge the sum in its definition to all $\lambda(dk-j)$
+with
+\[
+             3H\le j\le5H,\qquad j\equiv1-dk\bmod M .
+\]
+Fix a class $k=k_0+Ml$. The shifts $j$ form a progression of
+$U\ll H/M$ terms. After multiplication by $(\varphi(M)/H)^2$,
+the diagonal terms contribute $O(M\LL^2/H)=o(1)$ per $k$.
+
+For distinct shifts $j,j'$ apply \cite[Lemma~5.1]{Y} to
+\[
+             dMl+dk_0-j,\qquad dMl+dk_0-j' .
+\]
+The interval for $l$ has length $T=K/M$ with $\log T\asymp\LL$,
+and the values are $\asymp X/R$, hence larger than $T^{1/100}$.
+The product of the leading coefficients times the determinant
+is $(dM)^3(j-j')$. Since $dM$ has at most two distinct prime
+factors, restoring the two logarithms gives
+\[
+ \sum_{\substack{K\le k\le2K\\ k\equiv k_0\bmod M}}
+       \lambda(dk-j)\lambda(dk-j')
+       \ll \frac K M \prod_{\substack{\ell\mid j-j'\\\ell>2}}
+                          (1+4/\ell)
+\]
+over primes $\ell$. The odd prime divisors of $j-j'$ are
+exactly those of the difference of the progression indices.
+For a fixed index at most $2U/h$ other indices differ from it
+by a multiple of $h$. Expanding the product over squarefree
+divisors, its sum over ordered pairs of distinct indices is
+therefore at most
+\[
+                    2U^2\prod_{\ell>2}(1+4/\ell^2)\ll U^2 .
+\]
+Summing over the $M$ classes and multiplying by
+$(\varphi(M)/H)^2$ gives the result.
+\end{proof}
+
+\section{Divisors of different sizes}\label{sec:separate}
+
+Suppose $r\in\PP_R$, $s\in\PP_S$ and $m=rsk$. If $S\ge R^{300}$
+then $H_S\gg R^3/\LL^4$. This lets us average $g_S(rk)$ over
+$r$ while keeping $s$ fixed. In particular $g_R(sk)$ is
+constant in this average.
+
+\subsection{A sum over primes}
+We first record the estimate we need for the primes $r$.
+We give the details to specify how large the frequency must be
+for a given saving.
+
+\begin{lemma}\label{lem:twist}
+For every fixed $A>0$ and $\LL^{A+12}\le|\tau|\le X^2$,
+\[
+                 \sum_{r\in\PP_R}r^{i\tau}\ll_A R\LL^{-A}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\chi$ be a Dirichlet character modulo $M$ and $\Lambda$
+the von Mangoldt function. For $y\in\mathbb Z+1/2$, $y\asymp R$, take
+$b=1+1/\log R$ and $T=\LL^{A+10}$. Truncated Perron inversion
+gives
+\[
+ \sum_{n\le y}\Lambda(n)\chi(n)n^{i\tau}
+   =\frac1{2\pi i}\int_{b-iT}^{b+iT}
+       -\frac{L'}{L}(z-i\tau,\chi)\frac{y^z}{z}\,dz
+       +O(y\LL^2/T).
+\]
+Indeed outside $[y/2,2y]$ the error is
+$\ll y^b T^{-1}\sum_{n\ge1}(\log n)n^{-b}\ll y\LL^2/T$.
+Inside this interval it is
+$\ll\LL\sum_{y/2\le n\le2y}\min(1,y/(T|n-y|))\ll y\LL^2/T$.
+
+Put $\eta=c\LL^{-2/3}(\log\LL)^{-1/3}$ with $c>0$ sufficiently
+small. Move the segment to $\Re z=1-\eta$. The heights of
+$z-i\tau$ in the rectangle have absolute value between
+$|\tau|/2$ and $3X^2$. At every such height $t$ the disk of
+radius $5\eta$ about $1+2\eta+it$ is free of zeros by
+\cite[Theorem~1.1]{Kh}, since $M\le\LL$. It also misses the
+pole for the principal character.
+
+On these disks $|L(u,\chi)|\le X^{O(1)}$, by partial summation
+from $\sum_{n\le v}\chi(n)=c_\chi v+O(M)$, where $c_\chi$ is
+the mean over a period. Here one separates $c_\chi u/(u-1)$
+before continuing the integral to $\Re u>0$. At the center the
+Euler product gives a logarithm of absolute value at most
+$\log\zeta(1+2\eta)$. By Borel--Carath\'eodory this branch of
+$\log L$ is $O(\LL)$ on the disk of radius $4\eta$. Cauchy's
+estimate gives $L'/L\ll\LL/\eta\ll\LL^2$ on the disk of radius
+$3\eta$, covering the required strip.
+
+The horizontal integrals are $\ll y\LL^2/T$ and the new vertical
+integral is $\ll y^{1-\eta}\LL^2\log T$. Since
+$\eta\log R\gg\LL^{7/30}(\log\LL)^{-1/3}$, the sum is
+$\ll_A R\LL^{-A}$. Take differences at half-integers to obtain
+the same bound on every initial segment of $(R,2R]$. Average
+over characters, discard the proper prime powers at cost
+$O(\sqrt R\LL^2)$ and apply partial summation with $1/\log n$.
+\end{proof}
+
+\subsection{Averaging over the smaller prime}
+\begin{lemma}\label{lem:separate}
+Suppose $S\ge R^{300}$, $s\in\PP_S$ and $K=X/(RS)$. For every
+fixed $A>0$,
+\[
+ \sum_{K/4\le k\le2K}
+    \left|\sum_{\substack{r\in\PP_R\\X\le rsk\le2X}}
+                 g_S(rk)\right|^2\ll_A KR^2\LL^{-A}.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $k\equiv d\bmod M$. Since $r\equiv1\bmod M$, the residue
+tested in $f_S(rk)$ is always $2d-1\bmod M$. For real $x>0$ put
+\[
+ G_d(x)=\ind_{[X/s,2X/s]}(x)
+     \left(\frac{\varphi(M)}{H_S}
+       \sum_{\substack{p\in[z-4H_S,z-3H_S)\\p\equiv2d-1\bmod M}}
+                          \lambda(p)-1\right),
+       \qquad z=H_S\lfloor x/H_S\rfloor .
+\]
+Thus the inner sum is $\sum_{r\in\PP_R}G_d(rk)$. We have
+$\|G_d\|_\infty\ll M\LL$ and for every interval $I$ and fixed
+$C>0$,
+\begin{equation}\label{eq:primitive}
+                   \int_I G_d(x)\,dx\ll_C N_S\LL^{-C}.
+\end{equation}
+Indeed on consecutive full blocks inside $I\cap[X/s,2X/s]$
+the prime intervals are consecutive as well. The integral
+there is $\varphi(M)$ times a single weighted prime count
+minus the interval length. Use Siegel--Walfisz~\cite{SW} at
+the two endpoints, both $\asymp N_S$, since $2d-1$ is odd
+and $M$ is a power of two. The two partial blocks cost
+$O(H_SM\LL)$.
+
+Write
+\[
+                 \widehat G_d(\tau)=
+                 \int_0^\infty G_d(x)x^{-i\tau}\frac{dx}{x}.
+\]
+On $|\tau|\le\LL^{B_0}$ this is $\ll_{B_0,C}\LL^{-C}$ for fixed
+$B_0,C>0$, by partial integration in \eqref{eq:primitive} with
+a larger exponent. By Plancherel its squared integral over
+$\mathbb R$ is $O(M^2\LL^2)$. For $|\tau|>X^2$, integration
+on the $O(N_S/H_S)$ constant pieces gives
+\[
+          |\widehat G_d(\tau)|\ll
+                   \frac{N_SM\LL}{H_S|\tau|}.
+\]
+Thus the squared integral on this tail is
+$\ll (N_SM\LL/(XH_S))^2\ll_C\LL^{-C}$ for every fixed $C$,
+since $N_S\le X$ and $H_S$ exceeds every fixed power of $\LL$.
+
+By Plancherel in $\log x$,
+\[
+ \int_0^\infty\left|\sum_{r\in\PP_R}G_d(rx)\right|^2\frac{dx}{x}
+  =\frac1{2\pi}\int_{\mathbb R}|\widehat G_d(\tau)|^2
+                 \left|\sum_{r\in\PP_R}r^{i\tau}\right|^2d\tau
+  \ll_A R^2\LL^{-A}.
+\]
+For the middle range $\LL^{B_0}\le|\tau|\le X^2$ use
+Lemma~\ref{lem:twist} with exponent $A+4$ and $B_0=A+16$.
+On the other two ranges use the trivial bound for the prime sum.
+
+For each $r$, the values $G_d(rk)$ and $G_d(rx)$ can differ
+for $x\in[k,k+1)$ on at most $O(1+N_S/H_S)$ such unit
+intervals, one for each possible boundary. By Cauchy--Schwarz
+over $r$, the sum over $k$ of the integrals of the squared
+difference of the sums is
+\[
+           \ll R^2(1+N_S/H_S)M^2\LL^2
+           \ll_A KR^2\LL^{-A},
+\]
+since $N_S=RK$ and $H_S\gg R^3/\LL^4$. On the intervals in
+question $dx\ll K\,dx/x$. We obtain the claimed bound for
+one residue class. Summing over $d$ costs a factor $M$, which
+we absorb by increasing $A$.
+\end{proof}
+
+\section{Counting the orders}\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Siegel--Walfisz~\cite{SW} and partial summation,
+\[
+        \mu=\frac{\tfrac1{10}\log\log X+O(1)}{\varphi(M)}
+                         =(\log\log X)^{1-o(1)} .
+\]
+Indeed the double logarithms of the lower and upper endpoints
+of the prime range are $\tfrac9{10}\log\log X+O(1)$ and
+$\log\log X+O(1)$, respectively. Among odd $m$ in $[X,2X]$
+the number of prime divisors in $\PP$ has mean $\mu+o(1)$
+and variance at most $\mu+o(1)$. To see this, count odd
+multiples of $r$ or of two distinct primes $r,s$ with error
+$O(1)$ each. There are at most $X^{1/5}$ ordered pairs.
+Thus all but $O(X/\mu)$ of these $m$ have at least $\mu/2$
+such divisors.
+
+We claim that
+\begin{equation}\label{eq:divisormoment}
+ \sum_{\substack{X\le m\le2X\\m\text{ odd}}}
+      \left|\sum_R\sum_{\substack{r\in\PP_R\\r\mid m}}g_R(m/r)
+      \right|^2\ll X\mu .
+\end{equation}
+The diagonal terms contribute $\ll X\mu$ by
+Lemma~\ref{lem:multiples} with $d=1$. Take distinct $r\in\PP_R$
+and $s\in\PP_S$ with $R\le S$ and write $m=rsk$. For
+$S<R^{300}$ the absolute contribution of this pair is
+$\ll X/(rs)$ by Cauchy--Schwarz and Lemma~\ref{lem:multiples}
+with $d=s,r$. For each $r$ the reciprocal sum over all primes
+from $R$ to $2R^{300}$ is bounded by an absolute constant.
+This gives another $O(X\mu)$.
+
+For $S\ge R^{300}$ fix $s$ and sum over $r$ first, retaining
+the signs. With $K=X/(RS)$ the contribution is
+\[
+       \sum_{\substack{K/4\le k\le2K\\k\text{ odd}}}
+              g_R(sk)
+            \sum_{\substack{r\in\PP_R\\X\le rsk\le2X}}g_S(rk).
+\]
+By Cauchy--Schwarz and Lemmas~\ref{lem:multiples}
+and~\ref{lem:separate} this is $\ll KR\LL^{-4}$, using three
+dyadic intervals for $k$ and exponent eight in the latter lemma.
+Summing over at most $2S$ choices of $s$ and $O(\LL^2)$ pairs
+of scales costs $o(X)$. This proves \eqref{eq:divisormoment}.
+
+Finally Lemma~\ref{lem:remove} and Cauchy--Schwarz give
+\[
+ \sum_{\substack{X\le m\le2X\\m\text{ odd}}}
+    \sum_R\sum_{\substack{r\in\PP_R\\r\mid m}}
+         |F_R(m/r)-f_R(m/r)|
+      \ll \LL^{-2}\sum_R|\PP_R|N_R\ll X\mu\LL^{-2}.
+\]
+Outside $O(X/\mu)$ exceptions, the inner sum in
+\eqref{eq:divisormoment} has absolute value at most $\mu/8$,
+the sum of the absolute replacement errors is at most $\mu/8$,
+and the divisor count is at least $\mu/2$. For every remaining
+$m$ we have
+\[
+              \sum_R\sum_{\substack{r\in\PP_R\\r\mid m}}
+                   F_R(m/r)\ge\mu/4 .
+\]
+Some divisor therefore gives \eqref{eq:test}, proving $H(8m)$.
+
+For general $m=2^a u$ with $u$ odd, $H(8u)$ implies $H(8m)$
+by tensoring with a Sylvester matrix of order $2^a$. There are
+$O(\sqrt X\log X)$ integers $m\le X$ with $u<\sqrt X$. For each
+$a$ sum the odd estimate over dyadic intervals up to $X/2^a$
+meeting $[\sqrt X,X]$. Their double logarithms are comparable
+to $\log\log X$ and their lengths sum to $O(X/2^a)$. Summing
+over $a$ gives at most $X(\log\log X)^{-1+o(1)}$ exceptions up
+to $X$. Taking $X=x/8$ gives $D(x)\ge x/8-o(x)$.
+\end{proof}
+
+\section*{Acknowledgment of AI assistance}
+OpenAI's ChatGPT and Codex were used extensively to develop the
+matrix construction and counting argument, search the literature,
+draft the manuscript and check the proofs. Python was used to check
+finite examples of the constructions.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\bibitem{F64}
+P.~Farrell,
+\href{https://hexagonmath.org/2612.09452v1}{Hadamard orders after
+Young: almost all multiples of 64, prime targets, explicit bounds,
+and a formal verification of Young's theorem},
+Hexagon 2612.09452v1 (2026).
+
+\bibitem{F16}
+P.~Farrell,
+\href{https://hexagonmath.org/2612.09468v1}{Real Hadamard matrices
+at almost all multiples of sixteen}, Hexagon 2612.09468v1 (2026).
+
+\bibitem{Kh}
+T.~Khale,
+\href{https://doi.org/10.1093/qmath/haae010}{An explicit
+Vinogradov--Korobov zero-free region for Dirichlet $L$-functions},
+\emph{Q. J. Math.} \textbf{75} (2024), 299--332.
+
+\bibitem{K}
+A.~Kolpakov,
+\href{https://hexagonmath.org/2612.00445v3}{Hadamard orders in
+short intervals}, Hexagon 2612.00445v3 (2026).
+
+\bibitem{Paley}
+R.~E.~A.~C.~Paley,
+\href{https://doi.org/10.1002/sapm1933121311}{On orthogonal
+matrices}, \emph{J. Math. Phys.} \textbf{12} (1933), 311--320.
+
+\bibitem{SW}
+T.~Tao,
+\href{https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-multiplicative-number-theory/}%
+{254A, Notes 2: Complex-analytic multiplicative number theory},
+lecture notes, 9 December 2014, Exercise~64.
+
+\bibitem{V}
+H.~Verma,
+\href{https://arxiv.org/abs/2612.27940v1}{Skew and symmetric
+Hadamard matrices with a prescribed odd part},
+arXiv:2612.27940v1 (2026).
+
+\bibitem{Y}
+C.~Young,
+\href{https://hexagonmath.org/2612.08633v1}{A positive lower
+density of real Hadamard orders}, Hexagon 2612.08633v1 (2026).
+\end{thebibliography}
+\end{document}

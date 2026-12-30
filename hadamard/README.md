@@ -6,6 +6,7 @@ papers on Hexagon, and a survey of the literature.
 | Folder | Contents |
 |---|---|
 | [survey](survey/README.md) | Literature survey through 19 December 2026, its bibliography, the table of orders and the script that rechecks it |
+| [references](references/README.md) | Core reference set: the Hadamard papers by Young, Kline and Diakin, with what each cites from the others |
 | [two-pair](two-pair/TwoPair/README.md) | Lean development for the two-pair criterion, with the [paper](two-pair/paper/README.md), an unposted draft on products and the [Python searches](two-pair/search/README.md) |
 | [orders-after-young](orders-after-young/paper/README.md) | Both versions of Hadamard orders after Young as deposited |
 | [sixteen](sixteen/paper/README.md) | The note on multiples of sixteen as deposited |

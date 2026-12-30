@@ -1,0 +1,591 @@
+\documentclass[10pt]{article}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}\pdfgentounicode=1
+\fi
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,hmargin=1in,top=0.84in,bottom=0.86in]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{url}
+\def\UrlBreaks{\do\_\do-\do/\do.}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Skew Hadamard difference sets in abelian groups of small rank},
+ pdfauthor={Jeffery Kline}}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\DeclareTextSymbol{\textsection}{OMS}{120}\DeclareTextSymbolDefault{\textsection}{OMS}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\review}[1]{\textcolor{red!70!black}{\textsf{[review: #1]}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\bG}{\bar G}
+\newcommand{\leg}[1]{\bigl(\tfrac{#1}{p}\bigr)}
+\newcommand{\Pj}{\mathbb P}
+\linespread{1.05}
+\setlength{\emergencystretch}{1.2em}
+\title{Skew Hadamard difference sets\\in abelian groups of small rank}
+\author{Jeffery Kline}
+\date{Version 0.2.0, 9 December 2026\quad\small\href{https://doi.org/10.5281/zenodo.25017372}{doi:10.5281/zenodo.25017372}\\[3pt]\small First public release and DOI: 8 December 2026 (version 0.1.0)}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A skew Hadamard difference set in an abelian group $G$ of odd order $v$ is a set $D$ such that $G$ is the disjoint union of $D$, $-D$ and $\{0\}$, and every nonzero element of $G$ is a difference of exactly $(v-3)/4$ ordered pairs of elements of $D$. Paley's construction gives one in every elementary abelian group of order $p^m$ with $p\equiv3\pmod4$ and $m$ odd, and it has been conjectured since at least 1997 that no other abelian group contains one. We prove the following. First, the only abelian $p$-groups of rank at most five that contain a skew Hadamard difference set are $C_p$, $C_p^3$ and $C_p^5$; in rank five the proof uses the exponent bound of Chen, Xiang and Sehgal. Second, for every $s\ge2$ and every prime $p\equiv3\pmod4$, the group $C_{p^s}^2\times C_p^{2s-1}$ contains none. Third, every abelian group of order $p^7$ that contains one is elementary abelian; $p^7$ is the smallest order at which the conjecture was open. Fourth, a non-elementary abelian $p$-group of rank six that contains one is $C_{p^2}^3\times C_p^3$, $C_{p^3}^2\times C_{p^2}\times C_p^3$ or $C_{p^3}^2\times C_{p^2}^3\times C_p$; this result uses the equal-factor theorem of Camion and Mann. A criterion in every rank also excludes $C_{p^2}^k\times C_p$ for every $k\ge2$. The proofs express the function that is $1$ on $-D$, $-1$ on $D$ and $0$ at $0$ through Legendre symbols on $G/pG$, with one sign for each cyclic subgroup of the character group, and use the congruences that integrality imposes on these signs. In ranks four to six, Euler's criterion turns the congruences into linear conditions on a polynomial over $\mathbb F_p$ that encodes the signs, and they remove every pair of terms that could make the sum of the squared signs nonzero; the same argument applies to the signs of the characters that are trivial on some of the cyclic factors. For the family, divisibility and Parseval's identity fix the absolute value of the order-$p$ part off a subspace, and a final count yields an integer whose square is $p^{2s-1}$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let $G$ be a nontrivial abelian group of odd order $v$. A \emph{skew Hadamard difference set} (SHDS) in $G$ is a subset $D\subseteq G$ such that $G$ is the disjoint union of $D$, $-D$ and $\{0\}$, and every nonzero element of $G$ is a difference $d-d'$ of exactly $(v-3)/4$ ordered pairs $(d,d')\in D\times D$. Then $|D|=(v-1)/2$, and $\lambda=(v-3)/4$ is an integer, so $v\equiv3\pmod4$. If $G$ is a $p$-group of order $p^m$, this forces $p\equiv3\pmod4$ and $m$ odd. The \emph{rank} of an abelian $p$-group is its number of cyclic factors, that is, $\dim_{\F_p}G/pG$. We write $C_n$ for the cyclic group of order $n$, so that $C_{p^s}^2\times C_p^{2s-1}$ has rank $2s+1$ and order $p^{4s-1}$.
+
+Paley's construction \cite{paley} takes $D$ to be the set of nonzero squares of the field $\F_q$, $q=p^m\equiv3\pmod4$; it gives an SHDS in the additive group $C_p^m$ for every prime $p\equiv3\pmod4$ and every odd $m$. It has been conjectured since at least 1997 \cite[Conjecture~4.3]{js} that these are the only abelian groups that contain an SHDS; see the open-problem statements by Momihara \cite{momihara}, Egan, Kotsireas, London and \'O~Cath\'ain \cite{egan} and Garcia \cite{garcia} discussed in Section~\ref{sec:earlier}. We prove the following cases of this conjecture.
+
+\subsection{Results}\label{sec:results}
+
+\begin{theorem}[rank at most four]\label{th:rank4}
+Let $p$ be a prime and let $G$ be an abelian $p$-group of rank at most four. If $G$ contains a skew Hadamard difference set, then $G\cong C_p$ or $G\cong C_p^3$ (and $p\equiv3\pmod4$).
+\end{theorem}
+
+Both groups do contain one, by Paley's construction. Johnsen \cite{johnsen} and Camion and Mann \cite{cm} proved that an abelian group that contains an SHDS has order $p^m$ with $p\equiv3\pmod4$ and $m$ odd, so it is a $p$-group. With that theorem, Theorem~\ref{th:rank4} holds for all abelian groups: an abelian group of rank at most four that contains an SHDS is $C_p$ or $C_p^3$. The non-elementary groups of rank at most four left after the Chen--Xiang--Sehgal exponent bound (Section~\ref{sec:earlier}) are $C_{p^s}^3\times C_{p^{s-1}}$ with $s\ge2$; Theorem~\ref{th:rank4} excludes all of them.
+
+\begin{theorem}[a family of rank $2s+1$]\label{th:family}
+For every $s\ge2$ and every prime $p\equiv3\pmod4$, the group $C_{p^s}^2\times C_p^{2s-1}$ contains no skew Hadamard difference set.
+\end{theorem}
+
+Each of these groups has exponent $p^s$ and order $p^m$ with $m=4s-1$, which is the smallest order the Chen--Xiang--Sehgal bound allows for that exponent.
+
+\begin{theorem}[rank five]\label{th:rank5}
+Let $p\equiv3\pmod4$ and let $G$ be an abelian $p$-group of rank five and order $p^{2\alpha+1}$, with cyclic factors of orders $p^{a_1}\ge\dots\ge p^{a_5}$. If $a_1+a_4\le\alpha-1$, then $G$ contains no skew Hadamard difference set. In particular, for every odd $s\ge3$ and every $1\le t\le s$, the group $C_{p^s}^3\times C_{p^t}^2$ contains none.
+\end{theorem}
+
+The group $C_{p^s}^3\times C_{p^t}^2$ has exponent $p^s$ and order $p^m$ with $m=3s+2t$. When $2t<s-1$ the exponent bound already excludes it; when $2t=s-1$ it lies on the boundary $m=4s-1$, as $C_{p^3}^3\times C_p^2$ does; and when $2t>s-1$ it lies strictly above the boundary, for example $C_{p^3}^3\times C_{p^2}^2$ of order $p^{13}$ and the homocyclic groups $C_{p^s}^5$.
+
+\begin{theorem}[rank six]\label{th:rank6}
+Let $p\equiv3\pmod4$ and let $G$ be an abelian $p$-group of rank six and order $p^{2\alpha+1}$, with cyclic factors of orders $p^{a_1}\ge\dots\ge p^{a_6}$. Suppose that one of the following holds:
+\begin{enumerate}
+\item[(a)] $a_1+a_2\le\alpha-1$;
+\item[(b)] $a_1+a_4+a_5\le\alpha-1$;
+\item[(c)] $a_1+a_3\le\alpha-1$ and $a_3+a_4+a_5\le\alpha-1$.
+\end{enumerate}
+Then $G$ contains no skew Hadamard difference set. In particular $C_{p^2}^5\times C_p$, of order $p^{11}$, and the four groups $C_{p^4}^3\times C_p^3$, $C_{p^4}^2\times C_{p^2}^3\times C_p$, $C_{p^3}^4\times C_{p^2}\times C_p$ and $C_{p^3}^3\times C_{p^2}^3$, of order $p^{15}$, contain none.
+\end{theorem}
+
+Theorems~\ref{th:rank5} and~\ref{th:rank6} are cases of a criterion that applies in every rank (Proposition~\ref{prop:G}). Of the five groups named in Theorem~\ref{th:rank6}, the two of exponent $p^4$ lie on the boundary $m=4s-1$, and the other three lie strictly above it. Each condition is needed for some group: $C_{p^2}^5\times C_p$ satisfies only (a), $C_{p^4}^3\times C_p^3$ only (b), and $C_{p^4}^2\times C_{p^2}^3\times C_p$ only (c).
+
+\begin{corollary}[order $p^7$]\label{cor:p7}
+For every prime $p$, every abelian group of order $p^7$ that contains a skew Hadamard difference set is elementary abelian.
+\end{corollary}
+
+For $p\equiv3\pmod4$ the elementary abelian group $C_p^7$ does contain one, and for other $p$ there is none, since $p^7\not\equiv3\pmod4$. Order $p^7$ is the smallest order at which the conjecture was open: the exponent bound of Chen, Xiang and Sehgal excludes every exponent $p^s$ with $s\ge2$ when $m<4s-1$, and so every non-elementary group of order $p^m$ with $m\le5$. At order $p^7$ it leaves the exponent $p^2$; there the equal-factor theorem of Camion and Mann (Section~\ref{sec:earlier}) excludes $C_{p^2}\times C_p^5$, and the two groups $C_{p^2}^3\times C_p$ and $C_{p^2}^2\times C_p^3$ remain. Theorem~\ref{th:rank4} and Theorem~\ref{th:family} (with $s=2$) settle them. Five groups of order $p^{11}$ and exponent $p^3$ lie on the boundary of the bound and have equal top factors; of these $C_{p^3}^3\times C_{p^2}$ is covered by Theorem~\ref{th:rank4}, $C_{p^3}^2\times C_p^5$ by Theorem~\ref{th:family}, and $C_{p^3}^3\times C_p^2$ by Theorem~\ref{th:rank5}. Theorem~\ref{th:rank5b} settles $C_{p^3}^2\times C_{p^2}^2\times C_p$; $C_{p^3}^2\times C_{p^2}\times C_p^3$ remains open (Section~\ref{sec:open}).
+
+\begin{corollary}[two orders per exponent]\label{cor:twoorders}
+Let $s\ge2$. If an abelian $p$-group of rank at most six and exponent $p^s$ contains a skew Hadamard difference set, then its order is $p^{4s-1}$ or $p^{4s+1}$.
+\end{corollary}
+
+Corollary~\ref{cor:twoorders} uses the exponent bound of Chen, Xiang and Sehgal; the proof is in Section~\ref{sec:rank6}.
+
+The congruences behind Theorems~\ref{th:rank5} and~\ref{th:rank6} still apply after some cyclic factors of $G$ are set aside (Proposition~\ref{prop:Q}). With the exponent bound this settles rank five, and with the equal-factor theorem it leaves three groups in rank six.
+
+\begin{theorem}[rank five]\label{th:rank5b}
+Let $p$ be a prime and let $G$ be an abelian $p$-group of rank five. If $G$ contains a skew Hadamard difference set, then $G\cong C_p^5$ (and $p\equiv3\pmod4$).
+\end{theorem}
+
+Paley's construction gives one in $C_p^5$. The proof uses the exponent bound; a second proof uses the equal-factor theorem instead (Section~\ref{sec:quot}). Theorem~\ref{th:rank5b} implies Theorem~\ref{th:rank5}. Its main step, Corollary~\ref{cor:R4}, excludes every group of rank $r\ge4$ with $a_1+a_5+\dots+a_r\le\alpha-1$, for instance $C_{p^2}^4\times C_p$ of order $p^9$ and $C_{p^3}^2\times C_{p^2}^2\times C_p$ of order $p^{11}$.
+
+\begin{theorem}[rank at most six]\label{th:rank6b}
+If an abelian $p$-group of rank at most six contains a skew Hadamard difference set, then it is elementary abelian or it is one of $C_{p^2}^3\times C_p^3$, $C_{p^3}^2\times C_{p^2}\times C_p^3$ and $C_{p^3}^2\times C_{p^2}^3\times C_p$, of orders $p^9$, $p^{11}$ and $p^{13}$.
+\end{theorem}
+
+The proof uses the equal-factor theorem of Camion and Mann (Section~\ref{sec:earlier}), which we cite through Salazar-Lazaro and have not compared with the original; no other result of this paper depends on it. Proposition~\ref{prop:Q} excludes none of the three groups that remain. In every rank, Corollary~\ref{cor:family2} excludes $C_{p^2}^k\times C_p$ for all $k\ge2$.
+
+\subsection{Earlier work and credit}\label{sec:earlier}
+
+\paragraph{Existence and order.} Paley's sets \cite{paley} give an SHDS in every elementary abelian group of order $p^m$ with $p\equiv3\pmod4$ and $m$ odd. Johnsen \cite{johnsen} and Camion and Mann \cite{cm} showed that every abelian group that contains an SHDS has such an order.
+
+\paragraph{The exponent bound.} Chen, Xiang and Sehgal \cite{cxs} proved that if $G$ has order $p^m$ and exponent $p^s$ with $s\ge2$, then $m\ge4s-1$. The two largest cyclic factors of $G$ have equal order; Salazar-Lazaro attributes this \emph{equal-factor theorem} to Camion and Mann \cite{cm} (\cite[Proposition~2.10]{sl}, \cite[Proposition~3.0.8]{slthesis}), and \cite[Theorem~1.2]{sl} lists it with the exponent bound. (The full texts of \cite{cxs} and \cite{cm} were not openly accessible at the time of writing; we quote the exponent bound as stated in \cite[Theorem~4.4]{js} and \cite[Theorem~1.1]{dwx}, and the equal-factor theorem from \cite{sl}.) This bound has two consequences that we record because they overlap with Theorem~\ref{th:rank4}.
+
+\begin{itemize}
+\item \emph{Rank at most three already follows.} A group of rank $r$ and exponent $p^s$ has order at most $p^{rs}$. If $s\ge2$ then $rs\ge m\ge4s-1$, so $r\ge4$. Hence an abelian $p$-group of rank at most three that contains an SHDS has exponent $p$, so it is $C_p^m$ with $m\le3$ odd: $C_p$ or $C_p^3$. The rank-$\le3$ part of Theorem~\ref{th:rank4} is therefore due to Chen, Xiang and Sehgal; we reprove it in Section~\ref{sec:thm1} from our own lemmas.
+\item \emph{Rank four leaves one family.} For $r=4$ and $s\ge2$ we need $4s-1\le m\le4s$ with $m$ odd, so $m=4s-1$ and $G\cong C_{p^s}^3\times C_{p^{s-1}}$. What is new in Theorem~\ref{th:rank4} is that none of these groups, $s\ge2$, contains an SHDS.
+\end{itemize}
+
+The groups of Theorem~\ref{th:family}, and all five groups of order $p^{11}$ and exponent $p^3$, also lie exactly on the boundary $m=4s-1$. Theorems~\ref{th:rank5} and~\ref{th:rank6} and Lemma~\ref{lem:A} also apply to groups strictly above it. Figure~\ref{fig:status} shows, for orders up to $p^{15}$, which groups the earlier theorems exclude, which the results of this paper exclude in addition, and which remain.
+
+\begin{figure}[t]
+\centering
+\newcommand{\Old}{\ensuremath{\cdot}}
+\newcommand{\New}{\ensuremath{\scriptstyle\blacksquare}}
+\newcommand{\Prp}{\ensuremath{\scriptstyle\square}}
+\newcommand{\Opn}{\ensuremath{\circ}}
+\newcommand{\Qmk}{\ensuremath{\scriptstyle\blacklozenge}}
+\begin{tabular}{lccccc}
+\toprule
+& \multicolumn{5}{c}{order}\\
+\cmidrule(lr){2-6}
+rank & $p^7$ & $p^9$ & $p^{11}$ & $p^{13}$ & $p^{15}$\\
+\midrule
+at most 3 & \Old & \Old & \Old & \Old & \Old\\
+4 & \New & \Old & \New & \Old & \New\\
+\cmidrule(lr){1-6}
+5 & \New & \Qmk & \New\ \Qmk & \New\ \Qmk & \New\New\New\ \Qmk\\
+6 & \Old & \Opn & \New\ \Opn & \Qmk\ \Opn & \New\New\New\New\ \Qmk\\
+at least 7 & -- & \Opn & \New\ \Opn\Opn\Opn & \Qmk\ $8\times$\Opn & \New\Prp\Qmk\ $16\times$\Opn\\
+\midrule
+excluded here & 2 & 1 & 5 & 4 & 13\\
+remaining & \textbf{0} & 2 & 4 & 9 & 16\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\small \New\ excluded by Theorems~\ref{th:rank4} to~\ref{th:rank6}\qquad \Prp\ by Proposition~\ref{prop:G}\qquad \Qmk\ by Proposition~\ref{prop:Q}\qquad \Opn\ by no result here\par}
+\caption{Non-elementary abelian $p$-groups of order $p^m$, $7\le m\le15$, by rank, for every prime $p\equiv3\pmod4$; each square, diamond or circle is one group that the earlier results do not exclude. A dot means that earlier results (the exponent bound of Chen, Xiang and Sehgal and the equal-factor theorem of Camion and Mann) exclude every group of that rank and order; these results also settle the orders $p^3$ and $p^5$. A dash means there is no such group. Rows of rank at most five contain no remaining group (Theorems~\ref{th:rank4} and~\ref{th:rank5b}), and the rank-four square recurs at every order $p^{4s-1}$. In rank six three groups remain in all (Theorem~\ref{th:rank6b}). The hollow square is $C_{p^2}^7\times C_p$. \texttt{code/status\_map.py} reproduces the counts.}\label{fig:status}
+\end{figure}
+
+\paragraph{Necessary conditions.} Salazar-Lazaro \cite{sl,slthesis} derived necessary conditions for generalized skew Hadamard difference sets, which include the case $p\equiv1\pmod4$, in the groups $C_{p^2}^{2\beta+1}\times C_p$ (Propositions~1.7, 9.1 and 9.2 of \cite{sl}), and left open whether elements of the group ring satisfying them exist \cite[p.~134]{slthesis}. For $\beta=1$ the group is $C_{p^2}^3\times C_p$ of order $p^7$, the case $s=2$ of Theorem~\ref{th:rank4}: for $p\equiv3\pmod4$ it contains no SHDS. We do not address whether his equations have integral solutions, the case $p\equiv1\pmod4$, or $\beta\ge2$.
+
+\paragraph{The problem is open.} The conjecture is old: Jungnickel and Schmidt \cite[Conjecture~4.3]{js} recorded it in 1997 as ``a longstanding open conjecture''. We have not found where it was first stated. Momihara \cite{momihara} states ``Can one find a skew Hadamard difference set in a nonelementary abelian group?'' as Problem~23 and notes that one counterexample would give infinitely many. The survey of Egan, Kotsireas, London and \'O~Cath\'ain \cite{egan} restates it as Problem~14 (``If an abelian group contains a skew Hadamard difference set, must it be elementary abelian?''). Garcia \cite{garcia} writes that the conjecture is that an abelian group admits an SHDS if and only if it is elementary abelian, and remarks that, for $p$-groups, finding exponent bounds similar to that of \cite{cxs} ``seems particularly challenging''.
+
+\paragraph{The difference set repository.} Gordon's La Jolla Difference Set Repository \cite{gordon} lists difference sets with parameters $(2187,1093,546)$ as open in ten abelian groups of order $3^7$, among them $C_9^3\times C_3$ and $C_9^2\times C_3^3$. By Corollary~\ref{cor:p7} none of the ten contains a \emph{skew} one. The repository entries are for all difference sets with these parameters, so they stay open.
+
+\paragraph{Novelty.} The search for earlier work, which ran through 7 December 2026 and covered arXiv, Zenodo, OpenAlex, GitHub and the statements cited above, found no earlier statement of Theorems~\ref{th:rank4} to~\ref{th:rank6}, Proposition~\ref{prop:G} or Corollaries~\ref{cor:p7} and~\ref{cor:twoorders}. A search cannot show absence. The full texts of \cite{cxs}, \cite{johnsen} and \cite{cm} were not openly accessible at the time of writing. The survey of Jungnickel and Schmidt \cite{js} records the conjecture as open and states the exponent bound; it contains no rank result for skew Hadamard difference sets. A further search through 9 December 2026, which also covered aiXiv and Hexagon, found no earlier statement of Proposition~\ref{prop:Q}, Corollaries~\ref{cor:R4} and~\ref{cor:family2} or Theorems~\ref{th:rank5b} and~\ref{th:rank6b}. The release repository records the searches.
+
+\subsection{Method}
+
+The proofs use the following description of an SHDS, which restates known facts in a form suited to our arguments (Section~\ref{sec:model}). Let $G$ be an abelian $p$-group of order $p^{2\alpha+1}$ with an SHDS $D$, and let $f=1_{-D}-1_D$. Every nontrivial character $\chi$ has $\hat f(\chi)=\varepsilon_\chi p^{\alpha}g$ for a sign $\varepsilon_\chi=\pm1$ and a quadratic Gauss sum $g$ with $g^2=-p$, and Galois conjugation gives $\varepsilon_{\chi^u}=\leg{u}\varepsilon_\chi$. So there is one sign for each cyclic subgroup of the character group. Fourier inversion writes $f$ as a combination of Legendre symbols of the characters of order $p$, which live on the quotient $G/pG\cong\F_p^r$, plus terms from characters of larger order. Sums of $f$ over subgroups $U\le G$ are integers, and this gives congruences modulo $p$ on the sums of order-$p$ terms over the characters trivial on $U$ (Lemma~\ref{lem:R}). Section~\ref{sec:count} turns these congruences and Parseval's identity into a counting contradiction in two cases: no subspace of codimension one or two is allowed (that is, satisfies the hypothesis of Lemma~\ref{lem:R}), and an allowed one of codimension three forces all the sums to be $\pm p$. This already gives the bound $a_1+a_2\le\alpha+1$ on the two largest cyclic factors.
+
+For Theorems~\ref{th:rank4}, \ref{th:rank5} and~\ref{th:rank6} we use Euler's criterion $\leg{t}\equiv t^{(p-1)/2}\pmod p$ to turn the congruences into linear equations on the coefficients of the signs, viewed as a polynomial over $\F_p$ in the coordinates of the character group (Section~\ref{sec:poly}). They kill monomials of high degree, and then the sum of the squared signs, which equals $p^r-1\equiv-1\pmod p$, has no pair of monomials that can contribute to it. In rank six some monomials of high degree survive; we then use every coefficient of the congruences rather than the top one, and a bookkeeping of the surviving monomials gives a criterion in every rank (Proposition~\ref{prop:G}). The same criterion applies to the signs on the characters that are trivial on a set of cyclic factors of small total order, with the remaining factors in place of $G$ (Proposition~\ref{prop:Q}); with the exponent bound and the equal-factor theorem, respectively, this gives Theorems~\ref{th:rank5b} and~\ref{th:rank6b}. For Theorem~\ref{th:family}, Parseval's identity, divisibility and a count of orbits under multiplication by $1+p\Z$ force the order-$p$ sum to equal $\pm p^s$ off a subspace, and a final count gives an integer whose square is $p^{2s-1}$ (Section~\ref{sec:family}). Section~\ref{sec:p7} assembles Corollary~\ref{cor:p7}, Section~\ref{sec:open} lists what remains, and the Role of AI section describes the use of AI.
+
+\section{The sign model}\label{sec:model}
+
+Throughout, $p\equiv3\pmod4$ is a prime, $G$ is an abelian $p$-group of order $p^{2\alpha+1}$ ($\alpha\ge0$) and exponent $p^s$, and $D$ is an SHDS in $G$. Write $\leg{u}$ for the Legendre symbol, with $\leg{0}=0$, and $d=(p-1)/2$. Fix a primitive $p^s$-th root of unity $\zeta$ and put $\zeta_{p^j}=\zeta^{p^{s-j}}$ and $\zeta_p=\zeta_{p^1}$, so that $\zeta_{p^j}^{p^{j-1}}=\zeta_p$. Let
+\[ g=\sum_{a\in\F_p}\leg{a}\zeta_p^{a}.\]
+Since $p\equiv3\pmod4$, $\leg{-1}=-1$ and $g^2=\leg{-1}p=-p$. For $u$ prime to $p$ the automorphism $\sigma_u$ of $\Q(\zeta)$ with $\sigma_u(\zeta)=\zeta^u$ satisfies $\sigma_u(g)=\leg{u}g$.
+
+For a character $\chi$ of $G$ put $\hat h(\chi)=\sum_xh(x)\chi(x)$. Let $f=1_{-D}-1_D$, so $f(0)=0$ and $f(x)=\pm1$ for $x\ne0$. The group $\hat G$ of characters acts through $\chi\mapsto\chi^u$.
+
+\begin{proposition}[sign model]\label{prop:model}
+There are signs $\varepsilon_\chi\in\{\pm1\}$ for the nontrivial characters $\chi$ of $G$, and $\hat f(1)=0$, with the following properties.
+\begin{enumerate}
+\item[(a)] $\hat f(\chi)=\varepsilon_\chi p^{\alpha}g$ for $\chi\ne1$.
+\item[(b)] $\varepsilon_{\chi^u}=\leg{u}\varepsilon_\chi$ for every integer $u$ prime to $p$.
+\item[(c)] $f(ux)=\leg{u}f(x)$ for every integer $u$ prime to $p$ and every $x\in G$.
+\item[(d)] For a cyclic subgroup $C\le\hat G$ of order $p^j$ with generator $\chi$, and $x\in G$, define $\kappa_C(x)=0$ if $\chi(x)\notin\mu_p$, and $\kappa_C(x)=\varepsilon_\chi\leg{b}$ if $\chi(x)=\zeta_p^b$. This does not depend on the generator, and
+\[ p^{\alpha}f(x)=\sum_{j=1}^{s}p^{j-1}\Sigma_j(x),\qquad \Sigma_j(x)=\sum_{|C|=p^j}\kappa_C(x)\in\Z. \]
+\item[(e)] For a subgroup $U\le G$ put $\pi_Uf(x)=\sum_{u\in U}f(x+u)$ and $U^\perp=\{\chi:\chi|_U=1\}$. Then
+\[ p^{\alpha}\pi_Uf(x)=|U|\sum_{C\le U^\perp}p^{j_C-1}\kappa_C(x),\]
+where the sum is over the nontrivial cyclic subgroups $C$ of $\hat G$ contained in $U^\perp$, and $|C|=p^{j_C}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $\chi\ne1$. Summing $\chi$ over $G=D\sqcup(-D)\sqcup\{0\}$ gives $1+\hat D(\chi)+\overline{\hat D(\chi)}=0$. The difference set property in the group ring is $DD^{(-1)}=k+\lambda(G-1)$ with $k=(v-1)/2$ and $\lambda=(v-3)/4$, so $|\hat D(\chi)|^2=k-\lambda=(v+1)/4$. Write $\hat D(\chi)=-\tfrac12+it$ with $t$ real. Then $\tfrac14+t^2=(v+1)/4$, so $t=\pm\sqrt v/2$ and $\hat f(\chi)=\overline{\hat D(\chi)}-\hat D(\chi)=-2it=\mp i\sqrt v$. Since $v=p^{2\alpha+1}$, this is $\pm p^\alpha\, i\sqrt p$, and $g=\pm i\sqrt p$. Hence $\hat f(\chi)=\varepsilon_\chi p^\alpha g$ with $\varepsilon_\chi=\pm1$. For the trivial character $\hat f(1)=|{-D}|-|D|=0$.
+
+(b) As $f$ is integer valued, $\sigma_u(\hat f(\chi))=\hat f(\chi^u)$. By (a), $\sigma_u(\varepsilon_\chi p^\alpha g)=\leg{u}\varepsilon_\chi p^\alpha g$, and $p^\alpha g\neq0$.
+
+(c) $\widehat{f(u\,\cdot)}(\chi)=\hat f(\chi^{u^{-1}})=\leg{u^{-1}}\hat f(\chi)=\leg u\hat f(\chi)$ for every $\chi$ (using (b) for $\chi\neq1$), so the functions $f(u\,\cdot)$ and $\leg{u}f$ have the same Fourier transform.
+
+(d) Let $C=\langle\chi\rangle$ have order $p^j$ and replace $\chi$ by $\chi^u$ for $u\in(\Z/p^j)^*$. Then $b$ becomes $ub$ when $\chi(x)\in\mu_p$ and $\varepsilon$ becomes $\leg u\varepsilon$, so $\kappa_C$ is well defined. Write $\chi(x)=\zeta_{p^j}^{b}$. Fourier inversion is $f(x)=v^{-1}\sum_\chi\hat f(\chi)\overline{\chi(x)}$, and the generators of $C$ contribute
+\[ \varepsilon_\chi p^\alpha g\sum_{u\in(\Z/p^j)^*}\leg u\zeta_{p^j}^{-ub}. \]
+Write $u=u_0+pt$ with $1\le u_0\le p-1$ and $t\in\Z/p^{j-1}$. The sum over $t$ of $\zeta_{p^j}^{-ptb}$ is $p^{j-1}$ if $p^{j-1}\mid b$ and $0$ otherwise. If $b=p^{j-1}b'$, then $\zeta_{p^j}^{-u_0b}=\zeta_p^{-u_0b'}$, and $\sum_{u_0}\leg{u_0}\zeta_p^{-u_0b'}=\leg{-b'}g=-\leg{b'}g$. So the generators of $C$ contribute $-g^2\varepsilon_\chi p^{\alpha+j-1}\leg{b'}=p^{\alpha+j}\kappa_C(x)$ when $\chi(x)\in\mu_p$, and $0$ otherwise. Dividing by $v=p^{2\alpha+1}$ and multiplying by $p^\alpha$ gives (d). Each $\Sigma_j(x)$ is an integer, because the $\kappa_C(x)$ are.
+
+(e) Since $\sum_{u\in U}\overline{\chi(u)}=|U|\,[\chi\in U^\perp]$, we get $\pi_Uf(x)=\frac{|U|}{v}\sum_{\chi\in U^\perp}\hat f(\chi)\overline{\chi(x)}$. The subgroup $U^\perp$ contains either all generators of a cyclic $C$ or none, so the computation in (d) applies cyclic subgroup by cyclic subgroup.
+\end{proof}
+
+\paragraph{The order-$p$ part.} Put $\bG=G/pG\cong\F_p^r$, where $r$ is the rank, and let $\bG^*=\mathrm{Hom}(\bG,\F_p)$. A character of order $p$ is trivial on $pG$, so the characters of order dividing $p$ are $\chi_a(x)=\zeta_p^{a\cdot\bar x}$ for $a\in\bG^*$. For $a\ne0$ set $\varepsilon(a)=\varepsilon_{\chi_a}$ and $\varepsilon(0)=0$. By (b), $\varepsilon(ta)=\leg t\varepsilon(a)$ for $t\in\F_p^*$. The product $\varepsilon(a)\lambda_a(\bar x)=\varepsilon(a)\leg{a\cdot\bar x}$ depends only on the line $\F_p^*a$. For a subspace $W\le\bG^*$ let $\Pj(W)$ be its set of lines and
+\[ S_W(\bar x)=\sum_{\F_p^*a\in\Pj(W)}\varepsilon(a)\leg{a\cdot\bar x}\in\Z .\]
+Then $S_{\bG^*}(\bar x)=\Sigma_1(x)$ for every lift $x$ of $\bar x$. For $V\le\bG$, $V^\perp\le\bG^*$ is its annihilator.
+
+\section{Weights, lifts and the first counting lemmas}\label{sec:count}
+
+Write $G=\bigoplus_{i=1}^rC_{p^{a_i}}$ with $a_1\ge\dots\ge a_r\ge1$, with generators $e_i$, and let $\bar e_i$ be their images in $\bG$, which we use as coordinates on $\bG=\F_p^r$ and (dually) on $\bG^*$. Then $2\alpha+1=\sum a_i$ and the exponent is $p^{a_1}$. Let $T_k=\mathrm{span}\{\bar e_i:a_i\le k\}$, so $0=T_0\subseteq T_1\subseteq\dots\subseteq T_{a_1}=\bG$. The \emph{level} of a nonzero $v\in\bG$ is the least $k$ with $v\in T_k$; the level of $0$ is $0$. For a subspace $V\le\bG$ define its \emph{weight}
+\[ w(V)=\sum_{k=1}^{a_1}\dim\bigl(V/(V\cap T_{k-1})\bigr). \]
+Each summand is the dimension of the image of $V$ in $\bG/T_{k-1}$, so $w$ is monotone under inclusion. If $v_1,\dots,v_c\in\bG$ have levels $\ell_1,\dots,\ell_c$, then $w(\mathrm{span}(v_1,\dots,v_c))\le\sum\ell_j$: the $k$-th summand is at most the number of $j$ with $v_j\notin T_{k-1}$, that is, with $\ell_j\ge k$, and summing over $k$ gives $\sum\ell_j$.
+
+\begin{lemma}[lifts]\label{lem:lift}
+For every subspace $V\le\bG$ there is a subgroup $U\le G$ with $|U|\le p^{w(V)}$ whose image in $\bG$ is $V$. For such $U$, a character of order $p$ is trivial on $U$ if and only if it lies in $V^\perp$.
+\end{lemma}
+\begin{proof}
+Choose a basis $v_1,\dots,v_c$ of $V$ adapted to the flag $V\cap T_0\subseteq V\cap T_1\subseteq\cdots$, that is, each $V\cap T_k$ is spanned by some of the $v_j$. Then $\sum_j\mathrm{level}(v_j)=w(V)$, because the number of basis vectors of level $\ge k$ is $\dim V/(V\cap T_{k-1})$. If $v_j$ has level $\ell$, write $v_j=\sum_{i:a_i\le\ell}c_i\bar e_i$ with $0\le c_i<p$ and put $x_j=\sum c_ie_i$; then $p^\ell x_j=0$ and $x_j$ maps to $v_j$. The subgroup $U=\langle x_1,\dots,x_c\rangle$ has order at most $p^{\sum\ell_j}=p^{w(V)}$ and image $V$. A character of order $p$ factors through $\bG$, so it is trivial on $U$ if and only if it is trivial on the image $V$.
+\end{proof}
+
+\begin{lemma}[divisibility]\label{lem:R}
+Let $V\le\bG$ with $w(V)\le\alpha-1$. Then $S_{V^\perp}(\bar x)\equiv0\pmod p$ for every $\bar x\in\bG$. This holds in particular if $V=\mathrm{span}(v_1,\dots,v_c)$ with $\sum_j\mathrm{level}(v_j)\le\alpha-1$.
+\end{lemma}
+We call a subspace $V$ with $w(V)\le\alpha-1$ \emph{allowed}.
+\begin{proof}
+Take $U$ as in Lemma~\ref{lem:lift} and a lift $x$ of $\bar x$. By Proposition~\ref{prop:model}(e), with the cyclic subgroups of order $p$ in $U^\perp$ being the lines of $V^\perp$,
+\[ p^{\alpha}\pi_Uf(x)=|U|\bigl(S_{V^\perp}(\bar x)+p\,N\bigr),\qquad N=\sum_{j\ge2}p^{j-2}\sum_{|C|=p^j,\,C\le U^\perp}\kappa_C(x)\in\Z .\]
+With $|U|=p^u$, $u\le\alpha-1$, we get $S_{V^\perp}(\bar x)+pN=p^{\alpha-u}\pi_Uf(x)\equiv0\pmod p$, because $\pi_Uf(x)\in\Z$ and $\alpha-u\ge1$.
+\end{proof}
+
+\begin{lemma}[Parseval]\label{lem:parseval}
+Let $k\ge1$.
+\begin{enumerate}
+\item[(a)] If $a,a'$ are non-proportional linear forms on $\F_p^k$, then $\sum_{x\in\F_p^k}\leg{a(x)}\leg{a'(x)}=0$, and $\sum_x\leg{a(x)}^2=p^{k-1}(p-1)$.
+\item[(b)] Let $W\le\bG^*$ have dimension $k$. Then $\sum_{\bar x\in\bG}S_W(\bar x)^2=(p^k-1)p^{r-1}$, for every choice of signs.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The pair $(a(x),a'(x))$ is uniform on $\F_p^2$, each value taken $p^{k-2}$ times, so the first sum is $p^{k-2}\bigl(\sum_t\leg t\bigr)^2=0$. The second is the number of $x$ with $a(x)\ne0$.
+(b) Expand the square. By (a) on $\bG\cong\F_p^r$ the cross terms vanish, and each of the $(p^k-1)/(p-1)$ lines contributes $\varepsilon^2p^{r-1}(p-1)=p^{r-1}(p-1)$.
+\end{proof}
+
+\begin{lemma}[small codimension]\label{lem:codim}
+Let $V\le\bG$ have codimension $k$ and $w(V)\le\alpha-1$. Then $k\ge3$. If $k=3$, then $S_{V^\perp}(\bar x)=0$ for $\bar x\in V$ and $S_{V^\perp}(\bar x)=\pm p$ for $\bar x\notin V$.
+\end{lemma}
+\begin{proof}
+Since $w(\bG)=\sum_ia_i=2\alpha+1>\alpha-1$, $V\ne\bG$ and $k\ge1$. Put $W=V^\perp$, of dimension $k$. For $\bar x\in V$ every term vanishes. For $\bar x\notin V$, evaluation at $\bar x$ is a nonzero linear form on $W$, and the lines of $W$ on which it vanishes form $\Pj$ of a hyperplane. So exactly $(p^k-p^{k-1})/(p-1)=p^{k-1}$ terms of $S_W(\bar x)$ are $\pm1$ and the others are $0$. Since $p^{k-1}$ is odd, $S_W(\bar x)$ is odd, and it is divisible by $p$ by Lemma~\ref{lem:R}; hence $|S_W(\bar x)|\ge p$ at the $p^r-p^{r-k}$ points $\bar x\notin V$. Lemma~\ref{lem:parseval}(b) gives
+\[ (p^k-1)p^{r-1}=\sum_{\bar x}S_W^2\ \ge\ p^2(p^r-p^{r-k})=p^{r-k+2}(p^k-1).\]
+This forces $r-1\ge r-k+2$, that is, $k\ge3$, and for $k=3$ it is an equality, so $|S_W(\bar x)|=p$ at every $\bar x\notin V$.
+\end{proof}
+
+\begin{proposition}[the two largest factors]\label{prop:R2}
+Suppose $\alpha\ge1$. Then $G$ has rank at least $2$, and $a_1+a_2\le\alpha+1$.
+\end{proposition}
+\begin{proof}
+If $r=1$, take $V=0$: it has codimension $1$ and weight $0\le\alpha-1$, contradicting Lemma~\ref{lem:codim}. So $r\ge2$. Let $V=\mathrm{span}(\bar e_3,\dots,\bar e_r)$, of codimension $2$ (and $V=0$ if $r=2$). It has weight at most $a_3+\dots+a_r$. By Lemma~\ref{lem:codim} this weight is at least $\alpha$, so $a_1+a_2=2\alpha+1-\sum_{i\ge3}a_i\le\alpha+1$.
+\end{proof}
+
+\begin{remark}\label{rem:cxs}
+If the two largest factors are equal, $a_1=a_2=s$, as they are by the equal-factor theorem of Camion and Mann, Proposition~\ref{prop:R2} reads $2s\le\alpha+1$, that is, $m=2\alpha+1\ge4s-1$, the bound of Chen, Xiang and Sehgal. We have not compared the argument with the original proof.
+\end{remark}
+
+\section{\texorpdfstring{A Parseval lemma for $C_{p^a}\times C_p^r$}{A Parseval lemma}}\label{sec:lemmaA}
+
+\begin{lemma}\label{lem:A}
+Let $p\equiv3\pmod4$, $a\ge2$ and $r\ge1$. The group $C_{p^a}\times C_p^r$ contains no skew Hadamard difference set.
+\end{lemma}
+
+This is the case $a_2=1$ of the equal-factor theorem of Camion and Mann (Section~\ref{sec:earlier}). We give a short proof from the sign model, so that Corollary~\ref{cor:p7} does not depend on that theorem.
+
+\begin{proof}
+Suppose $D$ is an SHDS in $G=C_{p^a}\times C_p^r$ of order $p^{a+r}=p^{2\alpha+1}$, and use the notation of Section~\ref{sec:model}, with $e_1$ the generator of $C_{p^a}$. Then $\bG=\F_p^{r+1}$. The order $p^{a+r}$ is $\equiv3\pmod4$, so $a+r$ is odd, $a+r=2\alpha+1$, and $a\ge2$ gives $2\alpha\ge r+1$.
+
+Let $x\in G$ have first coordinate $x_1$ prime to $p$, and let $\chi$ be a character of order at least $p^2$. Since the other generators have order $p$, $\chi(e_i)^p=1$ for $i\ge2$, so $\chi$ has order $p^j\ge p^2$ only if $\chi(e_1)$ has order $p^j$. Now $px=px_1e_1$, so $\chi(x)^p=\chi(px)=\chi(e_1)^{px_1}$, which has order $p^{j-1}\ge p$ because $p\nmid x_1$. Hence $\chi(x)\notin\mu_p$, $\kappa_C(x)=0$ for every cyclic $C$ of order $\ge p^2$, and Proposition~\ref{prop:model}(d) gives $p^\alpha f(x)=\Sigma_1(x)=S_{\bG^*}(\bar x)$. As $f(x)=\pm1$, $|S_{\bG^*}(\bar x)|=p^\alpha$ at the $(p-1)p^r$ points $\bar x\in\F_p^{r+1}$ with $\bar x_1\ne0$. By Lemma~\ref{lem:parseval}(b) with $k=r+1$, $\sum_{\bar x}S_{\bG^*}(\bar x)^2=(p^{r+1}-1)p^r$. Therefore
+\[ (p^{r+1}-1)p^r\ \ge\ (p-1)p^r\cdot p^{2\alpha}\ \ge\ (p-1)p^{r}\cdot p^{r+1}\ \ge\ 2p^{2r+1}.\]
+But the left side is less than $p^{2r+1}$. This is a contradiction.
+\end{proof}
+
+\section{\texorpdfstring{The polynomial method and Theorems~\ref{th:rank4}, \ref{th:rank5} and~\ref{th:rank6}}{The polynomial method}}\label{sec:poly}
+
+Fix the coordinates $\bar e_i$, so that $\bG=\F_p^r$ and $\bG^*=\F_p^r$ with the dot product as pairing; we write $y$ for a point of $\bG^*$. Let $d=(p-1)/2$ and recall $d$ is odd and $2d=p-1$. Regard $\varepsilon:\bG^*=\F_p^r\to\F_p$ (reducing $\pm1$ modulo $p$) as a function, and let $\sum_ec_ey^e$ be its reduced polynomial, with every exponent $e_i\le p-1=2d$. For $m\ge0$ let $E_m$ be the homogeneous part of degree $m$, and write $|e|=\sum e_i$ and $\mathbf1=(1,\dots,1)$.
+
+\begin{lemma}[Euler]\label{lem:P1}
+Let $V\le\bG$ with $w(V)\le\alpha-1$, and $W=V^\perp$. Then $\sum_{y\in W}\varepsilon(y)\,y^\beta=0$ in $\F_p$ for every $\beta\in\Z_{\ge0}^r$ with $|\beta|=d$.
+\end{lemma}
+\begin{proof}
+Each line of $W$ has $p-1$ nonzero points, all giving the same term of $S_W$, so $\sum_{y\in W}\varepsilon(y)\leg{y\cdot\bar x}=(p-1)S_W(\bar x)\equiv-S_W(\bar x)\equiv0\pmod p$ by Lemma~\ref{lem:R}. By Euler's criterion $\leg t\equiv t^d$, so $\sum_{y\in W}\varepsilon(y)(y\cdot\bar x)^d=0$ for every $\bar x\in\F_p^r$ (both sides vanish at $y\cdot\bar x=0$). Expand $(y\cdot\bar x)^d=\sum_{|\beta|=d}\frac{d!}{\beta!}y^\beta\bar x^\beta$. The result is a polynomial in $\bar x$ with every exponent at most $d<p$ that vanishes on $\F_p^r$, so all its coefficients vanish; $d!/\beta!$ is a unit modulo $p$.
+\end{proof}
+
+\begin{lemma}[degrees]\label{lem:P2}
+$E_m=0$ unless $m\equiv d\pmod{2d}$. Hence $\varepsilon=\sum E_m$ with $m\in\{d,3d,\dots,(2r-1)d\}$.
+\end{lemma}
+\begin{proof}
+For $t\in\F_p^*$, $\varepsilon(ty)=t^d\varepsilon(y)$ because $\leg t=t^d$. Both $\sum c_et^{|e|}y^e$ and $\sum c_et^dy^e$ are reduced polynomials representing the same function, so $c_e(t^{|e|}-t^d)=0$ for all $t$. Taking $t$ a generator of $\F_p^*$ gives $c_e=0$ unless $|e|\equiv d\pmod{p-1}$. Also $|e|\le2dr$.
+\end{proof}
+
+\begin{lemma}[summation]\label{lem:P3}
+For $\gamma\in\Z_{\ge0}^r$, $\sum_{y\in\F_p^r}y^\gamma=(-1)^r$ if every $\gamma_i$ is a positive multiple of $p-1$, and $0$ otherwise. Hence a polynomial in $y$ of total degree less than $2dr$ sums to $0$ over $\F_p^r$, and one of degree at most $2dr$ sums to $(-1)^r$ times the coefficient of $y^{2d\mathbf1}$.
+\end{lemma}
+\begin{proof}
+The sum factors over coordinates, and $\sum_{t\in\F_p}t^k$ equals $-1$ if $k>0$ and $(p-1)\mid k$, and $0$ otherwise (for $k=0$ it is $p=0$). A monomial of degree $<2dr$ has an exponent that is $0$ or not a positive multiple of $2d$; in degree exactly $2dr$ only $y^{2d\mathbf1}$ has all exponents positive multiples of $2d$.
+\end{proof}
+
+\begin{lemma}[kill lemma]\label{lem:P4}
+Let $c\ge0$ and let $I_1,\dots,I_c\subseteq\{1,\dots,r\}$ be index sets, $X_j=\mathrm{span}\{\bar e_i:i\in I_j\}$. Assume that $w(\mathrm{span}(v_1,\dots,v_c))\le\alpha-1$ for all $v_j\in X_j$. Put $M=(2r-1-2c)d$ and assume $E_m=0$ for all $m>M$. Then $c_e=0$ for every $e\le2d\mathbf1$ with $|e|=M$ for which
+\[ 2d\mathbf1-e=\beta+\gamma_1+\dots+\gamma_c\quad\text{with }\beta,\gamma_j\in\Z_{\ge0}^r,\ |\beta|=d,\ \operatorname{supp}\gamma_j\subseteq I_j,\ |\gamma_j|=2d. \]
+\end{lemma}
+\begin{proof}
+Let $v_j\in X_j$, $V=\mathrm{span}(v_j)$, $W=V^\perp=\{y:v_j\cdot y=0\ \forall j\}$. By Fermat, $1_W(y)=\prod_j\bigl(1-(v_j\cdot y)^{2d}\bigr)$ as functions on $\F_p^r$, also when the $v_j$ are dependent. By Lemma~\ref{lem:P1} for any $\beta$ with $|\beta|=d$,
+\[ 0=\sum_{y\in W}\varepsilon(y)y^\beta=\sum_{y\in\F_p^r}\prod_j\bigl(1-(v_j\cdot y)^{2d}\bigr)\sum_{m\le M}E_m(y)y^\beta .\]
+Expand. A term built from $E_m$ and a set $J$ of factors has degree $m+d+2d|J|\le M+d+2dc=2dr$, with equality only for $m=M$ and $J=\{1,\dots,c\}$. By Lemma~\ref{lem:P3} only that term survives, and
+\[ 0=\bigl[y^{2d\mathbf1}\bigr]\,E_M(y)\,y^\beta\prod_{j=1}^c(v_j\cdot y)^{2d}=\sum_{(\gamma_j)}\prod_{j}\frac{(2d)!}{\gamma_j!}\,v_j^{\gamma_j}\;c_{\,2d\mathbf1-\beta-\sum_j\gamma_j}, \]
+the sum over $\gamma_j\ge0$, $|\gamma_j|=2d$, $\operatorname{supp}\gamma_j\subseteq I_j$ (we put $c_e=0$ if some entry of $e$ is negative). Regard the right side as a polynomial in the coordinates $v_{j,i}$, $i\in I_j$. Each exponent is at most $2d=p-1$, so it is a reduced polynomial; it vanishes on all of $\prod_jX_j$, hence all its coefficients vanish. Distinct tuples $(\gamma_j)$ give distinct monomials, and the multinomial coefficients are units modulo $p$ since $2d<p$. So $c_{2d\mathbf1-\beta-\sum\gamma_j}=0$ for every admissible $(\beta,\gamma_j)$.
+\end{proof}
+
+\begin{lemma}[top coefficient]\label{lem:P5}
+$\sum_{y\in\F_p^r}\varepsilon(y)^2=-1$ in $\F_p$. Consequently, $\varepsilon$ cannot satisfy either of the following. (i) $\varepsilon=\sum_{m\le m_0}E_m$ with $2m_0<2dr$. (ii) $\varepsilon=\sum_{m\le m_0}E_m$ with $2m_0=2dr$, and there are no exponent vectors $e,e'$ with $c_e\ne0\ne c_{e'}$, $|e|=|e'|=m_0$ and $e+e'=2d\mathbf1$.
+\end{lemma}
+\begin{proof}
+$\varepsilon(y)^2=1$ for $y\neq0$ and $0$ at $0$, so the sum is $p^r-1\equiv-1$. Writing $\varepsilon^2=\sum c_ec_{e'}y^{e+e'}$ and applying Lemma~\ref{lem:P3}, the sum equals $(-1)^r$ times the sum of $c_ec_{e'}$ over pairs with every entry of $e+e'$ a positive multiple of $2d$. Such a pair has $|e+e'|\ge2dr$. In case (i) there are no such pairs, so the sum is $0\ne-1$. In case (ii) a pair has $|e|=|e'|=m_0$ and $|e+e'|=2dr$ with every entry $\ge2d$, which forces $e+e'=2d\mathbf1$; if no such pair has both coefficients nonzero, the sum is again $0\ne-1$.
+\end{proof}
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{th:rank4}}{Proof of the rank-four theorem}}\label{sec:thm1}
+
+Let $G$ be an abelian $p$-group of rank $r\le4$ with an SHDS. Then $p\equiv3\pmod4$ and $|G|=p^{2\alpha+1}$. If $\alpha=0$ then $G=C_p$. Suppose $\alpha\ge1$, so that Proposition~\ref{prop:R2} applies.
+
+\emph{Rank 1, 2, 3.} Rank $1$ is excluded by Proposition~\ref{prop:R2}, and so is rank $2$, since then $a_1+a_2=2\alpha+1>\alpha+1$. If $r=3$, then $a_3=2\alpha+1-a_1-a_2\ge\alpha$, so $a_1\ge a_2\ge a_3\ge\alpha$ and $a_1+a_2\ge2\alpha$. Together with $a_1+a_2\le\alpha+1$ this gives $\alpha\le1$, so $\alpha=1$, $a_1+a_2\le2$, and $G\cong C_p^3$.
+
+\emph{Rank 4, $a_2=1$.} Then $a_3=a_4=1$ and $a_1=2\alpha-2$, and Proposition~\ref{prop:R2} gives $2\alpha-1\le\alpha+1$, so $\alpha\le2$. Since $a_1\ge1$ we have $\alpha\ge2$, so $\alpha=2$ and $G\cong C_{p^2}\times C_p^3$, which Lemma~\ref{lem:A} excludes.
+
+\emph{Rank 4, $a_2\ge2$.} Proposition~\ref{prop:R2} gives $a_1\le\alpha+1-a_2\le\alpha-1$. Every $v\in\bG$ has level at most $a_1\le\alpha-1$, so every subspace of the form $\mathrm{span}(v)$ (and $V=0$) has weight at most $\alpha-1$ and Lemma~\ref{lem:P1} applies to it. Now $r=4$, $2dr=8d$.
+\begin{itemize}
+\item $c=0$, $M=7d$. The hypothesis on $E_m$, $m>7d$, holds by Lemma~\ref{lem:P2}. If $|e|=7d$ and $e\le2d\mathbf1$, then $\beta=2d\mathbf1-e$ has $|\beta|=d$. So $E_{7d}=0$.
+\item $c=1$, $I_1=\{1,2,3,4\}$, $M=5d$. If $|e|=5d$, $e\le2d\mathbf1$, then $\theta=2d\mathbf1-e$ has $|\theta|=3d$ and splits as $\beta+\gamma_1$ with $|\beta|=d$ and $|\gamma_1|=2d$. So $E_{5d}=0$.
+\end{itemize}
+Hence $\varepsilon=E_d+E_{3d}$, $m_0=3d$, and $2m_0=6d<8d$. This is case (i) of Lemma~\ref{lem:P5}, a contradiction. This proves Theorem~\ref{th:rank4}. \qed
+
+\begin{remark}\label{rem:A}
+The proof uses only the subspaces $0$ and the lines of $\bG$. These are the only allowed subspaces whenever $a_1\le\alpha-1$: a $2$-dimensional $V$ contains two independent vectors, and the level of the smaller is at least $a_4$ and that of the larger at least $a_3$ (the number of coordinates available at level $\le k$ is $\#\{i:a_i\le k\}$), so $w(V)\ge a_3+a_4=2\alpha+1-(a_1+a_2)\ge\alpha$ by Proposition~\ref{prop:R2}. So every rank-four group not already excluded produces the same system of congruences, the one used above, regardless of the exponents.
+\end{remark}
+
+\begin{remark}\label{rem:controls}
+The method gives no contradiction for elementary abelian groups, as it must, since Paley's sets exist there. As a check, for $C_3^3$ and $C_3^5$ the solution space over $\F_3$ of the congruences of Lemma~\ref{lem:R} is not totally isotropic. The computation is \texttt{code/poly\_screen.py}, with output in \texttt{evidence/poly\_screen\_p3.log}.
+\end{remark}
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{th:rank5}}{Proof of the rank-five theorem}}
+
+\begin{proof}[Proof of Theorem~\ref{th:rank5}]
+Suppose $G$ has an SHDS, and use the notation above with $r=5$, $2dr=10d$. Let $I=\{4,5\}$, $X_I=\mathrm{span}(\bar e_4,\bar e_5)$; every vector in $X_I$ has level at most $a_4$, and every vector in $\bG$ has level at most $a_1$. Since $a_1+a_4\le\alpha-1$, the weight of $\mathrm{span}(v)$ with $v\in\bG$ is at most $a_1\le\alpha-1$, and that of $\mathrm{span}(l,v)$ with $l\in X_I$, $v\in\bG$ is at most $a_4+a_1\le\alpha-1$.
+\begin{itemize}
+\item $c=0$, $M=9d$: $E_{9d}=0$ as in Section~\ref{sec:thm1}.
+\item $c=1$, $I_1=\{1,\dots,5\}$, $M=7d$: $|2d\mathbf1-e|=3d$, so $E_{7d}=0$.
+\item $c=2$, $I_1=I$, $I_2=\{1,\dots,5\}$, $M=5d$. For $|e|=5d$ put $\theta=2d\mathbf1-e$, $|\theta|=5d$. A decomposition $\theta=\beta+\gamma_1+\gamma_2$ as in Lemma~\ref{lem:P4} exists if and only if $\theta_4+\theta_5\ge2d$ (take $\gamma_1\le\theta$ supported on $\{4,5\}$ with $|\gamma_1|=2d$, then split the remaining $3d$ arbitrarily). So $c_e=0$ whenever $\theta_4+\theta_5\ge2d$, that is, whenever $e_4+e_5\le2d$. Hence $E_{5d}$ is supported on exponent vectors with $e_4+e_5>2d$.
+\end{itemize}
+So $\varepsilon=E_d+E_{3d}+E_{5d}$, $m_0=5d$, $2m_0=10d=2dr$. If $e,e'$ are in the support of $E_{5d}$ with $e+e'=2d\mathbf1$, then $(e+e')_4+(e+e')_5=4d$, while $e_4+e_5>2d$ and $e'_4+e'_5>2d$ give more than $4d$. So no such pair exists. This is case (ii) of Lemma~\ref{lem:P5}, a contradiction.
+
+For $G=C_{p^s}^3\times C_{p^t}^2$ with $s$ odd and $1\le t\le s$ we have $2\alpha+1=3s+2t$ and $a_1+a_4=s+t$, so $a_1+a_4\le\alpha-1$ if and only if $2s+2t\le3s+2t-3$, that is, $s\ge3$. For example $C_{p^3}^3\times C_p^2$ has $\alpha=5$ and $a_1+a_4=4$.
+\end{proof}
+
+\subsection{\texorpdfstring{A criterion in every rank and Theorem~\ref{th:rank6}}{A criterion in every rank}}\label{sec:rank6}
+
+In rank six the top surviving part need not vanish, and we use every coefficient of the kill identity instead of the top one. For $\zeta\in\Z_{\ge0}^r$ put $\mu(\zeta)=\sum_{y\in\F_p^r}\varepsilon(y)y^\zeta$. By Lemma~\ref{lem:P3},
+\[ \mu(\zeta)=(-1)^r\sum_ec_e\,[\,e+\zeta\in(2d\Z_{>0})^r\,].\tag{$\ast$}\]
+By Lemma~\ref{lem:P2}, $c_e\ne0$ only if $|e|=(2r-1-2c)d$ for some $c\in\{0,\dots,r-1\}$; we call $c$ the \emph{layer} of $e$.
+
+\begin{lemma}[moments]\label{lem:M}
+Let $I_1,\dots,I_c$ be subsets of $\{1,\dots,r\}$, let $X_j=\mathrm{span}\{\bar e_i:i\in I_j\}$, and assume that $w(\mathrm{span}(v_1,\dots,v_c))\le\alpha-1$ for all $v_j\in X_j$. Then $\mu(\beta+\gamma_1+\dots+\gamma_c)=0$ for all $\beta$ and $\gamma_1,\dots,\gamma_c$ in $\Z_{\ge0}^r$ such that $|\beta|=d$, each $\gamma_j$ is supported on $I_j$, and $|\gamma_j|=2d$.
+\end{lemma}
+\begin{proof}
+As in the proof of Lemma~\ref{lem:P4}, but without discarding terms,
+\[ 0=\sum_{y\in\F_p^r}\varepsilon(y)y^\beta\prod_{j=1}^c\bigl(1-(v_j\cdot y)^{2d}\bigr)=\sum_{J\subseteq\{1,\dots,c\}}(-1)^{|J|}\sum_{(\gamma_j)_{j\in J}}\prod_{j\in J}\frac{(2d)!}{\gamma_j!}v_j^{\gamma_j}\;\mu\Bigl(\beta+\sum_{j\in J}\gamma_j\Bigr),\]
+with $\operatorname{supp}\gamma_j\subseteq I_j$ and $|\gamma_j|=2d$. As a polynomial in the coordinates $v_{j,i}$, $i\in I_j$, it has every exponent at most $2d=p-1$ and vanishes on $\prod_jX_j$, so all its coefficients vanish. The monomial $\prod_{j\in J}v_j^{\gamma_j}$ determines $J$ (the $j$ with $\gamma_j\ne0$, since $|\gamma_j|=2d>0$) and each $\gamma_j$, and the multinomial coefficients are units. Taking $J=\{1,\dots,c\}$ gives the claim.
+\end{proof}
+
+For a list $b$ of nonnegative integers let $t_u(b)$ be the sum of its $u$ largest entries (all of them if $u$ exceeds its length, and $t_0(b)=0$). Write $a=(a_1,\dots,a_r)$ and, for $I\subseteq\{1,\dots,r\}$, $a_I=(a_i)_{i\in I}$ and $X_I=\mathrm{span}\{\bar e_i:i\in I\}$.
+
+\begin{lemma}[weights]\label{lem:W}
+If $v_1,\dots,v_u\in\bG$ and $l_1,\dots,l_j\in X_I$, then $w(\mathrm{span}(v_1,\dots,v_u,l_1,\dots,l_j))\le t_u(a)+t_j(a_I)$.
+\end{lemma}
+\begin{proof}
+Let $\pi_k:\bG\to\bG/T_{k-1}$, so that $w(V)=\sum_{k\ge1}\dim\pi_k(V)$, and $\dim\pi_k$ is subadditive. The image of $\mathrm{span}(v_1,\dots,v_u)$ has dimension at most $\min(u,\#\{i:a_i\ge k\})$, and the image of $\mathrm{span}(l_1,\dots,l_j)\subseteq X_I$ at most $\min(j,\#\{i\in I:a_i\ge k\})$. Summing over $k$ gives $t_u(a)$ and $t_j(a_I)$: $\sum_k\min(u,\#\{i:a_i\ge k\})$ counts the cells in the first $u$ rows of the Young diagram of $a$.
+\end{proof}
+
+Fix $I\subseteq\{1,\dots,r\}$ with $|I|=k$. For $c\ge0$ let
+\[ U_c=\max\{u\in\{0,\dots,c\}:\ t_u(a)+t_{c-u}(a_I)\le\alpha-1\},\]
+when this set is nonempty. Let $h\le r-1$ be the largest integer such that $U_0,\dots,U_h$ are all defined, and $c_0=\max\{c\le h:U_c=c\}$. (For $\alpha\ge1$, $U_0=0$, so $h$ and $c_0$ exist.)
+
+\begin{proposition}[a criterion in every rank]\label{prop:G}
+Let $p\equiv3\pmod4$ and let $G$ be an abelian $p$-group of rank $r$ and order $p^{2\alpha+1}$ with $\alpha\ge1$. Suppose that for some $I$
+\begin{enumerate}
+\item[(T)] $c_0+h+2\ge r$, and
+\item[(P)] $U_c+U_{c'}\ge r-1-k$ whenever $c_0<c\le c'\le h$ and $c+c'\le r-1$.
+\end{enumerate}
+Then $G$ contains no skew Hadamard difference set.
+\end{proposition}
+\begin{proof}
+Suppose $G$ has an SHDS.
+
+\emph{Step 0.} For $c_0<c\le h$ we have $U_c\le c-1$, so $u=U_c$ is also admissible for $c-1$ (as $t_{c-1-u}(a_I)\le t_{c-u}(a_I)$), and $U_{c-1}\ge U_c$. So $U$ is nonincreasing on $(c_0,h]$. For $c\le c_0$, $U_c=c$, since $t_c(a)\le t_{c_0}(a)\le\alpha-1$.
+
+\emph{Step 1.} We show by induction on $c\le h$: every $e$ of layer $c$ with $e_I:=\sum_{i\in I}e_i\le2d(k-c+U_c)$ has $c_e=0$. For $c\le c_0$ the condition reads $e_I\le2dk$, which always holds, so these layers vanish entirely. Fix such an $e$, put $u=U_c$, $j=c-u$ and $\theta=2d\mathbf1-e\ge0$, so $|\theta|=(2c+1)d$ and $\theta_I=2dk-e_I\ge2dj$. Choose $\gamma_1,\dots,\gamma_j\ge0$ supported on $I$ with $|\gamma_i|=2d$ and $\sum\gamma_i\le\theta$, and split the rest, of size $(2u+1)d$, into $u$ vectors of size $2d$ and a $\beta$ of size $d$. By Lemma~\ref{lem:W}, $j$ copies of $X_I$ and $u$ copies of $\bG$ span subspaces of weight at most $t_u(a)+t_j(a_I)\le\alpha-1$, so Lemma~\ref{lem:M} and ($\ast$) give
+\[ \sum_{e'}c_{e'}\,[\,e'+\theta\in(2d\Z_{>0})^r\,]=0.\]
+If $e'$ has layer $c'$ and contributes, then $|e'+\theta|=2dr+2d(c-c')$ and every entry is a positive multiple of $2d$, so $e'+\theta=2d\mathbf1+2d\delta$ with $\delta\ge0$, $|\delta|=c-c'$, and $c'\le c$. For $c'=c$, $e'=e$. For $c'\le c_0$, $c_{e'}=0$. For $c_0<c'<c$,
+\[ e'_I\le2dk+2d(c-c')-\theta_I=e_I+2d(c-c')\le2d(k-c'+U_c)\le2d(k-c'+U_{c'})\]
+by Step~0, so $c_{e'}=0$ by induction. Hence $c_e=0$.
+
+\emph{Step 2.} By Lemma~\ref{lem:P5}, $\sum_y\varepsilon^2=-1$, and by Lemma~\ref{lem:P3} it equals $(-1)^r\sum c_ec_{e'}$ over pairs with $e+e'\in(2d\Z_{>0})^r$. Let $e,e'$ be such a pair with $c_ec_{e'}\ne0$, of layers $c\le c'$. Then $|e+e'|=2dr+2dn$ with $n=r-1-c-c'\ge0$, so $c+c'\le r-1$. By Step~1, $c,c'>c_0$; if $c'>h$ then $c+c'\ge c_0+h+2\ge r$ by (T), which is impossible. So $c_0<c\le c'\le h$, and by Step~1, $e_I\ge2d(k-c+U_c)+1$ and $e'_I\ge2d(k-c'+U_{c'})+1$. But $e+e'=2d\mathbf1+2d\delta$ with $|\delta|=n$ gives $e_I+e'_I\le2d(k+n)$. Together, $U_c+U_{c'}<r-1-k$, contradicting (P). So there are no such pairs and $\sum_y\varepsilon^2=0\ne-1$.
+\end{proof}
+
+The prime enters only through $2d=p-1$, and (T) and (P) do not involve $p$. With $I=\emptyset$ and $r\le6$, condition $a_1+a_2\le\alpha-1$ gives $c_0\ge2$ and $h=r-1$, so (T) holds and (P) is vacuous. With $I=\emptyset$ in rank four (when $a_1\le\alpha-1$) and $I=\{4,5\}$ in rank five (when $a_1+a_4\le\alpha-1$), the hypotheses (T) and (P) hold, and Steps~1 and~2 reduce to the proofs of Theorems~\ref{th:rank4} and~\ref{th:rank5}, where all higher layers vanish at each step, so that Lemma~\ref{lem:P4} suffices.
+
+\begin{proof}[Proof of Theorem~\ref{th:rank6}]
+Apply Proposition~\ref{prop:G} with $r=6$. In case (a) take $I=\emptyset$: $U_c=c$ for $c\le2$, so $c_0\ge2$, $h=5$, (T) holds and (P) is vacuous. If (a) fails, then $U_c\le c-1$ for every $c\ge2$ and every $I$, since $U_c=c$ would need $t_c(a)\le\alpha-1$; in cases (b) and (c) we have $a_1\le\alpha-1$, so $U_1=1$ and $c_0=1$.
+
+(b) $I=\{4,5,6\}$, $k=3$. Since $a_1+a_4\le a_1+a_4+a_5\le\alpha-1$, $U_2\ge1$ and $U_3\ge1$; and $a_4+a_5+a_6\le a_1+a_4+a_5\le\alpha-1$ gives $U_4,U_5\ge0$, so $h=5$. (T) holds, and (P) asks $U_2+U_2\ge2$ and $U_2+U_3\ge2$, both true.
+
+(c) $I=\{3,4,5,6\}$, $k=4$. Since $a_1+a_3\le\alpha-1$, $U_2\ge1$; since $a_3+a_4+a_5\le\alpha-1$, $U_3\ge0$; so $h\ge3$ and (T) holds. (P) asks $U_2+U_2\ge1$ and $U_2+U_3\ge1$, both true.
+
+For the five groups, $\alpha=5$ for $(2,2,2,2,2,1)$ and $\alpha=7$ for the others: $(2,2,2,2,2,1)$ has $a_1+a_2=4$; $(4,4,4,1,1,1)$ has $a_1+a_4+a_5=6$; $(4,4,2,2,2,1)$ has $a_1+a_3=a_3+a_4+a_5=6$; and $(3,3,3,3,2,1)$, $(3,3,3,2,2,2)$ have $a_1+a_2=6$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:twoorders}]
+Let $G$ have rank $r\le6$, exponent $p^s$ with $s\ge2$, order $p^m$, and an SHDS. Then $m=2\alpha+1$ is odd, $m\ge4s-1$ by the exponent bound, and $a_1=s$. Suppose $m\ge4s+3$. Then $a_1+a_2\le2a_1=2s\le(m-3)/2=\alpha-1$. Rank at most four is impossible, since $m\le4s$. In rank five $a_1+a_4\le a_1+a_2\le\alpha-1$, contradicting Theorem~\ref{th:rank5}; in rank six, condition (a) of Theorem~\ref{th:rank6} holds. So $m\in\{4s-1,4s+1\}$.
+\end{proof}
+
+\begin{remark}\label{rem:rank6check}
+For $p=3$ the solution spaces of the congruences of Lemma~\ref{lem:R} for the five groups of Theorem~\ref{th:rank6} were computed exactly with \texttt{code/poly\_screen.py}, and those of the four groups of order $3^{15}$ again with an independently written program, \texttt{code/f3\_isotropy.py}. All five are totally isotropic, as Proposition~\ref{prop:G} predicts, and the controls $C_{p^4}^2\times C_{p^3}\times C_{p^2}\times C_p^2$, $C_{p^3}^3\times C_{p^2}\times C_p^2$, $C_{p^3}^2\times C_{p^2}^3\times C_p$, $C_{p^2}^3\times C_p^3$ and $C_{p^3}^2\times C_{p^2}\times C_p^3$ are not. The first two are nevertheless excluded by Proposition~\ref{prop:Q} (Remark~\ref{rem:Qiso}).
+\end{remark}
+
+\subsection{\texorpdfstring{Coordinate quotients and Theorems~\ref{th:rank5b} and~\ref{th:rank6b}}{Coordinate quotients and Theorems 5 and 6}}\label{sec:quot}
+
+For $S\subseteq\{1,\dots,r\}$ let $C=\{1,\dots,r\}\setminus S$, $r'=|C|$, $w(S)=\sum_{i\in S}a_i$, and $a_C=(a_i)_{i\in C}$ in nonincreasing order. The weight is subadditive, $w(V+V')\le w(V)+w(V')$, because each $\dim\pi_k$ is; and $w(X_S)\le w(S)$, because $X_S$ is spanned by the $\bar e_i$, $i\in S$, of levels $a_i$.
+
+\begin{proposition}[quotient criterion]\label{prop:Q}
+Let $p\equiv3\pmod4$ and let $G$ be an abelian $p$-group of rank $r$ and order $p^{2\alpha+1}$ with $\alpha\ge1$. Suppose that there are a set $S\subseteq\{1,\dots,r\}$ with $w(S)\le\alpha-1$ and a set $I\subseteq C$ such that conditions (T) and (P) of Proposition~\ref{prop:G} hold for the data $(a_C,\alpha-w(S),r',I)$ in place of $(a,\alpha,r,I)$. Then $G$ contains no skew Hadamard difference set.
+\end{proposition}
+
+For $S=\emptyset$ this is Proposition~\ref{prop:G}.
+
+\begin{proof}
+Suppose $G$ has an SHDS. Since $w(\{1,\dots,r\})=2\alpha+1>\alpha-1$, $C\neq\emptyset$, so $r'\ge1$. Put $\alpha'=\alpha-w(S)\ge1$. Identify $\{y\in\bG^*:y_S=0\}=X_S^\perp$ with $\F_p^{C}=\F_p^{r'}$ and let $\varepsilon'$ be the restriction of $\varepsilon$ to it. Then $\varepsilon'(0)=0$, $\varepsilon'(z)=\pm1$ for $z\neq0$, and $\varepsilon'(tz)=\leg t\varepsilon'(z)$ for $t\in\F_p^*$.
+
+Weights of subspaces of $X_C$ are computed with the flag $T_k\cap X_C=\mathrm{span}\{\bar e_i:i\in C,\ a_i\le k\}$, the flag of the parts $a_C$, since $V'\cap T_{k-1}=V'\cap(T_{k-1}\cap X_C)$ for $V'\le X_C$. Hence Lemma~\ref{lem:W} holds inside $X_C$ with $a_C$ in place of $a$: if $v_1,\dots,v_u\in X_C$ and $l_1,\dots,l_j\in X_I$, the span has weight at most $t_u(a_C)+t_j(a_I)$. Let $V'\le X_C$ with $w(V')\le\alpha'-1$ and $V=X_S+V'$. Then $w(V)\le w(S)+w(V')\le\alpha-1$, and $V^\perp=\{y:y_S=0,\ y_C\in V'^\perp\}$, where $V'^\perp$ is the annihilator in $\F_p^{C}$. Lemma~\ref{lem:P1} for $V$, with $\beta$ supported on $C$, gives
+\[ \sum_{z\in V'^\perp}\varepsilon'(z)z^\beta=0\qquad(\beta\in\Z_{\ge0}^{C},\ |\beta|=d). \]
+
+So $\varepsilon'$ on $\F_p^{r'}$, with the parts $a_C$ and the budget $\alpha'$, has every property used in Section~\ref{sec:poly}: Lemma~\ref{lem:P1} for subspaces of $X_C$ of weight at most $\alpha'-1$ (just shown); Lemma~\ref{lem:P2} with layers $c\in\{0,\dots,r'-1\}$ (its proof uses only $\varepsilon'(tz)=t^d\varepsilon'(z)$); Lemma~\ref{lem:P3} on $\F_p^{r'}$, with sign $(-1)^{r'}$; Lemma~\ref{lem:P5}, since $\sum_{z\in\F_p^{r'}}\varepsilon'(z)^2=p^{r'}-1\equiv-1$; and Lemma~\ref{lem:M} for $I_j\subseteq C$, since $1_{V'^\perp}(z)=\prod_j(1-(v_j\cdot z)^{2d})$ on $\F_p^{r'}$. The proof of Proposition~\ref{prop:G} uses nothing else about $\varepsilon$, $a$, $\alpha$ and $r$: Step~0 uses only the definitions of $U_c$, $h$, $c_0$ and the monotonicity of $t_u$; Step~1 uses Lemmas~\ref{lem:W}, \ref{lem:M} and~\ref{lem:P2} and the identity~($\ast$), which comes from Lemma~\ref{lem:P3}; Step~2 uses Lemmas~\ref{lem:P3} and~\ref{lem:P5}, (T) and (P). In particular it never uses $\sum_ia_i=2\alpha+1$, which fails for $(a_C,\alpha')$. Running it for $\varepsilon'$ with $(a_C,\alpha',r',I)$ gives $\sum_z\varepsilon'(z)^2=0\neq-1$, a contradiction.
+\end{proof}
+
+\begin{remark}\label{rem:Qdata}
+In the restricted run the data enter as follows: $U_c=\max\{u\le c:t_u(a_C)+t_{c-u}(a_I)\le\alpha'-1\}$ and $h\le r'-1$; Step~0 uses $t_c(a_C)\le t_{c_0}(a_C)\le\alpha'-1$; Step~1 uses $u$ copies of $X_C$ and $j$ copies of $X_I$, of weight at most $t_u(a_C)+t_j(a_I)\le\alpha'-1$, and $|2d\mathbf1-e|=(2c+1)d$ for $e$ of layer $c$, $|e|=(2r'-1-2c)d$; Step~2 uses $|e+e'|=2dr'+2dn$ with $n=r'-1-c-c'$, and (T), (P) with $r'$ and $k=|I|$. Only subadditivity of $w$ is used, and only for $X_S+V'$ with $V'\le X_C$.
+\end{remark}
+
+\begin{remark}\label{rem:Qiso}
+Remark~\ref{rem:rank6check} lists $C_{p^4}^2\times C_{p^3}\times C_{p^2}\times C_p^2$ and $C_{p^3}^3\times C_{p^2}\times C_p^2$ among the groups whose full solution space $K$ of the congruences at $p=3$ is not totally isotropic for $q(\varepsilon)=\sum_{\Pj(\bG^*)}\varepsilon^2$. Corollary~\ref{cor:R4} below excludes both, with $S$ the two factors $C_p$. There is no conflict. The restricted argument uses fewer congruences, but it evaluates a different quadratic form, $q_S(\varepsilon)=\sum_{\Pj(X_S^\perp)}\varepsilon^2$, which a genuine sign function also forces to be nonzero modulo $p$; it shows that $q_S$ vanishes on $K$, while $q$ does not. For $p=3$ the congruences used involve only the $40$ lines of $X_S^\perp\cong\F_3^4$; their solution space has dimension $20$ and is totally isotropic for $q_S$.
+\end{remark}
+
+\begin{corollary}[rank-four quotients]\label{cor:R4}
+Let $p\equiv3\pmod4$ and let $G$ have rank $r\ge4$ and order $p^{2\alpha+1}$. If $a_1+a_5+\dots+a_r\le\alpha-1$, equivalently $a_2+a_3+a_4\ge\alpha+2$, then $G$ contains no skew Hadamard difference set.
+\end{corollary}
+
+\begin{proof}
+Take $S=\{5,\dots,r\}$ and $I=\emptyset$, so $r'=4$, $a_C=(a_1,\dots,a_4)$ and $\alpha'=\alpha-w(S)\ge a_1+1\ge2$. With $I=\emptyset$, $u=0$ is admissible for every $c$, so $h=3$; and $t_1(a_C)=a_1\le\alpha'-1$ gives $U_1=1$, so $c_0\ge1$. Then $c_0+h+2\ge6\ge4$, which is (T), and (P) is vacuous, since $c>c_0$ forces $c+c'\ge4>r'-1$. Proposition~\ref{prop:Q} applies.
+\end{proof}
+
+For $r=4$ this is the case $a_1\le\alpha-1$ of Theorem~\ref{th:rank4}. In general its proof is the rank-four argument of Section~\ref{sec:thm1} run on $X_S^\perp$. For $r=5$ the condition is $a_1+a_5\le\alpha-1$, which the condition $a_1+a_4\le\alpha-1$ of Theorem~\ref{th:rank5} implies.
+
+\begin{proof}[Proof of Theorem~\ref{th:rank5b}]
+An SHDS needs $|G|=p^m\equiv3\pmod4$, so $p\equiv3\pmod4$ and $m=2\alpha+1$ is odd; as $m\ge5$, $\alpha\ge2$. Let the exponent be $p^s$. If $s=1$, then $G\cong C_p^5$. Let $s\ge2$, so $a_1=s$. By Corollary~\ref{cor:R4}, $a_1+a_5\ge\alpha$, that is, $a_5\ge\alpha-s$. The exponent bound of Chen, Xiang and Sehgal gives $m\ge4s-1$, that is, $\alpha\ge2s-1$, so $a_5\ge s-1$. If $a_5=s$, then $G=C_{p^s}^5$, $2\alpha=5s-1$, and $2s=a_1+a_5\ge\alpha$ gives $4s\ge5s-1$, so $s\le1$, a contradiction. So $a_5=s-1$. Then $\alpha\le a_1+a_5=2s-1$, so $\alpha=2s-1$, $m=4s-1$, and $a_2+a_3+a_4=m-a_1-a_5=2s$ with each $a_i\in\{s-1,s\}$. If $n$ of them equal $s$, then $3(s-1)+n=2s$, so $n=3-s$ and $s\le3$. For $s=2$, $n=1$ and $G=C_{p^2}^2\times C_p^3$, which Theorem~\ref{th:family} excludes. For $s=3$, $n=0$ and $G=C_{p^3}\times C_{p^2}^4$, with $\alpha=5$. Apply Proposition~\ref{prop:G} with $I=\{2,3,4,5\}$: $U_1=1$, since $t_1(a)=3\le4$; $U_2=0$, since $t_2(a)=5$ and $t_1(a)+t_1(a_I)=5$ exceed $4$ while $t_2(a_I)=4$ does not; $U_3$ is undefined, since $t_3(a_I)=6>4$. So $c_0=1$ and $h=2$; (T) reads $1+2+2\ge5$, and (P) asks only $U_2+U_2\ge r-1-k=0$.
+\end{proof}
+
+The equal-factor theorem gives a second proof, without the exponent bound. With $a_1=a_2=s$, the inequality $a_1+a_5\ge\alpha$ reads $2s+2a_5\ge2\alpha=2s+a_3+a_4+a_5-1$, that is, $a_3+a_4\le a_5+1$. As $a_3\ge a_4\ge a_5\ge1$, this forces $a_3=a_4=a_5=1$, so $G\cong C_{p^s}^2\times C_p^3$ with $\alpha=s+1$; Proposition~\ref{prop:R2} gives $2s\le s+2$, so $s=2$, and Theorem~\ref{th:family} excludes $C_{p^2}^2\times C_p^3$.
+
+\begin{corollary}\label{cor:family2}
+For every $k\ge2$ and every prime $p$, the group $C_{p^2}^k\times C_p$ contains no skew Hadamard difference set.
+\end{corollary}
+
+\begin{proof}
+Its order $p^{2k+1}$ is $\equiv3\pmod4$ only if $p\equiv3\pmod4$; then $\alpha=k$, $a=(2^k,1)$, $r=k+1$. Use $I=\emptyset$.
+
+$k$ odd, $S=\emptyset$ (Proposition~\ref{prop:G}): $t_u(a)=2u$ for $u\le k$, so $U_c=\min(c,q)$ with $q=(k-1)/2$, $c_0=q$, $h=k$. (T): $q+k+2\ge k+1$. (P) is vacuous: $c,c'\ge q+1$ gives $c+c'\ge k+1>r-1$.
+
+$k$ even, $S=\{k+1\}$ (the factor $C_p$): $w(S)=1\le k-1$, $\alpha'=k-1$, $a_C=(2^k)$, $r'=k$. Now $U_c=\min(c,q')$ with $q'=(k-2)/2$, $c_0=q'$, $h=k-1$. (T): $q'+k+1\ge k$. (P) is vacuous: $c,c'\ge k/2$ gives $c+c'\ge k>r'-1$. Proposition~\ref{prop:Q} applies.
+\end{proof}
+
+For $k=2,3$ the groups have rank at most four, and $k=5$ is Theorem~\ref{th:rank6}(a). With $I=\emptyset$, for $k$ odd the choice $S=\{k+1\}$ fails, and for $k$ even the choice $S=\emptyset$ fails, at (P) with $c=c'=(k-1)/2$ and $c=c'=k/2$ respectively.
+
+\begin{proof}[Proof of Theorem~\ref{th:rank6b}]
+Ranks at most four are Theorem~\ref{th:rank4} and rank five is Theorem~\ref{th:rank5b}. Let $G$ have rank six, an SHDS, order $p^m$ and exponent $p^s$. Then $p\equiv3\pmod4$ and $m=2\alpha+1$ is odd, so $s\ge2$ (the group $C_p^6$ has even $m$). By the equal-factor theorem $a_1=a_2=s$; Proposition~\ref{prop:R2} gives $m\ge4s-1$ (Remark~\ref{rem:cxs}), and if $m\ge4s+3$, Theorem~\ref{th:rank6}(a) applies. So $m=4s\mp1$, $\alpha-s\in\{s-1,s\}$, and $a_3+a_4+a_5+a_6=2(\alpha-s)+1$.
+
+If $a_5+a_6\le\alpha-1-s$, Corollary~\ref{cor:R4} applies. Otherwise $a_5+a_6\ge\alpha-s$; since $a_5+a_6\le a_3+a_4$ and the four parts sum to $2(\alpha-s)+1$, we get $a_5+a_6=\alpha-s$ and $a_3+a_4=\alpha-s+1$. Then $(a_3-a_5)+(a_4-a_6)=1$ with both terms nonnegative, and $a_3\ge a_4\ge a_5\ge a_6$ leaves $(a_3,a_4,a_5,a_6)=(x,x,x,x-1)$ with $2x-1=\alpha-s$, or $(x+1,x,x,x)$ with $2x=\alpha-s$. Writing $s=2t$ or $s=2t+1$, the four cases are
+\begin{center}
+\begin{tabular}{lllll}
+\toprule
+& $m$ & $(a_3,a_4,a_5,a_6)$ & $a_1+a_3\le\alpha-1$ & $a_3+a_4+a_5\le\alpha-1$\\
+\midrule
+$s=2t$ & $4s-1$ & $(t,t,t,t-1)$ & $3t\le4t-2$ & $3t\le4t-2$\\
+$s=2t$ & $4s+1$ & $(t+1,t,t,t)$ & $3t+1\le4t-1$ & $3t+1\le4t-1$\\
+$s=2t+1$ & $4s-1$ & $(t+1,t,t,t)$ & $3t+2\le4t$ & $3t+1\le4t$\\
+$s=2t+1$ & $4s+1$ & $(t+1,t+1,t+1,t)$ & $3t+2\le4t+1$ & $3t+3\le4t+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns are the conditions of Theorem~\ref{th:rank6}(c), and they hold for $t\ge2$. For $t=1$ the first case has $a_6=0$ and gives no group of rank six, and the other three give $C_{p^2}^3\times C_p^3$, $C_{p^3}^2\times C_{p^2}\times C_p^3$ and $C_{p^3}^2\times C_{p^2}^3\times C_p$.
+\end{proof}
+
+In terms of Proposition~\ref{prop:Q}, the choices are $(S,I)=(\emptyset,\emptyset)$ for Theorem~\ref{th:rank6}(a), $(\{5,6\},\emptyset)$ for Corollary~\ref{cor:R4} and $(\emptyset,\{3,4,5,6\})$ for Theorem~\ref{th:rank6}(c). Proposition~\ref{prop:Q} applies to none of the three groups left, for any $S$ and $I$ (a finite check, \texttt{code/status\_map.py}). Theorem~\ref{th:rank6b} depends on the equal-factor theorem of Camion and Mann, and Corollary~\ref{cor:twoorders} on the exponent bound of Chen, Xiang and Sehgal; Theorem~\ref{th:rank5b} needs one of the two. No other result of this paper depends on either.
+
+\begin{remark}\label{rem:Qcontrols}
+Proposition~\ref{prop:Q} excludes no elementary abelian group, as it must. For $a=(1^m)$, $m=2\alpha+1$, a set $S$ with $\sigma=|S|\le\alpha-1$ leaves $\alpha'=\alpha-\sigma$ and $r'=2\alpha'+1+\sigma$. Let $k=|I|$. Then $U_c=c$ exactly for $c\le\alpha'-1$, so $c_0=\alpha'-1$. If $k\ge\alpha'$, $U_{\alpha'}$ is undefined, $h=\alpha'-1$, and (T) fails: $2\alpha'<r'$. If $k\le\alpha'-1$, then $h=r'-1$ and $U_c=\alpha'-1-k$ for $c\ge\alpha'$; the pair $c=c'=\alpha'$ has $2\alpha'\le r'-1$, and (P) would need $2(\alpha'-1-k)\ge r'-1-k$, that is, $-2-k\ge\sigma$, which fails.
+\end{remark}
+
+\section{\texorpdfstring{The family $C_{p^s}^2\times C_p^{2s-1}$}{The family}}\label{sec:family}
+
+Let $s\ge2$, $G=C_{p^s}^2\times C_p^{2s-1}$, with $e_1,e_2$ generating the two factors of order $p^s$. Then $r=2s+1$, and with $n=2s-1$ we have $|G|=p^{4s-1}=p^{2\alpha+1}$ with $\alpha=2s-1=n$. Suppose $G$ contains an SHDS $D$. Write $L=\mathrm{span}(\bar e_3,\dots,\bar e_r)\le\bG$ for the image of $C_p^{n}$; $\dim L=n$. Put $\Sigma=\Sigma_1=S_{\bG^*}$, a function on $\bG$, and $N_k=(p^k-1)/(p-1)$.
+
+We use a pure counting identity.
+
+\begin{lemma}[coset identity]\label{lem:coset}
+Let $u:\F_p^n\to\Z$ and $T=\sum_xu(x)$. For each hyperplane $Q$ of $\F_p^n$ let $c_0,\dots,c_{p-1}$ be the sums of $u$ over the $p$ cosets of $Q$. Then
+\[ p^n\sum_xu(x)^2=T^2+\sum_Q\Bigl(p\sum_jc_j^2-T^2\Bigr).\]
+\end{lemma}
+\begin{proof}
+Apply Parseval, $p^n\sum|u|^2=\sum_\psi|\hat u(\psi)|^2$ over the characters $\psi$ of $\F_p^n$. The trivial character gives $T^2$. A nontrivial character has a hyperplane kernel $Q$, and for each $Q$ there are $p-1$ of them, $\psi=\omega^{k\phi_Q}$ with $k=1,\dots,p-1$, where $\phi_Q$ has kernel $Q$ and $\omega=\zeta_p$; $\hat u(\psi)=\sum_jc_j\omega^{kj}$ (indexing cosets by the value of $\phi_Q$). Parseval on $\Z/p$ gives $\sum_{k=0}^{p-1}|\sum_jc_j\omega^{kj}|^2=p\sum_jc_j^2$, and the term $k=0$ is $T^2$.
+\end{proof}
+
+\paragraph{Step 1: hyperplanes of $L$.} Let $Q$ be a hyperplane of $L$, so $\dim Q=n-1$ and $Q$ has codimension $3$ in $\bG$. Lifting $Q$ into the factor $C_p^n$ gives a subgroup $U\le C_p^n$ of order $p^{n-1}=p^{\alpha-1}$ with image $Q$. Every vector of $L$ has level $1$, so $w(Q)=n-1=\alpha-1$, and Lemma~\ref{lem:codim} gives
+\[ S_{Q^\perp}(\bar x)=0\ (\bar x\in Q),\qquad S_{Q^\perp}(\bar x)=\pm p\ (\bar x\notin Q).\tag{1}\]
+
+\paragraph{Step 2: off $L$, $|\Sigma|\ge p^s$.} The subgroup $pG\cong C_{p^{s-1}}^2$ has order $p^{2s-2}$, and the characters trivial on $pG$ are exactly those of order dividing $p$, since $\chi(px)=\chi(x)^p$. Proposition~\ref{prop:model}(e) with $U=pG$ gives $p^\alpha\pi_{pG}f=p^{2s-2}\Sigma$, so $\Sigma(\bar x)=p\,\pi_{pG}f(x)$ because $\alpha=2s-1$.
+
+Let $\bar x\notin L$, so $x$ has a coordinate $x_1$ or $x_2$ prime to $p$ and $x$ has order $p^s$. The same holds for every $y\in x+pG$. For such $y$ the elements $(1+pt)y=y+t(py)$, $t\in\Z$, form the coset $y+\langle py\rangle$ inside $y+pG$, and $py$ has order $p^{s-1}$, so this coset has $p^{s-1}$ elements. By Proposition~\ref{prop:model}(c), $f((1+pt)y)=\leg{1+pt}f(y)=f(y)$. So $x+pG$ is a disjoint union of $p^{2s-2}/p^{s-1}=p^{s-1}$ such cosets, on each of which $f$ is constant $\pm1$, and
+\[ \pi_{pG}f(x)=p^{s-1}\cdot(\text{a sum of }p^{s-1}\text{ signs}).\]
+A sum of an odd number of signs is odd, hence nonzero. Therefore $\Sigma(\bar x)=p^s\cdot(\text{odd})$ and $|\Sigma(\bar x)|\ge p^s$ for all $\bar x\notin L$.
+
+\paragraph{Step 3: the part on $L$.} Each line $\F_p^*a$ of $\bG^*$ not in $L^\perp$ restricts to a nonzero form $a|_L$ on $L$, with kernel a hyperplane $Q_a$ of $L$, and $a\in Q^\perp$ for a hyperplane $Q\le L$ exactly when $Q=Q_a$. The lines of $L^\perp$ contribute $0$ at points of $L$. So for $\bar x\in L$, $\Sigma(\bar x)=\sum_QS_{Q^\perp}(\bar x)$ over hyperplanes $Q$ of $L$. For fixed $Q$, all terms of $S_{Q^\perp}$ not in $L^\perp$ have $a|_L$ proportional to one form $\xi_Q$ with kernel $Q$, so $S_{Q^\perp}|_L=\beta_Q\leg{\xi_Q(\cdot)}$ with $\beta_Q\in\Z$, and $|\beta_Q|=p$ by (1) at a point of $L\setminus Q$. The forms $\xi_Q$ for distinct $Q$ are non-proportional, so Lemma~\ref{lem:parseval}(a) on $L\cong\F_p^n$ gives
+\[ \sum_{\bar x\in L}\Sigma(\bar x)^2=N_n\,p^2\,p^{n-1}(p-1)=(p^n-1)p^{n+1}.\]
+
+\paragraph{Step 4: $\Sigma=\pm p^s$ off $L$.} By Lemma~\ref{lem:parseval}(b), $\sum_{\bG}\Sigma^2=(p^r-1)p^{r-1}=(p^{n+2}-1)p^{n+1}$. Subtracting Step~3, the sum over the $p^r-p^n=p^n(p^2-1)$ points off $L$ is $p^{n+1}(p^{n+2}-p^n)=p^{2n+1}(p^2-1)$. By Step~2 each of those points contributes at least $p^{2s}=p^{n+1}$, for a total of at least $p^{2n+1}(p^2-1)$. Equality holds, so $\Sigma(\bar x)=\pm p^s$ for every $\bar x\notin L$.
+
+\paragraph{Step 5: the contradiction.} For a hyperplane $Q$ of $L$ and any $\bar z\in\bG$,
+\[ \sum_{q\in Q}\Sigma(\bar z+q)=|Q|\,S_{Q^\perp}(\bar z).\tag{2}\]
+Indeed, for a line $a\in Q^\perp$ all terms equal $\varepsilon(a)\leg{a\cdot\bar z}$, and for $a\notin Q^\perp$ the form $a\cdot q$ takes each value of $\F_p$ equally often on $Q$, so the sum of $\leg{a\cdot\bar z+a\cdot q}$ is $0$.
+
+Fix $\bar x_0\notin L$ and define $\eta:L\to\{\pm1\}$ by $\eta(l)=\Sigma(\bar x_0+l)/p^s$ (Step~4). For a hyperplane $Q$ of $L$ and a coset $l+Q$, (2) with $\bar z=\bar x_0+l\notin L\supseteq Q$ and (1) give
+\[ \sum_{q\in Q}\eta(l+q)=\frac{p^{n-1}}{p^s}S_{Q^\perp}(\bar z)=\pm p^{\,n-s}=\pm p^{s-1}.\]
+Apply Lemma~\ref{lem:coset} to $u=\eta$ on $L\cong\F_p^n$, with $T=\sum\eta$: we have $\sum\eta^2=p^n$ and, for every $Q$, $\sum_jc_j^2=p\cdot p^{2s-2}=p^n$. So
+\[ p^{2n}=T^2+N_n(p^{n+1}-T^2),\qquad\text{i.e.}\qquad (N_n-1)T^2=N_np^{n+1}-p^{2n}.\]
+Now $N_n-1=pN_{n-1}$ and $N_np^{n+1}-p^{2n}=p^{n+1}(N_n-p^{n-1})=p^{n+1}N_{n-1}$, and $N_{n-1}\ne0$ because $n=2s-1\ge3$. Therefore $T^2=p^n=p^{2s-1}$. But $T$ is an integer and $2s-1$ is odd, so $p^{2s-1}$ is not a square. This contradiction proves Theorem~\ref{th:family}. \qed
+
+\section{\texorpdfstring{Abelian groups of order $p^7$}{Abelian groups of order p to the seventh}}\label{sec:p7}
+
+\begin{proof}[Proof of Corollary~\ref{cor:p7}]
+An SHDS in a group of order $p^7$ needs $p^7\equiv3\pmod4$, so $p\equiv3\pmod4$ (for $p=2$ the order is even; for $p\equiv1\pmod4$, $p^7\equiv1$), and then $\alpha=3$. Let $G$ be abelian of order $p^7$ with an SHDS, of type $(a_1,\dots,a_r)$, a partition of $7$. Cyclic $G$ is excluded by Proposition~\ref{prop:R2}. For $r\ge2$ Proposition~\ref{prop:R2} gives $a_1+a_2\le4$. Of the fifteen partitions of $7$ this leaves
+\[ (1^7),\ (2,1^5),\ (3,1^4),\ (2,2,1^3),\ (2,2,2,1);\]
+the others have $a_1+a_2\ge5$: $(6,1)$, $(5,2)$, $(5,1,1)$, $(4,3)$, $(4,2,1)$, $(4,1,1,1)$, $(3,3,1)$, $(3,2,2)$, $(3,2,1,1)$, and $(7)$ is cyclic. The remaining types are treated as follows.
+\begin{itemize}
+\item $(2,1^5)=C_{p^2}\times C_p^5$ and $(3,1^4)=C_{p^3}\times C_p^4$: Lemma~\ref{lem:A}.
+\item $(2,2,1^3)=C_{p^2}^2\times C_p^3$: Theorem~\ref{th:family} with $s=2$.
+\item $(2,2,2,1)=C_{p^2}^3\times C_p$: Theorem~\ref{th:rank4}.
+\item $(1^7)$: $G=C_p^7$ is elementary abelian.
+\end{itemize}
+Hence $G$ is elementary abelian.
+\end{proof}
+
+The proof uses no result from the literature beyond Fourier inversion and the Galois action on a Gauss sum (Proposition~\ref{prop:model}) and Euler's criterion. The exponent bound of Chen, Xiang and Sehgal alone excludes every partition with a part at least $3$, and the equal-factor theorem of Camion and Mann excludes $(2,1^5)$; our proofs of these cases are independent.
+
+\section{Open questions}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Order $p^{11}$, exponent $p^3$.} Of the five groups $C_{p^3}^3\times C_{p^2}$, $C_{p^3}^3\times C_p^2$, $C_{p^3}^2\times C_{p^2}^2\times C_p$, $C_{p^3}^2\times C_{p^2}\times C_p^3$, $C_{p^3}^2\times C_p^5$, Theorems~\ref{th:rank4}, \ref{th:rank5}, \ref{th:rank5b} and~\ref{th:family} settle all but $C_{p^3}^2\times C_{p^2}\times C_p^3$. For that group Proposition~\ref{prop:Q} applies for no $S$ and $I$, and for $p=3$ the solution space $K$ over $\F_3$ of the congruences modulo $p$ of Lemma~\ref{lem:R} is not totally isotropic for $q$. As Remark~\ref{rem:Qiso} shows, this does not decide whether those congruences exclude the group: the sum of $\varepsilon^2$ over the lines of any subspace $W$ of $\bG^*$ is also nonzero modulo $p$ for a genuine sign function, and we have not checked whether such a form vanishes on $K$. The counting argument of Section~\ref{sec:family} does not close either. A proof would presumably need congruences modulo $p^2$ that involve the signs of the characters of order $p^2$.
+\item \emph{Rank six.} Theorem~\ref{th:rank6b} leaves $C_{p^2}^3\times C_p^3$, $C_{p^3}^2\times C_{p^2}\times C_p^3$ and $C_{p^3}^2\times C_{p^2}^3\times C_p$, and its proof uses the equal-factor theorem. Without that theorem, the exponent bound and Proposition~\ref{prop:Q} leave further groups of rank six, for example $C_{p^3}\times C_{p^2}^3\times C_p^2$ of order $p^{11}$.
+\item \emph{Higher rank.} Proposition~\ref{prop:Q} is a sufficient condition in every rank, and it excludes groups that Proposition~\ref{prop:G} does not. Whether the congruences of Lemma~\ref{lem:R}, taken together, exclude any group that Proposition~\ref{prop:Q} does not is open. The smallest group of rank at least seven that remains is $C_{p^2}^2\times C_p^5$, of order $p^9$.
+\item \emph{The conjecture.} Whether any abelian group other than $C_p^m$ contains an SHDS remains open.
+\end{enumerate}
+
+\section*{Role of AI}
+AI assisted the derivations, the computer verification, the literature search and the exposition under the author's direction. Process-separated AI reviews checked the proofs and certificates; they are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.
+
+\section*{Release history}
+Version 0.1.0 was released publicly at {\def\UrlBreaks{\do\/\do-}\url{https://github.com/jeff-kline/skew-hadamard-difference-sets-small-rank}} on 8 December 2026 at 12:06 UTC, and its DOI, \href{https://doi.org/10.5281/zenodo.24973196}{doi:10.5281/zenodo.24973196}, was registered the same minute. It contains Theorems~\ref{th:rank4} to~\ref{th:rank6} and Corollaries~\ref{cor:p7} and~\ref{cor:twoorders}. Version 0.2.0 was released on 9 December 2026 at 16:01 UTC, and its DOI, \href{https://doi.org/10.5281/zenodo.25017372}{doi:10.5281/zenodo.25017372}, was registered at 16:02 UTC. It added Theorems~\ref{th:rank5b} and~\ref{th:rank6b}, Corollaries~\ref{cor:R4} and~\ref{cor:family2}, and Proposition~\ref{prop:Q}. This copy differs from version 0.2.0 only in the version line, the release dates, one PDF bookmark and this section.
+
+\begin{thebibliography}{99}
+\bibitem{cm} P.~Camion and H.~B. Mann, Antisymmetric difference sets, \emph{J. Number Theory} \textbf{4} (1972), 266--268.
+\bibitem{cxs} Y.~Q. Chen, Q. Xiang and S.~K. Sehgal, An exponent bound on skew Hadamard abelian difference sets, \emph{Des. Codes Cryptogr.} \textbf{4} (1994), 313--317.
+\bibitem{dwx} C.~Ding, Z.~Wang and Q. Xiang, Skew Hadamard difference sets from the Ree--Tits slice symplectic spreads in $\mathrm{PG}(3,3^{2h+1})$, \emph{J. Combin. Theory Ser. A} \textbf{114} (2007), 867--887; arXiv:math/0609586.
+\bibitem{egan} R.~Egan, I.~Kotsireas, S.~London and P.~\'O~Cath\'ain, Recent progress in the construction of Hadamard matrices, arXiv:2610.27175 (2026).
+\bibitem{garcia} V.~A. Garcia, On the non-existence of skew-Hadamard difference sets in certain non-abelian groups, \emph{Australas. J. Combin.} \textbf{95} (2026), 248--256; arXiv:2606.13536.
+\bibitem{gordon} D.~M. Gordon, La Jolla Difference Set Repository, \url{https://github.com/dmgordo/difference-sets}, revision \texttt{e936aab}, 12 November 2026.
+\bibitem{js} D.~Jungnickel and B.~Schmidt, Difference sets: an update, in \emph{Geometry, Combinatorial Designs and Related Structures} (J.~W.~P. Hirschfeld, S.~S. Magliveras and M.~J. de~Resmini, eds.), Cambridge University Press, 1997, 89--112.
+\bibitem{johnsen} E.~C. Johnsen, Skew-Hadamard abelian group difference sets, \emph{J. Algebra} \textbf{4} (1966), 388--402.
+\bibitem{momihara} K.~Momihara, A recursive construction for skew Hadamard difference sets, \emph{Electron. J. Combin.} \textbf{27}(3) (2020), P3.36.
+\bibitem{paley} R.~E.~A.~C. Paley, On orthogonal matrices, \emph{J. Math. Phys.} \textbf{12} (1933), 311--320.
+\bibitem{sl} C.~H. Salazar-Lazaro, Generalized skew Hadamard difference sets, arXiv:1405.0045 (2014).
+\bibitem{slthesis} C.~H. Salazar-Lazaro, \emph{Association Schemes, Codes, and Difference Sets}, PhD thesis, California Institute of Technology, 2007.
+\end{thebibliography}
+\end{document}

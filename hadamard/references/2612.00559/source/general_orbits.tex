@@ -1,0 +1,78 @@
+\section{Orbit counts and structural rigidity beyond order 12}\label{sec:general}
+For a real Hadamard matrix $H$ of order $m$, let $N(H)$ denote the number of full signed-equivalence classes among $[H\mid DH\mid EH]$, where $D,E$ range over diagonal sign matrices. This notation counts classes for a fixed base, not classes of all Hadamard matrices of order $m$. Let $G$ be any subgroup of the permutations of rows induced by signed automorphisms of $H$: for every $g\in G$ there exist signed permutation matrices $P,Q$ with $PHQ=H$ and underlying row permutation $g$. Write $c_\ell(g)$ for the number of cycles of length $\ell$ of $g$.
+
+\begin{proposition}\label{prop:burnside}
+Define $B_G(H)$ to be the number of orbits of $G\times S_4$ acting on the four-colourings of the $m$ rows. Then
+\begin{equation}\label{eq:burnside-general}
+ N(H)\le B_G(H)=\frac{1}{24|G|}\sum_{g\in G}\sum_{\pi\in S_4}
+ \prod_{\ell\ge1}|\operatorname{Fix}(\pi^\ell)|^{c_\ell(g)}.
+\end{equation}
+Equality holds if distinct orbits are inequivalent even when signed column permutations may mix the three blocks.
+\end{proposition}
+\begin{proof}
+The colour transformations from Section 2 apply unchanged at every order, since they use only block switches and row normalization. A signed automorphism $PHQ=H$, applied to each block, replaces the two diagonals by $PDP^{-1},PEP^{-1}$; the signs of $P$ cancel in conjugation. Thus the group orbits are contained in full signed-equivalence classes. Along a row cycle of length $\ell$, an invariant colouring is determined by one colour fixed by $\pi^\ell$. Different cycles are independent, and Burnside's lemma yields \eqref{eq:burnside-general}. The assertion on equality follows from the containment of orbits in classes.
+\end{proof}
+For a colour permutation with cycle lengths $a_1,\ldots,a_s$, the number of fixed colours of its $\ell$th power is $\sum_{a_i\mid\ell}a_i$. The five cycle types of $S_4$ have multiplicities $1,6,3,8,6$ for $1^4,1^2 2,2^2,1\,3,4$, respectively. Consequently only the cycle-type distribution of $G$ is required. The order-12 calculation in Section 2 is an equality case of this bound, with $B_G(H)=65$.
+
+\input{rigidity.tex}
+
+\subsection{Dependence on the base at order 16}
+\begin{theorem}\label{thm:base-dependence}
+The number $N(H)$ is not a function of the order of $H$ alone. In particular, if $H_W$ is the Sylvester matrix of order 16 and $H_2$ is the representative \texttt{had.16.2} in Sloane's library \cite{sloane}, then
+\[
+ N(H_W)\le1430<2175\le N(H_2).
+\]
+\end{theorem}
+\begin{proof}
+Index the rows and columns of $H_W$ by $\F_2^4$ and write $(H_W)_{x,y}=(-1)^{x\cdot y}$. Every affine row permutation $x\mapsto Ax+b$ with $A$ invertible is a signed automorphism: the linear part induces the corresponding transpose action on the column labels, and translation multiplies column $y$ by $(-1)^{b\cdot y}$. These permutations form $\operatorname{AGL}(4,2)$ of order $16(16-1)(16-2)(16-4)(16-8)=322560$. The attached verifier enumerates all ordered bases of $\F_2^4$ and all 16 translations, obtains their cycle types, and evaluates \eqref{eq:burnside-general} exactly. The result is 1430 orbits, giving the first inequality regardless of any extra equivalences.
+
+For $H_2$, the verifier embeds the 16 sign rows directly from Sloane's catalogue and checks $H_2H_2^T=16I$. For each of 4096 ordered switch pairs in the supplied fixed sample (generated using NumPy's \texttt{default\_rng} with seed 20261206), it constructs the full $16\times48$ seed. For every four-element subset $R$ of rows, compute
+\[
+ w(R)=\left|\sum_{j=1}^{48}\prod_{i\in R}S_{ij}\right|.
+\]
+For every row $i$, form the histogram of $w(R)$ over $R\ni i$ and sort the sixteen histograms lexicographically. Row sign switches disappear under the absolute value; column sign switches cancel in products of four entries. Arbitrary column permutations preserve the sum, and row permutations permute the sixteen histograms. Hence the sorted tuple is invariant under full signed equivalence, including permutations mixing the blocks. Distinct tuples certify inequivalence; identical tuples are not assumed to certify equivalence.
+
+The verifier computes these tuples directly from seed entries and independently checks the intermediate identity
+\[
+ w(R)=\left|\left(1+\prod_{i\in R}D_{ii}+\prod_{i\in R}E_{ii}\right)
+ \sum_{j=1}^{16}\prod_{i\in R}H_{ij}\right|.
+\]
+There are 2175 distinct exact tuples in this sample (no hash digest or floating-point comparison is used for equality). This proves the last inequality. The two disjoint bounds establish the theorem without enumerating all $4^{16}$ pairs or assuming equality in Proposition~\ref{prop:burnside}.
+\end{proof}
+The exact values of $N(H_W)$ and $N(H_2)$ are not determined here. The result rules out a single order-only function for the fixed-base counts; it does not rule out a formula involving the base or its structural invariants, nor a formula for the union over all bases at a given order.
+
+\subsection{Exact orbit counts for Paley matrices}
+Let $q>3$ be a prime power with $q\equiv3\pmod4$. The first Paley construction gives a real Hadamard matrix of order $q+1$ on the projective line $\mathbb P^1(\F_q)$. In a skew conference form, choose nonzero representatives $v_x$ of the projective points, set $C_{xx}=0$ and $C_{xy}=\chi(\det(v_x,v_y))$ for $x\ne y$, where $\chi$ is the quadratic character. Then $H=I+C$ is a Hadamard matrix by the Paley construction \cite{paley}. The projective action of $\operatorname{SL}(2,q)$ preserves determinants, and changing projective representatives contributes a quadratic-character sign at each endpoint. Consequently each projective permutation is realized by a signed congruence of $C$ and of $H$, inducing a row automorphism. In particular we may take $G=\operatorname{PSL}(2,q)$ in Proposition~\ref{prop:burnside}; the next proposition supplies the conditions for equality with the full class count.
+
+\begin{proposition}\label{prop:paley-exact}
+For a first Paley Hadamard matrix of order $q+1$ with $q\ge11$, $q\equiv3\pmod4$ a prime power, there are no closed quadruples of columns. If $q>11$ is prime, $N(H)=B_{\operatorname{PSL}(2,q)}(H)$.
+\end{proposition}
+\begin{proof}
+The projective special linear action is transitive on the projective line and is realized by signed row and column permutations as above. Existence of a closed quadruple is invariant under these operations (the four row sign factors cancel). Hence we can take one column index to be $\infty$ and the other three distinct indices $a,b,c\in\F_q$. Choose representatives $v_x=(x,1)$ for finite $x$ and $v_\infty=(1,0)$. For a row $t\notin\{a,b,c,\infty\}$ the product of the four entries in the skew conference realization $H=I+C$ is $-\chi((t-a)(t-b)(t-c))$. At the three exceptional finite rows the character term is zero and the sign product contributes at most one in absolute value each; the row at infinity contributes at most one more. The curve $y^2=(x-a)(x-b)(x-c)$ is nonsingular, with one rational point at infinity. Counting its rational points and applying the Hasse bound \cite{hasse} gives
+\[
+ \left|\sum_{t\in\F_q}\chi((t-a)(t-b)(t-c))\right|\le2\sqrt q.
+\]
+Thus the absolute sum of the four-column products is at most $2\sqrt q+4<q+1$ for $q\ge11$, precluding a constant product. Theorem~\ref{thm:rigidity} now applies. Kantor's description of the full signed automorphism group \cite[Theorems 5--6]{kantor} gives the projective semilinear special linear row group for $q>11$, which is precisely $\operatorname{PSL}(2,q)$ for prime $q$. The exceptional $q=11$ has row group $M_{12}$, so the divisor sum for the smaller subgroup need not be exact there.
+\end{proof}
+
+Assume now that $q>11$ is prime. Write $F(c)=\sum_{\pi\in S_4}\prod_\ell|\operatorname{Fix}(\pi^\ell)|^{c_\ell}$ and denote a row cycle type by its formal monomial, such as $1^2d^k$. For this projective action, the cycle-type contributions are as follows (where $\varphi$ denotes Euler's totient):
+\begin{center}
+\begin{tabular}{lll}\toprule
+Type & Number of elements & Range\\\midrule
+$1^{q+1}$ & $1$ & identity\\
+$1q$ & $q^2-1$ & unipotent\\
+$1^2 d^{(q-1)/d}$ & $q(q+1)\varphi(d)/2$ & $1<d\mid(q-1)/2$\\
+$d^{(q+1)/d}$ & $q(q-1)\varphi(d)/2$ & $1<d\mid(q+1)/2$\\\bottomrule
+\end{tabular}
+\end{center}
+Indeed, a nonidentity unipotent fixes one rational point and acts on the other $q$ points in a single cycle; there are $q-1$ such elements per fixed point. Split semisimple elements fix a unique unordered pair of rational points, whose pointwise stabilizer in $G$ is cyclic of order $(q-1)/2$. There are $q(q+1)/2$ such pairs. An element of order $d$ in this torus acts freely on the other $q-1$ points. Nonsplit semisimple elements instead fix a conjugate pair of nonrational points over $\F_{q^2}$; there are $q(q-1)/2$ such pairs, each with a cyclic stabilizer of order $(q+1)/2$ fixing both points individually. Every nonidentity power has no rational fixed point, so all cycles have length $d$. These cases exhaust the group by the eigenline classification of two-by-two matrices. The multiplicities sum to $|G|=q(q^2-1)/2$.
+
+For prime $q>11$ it follows that the exact full class count can be evaluated by the divisor sum
+\begin{align}
+ N(H)=B_G(H)=\frac{1}{24|G|}\Big[&F(1^{q+1})+(q^2-1)F(1q)\notag\\
+ &+\frac{q(q+1)}2\sum_{\substack{d\mid(q-1)/2\\d>1}}\varphi(d)F(1^2d^{(q-1)/d})\notag\\
+ &+\frac{q(q-1)}2\sum_{\substack{d\mid(q+1)/2\\d>1}}\varphi(d)F(d^{(q+1)/d})\Big].\label{eq:paley}
+\end{align}
+This has $\tau((q-1)/2)+\tau((q+1)/2)$ terms, where $\tau$ counts positive divisors, rather than one term per row permutation. For example, take $q=10474831$ (primality checked by trial division). Formula \eqref{eq:paley} has 28 terms, and exact integer evaluation gives an orbit count with 6,306,456 decimal digits and leading eight digits 13287997. The unquotiented count $4^{q+1}$ has 6,306,478 digits. By Proposition~\ref{prop:paley-exact}, this is the exact number of full signed-equivalence classes for this fixed Paley base, not merely an upper bound. No extension maxima at this order are claimed.
+
+All new finite computations are in \texttt{anc/verify\_orbits\_general.py}, with the output in \texttt{anc/general\_orbits.log}. The sampled pairs are stored in \texttt{anc/order16\_pairs.tsv}, so replay does not depend on a random-number generator. The verifier checks the group size, divisibility of the Burnside sums, the second base's Gram matrix and the two computations of the four-row invariants. It uses exact integer arithmetic; a bit-length estimate for decimal length is corrected by exact comparisons with powers of ten. The rigidity argument is analytic and uses no enumeration at this large order. The new results extend the scope of the order-12 classification but do not modify any of its certificates or maxima.

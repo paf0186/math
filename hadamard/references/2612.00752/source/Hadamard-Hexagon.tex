@@ -1,0 +1,626 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1.03in,vmargin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An Asymptotic Form of the Hadamard Conjecture},
+ pdfauthor={Caden Young},pdfkeywords={partial Hadamard matrices, binary codes, orthogonal sign vectors}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\varepsilon}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\pagestyle{myheadings}
+\markright{\small Caden Young\hfill An asymptotic form of the Hadamard conjecture\quad}
+\title{An Asymptotic Form of the Hadamard Conjecture}
+\author{Caden Young}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every positive multiple $n$ of four, there are at least $n-O(n^{3/4})$
+pairwise orthogonal vectors in $\{-1,1\}^n$. Thus a partial Hadamard matrix
+with a prescribed number of columns can have asymptotically as many rows
+as columns. We construct a square sign matrix whose row Gram matrix differs
+from $nI$ in just two directions within each block. Two rectangular arrays
+of signs supply the missing terms. As a consequence, binary codes of length
+$n$ and minimum distance $n/2$ attain the Plotkin bound up to an additive
+$O(n^{3/4})$.
+\end{abstract}
+
+\section{Introduction}
+How many mutually orthogonal sign vectors can one find in dimension $n$?
+Write $R(n)$ for the maximum. Equivalently, $R(n)$ is the largest $r$ for
+which some $A\in\{-1,1\}^{r\times n}$ satisfies $AA\T=nI_r$. Such an $A$
+is a \emph{partial Hadamard matrix}. If $r\ge3$, changing column signs makes
+the first row constant. The second then splits the columns into equal
+halves, and the third is balanced on each half. Hence $4\mid n$.
+
+The Hadamard conjecture asserts that $R(n)=n$ for every positive multiple
+of four. We prove the following asymptotic form.
+\begin{theorem}\label{thm}
+There is an absolute constant $C$ such that, for every positive integer $n$
+divisible by four,
+\[
+                         n-Cn^{3/4}\le R(n)\le n.
+\]
+In particular, $R(4m)/(4m)\to1$ as $m\to\infty$.
+\end{theorem}
+
+De Launey and Gordon \cite{DG} studied this fixed-length question.
+Combining their work with that of Graham and Shparlinski \cite{GS},
+de Launey and Levin \cite[Theorem A]{DLL} record the unconditional bound
+$R(n)\ge n/2-O_\eps(n^{113/132+\eps})$ for $4\mid n$.
+The factor $1/2$ has a simple explanation for constructions that place two
+Hadamard matrices side by side. If their orders sum to $n$, at most the
+smaller of the two row counts can be retained. Nor does a Hadamard matrix of order
+$n+r$ immediately help. If deleting $r>0$ columns leaves some rows
+orthogonal, those rows must also be orthogonal on the deleted columns.
+At most $r$ of them can survive.
+
+Our construction starts with a square sign matrix of order slightly
+\emph{below} $n$. We prescribe its row inner products so that two short
+blocks of extra columns bring the length to exactly $n$ and make the
+rows orthogonal at the same time.
+
+\paragraph{Binary codes.}
+Let $A_2(n,d)$ denote the largest size of a binary code of length $n$ and
+minimum distance at least $d$. The relation to the Plotkin bound was
+studied by de Launey and Gordon \cite{Plotkin}.
+\begin{corollary}\label{code}
+For positive even $n$,
+\[
+ n-R(n)\ \le\ 2n-A_2(n,n/2)\ \le\ 2\bigl(n-R(n)\bigr).
+\]
+Consequently $A_2(n,n/2)=2n-O(n^{3/4})$ along multiples of four.
+\end{corollary}
+\begin{proof}
+Encode the two symbols by signs. Distance at least $n/2$ means that
+distinct vectors have nonpositive inner product. Taking both signs of
+each member of an orthogonal family gives $A_2(n,n/2)\ge 2R(n)$.
+
+For the converse we give a short argument related to Kuperberg's
+orthogonal decomposition \cite[Theorem 3]{Kup}. In a dependent code,
+choose a minimally dependent subset $S$. Its dependence has coefficients
+of one sign. Otherwise, moving the negative terms to the other side
+would give equal vectors with nonpositive inner product. Both would be
+zero, contrary to minimality. Taking inner products of the positive
+dependence with any vector outside $S$ now shows that this vector is
+orthogonal to every member of $S$.
+
+Remove $S$ and repeat until the remainder is independent. Each removal
+decreases size minus rank by exactly one, since the removed span is
+orthogonal to the remainder and has dimension $|S|-1$. One vector from
+each removed set gives an orthogonal family. Hence the initial size
+minus rank is at most $R(n)$, proving $A_2(n,n/2)\le n+R(n)$.
+\end{proof}
+
+\section{Two exceptional directions}\label{reduction}
+Let $v_0,v_1$ be orthogonal sign columns of length $t$ and put
+$Q_j=v_jv_j\T$. Suppose a square sign matrix $S$ of order $th$ satisfies
+\begin{equation}\label{target}
+ SS\T=I_h\otimes\bigl(nI_t-s_0Q_0-s_1Q_1\bigr).
+\end{equation}
+The diagonal gives $th=n-s_0-s_1$. If each $s_j$ is a Hadamard order
+at least $h$, choose $h$ rows $P_j$ of a Hadamard matrix of order $s_j$.
+Then
+\[
+ A=\bigl[\,S\ \mid\ P_0\otimes v_0\ \mid\ P_1\otimes v_1\,\bigr]
+ \qquad\text{satisfies}\qquad AA\T=nI_{th},
+\]
+since the $j$th appended block contributes $s_jI_h\otimes Q_j$.
+In particular, the size condition on the two Hadamard orders follows from
+\begin{equation}\label{width}
+ s_0,s_1\ge N:=\frac{n}{t+2},
+\end{equation}
+for then $h=(n-s_0-s_1)/t\le N$. We will have $t\asymp n^{1/4}$
+and $s_j\sim N$, so the number of rows lost is $s_0+s_1=O(n^{3/4})$.
+
+\paragraph{Constructing the square matrix.}
+Write $n=4m$ and take $m$ sufficiently large. Set
+$k=\lfloor(\log_2 m)/64\rfloor$, $g=2^k$ and $K=g^2$.
+Write $\nu_2(u)$ for the exponent of two in $u$.
+The following lemma, proved in Sections~\ref{aux} and~\ref{assembly},
+reduces \eqref{target} to a sum of squares of small matrices.
+
+\begin{lemma}\label{realize}
+Every positive integer $s\le4m$ with $\nu_2(s)\ge k/2$ is a Hadamard order.
+If $\nu_2(m)<k/2$, there are nonnegative integers $d,B_0,B_1=O(g^3)$,
+depending only on $m$, satisfying
+$d\equiv m\pmod{32K}$ and $g\mid B_1$, with the following property.
+
+Let $R$ be a permutation matrix with $R^2=I_t$ and $Rv_j=(-1)^jv_j$
+for $j=0,1$. Let $L_\nu$ be a bounded number of symmetric sign matrices
+of order $t$ such that the $L_\nu,R,Q_0,Q_1$ commute pairwise.
+For any integers $0\le l_\nu\le4m$, there are a positive integer $h$
+and a sign matrix $S$ of order $th$ satisfying
+\begin{equation}\label{power}
+ SS\T=I_h\otimes\left(dD^2+B_0Q_0^2+B_1Q_1^2
+                       +4K\sum_\nu l_\nu L_\nu^2\right),
+ \qquad D=Q_0-2I_t.
+\end{equation}
+\end{lemma}
+
+Here $D$ is a sign matrix and
+$D^2=4I_t+(t-4)Q_0$, while $Q_j^2=tQ_j$. Thus the first three
+terms in parentheses give $4dI_t$ plus terms on the two exceptional
+directions. By the congruence for $d$, the remaining scalar contribution is
+\begin{equation}\label{dM}
+ n-4d=128KM,\qquad M=\frac{m-d}{32K}\in\mathbb Z.
+\end{equation}
+We now construct this contribution, keeping track of the two exceptions.
+If $\nu_2(m)\ge k/2$, the first assertion of the lemma already gives
+$R(n)=n$, so assume $\nu_2(m)<k/2$.
+
+\section{Choosing the small matrices}\label{local}
+Let $P\equiv1\pmod4$ be prime and put $t=4P$. Write
+\[
+ \Delta=\frac{n}{t^2},\qquad
+ \rho_0=-(t-4)d-tB_0,\qquad \rho_1=-tB_1 .
+\]
+The $\rho_j$ are the coefficients of $-Q_j$ contributed by the first
+three terms in \eqref{power}. For now assume
+\begin{equation}\label{scale}
+ P\longrightarrow\infty,\qquad P^3=o(M),\qquad tg^3=o(\Delta).
+\end{equation}
+We will choose $P$ and a second prime $p$ in Section~\ref{primes}.
+
+\subsection{Four groups of coordinates}
+Index the rows and columns of the Walsh matrix of order four by
+$\F_2^2$. Its column $f_j$ has entries $(-1)^{j\cdot x}$, where the low
+bit of $j\in\{0,1,2,3\}$ comes first. Put $F_j=f_jf_j\T$.
+On $\F_P$ let $U_{xy}=\psi(x-y)$, where $\psi$ is the quadratic
+character extended by $\psi(0)=0$. With $J=\one\one\T$ of order $P$,
+\[
+ U\T=U,\qquad U\one=0,\qquad U^2=PI_P-J .
+\]
+Indeed, for $x\ne y$ the ratio $(x-z)/(y-z)$ takes every field value
+except $1$ once as $z$ ranges over $\F_P\setminus\{y\}$. The inner
+product of these two rows is therefore $-1$.
+
+Group $j$ is the space $f_j\otimes\R^P$. It splits into a constant
+direction $f_j\otimes\one$ and a contrast space $f_j\otimes\one^\perp$.
+For $j=0,1$ take $v_j=f_j\otimes\one$. Let $R$ flip the first bit of
+the Walsh row index, acting trivially on $\F_P$. It acts on group $j$
+by $(-1)^j$. All the matrices below commute as required in
+Lemma~\ref{realize}, since the $F_j$ are multiples of orthogonal
+projections and $U,J,I_P$ commute.
+
+\subsection{A table of multiplicities}
+The aim is to supply $M$ units of $128K$ on each space except the two
+exceptional directions. To vary the contributions on the two kinds
+of spaces separately, use a pair of matrices for each ordered pair
+$(i,j)$ of groups,
+\begin{equation}\label{pair}
+       F_i\otimes U+F_j\otimes I_P,\qquad F_i\otimes U-F_j\otimes I_P .
+\end{equation}
+Both are sign matrices because the summands have complementary supports.
+Give them the same multiplicity $r_{ij}$ in \eqref{power}. Their squares
+add to $8F_i\otimes(PI_P-J)+8F_j\otimes I_P$, including when $i=j$.
+As $F_i$ acts by $4$ on $f_i$, each unit of $r_{ij}$ contributes $P$
+units on the contrasts of group $i$ and one unit on all of group $j$.
+
+Let $x_j,y_j$ be the row and column sums of $(r_{ij})$, respectively.
+So far the contrasts of group $j$ receive $Px_j+y_j$ and the constant
+direction receives $y_j$. For the last two groups we can adjust these
+totals with the sign matrices $F_j\otimes(J-2I_P)$ and $F_j\otimes J$.
+Give them multiplicities $2u_j$ and $2z_j$, setting
+$u_0=u_1=z_0=z_1=0$. The resulting contributions in units of $128K$ are
+\begin{equation}\label{totals}
+\begin{array}{c|l}
+ \text{space in group }j&\text{contribution}\\ \hline
+ \text{contrasts}&Px_j+y_j+4u_j\\
+ \text{constant direction}&y_j+(P-2)^2u_j+P^2z_j .
+\end{array}
+\end{equation}
+
+\begin{lemma}\label{counts}
+Under \eqref{scale}, for all sufficiently large $m$ there are nonnegative
+integer multiplicities giving $M$ on all contrasts and on the constant
+directions of groups $2,3$. Moreover, we may prescribe $x_0$ modulo $P$
+arbitrarily while keeping $x_j=M/P+O(P)$ for $j=0,1$.
+\end{lemma}
+\begin{proof}
+Since the row and column totals agree, summing the contrast equations
+gives $(P+1)\sum_j x_j=4(M-\sum_j u_j)$. Set $u_2=u$ equal to the
+least residue of $M$ modulo $P+1$, and $u_3=0$. The required total is
+now the integer $E=4(M-u)/(P+1)$. In groups $2,3$, equating the two
+rows of \eqref{totals} also forces
+\[
+                 x_j=(P-4)u_j+Pz_j .
+\]
+Thus $x_2\equiv-4u$ and $x_3\equiv0\pmod P$. As $E\equiv4(M-u)\pmod P$,
+it remains to arrange $x_0+x_1\equiv4M\pmod P$.
+
+Take $x_0$ largest at most $M/P$ in the prescribed class, and $x_1$
+largest at most $M/P$ satisfying that last congruence. Put
+$V=E-x_0-x_1$. Take $x_2$ largest at most $V/2$ in its class and
+$x_3=V-x_2$. Define
+\[
+ y_j=M-Px_j-4u_j\quad(0\le j\le3),\qquad
+ z_j=\frac{x_j-(P-4)u_j}{P}\quad(j=2,3).
+\]
+All are integers. For $j=0,1$ we have $x_j=M/P+O(P)>0$ and
+$0\le y_j<P^2$. For $j=2,3$ we have
+\[
+ x_j=\frac MP-\frac{2M}{P(P+1)}+O(P),\qquad
+ y_j=\frac{2M}{P+1}+O(P^2).
+\]
+Since $P^3=o(M)$ and $u\le P$, these $x_j,y_j,z_j$ are positive
+for large $m$. Finally $\sum_j y_j=4M-PE-4u=E$. Pair a list with
+$x_i$ copies of each $i$ and a list with $y_j$ copies of each $j$
+in any order. The numbers of resulting pairs $(i,j)$ give the table.
+\end{proof}
+
+\section{Completing the construction}\label{primes}
+In groups $0,1$ the constant directions still lack $M-y_j=Px_j$ units
+each, before accounting for $\rho_j$. Since $Q_j$ acts on $v_j$ by $t$,
+the coefficient of $-Q_j$ in the deviation from $nI_t$ is now
+$128KPx_j/t+\rho_j=32Kx_j+\rho_j$. Adding $Q_j$ itself with
+multiplicity $b_j$ in \eqref{power} reduces this coefficient by $4tKb_j$.
+Thus the two widths in \eqref{target} are
+\begin{equation}\label{sj}
+               s_j=32Kx_j+\rho_j-4tKb_j\qquad(j=0,1).
+\end{equation}
+
+\paragraph{Choosing the widths.}
+Suppose there is a prime $p$ with
+\begin{equation}\label{prime}
+ N<p\le N+\Delta/8,\qquad p\equiv \rho_0-1\pmod{16K}.
+\end{equation}
+We use the freedom in the row sum $x_0$ to get the Paley order $p+1$.
+The other width will be divisible by $g$, so we can use the first part
+of Lemma~\ref{realize}.
+
+To take $s_0=p+1$, apply Lemma~\ref{counts} with $x_0$ prescribed by
+\[
+ 2x_0\equiv (p+1-\rho_0)/(16K)\pmod P .
+\]
+The quotient is integral by \eqref{prime}, and $P$ is odd.
+Since $4tK=16KP$, this congruence gives an integral $b_0$ in \eqref{sj}.
+Take $s_1$ to be the unique integer in $[N,N+4tK)$ congruent to
+$32Kx_1+\rho_1$ modulo $4tK$, giving an integral $b_1$.
+
+As $4tK=o(\Delta)$ by \eqref{scale}, both widths lie in $[N,N+\Delta/4]$
+for large $m$.
+For $j=0,1$,
+\[
+ 32Kx_j+\rho_j=n/t+O(d/t+KP+tg^3)=n/t+o(\Delta),\qquad
+ n/t-N=\frac{2n}{t(t+2)}\sim 2\Delta.
+\]
+In particular, for sufficiently large $m$ the unadjusted widths
+$32Kx_j+\rho_j$ exceed $N+\Delta$, whereas $s_j\le N+\Delta/4$.
+This proves $b_j>0$. All multiplicities are at most $4m$ for large $m$ since
+the table entries and $z_j$ are $O(M/P)$, $u\le P$ and $b_j=O(\Delta/(tK))$.
+Only a bounded number of matrices occur, so Lemma~\ref{realize} applies.
+
+Since $g\mid B_1$, we have $g\mid s_1$, so Lemma~\ref{realize} gives a
+Hadamard matrix of order $s_1$. Also $4\mid \rho_0$, so $p\equiv3\pmod4$.
+For this prime the same character calculation as above gives a skew
+matrix $U_p$ with $U_pU_p\T=pI-J$ and zero row sums. The Paley construction~\cite{Paley} therefore gives
+\[
+ H=\begin{pmatrix}1&\one\T\\\one&U_p-I_p\end{pmatrix},
+ \qquad HH\T=(p+1)I_{p+1}.
+\]
+This supplies order $s_0$. Equations \eqref{target} and \eqref{width}
+now give $n-O(n/t)$ orthogonal rows.
+
+\begin{proof}[Proof of Theorem~\ref{thm}, assuming Lemma~\ref{realize}]
+We use Thorner and Zaman \cite[Corollary 3.1 and (3.2)]{TZ}.
+For powers of two $Q\to\infty$, uniformly in odd classes, the interval
+$(x-H,x]$ contains a prime in the specified class modulo $Q$ if
+$3\le H<x$ and $H/\varphi(Q)\ge x^{7/12+\xi}$ for fixed $\xi>0$
+and sufficiently large $x$. Indeed the radical is $2$, so their criterion
+preceding (3.2) excludes the exceptional zero, and the relative error
+in (3.2) tends to zero.
+
+Take $Q=16K\asymp m^{1/32}$. First apply this statement on
+$(m^{1/4},2m^{1/4}]$ in class $1$ to obtain $P$. Here
+$H/\varphi(Q)\asymp m^{7/32}$. Now $M\asymp m^{31/32}$,
+$P^3\asymp m^{3/4}$, $tg^3\asymp m^{19/64}$ and $\Delta\asymp m^{1/2}$,
+so \eqref{scale} holds. Apply the same statement with $x=N+\Delta/8$,
+$H=\Delta/8$ in class $\rho_0-1$ to obtain \eqref{prime}. This time
+$H/\varphi(Q)\asymp m^{15/32}$ and $x\asymp m^{3/4}$.
+With $\xi=1/48$ the required exponents of $m$ in the two applications
+are $29/192<7/32$ and $29/64<15/32$, respectively.
+Since $t=4P\asymp m^{1/4}$, the
+deficit is $O(n^{3/4})$. Increasing the constant covers the finitely
+many remaining orders.
+\end{proof}
+
+\section{Auxiliary matrices}\label{aux}
+We turn to Lemma~\ref{realize}. Our first task is to represent each
+multiplicity by a small family of commuting skew-symmetric matrices on
+disjoint supports. A second family will cancel the cross terms in the
+Gram matrix. We use the sparse Golay length idea of Mark~\cite{Mark}
+and the tensor construction in Kolpakov~\cite[Lemma 8]{Kol}. We give
+the ingredients explicitly.
+
+\subsection{From integers to skew-symmetric matrices}
+A sign word of length $a$ is a polynomial
+$f(z)=\sum_{j=0}^{a-1} f_jz^j$ with $f_j\in\{-1,1\}$. Write
+$f^*(z)=f(z^{-1})$. The length of a list is the sum of its word lengths,
+and the empty list has length zero.
+
+\begin{lemma}\label{words}
+Uniformly for integers $0\le l\le4m$, there is a list of $o(k)$ sign
+words of total length $l$ satisfying $\sum_f ff^*=l$.
+\end{lemma}
+\begin{proof}
+A Golay complementary pair of length $a$ has $ff^*+hh^*=2a$.
+The following pairs of lengths $2$ and $10$ are checked by multiplication,
+with coefficients written in increasing order of degree.
+\[
+\begin{array}{c|c}
+ f&h\\ \hline
+ (+,+)&(+,-)\\
+ (+,+,-,+,-,+,-,-,+,+)&(+,+,-,+,+,+,+,+,-,-)
+\end{array}
+\]
+Lengths multiply by the Golay product construction~\cite{Turyn}.
+Given a pair $(f,h)$ of length $a$ and a second
+pair of length $b$, write $C,D$ for the latter evaluated at $z^a$.
+Put $u=(f+h)/2$, $v=(f-h)/2$, and $\widetilde u=z^{a-1}u^*$, likewise for $v$.
+Then $uC+vD,-\widetilde v C+\widetilde u D$ are sign words by disjoint supports.
+Their squared norms sum to $(uu^*+vv^*)(CC^*+DD^*)=2ab$.
+
+Consequently every $2^i10^j$ with $i,j\ge0$ occurs, using also the trivial
+pair of length one. Given $0<\eta<1$, every sufficiently large $x$ has such
+a length in $[(1-\eta)x,x]$. Indeed, the fractional parts of $j\log_2 10$
+are dense. Take a finite initial segment with circular gaps smaller than
+$-\log_2(1-\eta)$ and use the point preceding $\log_2 x$ modulo one.
+For large $x$ the required $i$ is nonnegative. Greedy subtraction from
+$\lfloor l/2\rfloor$ now uses at most $\log(2m)/\log(1/\eta)+O_\eta(1)$ pairs,
+finishing with unit lengths. Add a singleton word if $l$ is odd. Letting
+$\eta$ decrease proves the assertion.
+\end{proof}
+
+\paragraph{Skew matrices with disjoint supports.}
+For any finite collection of lists of lengths $l_\nu$, put $q=1+2\sum_\nu l_\nu$.
+Let $z$ now be the cyclic shift on $2q$ coordinates with one negative wraparound,
+so $z^{2q}=-I$ and $z\T=z^{-1}$. Translate the words to consecutive disjoint
+intervals partitioning $1,\ldots,(q-1)/2$. Translation preserves $ff^*$.
+For each translated word use
+\begin{equation}\label{skew}
+ f-f^*,\qquad z^q(f+f^*).
+\end{equation}
+These are commuting skew matrices. Each exponent $a$ in the partition accounts
+for $a,2q-a,q+a,q-a$. These sets partition all exponents except $0,q$ modulo
+$2q$. Thus the matrices in \eqref{skew}, together with $I,z^q$, partition
+the square by their supports and all nonzero entries are signs. Since
+$(z^q)\T=-z^q$, for each list separately we have
+\begin{equation}\label{norm}
+ \sum_{U\text{ from list }\nu} UU\T=4l_\nu I.
+\end{equation}
+Indeed the two terms from a word contribute $4ff^*$.
+
+\subsection{Binary coefficients and anticommuting matrices}
+Write $W=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$,
+$J_0=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$,
+$W_k=W^{\otimes k}$ and
+\[
+ S_j=I_{2^{k-j-1}}\otimes J_0\otimes W^{\otimes j}\quad(0\le j<k),
+ \qquad C(u)=\sum_{j:\,u_j=1} S_j\quad(0\le u<g),
+\]
+where $u_j$ are binary digits, starting with the least significant.
+Together with $I_g$ the $S_j$ partition the square according to the first
+differing bit from the left. They are skew, have row Gram $2^jI$, and
+anticommute with each other and with $W_k$ since $WJ_0=-J_0W$.
+Hence $C(u)C(u)\T=uI$. In particular, for $0\le r<g$,
+\begin{equation}\label{AB}
+ A=C(r),\qquad B=I_g+C(g-1-r)
+\end{equation}
+have disjoint complementary supports, row Grams $rI,(g-r)I$, and
+$AB\T+BA\T=0$. Both $AW_k\T$ and $BW_k\T$ are symmetric.
+
+\begin{lemma}\label{anti}
+Given a run of $4f$ consecutive positions among the $k$ bits, there are $f+1$ pairwise anticommuting
+symmetric Hadamard matrices of order $g$ commuting with $W_k$ and
+anticommuting with every $S_j$ outside the run.
+\end{lemma}
+\begin{proof}
+We use the matrices of Kolpakov \cite[Lemma 8]{Kol}.
+On $x=(a,b,c,d)\T,y\in\F_2^4$ set $H_{xy}=(-1)^{Q(x)+x\T M y+Q(y)}$
+using these rows and polynomials.
+\[
+\begin{array}{c|c|l}
+ &\text{rows of }M&Q\\ \hline
+ E&1000,\ 0100,\ 0010,\ 0001&0\\
+ F&0011,\ 0111,\ 1100,\ 1101& b+ab+bd+cd\\
+ G&1011,\ 0111,\ 1110,\ 1101& ab+ac+bd+cd
+\end{array}
+\]
+All three $M$ are symmetric and invertible. Thus $E=W_4$ and
+$E^2=F^2=G^2=16I$. Direct multiplication gives $EF=FE$, $EG=GE$,
+$FG=-GF$. For an explicit finite check, for each $x,y$ and each pair
+$(M,Q),(M',Q')$, sum
+\[
+ (-1)^{Q(x)+Q'(y)}\sum_{z\in\F_2^4}
+ (-1)^{Q(z)+Q'(z)+z\T(Mx+M'y)}.
+\]
+Subtract the reversed product for the first two pairs and add it for the third.
+Each resulting array vanishes identically.
+On the run use the $f+1$ products
+$G^{\otimes i}\otimes F\otimes E^{\otimes(f-i-1)}$ for $0\le i<f$,
+and $G^{\otimes f}$. Use $W$ elsewhere. Two products have exactly one
+tensor position pairing $F$ with $G$. A bit $j$ outside the run sees the entire run either as an
+identity or as Walsh factors, so the only minus sign comes at $j$.
+\end{proof}
+
+\paragraph{Orders divisible by a large power of two.}
+Every positive integer $s\le4m$ with $\nu_2(s)\ge k/2$ is a Hadamard order
+for sufficiently large $m$, as claimed in Lemma~\ref{realize}.
+Write $s=2q\,2^e$ with $q$ odd.
+Take one list of length $(q-1)/2$ and include $z^q$ among its skew
+matrices $\mathcal U$. Lemma~\ref{anti} with $e$ bits and a run of $4\lfloor e/4\rfloor$ bits gives distinct
+$H_U$ for $U\in\mathcal U$ since $|\mathcal U|=o(k)$ and $e\gg k$.
+The sign matrix
+\[
+ I_{2q}\otimes W_e+\sum_{U\in\mathcal U} U\otimes H_U
+\]
+has Gram $sI$ by \eqref{norm}. The identity cross terms vanish by commutation
+with $W_e$ and skew-symmetry. The other cross terms vanish by commutation
+of the shifts and anticommutation of the $H_U$.
+
+\section{Proof of the matrix construction}\label{assembly}
+It remains to prove the second assertion of Lemma~\ref{realize}.
+We first choose $d,B_0,B_1$, then construct the matrix in a common
+eigenbasis, and finally check that its entries in the original basis are signs.
+
+\subsection{Matching the residue of \texorpdfstring{$m$}{m}}
+Put $v=\nu_2(m)<k/2$ and write $m=g w+r$ with $0\le r<g$.
+Let $c$ be the least nonnegative residue of $w$ modulo $2^{v+2}$.
+Partition the $k$ bit positions among three masks $c,c_0,c_1$ as follows.
+Split positions $v+2,\ldots,k-1$ into two consecutive runs as evenly as
+possible, one for $c_0$ and one for $c_1$. Give $c_0$ every lower position
+not used by $c$. Then $c+c_0+c_1=g-1$, and each $c_b$ contains a run of
+at least $k/4-2$ ones.
+
+Choose $0\le\ell<8g$ satisfying
+\[
+                  r\ell\equiv (w-c)/4\pmod{8g}.
+\]
+Indeed $\gcd(r,8g)=2^v$ divides $(w-c)/4$. Set
+\begin{equation}\label{small}
+\begin{aligned}
+ d&=r+gc+4\ell gr,\\
+ B_0&=g-r+gc_0+4\ell g(g-r)+K,\qquad B_1=gc_1 .
+\end{aligned}
+\end{equation}
+Now $m-d=g(w-c-4\ell r)$ is divisible by $32K$, and $g\mid B_1$.
+All three numbers are $O(g^3)$ since $\ell<8g$ and $r,c,c_0,c_1<g$.
+Their sum is $(2+4\ell)K$.
+
+\subsection{The common eigenbasis}
+The matrices $R,Q_0,Q_1,L_\nu$ are real symmetric and commute.
+Choose a common orthonormal eigenbasis containing $v_j/\sqrt t$ for
+$j=0,1$. For a basis vector indexed by $i$, denote its eigenvalues by
+\[
+ R:\ (-1)^{\chi(i)},\qquad Q_j:\ t\delta_{ij},\qquad
+ D:\ \lambda_i=t\delta_{i0}-2,\qquad L_\nu:\ \mu_{\nu i},
+\]
+where $\delta_{ij}$ indicates the direction $v_j/\sqrt t$ and
+$\chi(i)\in\{0,1\}$. In particular $\delta_{ij}=0$ unless $\chi(i)=j$.
+
+We construct an $h$-by-$h$ array of $t$-by-$t$ sign blocks diagonal in
+this basis. Replacing each block by its $i$th eigenvalue gives a matrix
+$M_i$ of order $h$. The basis change within blocks followed by a permutation
+of coordinates transforms the array into $\bigoplus_i M_i$.
+Consequently \eqref{power} is equivalent to
+\begin{equation}\label{scalar}
+ M_iM_i\T=\left(\lambda_i^2d+t^2\sum_{j=0}^1\delta_{ij}B_j+
+                    4K\sum_\nu l_\nu\mu_{\nu i}^2\right)I_h
+ \qquad\text{for every }i .
+\end{equation}
+
+One observation lets us choose signs independently on the two classes
+$\chi(i)=0,1$. For a block $L$ and desired signs $\sigma_0,\sigma_1$,
+use $\sigma_0 L$ if the signs agree and $\sigma_0 RL$ otherwise.
+Left multiplication by $R$ permutes rows, so both choices are sign
+matrices and have the required eigenvalues.
+
+\subsection{Construction and verification}
+Set $q=1+2(\ell+\sum_\nu l_\nu)$ and $h=2qK$.
+Use Lemma~\ref{words} and \eqref{skew} for one list of length $\ell$
+and one of length $l_\nu$ for each $\nu$.
+For class $b$, Lemma~\ref{anti} applied to a run of ones in $c_{1-b}$, shortened by at most three bits to a multiple of four, supplies
+$\gg k$ matrices anticommuting with both $X=C(c)$ and $X_b=C(c_b)$.
+Use distinct ones $H_U^b$ for the skew shifts $U$, including $z^q$.
+The number needed is $o(k)$ by Lemma~\ref{words}, since the number of
+lists is bounded.
+
+With $A,B$ from \eqref{AB}, put
+\[
+ T_i=\lambda_i A+t\delta_{i0}B,\qquad
+ Y_i=\lambda_i X+t\delta_{i0}X_0+t\delta_{i1}X_1.
+\]
+Define $M_i=\sum_U U\otimes R_i(U)$, with the following coefficients
+for $b=\chi(i)$.
+\[
+\begin{array}{c|l}
+ U & R_i(U)\\ \hline
+ I_{2q} & Z_i=I_g\otimes T_i+Y_i\otimes W_k\\
+ \text{from the }\ell\text{ list}& H_U^b\otimes T_i\\
+ z^q & t\delta_{i0}H_U^b\otimes W_k\\
+ \text{from list }\nu & \mu_{\nu i} H_U^b\otimes W_k
+\end{array}
+\]
+\paragraph{Checking the entries.}
+These matrices come from a \emph{single} array of sign blocks. In the identity
+coefficient the masks $I_g\otimes A$ and $X\otimes W_k$ carry $D$,
+$I_g\otimes B$ and $X_0\otimes W_k$ carry $Q_0$, and $X_1\otimes W_k$
+carries $Q_1$. Their supports partition the square, and the mask entry sets the sign of the block at each site. For the $\ell$ list
+use $D$ or $Q_0$ according to the support of $A$ or $B$. For $z^q$ use
+$Q_0$, and for list $\nu$ use $L_\nu$. At each skew site use the corresponding
+entries of $H_U^0,H_U^1$ as the two signs in the permutation rule, multiplying
+also by the common signs from the shift and the second tensor factor.
+
+\paragraph{Checking the Gram matrix.}
+Fix $i$ and suppress it. The disjoint binary masks and \eqref{AB} imply that $TT\T$ and $YY\T$
+are scalar matrices. Also $TW_k\T$ is symmetric and $Y$ is skew. Hence the cross terms in $ZZ\T$ vanish.
+A skew shift has coefficient proportional to $H\otimes V$ with $V=T$ or $W_k$.
+Then
+\[
+ Z(H\otimes V)\T=H\otimes TV\T+YH\otimes W_k V\T
+\]
+is symmetric. Indeed, $\delta_{ij}$ can be nonzero only for $j=b$,
+so $Y$ is a linear combination of $X$ and $X_b$. Hence $YH=-HY$,
+making $YH$ symmetric. This cancels its cross term with the identity
+shift. For distinct skew shifts $U,U'$ the product $U(U')\T$ is symmetric,
+whereas $R_i(U)R_i(U')\T$ is skew by anticommutation in the first factor
+and symmetry in the second. These terms cancel as well.
+
+Finally $TT\T$ has scalar $\lambda_i^2r+t^2\delta_{i0}(g-r)$ and
+$YY\T$ has scalar $\lambda_i^2 c+t^2(\delta_{i0}c_0+\delta_{i1}c_1)$.
+The identity term contributes the first scalar plus $g$ times the second.
+The $\ell$ list adds $4\ell g$ times the first and $z^q$ adds $Kt^2\delta_{i0}$.
+Equation \eqref{norm} gives the remaining terms of \eqref{scalar}.
+This proves Lemma~\ref{realize}.\hfill$\square$
+
+
+\paragraph{Use of artificial intelligence.}
+OpenAI's ChatGPT and Codex were used extensively to develop the construction,
+derive and check the arguments, search the literature, write and run
+verification code, and draft and revise the manuscript.
+
+\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\bibitem{DG} W. de Launey and D. M. Gordon,
+\href{https://doi.org/10.1006/jcta.2000.3155}{A comment on the Hadamard conjecture},
+\emph{J. Combin. Theory Ser. A} \textbf{95} (2001), 180--184.
+\bibitem{Plotkin} W. de Launey and D. M. Gordon,
+\href{https://doi.org/10.1109/18.904534}{A remark on Plotkin's bound},
+\emph{IEEE Trans. Inform. Theory} \textbf{47} (2001), 352--355.
+\bibitem{DLL} W. de Launey and D. A. Levin,
+A Fourier-analytic approach to counting partial Hadamard matrices,
+\href{https://arxiv.org/abs/1003.4003}{arXiv:1003.4003} (2010).
+\bibitem{GS} S. W. Graham and I. E. Shparlinski,
+\href{https://doi.org/10.1016/j.dam.2007.12.012}{On RSA moduli with almost half of the bits prescribed},
+\emph{Discrete Appl. Math.} \textbf{156} (2008), 3150--3154.
+\bibitem{Kol} A. Kolpakov, Hadamard orders in short intervals,
+\href{https://hexagonmath.org/2612.00445v2}{Hexagon 2612.00445v2} (2026).
+\bibitem{Kup} W. Kuperberg,
+\href{https://doi.org/10.1007/s00454-006-1303-6}{Optimal arrangements in packing congruent balls in a spherical container},
+\emph{Discrete Comput. Geom.} \textbf{37} (2007), 205--212.
+\bibitem{Mark} J. Mark, Sparse multi-base representations and asymptotic existence
+of Hadamard matrices, \href{https://aixiv.online/pdf/2611.00465}{aiXiv:2611.00465} (2026).
+\bibitem{Paley} R. E. A. C. Paley,
+\href{https://doi.org/10.1002/sapm1933121311}{On orthogonal matrices},
+\emph{J. Math. Phys.} \textbf{12} (1933), 311--320.
+\bibitem{TZ} J. Thorner and A. Zaman,
+Refinements to the prime number theorem for arithmetic progressions,
+\emph{Math. Z.} \textbf{306} (2024), article 54.
+\href{https://arxiv.org/abs/2108.10878}{arXiv:2108.10878}.
+\bibitem{Turyn} R. J. Turyn,
+\href{https://www.sciencedirect.com/science/article/pii/0097316574900569}{Hadamard matrices, Baumert-Hall units, four-symbol sequences,
+pulse compression, and surface wave encodings},
+\emph{J. Combin. Theory Ser. A} \textbf{16} (1974), 313--333.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,209 @@
+\paperpart{G}{Lower bounds for adaptive erasure scores of growing degree}
+Theorem~\ref{thm:risk} optimizes over fixed estimators after passing to the limit. Here we take the infimum on the realized data, allow the degree to grow and permit separate row and column coefficients in the final estimate. We work with uncapped polynomials. The proof uses the two products of Part C and the square expansion in Part S.
+
+\subsection{Model and bounds}
+Fix $H\in\mathcal H_n$ and write $S(X)=H\circ X$, $U=H/\sqrt n$ and $\norm X_{\av}=\norm X_F/n$.
+
+Observe $X=O\circ H$ under independent Bernoulli sampling of density $p$ or uniform sampling of $\lfloor pn^2\rfloor$ entries. The following degree counts leaves in an expanded expression.
+\begin{itemize}
+\item Start with $X$ of degree one. A linear combination uses the maximum degree of its terms. Restricting to observations or erasures adds one.
+\item An entrywise odd product or a normalized alternating odd product $X_1X_2^\top X_3\cdots X_{2l}^\top X_{2l+1}/n^l$ uses the sum of the degrees. Inputs may be reused. These are raw products with no truncations.
+\item In the final output one may sum scores $T$ of degree at most $d$ with coefficients $u_{T,i}+v_{T,j}$ at cell $ij$. In particular arbitrary row fits and arbitrary column fits are allowed together. These spatial coefficients are only allowed at readout.
+\end{itemize}
+All scalar weights, programs and readout coefficients may depend arbitrarily on the data, with no magnitude bounds. The lower bounds even allow oracle choice. A final sign decision uses one global sign on ties and fills observations correctly. We do not cover arbitrary internal spatial coefficients, general tensor contractions, the SDP, or general algorithms for recovery.
+
+\begin{theorem}[Adaptive polynomial scores]\label{lower}
+Let $p\ge(\log n)^{-K}$ for fixed $K>0$, $p\le p_*$, where $.42480\le p_*\le .42499$ is the threshold in Theorem~\ref{thm:risk}. With probability tending to one uniformly in $H$ and such $p$, the following assertions hold simultaneously over the indicated class.
+\begin{enumerate}
+\item For $d=o(\log n/\log\log n)$, every output has squared error per cell at least $D(p)-O(n^{-c})$ for some absolute $c>0$, with the variational $D$ of Part D. For $p\le .42480$ this gives $.36976366-o(1)$. If $p\to0$ and $d\ge4$, the infimum on the realized data is
+\[
+                    1-p-p^3+O(p^4).
+\]
+\item For $1\le d=o(\log n/(\log\log n)^2)$, every sign decision makes errors on at least $\exp(-C d)n^2$ cells for an absolute constant $C$. In particular no exact sign recovery is possible in this class, even along a growing list of trials on the same data.
+\end{enumerate}
+\end{theorem}
+In the second assertion the fraction can tend to zero. For example, when $d=o(\log\log n)$ the lower bound exceeds $(\log n)^{-A}$ for any fixed $A>0$ eventually. The claim concerns direct sign decisions and does not rule out subsequent error correction. In the first assertion a bound on squared loss alone would say little about scores whose magnitudes tend to zero.
+
+\subsection{Simultaneous control of polynomial features}\label{uniform}
+Work in the sign gauge for entry products. Use the raw realization of the word labels of Parts T, C and B, specified here to make arbitrary coefficient choices legitimate. The primitive is $\xi=(O-p)/\sqrt{p(1-p)}$ in the gauge. The unit is $H$ physically. A positive letter is the primitive or a normalized Hermite product of matrix words of type A, with optionally one primitive, having at least two factors counting multiplicities. Type A consists of oriented strings of positive letters of length at least two, and negative singletons. The formal entry law has independent standard normals for the A coordinates and an independent copy of $\xi$. A label's weight is its total primitive leaf count. The unit has weight zero.
+
+\paragraph{Exact realization.}
+Use the two unital products on physical arrays
+\[
+          P\bullet Q=H\circ P\circ Q,\qquad
+          P\star Q=PH^\top Q/n,\qquad P^*=HP^\top H/n .
+\]
+The star product and adjoint are ordinary multiplication and transposition in $U^\top P/\sqrt n$ coordinates. Define a scalar Hermite label by literally evaluating the normalized Hermites on its A children using the entry gauge. Define a matrix string $aw$ by multiplying the oriented letter $a$ by the realization of $w$ using $\star$, then subtracting the realization of the tail of $w$ if $w$ starts with the opposite orientation of that same letter. Negative letters use $*$. This recursion is well founded by leaf count and string length.
+
+These definitions give \emph{exact} polynomial identities at finite order. The mask in the gauge is $p+\sqrt{p(1-p)}\,\xi$, so its branch selectors use at most one leaf. The scalar identities use the two-point relation for $\xi$ and ordinary Hermite multiplication. The string recursion expands as the sum over disjoint adjacent opposite pairs of matching letters deleted in the original string, with sign $(-1)$ per pair and the surviving letters multiplied in order. This follows by deciding whether the first letter is deleted. Hence the adjoint reverses and changes orientations. Prepending a letter obeys the word rule by construction, and repeated prepending suffices since every string is a polynomial in letters. Ordinary alternating products use $\star$ with adjoints in the even positions. Thus every program score is exactly a combination of raw labels of weight at most its degree, with precisely its formal coefficients. Identically zero formal combinations cannot hide finite-order signals. Orthogonality of the resulting features is only approximate.
+
+\paragraph{Quantitative consequence of the square proof.}
+For a fixed monomial of ordinary physical gates with at most $k$ occurrences of normalized cubic products and bounded primitive inputs, each leaf-cumulant term in Part S is a pinned diagram $f$. With its scalar coefficient omitted, Proposition~\ref{prop:diagram} and Corollary~\ref{cor:one} give
+\begin{equation}\label{diagram}
+   |f|\le1,\qquad f=a\one+E_f,\qquad |a|\le1,\qquad
+                       \norm{E_f}_F\le C_0^{k+1} n^{1/4}.
+\end{equation}
+Indeed Corollary~\ref{cor:one} gives the last bound with $C_0=1$ and $a\in\{0,1\}$. The first bound in \eqref{diagram} also holds for any diagram with the connectivity conditions of Part~S, pinned at any one of its corners. In particular its unrestricted sum, still paying $n^{-1}$ for each square, is at most $n^2$ in absolute value.
+
+For any product of a bounded number of gauged raw labels of total weight $L$ (also allowing a single mask selector), the error and moment estimates below incur factors at most
+\[
+            \exp\{O((L+1)\log((L+2)/p))\}.
+\]
+Here and below constants can depend on each fixed moment order. To see this, ordered rooted trees with bounded choices of orientation and type encode the labels. Every internal node has at least two children except negative singletons, which cannot be stacked without intervening branching. Thus there are $C^{L+1}$ labels through weight $L$. In a full expansion each matrix node uses at most its arity many cubic products and adjoints up to a constant, and the disjoint-pair formula has at most $2^{\rm arity}$ terms. Scalar Hermite coefficients count signed partial pairings, with normalization at most one. Their combined absolute mass over the tree is at most $(C(L+1))^{C(L+1)}$. No branch duplicates a child. Products in the gauge use extra copies of $H$ only. Finally a partition of the leaves enforces whole-cell equalities. The number of partitions, and the absolute coefficient sums of the moment--cumulant formulas, have the same bound, with the additional factor $(C/p)^{O(L+1)}$ from the inputs. The constant in \eqref{diagram} has the required size as well. The centered primitive costs at most $1/\sqrt{p(1-p)}$, which is $O(1/\sqrt p)$ here.
+
+Thus for every such entry test its mean equals the formal one up to a Frobenius error bounded by the stated factor times $n^{1/4}$. We identify the constant separately for each finite list and $p$. Freeze the expression and the density, then send an auxiliary order to infinity as in Part V, Section~\ref{raw}, using the ideal rules of Part C and the raw subpower norms. Section~\ref{raw} writes out the single-input steps; the same telescoping between raw and ideal inputs applies to each fixed product of labels here, with the general rules of Part C. This identifies the diagram constant exactly for each choice. The quantitative error comes only from \eqref{diagram}. No uniform convergence rate in the ideal comparison is needed.
+
+\begin{lemma}\label{op}
+Let $1\le L=o(\log n/\log\log n)$. Simultaneously for all products of at most four raw gauged labels through weight $L$ and either mask branch, the test array $F$ of those values satisfies
+\[
+                 \norm{F-\mu\one}_{\op}/n\le n^{-1/7}
+\]
+with failure probability $O(n^{-3})$ in the independent model. Here $\mu$ is the formal expectation including the branch indicator.
+\end{lemma}
+\begin{proof}
+Write $A=F-\E F$. We prove for each fixed positive integer $m$
+\[
+            \E\left[\left(n^{-4}\tr\big((AA^\top)^2\big)\right)^m\right]\le n^{-m+o(1)},
+\]
+where the trace is of the squared Gram matrix and the expectation is of the $m$th power. Expand this as $m$ four-cycles with distinct formal row and column variables for each cycle, averaging all $4m$ variables independently. Numerical coincidences are allowed. Expand each centered monomial product by multiplier cumulants. Connect occurrence positions if a block meets both positions. Every isolated position cancels by centering, by inclusion-exclusion over positions at which the mean was taken. In each remaining component the product of square diagrams is connected by the whole-corner identifications of these blocks. Initially take a separate pinned corner for each occurrence, evaluating it at the prescribed arguments of its position. Internal summation labels are separate before the block equalities.
+
+Let a component occupy $b\ge2$ positions involving $v$ of the formal variables on the cycles. Write $K$ for its kernel on these $v$ arguments, including any equality indicators and the square normalizations, omitting scalar cumulants. Then
+\[
+                            \Eav |K|^2\le n^{2-v}.
+\]
+Start with the \emph{sum} of squares over the $v$ arguments. Relax the repeated cycle arguments to separate pairs for all $b$ positions. This can only increase the sum, since it adds squares of real numbers. Keep every equality required by the cumulant blocks inside the kernel. The enlarged sum is a connected unrestricted diagram obtained by gluing two copies along all their corresponding marked corners. These are exclusively whole-corner identifications, so the connected-link property holds. Each equality indicator just restricts the summation, with no multiplicity for arguments that are thereby identified. Apply the $n^2$ bound above and divide by $n^v$. Relaxing the arguments before gluing avoids an unsupported connectivity assumption at a shared row alone.
+
+Every cycle variable occurs in at most two component kernels. Cauchy--Schwarz in each variable bounds the average absolute product by the product of the normalized $L^2$ norms. Indeed replace each of the at most two factors by its root mean square in that variable and continue. A subset of $b$ edges of disjoint four-cycles uses at least $b$ vertices and uses at least $b+1$ unless it consists of complete cycles. Thus $v-2\ge b/2$ in all cases with $b\ge2$. Multiplying gives a saving of $n^{-m}$ as claimed, with $n^{o(1)}$ total coefficient cost. Apply Markov's inequality with $m=14$ to the fourth power of the normalized operator norm, using the trace bound. Take a union bound over $n^{o(1)}$ tests and add the mean error from \eqref{diagram}.
+\end{proof}
+
+Conditioning at the binomial mode $\lfloor pn^2\rfloor$ or an adjacent integer multiplies failure probabilities by a factor $O(n^2)$, uniformly in the stated range. Indeed the mode has mass at least $1/(n^2+1)$ and the adjacent ratio tends uniformly to one if needed. The lemma therefore also supplies events of probability tending to one for the uniform model.
+
+\paragraph{Consequences for lines.}
+All uses below are simultaneous on the event of Lemma~\ref{op}. A matrix error of normalized operator norm $n^{-1/7}$ has row means and column means of root mean square at most $n^{-1/7}$. Discard the rows and columns with any such discrepancy above $n^{-1/20}$. The discarded fraction on either side is at most $n^{-1/6}$ eventually by the union bound. We may also use tests expanded with $n^{o(1)}$ coefficient mass in this basis, losing factors $n^{o(1)}$. For degree $d$ features, fourth moments on the remaining lines are also at most $n^{o(1)}$. Restricting first and second moments to the rectangle of retained lines therefore introduces at most $n^{-1/12+o(1)}$ further error by Cauchy--Schwarz. The spectral discrepancy of any first or second moment matrix persists on any subrectangle with at least half the lines on each side by compression. In particular the global average of any such test on such a rectangle differs from its formal mean by $n^{-1/7+o(1)}$.
+
+\subsection{Squared loss and the sparse limit}\label{g-loss}
+Use the joint raw label coordinates of weight through $d$, including the unit. By the exact realization, the vector of coefficients of the gauged error at cell $ij$ is $c_{ij}=u_i+v_j$, subtracting the unit in one summand. Every $c_{ij}$ is a formal observable minus the unit. Thus $\norm{c_{ij}}^2\ge D(p)$ by the two-span argument of Parts B and D. This is a statement about any one finite formal expression and applies at each $n,p$. Coefficients varying across the final output need not be observables when viewed together.
+
+On the retained rectangle choose the additive decomposition with $v$ averaging to zero by shifting the two summands by opposite constants. Let $F_{ij}$ denote the vector of gauged features there, so
+\[
+ \Eav_{ij}(c_{ij}\cdot F_{ij})^2
+  =\Eav_{ij}\norm{c_{ij}}^2+
+       O(n^{-1/25})(\Eav_i\norm{u_i}^2+\Eav_j\norm{v_j}^2).
+\]
+Indeed the pure terms use the row and column second moment matrices, close to identity by the line estimates. In the mixed term use the operator discrepancy for each pair of coordinates on the rectangle, then Cauchy--Schwarz over the $n^{o(1)}$ labels. The parenthesis equals the mean squared coefficient norm by the centering of $v$. Dropping the loss outside the rectangle proves the first lower bound. A score with explicitly overwritten observations costs at most one extra degree.
+
+\subsubsection{Why one cubic captures the leading improvement}
+Here $p\to0$. We derive the asymptotic form of the barrier, including its leading coefficient. Write $e(v),s(v)$ for the limiting spectral projection error and the constrained outgoing variance of Part F. Put $a(v)=1/s(v)=1/e(v)-1-1/v$. In the notation of that spectral calculation, for $v>1$ the signed spectral variable $t$ satisfies
+\[
+   t=(u-1)\lambda,\qquad \lambda^2=1-v/u,\qquad v\le u\le v+4 .
+\]
+Expectations here are under its spectral law. We have $\E t^2=v+1$, $\E t\lambda=1$, $\E\lambda^2=1-e(v)$. Hence
+\begin{align*}
+ 1-e(v)-1/(v+1)
+ &=\E\left(\lambda-t/(v+1)\right)^2\\
+ &=v^{-3}\E\left[x^2(2-x^2)^2\right]+O(v^{-4}),\qquad x=t/\sqrt v.
+\end{align*}
+Indeed $x$ is bounded, $x^2=(u-v)(u-1)^2/(uv)=u-v+O(1/v)$, and the difference of reciprocals is $(v+2-u)/((u-1)(v+1))$. The alternating moment recurrence gives $\E x^{2j}=1,2,5$ respectively up to $O(1/v)$ for $j=1,2,3$. These are the leading coefficients of the even moments, by the noncrossing pair recurrence. The combination is $4-8+5=1$, so
+\[
+         e(v)=1-\frac1{1+v}-v^{-3}+O(v^{-4}),\qquad
+         a(v)=v^{-3}+O(v^{-4}).
+\]
+
+Take $q=p+4p^4$ and $v=(1-q)/q$. At precision $a=a(v)$ the scalar Bayes error $M$ on the missing branch satisfies $M=1-\E\tanh^2(a+\sqrt a G)$, so $M\ge 1-a-a^2$ by $|\tanh z|\le |z|$ applied to $a+\sqrt a G$. Now
+\[
+ (1-p)M-e(v)\ \ge\
+ (1-p)(1-a-a^2)-\frac{1-q}{1+(1-q)a}
+ =3p^4+O(p^5)>0 .
+\]
+This is the barrier test of Part F, giving $D(p)\ge e(v)=1-p-p^3+O(p^4)$.
+
+For attainment set $B=X/p$, $v_0=(1-p)/p$, $Z=2(1+v_0)B-BB^\top B/n$. On observed cells keep $X$, and elsewhere use $Z/(1+s_1)$, with $s_1=v_0+3v_0^2+v_0^3$. The formal gauged law of $Z$ is $1+\sqrt{s_1}G$ independent of the mask by Part R. The restriction to the missing branch adds one to the degree, giving total degree four. Since $p^3(1+s_1)=1-2p^2+2p^3$, the formal error is
+\[
+  \frac{(1-p)s_1}{1+s_1}
+   =1-p-\frac{(1-p)p^3}{1-2p^2+2p^3}
+   =1-p-p^3+O(p^4).
+\]
+ Lemma~\ref{op} transfers this fixed-degree calculation to the realized average with polynomially small error since the coefficients grow at most polylogarithmically. This proves the squared-error assertions.
+
+\subsection{Rounding with no prescribed score scale}\label{sign}
+On missing cells consider the vector space of restrictions of all formal program scores of degree through $d$. This space uses the scalar representation, so its members are polynomials $P(Z)$ in independent standard normals $Z_\alpha$ indexed by type A labels of weight $w_\alpha\le d$. The weighted degree is at most $d$, since scalar Hermites count multiplicities and the primitive specializes to a constant. Choose an orthonormal basis $P_1,\ldots,P_h$ for this space under the standard Gaussian law. Its dimension is at most $C^d$. The identically zero space is allowed. By the exact realization, evaluating at the actual raw gauged A features $Z_{ij}$ gives the score restrictions exactly. Write $F_{ij}=(P_b(Z_{ij}))_{b=1}^h$ on missing cells and zero elsewhere. Outside the formal calculation $Z_{ij}$ denotes actual features, with no assumption of normality.
+
+\paragraph{A common center.}
+There is a vector $a$ with $\norm a\le B_0$ for an absolute $B_0$ such that
+\begin{equation}\label{odd}
+                 P(-a+z)=-P(-a-z)
+\end{equation}
+for all members of this space. To see this, run a finite list spanning the space through the two-span construction of Parts B and D. All missing scores are odd polynomials of the common pure A generators $m_l+b_l\cdot Z$. If cancellations in substitution require extra coordinates, first work in their full finite space. At $p_*$ use a barrier variance from the endpoint attainment in Part F. The same variance is a barrier at every smaller $p$ by monotonicity of the missing-branch error formula. Write $s_*>0$ for the corresponding lower bound on the pure A variance at mean one. Then
+\[
+               |\textstyle\sum_l t_l m_l|
+                  \le s_*^{-1/2}\norm{\textstyle\sum_l t_l b_l}
+\]
+for every linear combination. Represent this functional by an inner product with $a$ of norm at most $B_0=s_*^{-1/2}$. Substituting $Z=-a+z$ gives \eqref{odd}. Projecting $a$ to the coordinates actually used preserves that identity. The center is for the entire span, independently of any subsequent fitting.
+
+\subsubsection{A positive polynomial translation}
+\begin{lemma}\label{tilt}
+For independent normals $Z$ with the weights above there is a positive polynomial $W$ of weighted degree $O(d\log(2d))$ such that for every polynomial $P$ of weighted degree at most $d$,
+\[
+    \E W(Z)P(Z)=\E P(Z-a),\qquad
+    W(z)\ge e^{-C d}\quad\text{for all real }z,\qquad
+    \norm W_{L^8}\le e^{C d}.
+\]
+Constants may depend on $B_0$ only.
+\end{lemma}
+\begin{proof}
+First take one normal $G$, displacement $b$ with $|b|\le B_0$, and ordinary degree $k\ge1$. The exact density ratio is $T(x)=\exp(-bx-b^2/2)$. Take an even $M$ between $C_1 k$ and $C_1 k+2$, with $C_1$ sufficiently large. Let $R(x)=e^{-b^2/2}\sum_{l=0}^M(-bx)^l/l!$. Add to $R$ the orthogonal projection $D$ of $T-R$ on degrees through $k$. This enforces all the required moment identities.
+
+We give uniform bounds to verify positivity even far in the tails. Taylor's remainder, Cauchy--Schwarz and the Gaussian moments give
+\[
+ \norm{T-R}_{L^2}\le
+ \frac{|b|^{M+1}\norm{e^{|bG|}}_4\norm{G}_{4M+4}^{M+1}}{(M+1)!}
+ \le (C_2 |b|/\sqrt M)^{M+1}.
+\]
+Normalized Hermites through $k$ are bounded at $x$ by $(C_3(1+|x|))^k$ by the coefficient formula, or by $\mathrm{He}_j(x)=\E(x+\mathrm i G)^j$ and the factorial denominator. With $z=|bx|$ this gives
+\[
+             |D(x)|\le(C_4/\sqrt M)^M(1+z)^k.
+\]
+The factor $|b|^{M+1}$ absorbs the division by $|b|^k$, and $b=0$ needs no correction. For $z\le M$, $R\ge e^{-B_0^2/2-M}$ by even Taylor truncation. For $z>M$ it is at least $c_{B_0}(z/2)^M/M!$, and the ratio $(1+z)^k/(z/2)^M$ decreases in $z$ there, so the case $z=M$ is the worst. For the negative argument use
+$\sum_{l=0}^M(-z)^l/l!=e^{-z}+\int_0^z e^{-s}(z-s)^M\,ds/M!$
+and restrict to $s\le1$. For the positive argument retain the last term. In both ranges $|D|\le R/2$ by taking $C_1$ large, since $(C_5/\sqrt M)^M(1+M)^k$ beats every fixed exponential in $M$ for $k\le M/C_1$ and $C_1>4$. Thus $R+D\ge e^{-C_6 k}$. The $L^8$ bound follows from $|R|\le e^{|bG|}$ and the same correction estimate using $\norm{1+|bG|}_{8k}=O_{B_0}(\sqrt k)$.
+
+Group coordinates by $2^j\le w_\alpha<2^{j+1}$. Within each group rotate its displacement to a single axis, and use the one-dimensional construction with $k_j=\lfloor d/2^j\rfloor$ there, using one if the displacement is zero. Multiply these independent factors. The ordinary degree of the tests within each group is at most $k_j$ and remains so after rotation. Conditioning on the other variables proves the translation identity successively. The weight cost is $\sum_j O(2^{j+1}k_j)=O(d\log(2d))$ and $\sum_j k_j\le2d$ proves the two bounds.
+\end{proof}
+
+\paragraph{What the estimates give on each line.}
+Set $G_{ij}=W(Z_{ij})F_{ij}$. The formal expectation of $G$ is zero by \eqref{odd}. Its formal second moment matrix $M$ satisfies
+\[
+    e^{-C d} I\preceq M=(1-p)\E[W^2 P P^\top]\preceq e^{C d} I,
+\]
+where $P$ lists the basis polynomials. Its fourth moment of Euclidean length is at most $e^{Cd}$. For the latter bound, a normalized Hermite of degree $l$ has $L^8$ norm at most $C^l$ by the representation using $\mathrm iG$ above and the factorial bound. Independence, the $C^d$ possible Hermite terms, Cauchy--Schwarz and Lemma~\ref{tilt} give the assertion. The count of terms follows also from the label encoding, since any Hermite product is a label or the unit.
+
+Each component of $G$ is a linear combination of raw gauged labels of weight $O(d\log(2d))$ with a missing-branch selector. Indeed expand $W P_b$ in normalized Hermites. Its formal $L^2$ norm bounds the coefficient vector and the number of labels is exponential in the weight bound. The coefficient mass is $n^{o(1)}$. This is why the second degree regime in Theorem~\ref{lower} suffices. On the good lines of Section~\ref{uniform}, for all sufficiently large $n$, with $R=e^{C_7 d}$ enlarged to be at least 10, we have
+\begin{equation}\label{g-lines}
+ \norm{\Eav G}\le n^{-1/30},\qquad
+ \norm{\Eav GG^\top-M}_{\op}\le n^{-1/30},\qquad
+                       \Eav\norm G^4\le R ,
+\end{equation}
+where the average runs over the entire line. Take $C_7$ large enough that $M\succeq 2I/R$. We also have the global operator discrepancies for each coordinate of $G$ and $GG^\top$ from its formal mean, at most $n^{1-1/8}$ eventually.
+
+\subsubsection{Two fitted families of coefficients}
+On any good line, for any unit $z$, let $Y=z\cdot G$ on the line. Then $\Eav |Y|\ge(\Eav Y^2)^{3/2}/(\Eav Y^4)^{1/2}\ge R^{-2}$. Since its average is negligible, $\Eav (-Y)_+\ge R^{-2}/3$. The contribution from $\norm G>R^3$ is at most $R^{-8}$. Consequently on at least $R^{-6}$ of the entire line,
+\begin{equation}\label{many}
+                    z\cdot G<-R^{-3},\qquad \norm G\le R^3 .
+\end{equation}
+These positions must be missing. These estimates are uniform in $z$.
+
+Suppose a decision has total error fraction less than $R^{-100}$. Delete bad lines and lines with error fraction above $R^{-20}$. The discarded fraction on either side is below $2R^{-80}$ eventually. On the remaining rectangle the signed score multiplied by the positive weights on missing cells, and set to zero on observations, is
+\[
+                       T_{ij}=(u_i+v_j)\cdot G_{ij}.
+\]
+Center $v$ on the retained columns. If $\Eav_i\norm{u_i}+\Eav_j\norm{v_j}=0$ all missing scores on the rectangle are zero. A global sign tie cannot be correct on almost all those cells. Indeed the two signs of $H$ each occupy $1/2+O(n^{-1/2})$ of the grid by the operator bound, and deleting all observations costs at most $.425+o(1)$ of it with high probability. Otherwise rescale the summands by a common positive factor so that this sum is one.
+
+No retained row can have $\norm{u_i}>R^{16}$. By \eqref{many} in its direction, at least $R^{-6}$ of the line would give negative projections of size greater than $R^{-3}\norm{u_i}$. Removing deleted columns and those with $\norm{v_j}>R^8$ still leaves more than $R^{-20}$ of the full line, since the latter fraction is at most $R^{-8}$. On these positions the perturbation is at most $R^{11}$ and the score stays strictly negative. This contradicts the retained line condition. Interchanging the roles gives $\norm{v_j}\le R^{16}$ as well.
+
+On this rectangle the first two line moment bounds in \eqref{g-lines} now have errors $O(n^{-1/30}+R^{-39})$, by the fourth moment bound and the deleted fractions. In this estimate for the second moments one can center by $M$ before restricting, using $\norm M_{\op}\le 2\sqrt R$. Expand the global second moment as in Section~\ref{g-loss}, controlling the mixed term by the operator discrepancy on each coordinate pair. Thus
+\[
+  \Eav T^2\ge R^{-1}(\Eav_i\norm{u_i}^2+\Eav_j\norm{v_j}^2)
+       \ge (2R)^{-1},\qquad \Eav T^4\le 32 R^{65}
+\]
+eventually. The first moment has the sharper bound
+$|\Eav T|\le O(n^{-1/30}+R^{-59})$ by the normalized average summand norms and H\"older on deleted positions in \eqref{g-lines}. Hence $\Eav|T|\ge R^{-37}$ and $\Eav(-T)_+\ge R^{-38}$ for large enough $C_7$. H\"older gives a strictly negative fraction at least $(R^{-38}/(32 R^{65})^{1/4})^{4/3}>R^{-80}$ on the rectangle. Negatives are wrong irrespective of ties. This contradicts the assumed total error and proves Theorem~\ref{lower}.

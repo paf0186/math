@@ -1,0 +1,280 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=.88in,top=.85in,bottom=.8in,headheight=14pt,headsep=15pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\usepackage[expansion=false]{microtype}
+\ifdefined\pdfgentounicode\input{glyphtounicode}\pdfgentounicode=1\fi
+\definecolor{ink}{HTML}{184965}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Partial Hadamard matrices with deficit near n to the 2/3},pdfauthor={Jeffery Kline}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Partial Hadamard matrices with deficit near $n^{2/3}$}
+\fancyhead[R]{\small\color{ink}Version 1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{^{\mathsf T}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ones}{\mathbf1}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=9000\widowpenalty=9000\displaywidowpenalty=9000
+
+\title{\vspace{-2.15em}\bfseries Partial Hadamard matrices with deficit near $n^{2/3}$}
+\author{Jeffery Kline}
+\date{December 14, 2026\\[3pt]\small Version 1.0.0\quad\href{https://doi.org/10.5281/zenodo.25221567}{doi:10.5281/zenodo.25221567}\\[2pt]First public release and DOI: December 15, 2026 (UTC)}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\maketitle
+\begin{abstract}
+A partial Hadamard matrix of length $n$ is a set of mutually orthogonal $\pm1$ rows of length $n$; its deficit is $n$ minus its number of rows. Let $R(n)$ be the largest possible number of rows. The Hadamard conjecture asserts that $R(n)=n$ whenever $4\mid n$, and Young recently proved that $n-R(n)=O(n^{3/4})$. We modify Young's construction to show that $n-R(n)\le n^{2/3}(\log n)^{\eps}$ for every fixed $\eps>0$ and every sufficiently large multiple of four $n$. Two changes make this possible: short lists of sign polynomials from Kolpakov's work replace Young's greedy lists, and averaging over the first of the construction's two primes, with Koukoulopoulos's theorem on primes in almost all short arithmetic progressions, supplies the second prime in windows too short for an estimate valid in every window. We also show that $2/3$ is the limit of Young's two-block construction: a term that the residue condition of his lemma forces into its Gram identity gives every array it produces a deficit of at least $(2n)^{2/3}-O(n^{1/3})$, however the primes are chosen. Finally, the arrays are maximal: no further $\pm1$ row is orthogonal to all their rows. At every sufficiently large multiple of four $n$, at least $n^{1/3}(\log n)^{2\eps-1-o(1)}$ different numbers of rows in $[n-n^{2/3}(\log n)^{\eps},n)$ are sizes of maximal arrays that are smaller than other orthogonal arrays of the same length, including at lengths where no Hadamard matrix is known. This bears on Beder's question of which numbers of rows a maximal array can have. When $n\equiv4\pmod8$, these arrays cannot gain a row until at least $n^{1/12}(\log n)^{-\eps/4}/4$ of their rows are deleted, although larger orthogonal arrays exist at the same length; the proof uses Weil's bound for character sums. Lean~4 checks the abstract maximality criterion, the certificate for the $18\times32$ array and an abstract form of the deletion argument; the link to Young's arrays is proved on paper.
+\end{abstract}
+
+\section{Introduction}
+How many mutually orthogonal $\pm1$ rows can we choose when their length $n$ is prescribed? Write $R(n)$ for the largest possible number. When $4\mid n$, the Hadamard conjecture predicts $R(n)=n$. De Launey and Levin~\cite[Theorem~A]{dll} deduced from~\cite{dg,gs} that $R(n)\ge n/2-O_\eps(n^{113/132+\eps})$. Young~\cite{young} proved $n-R(n)=O(n^{3/4})$. We modify his construction and determine the exponent of its two-block branch. Throughout, $\log$ is the natural logarithm and $L=\log n$.
+
+\begin{theorem}\label{main}
+For every fixed $\eps>0$ and every sufficiently large multiple of four $n$,
+\[
+              R(n)\ge n-n^{2/3}(\log n)^\eps .
+\]
+In Young's two-block branch with the Gram formula and residue condition of~\cite[Lemma~2]{young}, the deficit before any further row additions is at least $(2n)^{2/3}-O(n^{1/3})$.
+\end{theorem}
+
+Section~\ref{sec:loglog} replaces $(\log n)^\eps$ with a factor growing more slowly than every fixed iterated logarithm. The lower bound concerns the rows produced by a specified construction. It places no restriction on how close $R(n)$ can be to $n$. It explains why a better prime estimate alone cannot push this construction below the exponent $2/3$.
+
+\sub{Maximal sets of many sizes}
+Call a set of orthogonal sign rows \emph{maximal} if no further sign row is orthogonal to them all. A maximal set can have fewer than $R(n)$ rows. Beder~\cite[Section~2]{beder} asked which numbers of rows a maximal set of length $n$ can have. From a computer search he conjectured that, when $4\mid n$, the number is a multiple of four, and that when $n$ is a power of two every set of orthogonal sign rows extends to a Hadamard matrix. Bulutoglu and Kaziska~\cite{bk} refuted both with a maximal $13\times32$ array and tabulated the sizes of the maximal sets they found for $n\le64$. By Verheiden's completion theorem~\cite[Theorem~3.6]{verheiden}, which extends Hall's theorem for $n-4$ rows, a set of $n-7$ orthogonal sign rows of length $n$ always extends to a Hadamard matrix. Verheiden notes that counterexamples of Hall show that this is the most one can expect in general, and Diakin's maximal $28\times36$ array~\cite[Theorem~1]{diakin} shows explicitly that $n-8$ rows need not extend. Put $B=n^{2/3}L^\eps$.
+
+\begin{corollary}\label{count}
+For every fixed $\eps>0$ and every sufficiently large multiple of four $n$, at least $n^{1/3}L^{2\eps-1-o(1)}$ distinct integers $r$ in $[n-B,n)$ occur as sizes of maximal sets with $R(n)\ge r+B/10$.
+\end{corollary}
+
+In particular the larger comparison sets exist even when a square Hadamard matrix at that length is unavailable. At lengths $n\equiv4\bmod8$ the number of sizes attainable by the specified prime construction is at most $n^{1/3}L^{2\eps-1+o(1)}$ (Section~\ref{sec:method-count}), so Corollary~\ref{count} is sharp for it up to a factor $L^{o(1)}$.
+
+\sub{Deleting a few rows does not help}
+A maximal array might still be improved by deleting a few rows and adding more. For the arrays of Corollary~\ref{count} with $n\equiv4\bmod8$ this needs many deletions.
+
+\begin{theorem}\label{repair}
+Fix $\eps>0$. For every sufficiently large $n\equiv4\bmod8$, the maximal arrays built in Sections~\ref{sec:primes}--\ref{sec:maximal}, whose first prime $P$ is at least $Y=n^{1/3}L^{-\eps}$, have the following property. After deleting any $k\le P^{1/4}/4$ of their rows, no $k+1$ mutually orthogonal sign rows are orthogonal to all remaining rows. Thus at least $n^{1/12}L^{-\eps/4}/4$ rows must be deleted before the number of rows can increase, although, for the arrays with $P\le1.1Y$, orthogonal arrays with at least $B/10$ more rows exist at the same length.
+\end{theorem}
+
+The proof (Section~\ref{sec:repair}) uses Weil's bound to show that a replacement row must agree with a combination of the deleted rows on the block columns where all deleted rows meet Paley blocks, and the argument modulo two of Section~\ref{sec:maximal} to rule out the other case.
+
+\sub{What changes in Young's construction}
+Young's array is a square core $S$ of order $th$ followed by two blocks cut from Hadamard matrices of orders $s_0,s_1$ (Section~\ref{sec:limit}). He builds the core from Walsh and Paley blocks, a residue construction~\cite[Lemma~2]{young}, anticommuting binary families and greedy lists of sign polynomials. He takes $t\asymp n^{1/4}$ and an auxiliary power of two $K\asymp n^{1/32}$, and finds one prime in every required window by the theorem of Thorner and Zaman~\cite{tz}. We keep the construction and change two of its inputs, which lets its core grow.
+\begin{itemize}
+\item \emph{Lists.} Kolpakov's exact packets~\cite{kolpakov} replace Young's greedy lists. Each list then has $o(k)$ words, so $K=4^k$ can be taken of size $L^{o(1)}$.
+\item \emph{Primes.} With the larger core described below, the second prime must lie in a window of length $x^{1/2+o(1)}$ near $x\asymp n^{2/3}$, shorter than Young's use of the theorem of Thorner and Zaman allows: for windows of length $H$ and modulus $q$ it needs $H/\varphi(q)\ge x^{7/12+\eps}$. We fix only its residue class and average over the first prime. By Koukoulopoulos's theorem on primes in almost all short arithmetic progressions~\cite[Theorem~1.3]{kouk}, all but $o(Y/L)$ of the candidates $P$ near $Y=n^{1/3}L^{-\eps}$ have a suitable second prime.
+\end{itemize}
+Together these let the first prime $P$, and with it $t=4P$, be of order $n^{1/3}L^{-\eps}$.
+Everything else, including the block algebra and the residue construction, is Young's, with the new parameters checked in Sections~\ref{sec:primes} and~\ref{sec:widths}.
+
+\sub{Outline}
+A compulsory term in Young's Gram formula limits his block size (Section~\ref{sec:limit}). Short lists of sign polynomials and averaging over the first prime let us approach that limit (Sections~\ref{sec:primes} and~\ref{sec:widths}). An argument modulo two rules out another row when $n/4$ is odd (Section~\ref{sec:maximal}), and with Weil's bound it shows that deleting a few rows does not help (Section~\ref{sec:repair}). A separate construction handles large powers of two (Section~\ref{sec:all}). Section~\ref{sec:loglog} sharpens the extra factor, and Section~\ref{sec:remarks} collects two remarks.
+
+\subsection{Earlier work and credit}
+Young's paper~\cite{young} (also~\cite{young-hex}) introduced the two-block construction, its Gram identity, the residue construction of its Lemma~2, the anticommuting families and the appended Hadamard blocks; all are used here. Kolpakov~\cite{kolpakov} constructed the exact packets and the Hadamard orders of large $2$-adic valuation used in Sections~\ref{sec:primes} and~\ref{sec:all}; Young also cites Kolpakov~\cite{kolpakov}. Koukoulopoulos~\cite{kouk} proved the estimate for primes in almost all short arithmetic progressions used in Section~\ref{sec:primes}. Beder~\cite{beder} posed the question of which sizes maximal sets can have, and Bulutoglu and Kaziska~\cite{bk} refuted his conjectures and gave a lemma that builds a maximal set of $n_1m$ rows of length $n_1n_2$ from a Hadamard matrix of order $n_1$ and a maximal $m\times n_2$ array; Section~\ref{sec:maximal} uses this tensoring step. Craigen, Faucher, Low and Wares~\cite{cflw} defined maximal partial Hadamard matrices in the same sense and gave maximal arrays with $2^t$ rows and $2^ts$ columns for odd $s>1$, whose deficit is a fixed fraction of $n$. The completion theorem quoted above is Verheiden's~\cite{verheiden}, and Diakin~\cite{diakin} exhibited a maximal $28\times36$ array. Mark's repository on completing partial Hadamard matrices~\cite{frames} gives a $16\times24$ array, and tensor products of it at every length $24\cdot2^a$, from which at least three rows must be deleted before an exchange can increase the number of rows, and shows that completing $K\otimes(1,\dots,1)$, for a Hadamard matrix $K$ of order $m$ and $s$ odd columns per entry, needs at least $\lceil m/(s+1)\rceil$ deletions. That bound grows, but it concerns full completion of arrays with deficit of order $n(1-1/s)$ and is proved by a block-sum argument; Theorem~\ref{repair} bounds the cost of any increase for the near-full arrays constructed here, using Weil's bound and parity. A second repository~\cite{padding} proves an obstruction to compressing residual classes for Young's construction, which concerns a different completion test. We did not find Theorem~\ref{main}, its lower bound for Young's construction, Corollary~\ref{count} or Theorem~\ref{repair} in the sources we searched. We make no claim that the $18\times32$ array of Section~\ref{sec:all} is new.
+
+\section{Why the construction stops at two thirds}\label{sec:limit}
+Suppose a sign matrix $S$ of order $th$ is the square part of Young's construction. For orthogonal sign columns $v_0,v_1$ of length $t$ let $Q_j=v_jv_j\Tr$. The two appended blocks have widths $s_j\ge h$. If $P_j$ consists of $h$ rows of a Hadamard matrix of order $s_j$, the identities
+\[
+ SS\Tr=I_h\otimes(nI_t-s_0Q_0-s_1Q_1),\qquad
+ A=[\,S\mid P_0\otimes v_0\mid P_1\otimes v_1\,]
+\]
+give $AA\Tr=nI_{th}$. Put $\delta=n-th=s_0+s_1$. The inequality $\delta\ge2h$ and the Gram identity imply
+\begin{equation}\label{eq:two}
+ \delta\ge \frac{2n}{t+2},\qquad
+ \delta\ge n-ts_j=\sum_b\|C_{ab}\Tr v_j\|^2/t ,
+\end{equation}
+where $C_{ab}$ are the $t$ by $t$ blocks of $S$, and $a$ is any block row. The second inequality uses $ts_j\ge th$.
+
+\sub{A compulsory contribution}
+Write $n=4m$, $g=2^k$, $K=g^2$ and $D_0=Q_0-2I_t$. In the branch $\nu_2(m)<k/2$, \cite[Lemma~2]{young} writes a diagonal Gram block as
+\[
+      dD_0^2+B_0Q_0^2+B_1Q_1^2+4K\sum_\nu l_\nu L_\nu^2.
+\]
+All coefficients are nonnegative integers, the matrices are symmetric, and $d\equiv m\bmod 32K$. Since $\nu_2(m)<k/2<\nu_2(32K)$, $32K$ does not divide $m$. Hence $d\ge1$. Testing on $v_0/\sqrt t$ gives $\delta\ge(t-2)^2$. Combining with~\eqref{eq:two} gives $2n\le\delta(\sqrt\delta+4)\le(\sqrt\delta+4/3)^3$. This proves the lower bound in Theorem~\ref{main}. In Young's explicit formula $B_0\ge K$, so even $\delta\ge Kt^2$ holds there.
+
+\sub{Changing the multiplicities cannot remove the obstruction}
+At $n\equiv4\bmod8$ the same bound follows from the individual block types even if the recipe for their counts is discarded. Here $t=4P$, $s_0$ is even, $v_j=f_j\otimes\ones_P$ for the four Walsh columns $f_j$ of order four, $f_0=\ones_4$, and $F_j=f_j f_j\Tr$. Write $J$ for the all-ones matrix of order $P$ and $U$ for Young's symmetric Paley matrix with $U\ones_P=0$. Besides $D_0$ the blocks are
+\[
+ F_i\otimes U\ \pm F_j\otimes I_P,\qquad
+ F_j\otimes(J-2I_P),\qquad F_j\otimes J .
+\]
+Their contributions in~\eqref{eq:two} for $v_0$ are squares of multiples of four. Overall signs, right signed permutations and left signed permutations preserving the line of $v_0$ do not change these values. Since $n-ts_0\equiv4\bmod8$, each block row must contain an odd number of $D_0$ blocks, each contributing $(t-2)^2$.
+
+\section{Obtaining the two primes}\label{sec:primes}
+At length $n$ write $n=Dw$ where $D$ is the full power of two dividing $n/4$. Here $w=4m$ with $m$ odd. Until Section~\ref{sec:large} take $D<8W$, where $W$ is defined below; then $D=L^{o(1)}$. We build rows of length $w$ first. Throughout, \cite{young} refers to Young's arXiv version~1.
+
+\sub{Short complementary lists}
+By Kolpakov~\cite[equation~(2)]{kolpakov}, all positive integers up to $n$ have exact packets at a common power-of-two width $W=2^{O(3^{\log^* n})}$. Direct sums raise widths to a common one. In particular $W=o(\log\log n)$. By~\cite[Lemma~5 and the paragraph before Lemma~8]{kolpakov}, a packet of length $a$ supplies $W$ sign words $f$ of length $a$ with $\sum f(z)f(z^{-1})=Wa$. To obtain any total length $\ell\le n$, write $\ell=Wa+b$, $0\le b<W$. Use these words if $a>0$ and add $b$ singletons.
+
+Take $k=\lceil\sqrt{W\log\log n}\rceil$, $g=2^k$, $K=g^2$. Each list has $o(k)$ words and $K=L^{o(1)}$. This substitutes for the greedy lists in~\cite[Section~3]{young}. Each word still gives two skew shifts with the prescribed sum of Grams. The bounded number of lists requires $o(k)$ shifts in total. Hence the two runs of at least $k/4-2$ bits still fit the anticommuting families in~\cite{young}. The residue construction is unchanged, since $m$ is odd. It gives $d,B_0,B_1=O(g^3)$, $g\mid B_1$ and $32K\mid m-d$. Every positive multiple $s$ of $W$ through $n$ is a Hadamard order by~\cite[Lemma~5]{kolpakov} at length $s/W$. In particular this holds when $g\mid s$.
+
+\sub{Moving the first prime to avoid exceptional intervals}
+Put $Y=n/B$. Take primes $P\equiv1\bmod4$ in $[Y,1.1Y]$ or $[1.9Y,2Y]$. Write $t=4P$, $N_P=w/(t+2)$, $\Delta_P=w/t^2$, $Q=16K$, $\rho_0=-(t-4)d-tB_0$. We need a prime
+\[
+ N_P<p\le N_P+\Delta_P/8,\qquad p\equiv\rho_0-1\pmod Q .
+\]
+These intervals for the second prime are disjoint because $N_{P-1}-N_P>4\Delta_P$. Put $X=\lceil w/Y\rceil$, $H=\lfloor w/(2048Y^2)\rfloor$. Each failed interval gives $\gg H$ different integer starts $u\le X$ whose $(u,u+H]$ fails for this odd residue. By Koukoulopoulos~\cite[Theorem~1.3]{kouk}, only $O(QX/\log^4 X)$ pairs of moduli up to $Q$ and starts fail in at least one reduced class. Indeed $H=X^{1/2+o(1)}$ and $Q^2\le H/X^{1/15+1/10}$. Thus $O(QY/L^4)=o(Y/L)$ primes fail. The prime number theorem modulo four leaves $\gg Y/L$ successes in each range.
+
+\section{Choosing the two widths}\label{sec:widths}
+For each successful $P$, fix one such $p$. Set $M=(m-d)/(32K)$, $\rho_1=-tB_1$. Young's two size estimates hold with the new parameters, since
+\[
+       P^3/M\ll DK/L^{3\eps}=o(1),\qquad
+       tg^3/\Delta_P\ll Dg^3/L^{3\eps}=o(1).
+\]
+We describe the substitution in~\cite[Section~2]{young} to make clear which choices remain free.
+
+\sub{Nonnegative multiplicities}
+Let $u$ be the least nonnegative residue of $M$ modulo $P+1$, and set $E=4(M-u)/(P+1)$. Choose integers $x_0,x_1$ in $(M/P-P,M/P]$ satisfying
+\[
+  2x_0\equiv (p+1-\rho_0)/(16K)\pmod P,\qquad x_0+x_1\equiv4M\pmod P.
+\]
+Put $V=E-x_0-x_1$. Choose $x_2\in(V/2-P,V/2]$ congruent to $-4u$ modulo $P$ and set $x_3=V-x_2$. Thus $P\mid x_3$. Set $u_2=u$, all other $u_j=0$, $y_j=M-Px_j-4u_j$ and $z_j=(x_j-(P-4)u_j)/P$ for $j=2,3$. The last two $x_j$ equal $M/P-2M/(P(P+1))+O(P)$, with $y_j=2M/(P+1)+O(P^2)$. All counts are nonnegative since $P^3=o(M)$. As $\sum x_j=\sum y_j=E$, a nonnegative integer table with these margins exists by pairing two lists. For each table entry use both choices of the internal sign in $F_i\otimes U\pm F_j\otimes I_P$ with that multiplicity. Use $2u_j$ copies of $F_j\otimes(J-2I_P)$ and $2z_j$ copies of $F_j\otimes J$, taking $z_0=z_1=0$. By~\cite[equation~(5)]{young}, this fills the four Walsh spaces except the two directions $v_0,v_1$. Set
+\[
+       s_j=32Kx_j+\rho_j-4tKb_j\qquad(j=0,1).
+\]
+Adding $b_j$ copies of $Q_j$ in Young's sum gives the required Gram at length $w$.
+
+\sub{Keeping the unused choices}
+Take $s_0=p+1$ and \emph{every} integer $s_1$ in $[N_P,N_P+\Delta_P/4]$ congruent to $32Kx_1+\rho_1$ modulo $4tK$. Each choice gives integral $b_0,b_1$ and
+\[
+ 32Kx_j+\rho_j=w/t+O(d/t+KP+tg^3)=w/t+o(\Delta_P),\quad
+ w/t-N_P\sim2\Delta_P .
+\]
+Thus $b_j>0$ and $b_j=O(\Delta_P/(tK))$. These and the other multiplicities $O(M/P+P)$ are within Young's limit $4m$. Both widths are Hadamard orders, the first by Paley~\cite{paley} since $p\equiv3\bmod4$, the second since $g\mid s_1$. Both are at least $h=(w-s_0-s_1)/t$. There are $\gg w/(Y^3K)$ choices since $\Delta_P/(tK)\to\infty$.
+
+\section{Why no row can be added}\label{sec:maximal}
+At length $w=4m$ with $m$ odd, put $\lambda_j=w-ts_j$. The bounds $N_P\le s_j\le N_P+\Delta_P/4$ give
+\[
+ \lambda_j\ge13N_P/8,\qquad h\ge61N_P/64,\qquad
+ s_j\le35N_P/32,\qquad h\lambda_j>s_j^2 .
+\]
+For example $\lambda_j\ge 2N_P-w/(4t)$ and $h\ge N_P-\Delta_P/(2t)$.
+
+Suppose an extra orthogonal sign row, written as a column, is $(x,y_0,y_1)$. The block algebra in~\cite[Section~3]{young} commutes with $Q_0,Q_1$. Hence $S$ preserves the two spaces $\R^h\otimes v_j$ and their joint orthogonal complement. Its Gram is positive definite. Since $Sx$ lies in the sum of those spaces, so does $x$. Write $x=a_0\otimes v_0+a_1\otimes v_1$. The two sign columns agree in some positions and disagree in others. In each block $i$ both $a_0(i)+a_1(i)$ and $a_0(i)-a_1(i)$ are signs. Exactly one coefficient is nonzero and it equals a sign.
+
+\sub{Parity forces the same choice in every block}
+On the copies of $v_j$ the core acts as $2T_j$ with $T_j$ integral, since each block eigenvalue is an even sum of signs. In these equal-length orthogonal bases,
+\[
+ T_jT_j\Tr=T_j\Tr T_j=(\lambda_j/4)I_h,\qquad T_ja_j=-P_jy_j/2 .
+\]
+Here $\lambda_j/4=m-Ps_j$ is odd, so modulo two $T_j$ is invertible and fixes the all-ones vector by the row norms. The entries of $P_jy_j$ are even and congruent modulo four. Two distinct rows of $P_j$ differ at $s_j/2$ positions, an even number. The difference of their products with $y_j$ is therefore twice an even integer. It follows that $a_j$ is constant modulo two.
+
+One direction must occupy all $h$ blocks. For that $j$, the displayed identity and Bessel's inequality give $h\lambda_j=\|P_jy_j\|^2\le s_j^2$, impossible.
+
+\sub{Returning to length $n$}
+Tensor with the Walsh matrix $W_D$ of order $D$; that this preserves maximality is a lemma of Bulutoglu and Kaziska~\cite{bk}, whose short proof we include. An additional sign row reshaped as a $w$ by $D$ matrix $Z$ would give $AZW_D\Tr=0$, so every column would extend $A$. The new deficit is $D(s_0+s_1)=(1+o(1))n/(2P)$. Uniformly, it lies between $0.44B$ and $0.51B$ in the first prime range and between $0.24B$ and $0.28B$ in the second. This supplies the larger family at the same length without assuming a square Hadamard matrix exists.
+
+\section{Deleting a few rows does not help}\label{sec:repair}
+Throughout this section $n\equiv4\bmod8$, so $D=1$, $w=n$ and $m=n/4$ is odd. Let $A=[\,S\mid P_0\otimes v_0\mid P_1\otimes v_1\,]$ be an array of Section~\ref{sec:widths} whose first prime $P$ satisfies $P\ge Y$, and let $\chi$ be the quadratic character of $\F_P$. By the construction in~\cite[Sections~2 and~3]{young}, each $t$ by $t$ block of $S$ is, up to sign and multiplication by $R$, either a \emph{Paley block} $F_i\otimes U\pm F_j\otimes I_P$ or one of $D_0$, $F_j\otimes(J-2I_P)$, $F_j\otimes J$. In a Paley block the row indexed by $(\alpha,p)$ restricted to the columns $(\beta,q)$, $q\in\F_P$, is $\pm\chi(p-q)$ for $q\ne p$; we call these $P$ columns a \emph{run} and $q=p$ its exceptional position.
+
+\sub{Few blocks are not Paley blocks}
+Put $u_j=f_j\otimes\ones_P/\sqrt t$ for the four Walsh columns $f_j$. Multiplication by $R$ maps each $u_j$ to $\pm u_j$. A Paley block $C$ has $\|C\Tr u_j\|^2\le16$, since $U\ones_P=0$. Each other block has $\|C\Tr u_j\|^2\ge(t-8)^2$ for some $j$, since $D_0$, $F_j\otimes(J-2I_P)$ and $F_j\otimes J$ act on $u_0$, $u_j$, $u_j$ by $t-2$, $t-8$, $t$ in absolute value. For a block row $a$, $\sum_b\|C_{ab}\Tr u_j\|^2=u_j\Tr(SS\Tr)_{aa}u_j\le n$. Hence each block row contains at most $4n/(t-8)^2=O(n/P^2)$ blocks that are not Paley blocks.
+
+Delete $k$ rows $r_1,\dots,r_k$ of $A$. Call a column of $A$ \emph{good} if it lies in the core and in a block column where every block meeting a deleted row is a Paley block. The other columns number at most
+\[
+ b\le\delta+k\,t\cdot 4n/(t-8)^2=O(kn/P).
+\]
+
+\sub{A lemma on Paley runs}
+Let $a_1,\dots,a_s\in\F_P$ be distinct, $s\le k\le P^{1/4}/4$, and let $c,u_1,\dots,u_s$ be real. If
+\[
+  F(z)=c+\sum_{i=1}^s u_i\chi(z-a_i)
+\]
+takes only the values $\pm1$ for $z\notin\{a_1,\dots,a_s\}$, then either $c=0$, or $c=\pm1$ and every $u_i=0$. Indeed, on these $P-s$ points $F^2-1$ is a linear combination of $1$, the functions $\chi(z-a_i)$ and the functions $\chi((z-a_i)(z-a_j))$, $i<j$, with coefficients $c^2+\sum u_i^2-1$, $2cu_i$ and $2u_iu_j$. On these points the $N\le1+k+\binom k2\le2k^2$ functions have Gram matrix with diagonal $P-s$ and off-diagonal entries of absolute value at most $3\sqrt P+s$, by Weil's bound for character sums of squarefree polynomials of degree at most four. Since $N(3\sqrt P+s)<P-s$ for large $P$, the matrix is strictly diagonally dominant, so the functions are linearly independent and every coefficient vanishes.
+
+\sub{Replacements agree with the deleted rows on good columns}
+Let $x$ be a sign row orthogonal to every remaining row of $A$. Write $x=\sum_i c_ir_i+z$ with $z$ orthogonal to every row of $A$, so $c_i=\langle x,r_i\rangle/n$. As in Section~\ref{sec:maximal}, $Az=0$ gives $Sz_{\mathrm{core}}\in V=\bigoplus_j\R^h\otimes v_j$, so $z_{\mathrm{core}}\in V$, and $z$ is constant on each run. On a run in a good block column, every deleted row is $\pm\chi(p_i-q)$ off its exceptional position, and $x$ is a sign vector. Merging deleted rows with equal $p_i$, the lemma applies with $c$ the constant value of $z$ on the run, at all $q$ off at most $k$ exceptional positions. So $z$ takes a value in $\{0,1,-1\}$ on every good column.
+
+For sign rows $a,b,e$ of length $n$, $\langle a,b\rangle\equiv\langle a,e\rangle+\langle b,e\rangle-n\pmod4$. Taking for $e$ a remaining row, $4\mid\langle x,r_i\rangle$, so each $c_i$ is a rational with odd denominator, as $n=4m$ with $m$ odd. Reducing modulo two in the ring of such rationals, every coordinate of $x$ and of each $r_i$ is $1$, so all coordinates of $z$ are congruent to $1-\sum_ic_i$. Hence the good coordinates of $z$ are either all $0$ or all $\pm1$.
+
+In the second case the lemma gives $u_i=0$ on every good run, so $\sum_ic_ir_i$ vanishes on the good columns outside at most $k$ exceptional positions per good run, that is, outside $O(kn/P)$ further columns. The restrictions of $r_1,\dots,r_k$ to the remaining $n-b'$ columns, $b'=O(kn/P)$, have Gram matrix within $kb'=O(k^2n/P)=o(n)$ of $nI_k$ in operator norm, so they are independent and every $c_i=0$. Then $x=z$ is a sign row orthogonal to every row of $A$, contradicting Section~\ref{sec:maximal}. So the first case holds: $x$ agrees on the good columns with $\sum_ic_ir_i$.
+
+\sub{No net gain}
+Suppose $k+1$ mutually orthogonal sign rows are orthogonal to every remaining row. On the good columns they lie in the span of the restrictions of $r_1,\dots,r_k$, of dimension at most $k$. But their own Gram matrix on the good columns is within $(k+1)b=O(k^2n/P)=o(n)$ of $nI_{k+1}$, so the restrictions are independent, a contradiction. Since $P\ge Y=n^{1/3}L^{-\eps}$, this proves Theorem~\ref{repair}. The comparison with larger arrays in Theorem~\ref{repair} uses the first prime range, as in Corollary~\ref{count}. The dimension step would allow $k=o(\sqrt P)$; only the independence step limits $k$ to about $P^{1/4}$.
+
+\section{Counting sizes and covering all lengths}\label{sec:all}
+At fixed $P$ different choices of $s_1$ give distinct deficits. For different $P$ the intervals $[2N_P,2N_P+\Delta_P/2]$ are disjoint by the spacing formula of Section~\ref{sec:primes}. Thus each prime range yields at least a constant times
+\[
+ \frac YL\frac{w}{Y^3K}
+       = \frac{n^{1/3}L^{2\eps-1}}{DK}
+       = n^{1/3}L^{2\eps-1-o(1)}
+\]
+distinct sizes, since $D<8W$ and $K$ are $L^{o(1)}$. This proves Corollary~\ref{count} for $D<8W$.
+
+\subsection{Large powers of two}\label{sec:large}
+Otherwise $D\ge8W$, and since both are powers of two, $W\mid D/8$ and so $W\mid n/32$. Take a Hadamard matrix $H$ of order $n/32$ by~\cite[equation~(2) and Lemma~5]{kolpakov} at length $n/(32W)$. The following decimal masks describe the rows of a maximal $18$ by $32$ matrix $E$, one bit per entry, least significant bit first, with ones encoding minus signs.
+\begin{center}\small\ttfamily
+\begin{tabular}{rrr}
+0&65535&1846784684\\
+1038104290&1390773965&458462550\\
+484214974&1658460883&230085209\\
+66740716&1370200874&191707701\\
+2064434160&648980246&913392443\\
+506194115&2017210703&1806748711
+\end{tabular}
+\end{center}
+Any two masks differ in 16 bits, so the rows are orthogonal. For
+\[
+ c=(-79,\allowbreak -370,\allowbreak 102,\allowbreak -644,\allowbreak -738,\allowbreak -587,\allowbreak 53,\allowbreak 567,\allowbreak 159,\allowbreak 126,\allowbreak 746,\allowbreak 108,\allowbreak 322,\allowbreak -39,\allowbreak -213,\allowbreak 582,\allowbreak 135,\allowbreak -230),
+\]
+with the rows taken in the order of the table, the vector $u=c\Tr E/16$ is integral and has 14 nonzero entries, with absolute values 180, 56, 15, 326, 182, 27, 47, 207, 325, 14, 1, 166, 43 and 113, summing to 1702. No subset of them sums to 851, so $\langle u,x\rangle\ne0$ for every sign vector $x$, and $E$ is maximal. The program \texttt{code/seed\_check.py} checks these facts and repeats the exhaustive search independently.
+
+In $W_{32}\otimes H$, replace $W_{32}\otimes h$ by $E\otimes h$ for $j$ chosen rows $h$ of $H$. Orthogonality persists. The row span contains that of $E\otimes H$ since unchanged groups span all vectors $v\otimes h$. Thus an extra sign row reshaped as $Z$ would satisfy $EZH\Tr=0$, contradicting maximality of $E$ column by column. Every deficit $14j$ with $1\le j\le n/32$ occurs. There are $\gg B$ choices between $0.44B$ and $0.51B$, more than Corollary~\ref{count} requires, and the square array gives the larger comparison. This proves Theorem~\ref{main} and Corollary~\ref{count}.
+
+\subsection{How many sizes can this method reach?}\label{sec:method-count}
+For $n\equiv4\bmod8$, the first count has $D=1$. Allow any admissible $k$ and multiplicities in the Gram and residue conditions of Section~\ref{sec:limit}. In this two-block construction with $t=4P$ for prime $P\equiv1\bmod4$ and $s_j\ge n/(t+2)$ the number of attainable row counts in $[n-B,n)$ is $n^{1/3}L^{2\eps-1+o(1)}$. Indeed $2Y-2\le t\le\sqrt B+2$ by~\eqref{eq:two} and the obstruction. Both widths are at most $n/t$, and $\delta\equiv n\bmod t$. There are at most $1+4n/t^3$ choices per $t=4P$. Summing over primes by dyadic intervals gives $O((\sqrt B+n/Y^2)/L)$, as required.
+
+\section{How small can the extra factor be?}\label{sec:loglog}
+Here is a sharper form of the upper bound in Theorem~\ref{main}. Let $\log^*$ count base-two logarithms needed to reach two or less. We can take
+\[
+                 n-R(n)\le n^{2/3}\,2^{\,2^{O(3^{\log^* n})}} .
+\]
+The extra factor grows more slowly than every fixed iterated logarithm. This does not give a constant times $n^{2/3}$.
+
+\sub{Substitution in the proof}
+Increase $W$ if necessary to the next power of two at least $\log^* n$ using direct sums. Put $k=W^2$, $g=2^k$, $K=g^2$, $B'=n^{2/3}g^2$, $Y=n/B'$. We still have $W=o(k)$ and $g=L^{o(1)}$. Indeed for any fixed $j$, writing $y=\log_2^{(j+2)}n$ gives $3^{\log^*n}=3^{j+2}3^{\log^*y}=o(y)$. Thus $\log_2\log_2 g^2=O(3^{\log^*n})=o(y)$, proving the growth comparison.
+
+Use the small-power argument for $D<8W$. The two margins of Section~\ref{sec:widths} become $O(DK/g^6)$ and $O(Dg^3/g^6)$, both tending to zero. The prime argument still has $H=X^{1/2+o(1)}$ and $Q=L^{o(1)}$. The two deficit bands of Section~\ref{sec:maximal} now hold with $B'$ in place of $B$, with $\gg n^{1/3}g^2/(WL)$ choices in each. For $D\ge8W$, divisibility $W\mid n/32$ holds directly. This proves the refinement.
+
+\section{Remarks}\label{sec:remarks}
+The estimate for $R(n)$ uses the existence construction only. Maximality is an additional property. Taking both signs of the rows gives a binary code with minimum distance $n/2$. An extra word at distance at least $n/2$ from both signs of each row would have to be orthogonal to all rows, so the resulting code is maximal too.
+
+Diakin reports a maximal $28$ by $36$ array~\cite{diakin}. Using it in place of $E$ in the row-group argument of Section~\ref{sec:large}, with a Paley Hadamard matrix of order 36 in place of $W_{32}$ and a Sylvester matrix of order $2^a$ in place of $H$, gives maximal arrays of deficit eight at every length $36\cdot2^a$ by changing one group. This observation is independent of our asymptotic proof.
+
+\paragraph{Formal verification.} The release repository contains a Lean~4 formalization of the finite steps of the argument (directory \texttt{lean/}). It checks the maximality criterion of Section~\ref{sec:maximal} for an abstract nonsingular core $S$, taking as hypotheses the properties used there: $S$ commutes with the two projections and acts as $2T_j$ on $\R^h\otimes v_j$, with $T_j$ integral, $T_jT_j\Tr=(\lambda_j/4)I_h$, $\lambda_j/4$ odd and $h\lambda_j>s_j^2$; the $v_j$ are orthogonal sign vectors; and $P_j$ is a sign matrix with $P_jP_j\Tr=s_jI_h$ and $4\mid s_j$. It checks that tensoring with a nonsingular integer matrix preserves maximality, and so does the replacement in Section~\ref{sec:large} of the rows $W\otimes h$, for a chosen set of rows $h$, by $E\otimes h$. It checks that the $18\times32$ array $E$ is maximal, through its certificate. Finally, it checks an abstract form of the argument of Section~\ref{sec:repair}. The hypotheses are that the remaining rows and the $k$ deleted rows together form a maximal array; that $n\equiv4\pmod8$; that on each of a set of disjoint runs the deleted rows have the Paley form; that every vector orthogonal to all rows is constant on each run; that $(k+1)b<n$ and $k(b+kM)<n$, where $b$ counts the columns on no run and $M$ the runs; and, over a field of odd characteristic, a Weil-type bound $B$ for the functions of the Paley-run lemma together with that lemma's size condition $(N-1)B<\lvert\F\rvert-k$. The conclusion is that no $k+1$ mutually orthogonal sign rows are orthogonal to all remaining rows. For $k\le2$ the Weil-type bound and the size condition are proved in Lean, for fields of odd characteristic with at least $12$ elements; the other hypotheses remain. Two steps take a slightly different route from the text: the final independence step uses diagonal dominance at the largest coefficient instead of an operator-norm estimate, and the parity step clears the odd factor $n/4$ instead of working with rationals of odd denominator. Small instances show that the hypotheses can be met together: $h=1$ for the criterion, and a Paley matrix of order $20$ for Section~\ref{sec:repair}. That Young's arrays satisfy these hypotheses, and the estimates that allow $k$ up to $P^{1/4}/4$, are proved on paper; Theorems~\ref{main} and~\ref{repair} themselves are not formalized.
+
+\section*{Role of AI}
+AI assisted the derivations, the computer verification, the literature search and the exposition under the author's direction. Process-separated AI reviews checked the proofs and certificates; they are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.
+
+\section*{Release history}
+Version 1.0.0 was released publicly at {\def\UrlBreaks{\do\/\do-}\url{https://github.com/jeff-kline/partial-hadamard-two-thirds}} on December 15, 2026, at 04:19 UTC, and its DOI, \href{https://doi.org/10.5281/zenodo.25221567}{doi:10.5281/zenodo.25221567}, was registered the same minute. The date December 14 on the title page is the author's local date. Version 1.0.0 contains every result stated here; this copy differs from it only in the version line, the release dates and this section.
+
+\setlength{\itemsep}{2pt}
+\begin{thebibliography}{99}
+\bibitem{beder} J.~H. Beder, Conjectures about Hadamard matrices, \emph{J. Statist. Plann. Inference} \textbf{72} (1998), 7--14. \href{https://doi.org/10.1016/S0378-3758(98)00020-2}{doi:10.1016/S0378-3758(98)00020-2}.
+\bibitem{bk} D.~A. Bulutoglu and D.~M. Kaziska, A counterexample to Beder's conjectures about Hadamard matrices, \emph{J. Statist. Plann. Inference} \textbf{139} (2009), 3381--3383. \href{https://doi.org/10.1016/j.jspi.2009.02.003}{doi:10.1016/j.jspi.2009.02.003}.
+\bibitem{cflw} R.~Craigen, G.~Faucher, R.~Low and T.~Wares, Circulant partial Hadamard matrices, \emph{Linear Algebra Appl.} \textbf{439} (2013), 3307--3317. \href{https://doi.org/10.1016/j.laa.2013.09.004}{doi:10.1016/j.laa.2013.09.004}.
+\bibitem{dg} W.~de Launey and D.~M. Gordon, A comment on the Hadamard conjecture, \emph{J. Combin. Theory Ser.~A} \textbf{95} (2001), 180--184. \href{https://doi.org/10.1006/jcta.2000.3155}{doi:10.1006/jcta.2000.3155}.
+\bibitem{dll} W.~de Launey and D.~A. Levin, A Fourier-analytic approach to counting partial Hadamard matrices, \emph{Cryptogr. Commun.} \textbf{2} (2010), 307--334. \href{https://doi.org/10.1007/s12095-010-0033-z}{doi:10.1007/s12095-010-0033-z}; \href{https://arxiv.org/abs/1003.4003}{arXiv:1003.4003}.
+\bibitem{diakin} V.~Diakin, Three signed Hadamard blocks: exact extension maxima and structural rigidity of equivalence classes, \href{https://hexagonmath.org/abs/2612.00559}{hexagon:2612.00559v1} (2026).
+\bibitem{frames} J.~Mark, Completion and repair of Hadamard frames, GitHub repository \href{https://github.com/L-iet/HadamardCompletionTheory}{L-iet/HadamardCompletionTheory} (2026).
+\bibitem{gs} S.~W. Graham and I.~E. Shparlinski, On RSA moduli with almost half of the bits prescribed, \emph{Discrete Appl. Math.} \textbf{156} (2008), 3150--3154. \href{https://doi.org/10.1016/j.dam.2007.12.012}{doi:10.1016/j.dam.2007.12.012}.
+\bibitem{kolpakov} A.~Kolpakov, Hadamard orders in short intervals, \href{https://hexagonmath.org/abs/2612.00445}{hexagon:2612.00445v2} (2026).
+\bibitem{kouk} D.~Koukoulopoulos, Primes in short arithmetic progressions, \emph{Int. J. Number Theory} \textbf{11} (2015), 1499--1521. \href{https://doi.org/10.1142/S1793042115400035}{doi:10.1142/S1793042115400035}.
+\bibitem{padding} Hadamard conjecture: a padding obstruction to residual-type compression, GitHub repository \href{https://github.com/1337isnot1337/solved-conjectures/blob/HEAD/results/hadamard-sparse-cut-certificates/PADDING-OBSTRUCTION.md}{1337isnot1337/solved-conjectures} (2026).
+\bibitem{paley} R.~E.~A.~C. Paley, On orthogonal matrices, \emph{J. Math. Phys.} \textbf{12} (1933), 311--320. \href{https://doi.org/10.1002/sapm1933121311}{doi:10.1002/sapm1933121311}.
+\bibitem{tz} J.~Thorner and A.~Zaman, Refinements to the prime number theorem for arithmetic progressions, \emph{Math. Z.} \textbf{306} (2024), article 54. \href{https://doi.org/10.1007/s00209-023-03414-3}{doi:10.1007/s00209-023-03414-3}.
+\bibitem{verheiden} E.~Verheiden, Integral and rational completions of combinatorial matrices, \emph{J. Combin. Theory Ser.~A} \textbf{25} (1978), 267--276. \href{https://doi.org/10.1016/0097-3165(78)90019-5}{doi:10.1016/0097-3165(78)90019-5}.
+\bibitem{young} C.~Young, An asymptotic form of the Hadamard conjecture, \href{https://arxiv.org/abs/2612.12372v1}{arXiv:2612.12372v1} (2026).
+\bibitem{young-hex} C.~Young, An asymptotic form of the Hadamard conjecture, \href{https://hexagonmath.org/abs/2612.00752}{hexagon:2612.00752v1} (2026).
+\end{thebibliography}
+\end{document}

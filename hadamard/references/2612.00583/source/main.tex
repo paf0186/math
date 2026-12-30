@@ -1,0 +1,258 @@
+\documentclass[10pt]{article}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}\pdfgentounicode=1
+\fi
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,hmargin=1in,top=0.84in,bottom=0.86in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={A base-two iterated-logarithm bound for Hadamard orders},
+ pdfauthor={Jeffery Kline}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ls}{\log^{*}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\B}{\mathcal B}
+\linespread{1.05}
+\setlength{\emergencystretch}{1.2em}
+\title{A base-two iterated-logarithm bound\\for Hadamard orders}
+\author{Jeffery Kline}
+\date{Version 0.1.0, 5 December 2026\\[3pt]
+  \small\href{https://doi.org/10.5281/zenodo.24873383}{DOI 10.5281/zenodo.24873383}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\tau(q)$ be the least $e\ge0$ for which a real Hadamard matrix of order $2^eq$ exists. Assuming Dirichlet GRH, we prove $\tau(q)\le C\,2^{\ls q}$ for every positive odd $q$, where $\ls$ is the iterated logarithm. This improves Kolpakov's bound $C\,3^{\ls q}$. Dirichlet GRH has a Lean proof by Alp\"oge, with independent checks recorded by Sutherland. Kolpakov writes every integer as a sum of three smooth integers at each level of a recursion. We need three summands only at the root. Below it each input is a prime, and two summands suffice, provided their prime factors avoid the primes for which the previous level failed. The new input is a binary theorem. Fix $0<\eta\le1/2$ and forbid any set of primes with at most $z^{1-\eta}$ members up to $z$ and none below a cutoff depending on $\eta$. Then for $X$ large in terms of $\eta$, all but $O(X^{1-c\eta})$ primes in $[X/2,X]$ are sums of two $(\log X)^{K}$-smooth integers with no forbidden factor. Each of these primes has at least a constant times the average number of such representations. Here $c$ is absolute and $K$ depends only on $\eta$. Base two is optimal for the recursive certificates of Section~5, which pay the full cost of every summand.
+\end{abstract}
+
+\section{Hadamard orders and smooth sums}
+A real Hadamard matrix has entries $\pm1$ and satisfies $HH^{\mathsf T}=nI_n$ at order $n$. Tensoring with the order-two Hadamard matrix doubles the order. Write $\tau(q)=\infty$ if no such doubling of $q$ exists, and let $\ls q$ count the base-two logarithms required to reach $2$ or less.
+
+\begin{theorem}\label{th:had}
+Assume Dirichlet GRH. There is an absolute constant $C$ such that every positive odd integer $q$ satisfies $\tau(q)\le C\,2^{\ls q}$.
+\end{theorem}
+
+Seberry Wallis proved finiteness for every odd $q$. Craigen, Livinskyi, and Du and Jiang obtained progressively smaller logarithmic bounds. Mark passed below logarithmic growth using sparse sums of Golay lengths. Kline then used recursive sums of polynomial matrices to reach a bound below every fixed power of $\log q$, with explicit constants. The table gives selected uniform estimates, with $L=\log_2 q$ and $\ell=\log_2 L$ for large $q$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\hline
+Source & Upper bound on $\tau(q)$ & Hypothesis & Numerical bound?\\
+\hline
+Seberry Wallis (1976) \cite{wallis} & finite & none & see below\\
+Craigen (1995) \cite[Thm.~9]{craigen} & $(2/3)L+O(1)$ & none & yes\\
+Craigen et al. (1997) \cite{chk} & $(2/5)L+O(1)$ & none & yes\\
+Livinskyi (2012) \cite[Thm.~5.4]{liv} & $(3/13)L+O(1)$ & none & yes\\
+Du and Jiang (2024) \cite{du} & $6\lfloor L/40\rfloor+10$ & none & yes\\
+Mark (2026) \cite{mark} & $O(L/\ell)$ & none & not stated\\
+Kline (2026) \cite{kline-sub} & $2^{26\sqrt{\ell}}$ & none & yes, $q\ge4$\\
+Kolpakov \cite{kol} & $C\,3^{\ls q}$ & none & $C$ unspecified\\
+Theorem~\ref{th:had} & $C\,2^{\ls q}$ & Dirichlet GRH & $C$ unspecified\\
+\hline
+\end{tabular}
+\end{center}
+\noindent The last column records whether the source gives a numerical sufficient exponent at the stated rate. Jensen \cite{jensen} identified a gap in the proof of Seberry Wallis's printed logarithmic estimate. We use only her finiteness theorem in the comparison.
+
+Kolpakov \cite[Theorem~1]{kol} represents every large integer as a sum of three smooth integers at each recursive level. Only the root must handle an arbitrary integer. The inputs below it are primes dividing the summands, and we can choose a representation that avoids the primes for which the preceding binary step failed. This changes the width charge from three children to two throughout the recursion below the root. By doubling, the theorem also gives a Hadamard order in $(x,x+2^{O(2^{\ls x})}]$ for every sufficiently large $x$. Indeed, with $E=\lceil C2^{\ls(2x)}\rceil$ the first multiple of $2^E$ above $x$ has odd part at most $2x$ and can be realized by doubling.
+
+Lagarias and Soundararajan \cite{ls} assume the Riemann hypothesis for $\zeta(s)$ and GRH for Dirichlet $L$-functions. Their GRH-dependent approximation on the major arcs supplies the common main term at each reduced numerator. We also use their minor-arc bound. The estimates of Harper \cite{harper} and Fouvry and Tenenbaum \cite{ft} give an unconditional alternative on the minor arcs. The unconditional major-arc estimates used in Harper's three-variable count cover a shorter range of denominators \cite[Theorem~1 and Section~2.2]{harper}. For the formal statements and the independent checks of the GRH input see \cite{alp,suth}.
+
+Write $P^+(n)$ for the largest prime factor of $n$, with $P^+(1)=1$, and $\Psi(X,y)=\#\{n\le X:P^+(n)\le y\}$. For a set of primes $\B$, let $\B(z)=\#(\B\cap[1,z])$. A pair is \emph{allowed} if neither member has a prime factor in $\B$. In the analytic estimates $\log$ denotes the natural logarithm.
+
+\noindent The exclusion begins above a cutoff for a reason. Forbidding the prime $2$ would force both summands to be odd and rule out every odd target. We keep the small primes available at each stage by paying for their packets directly.
+
+\begin{theorem}[Quantitative binary filter]\label{th:binary}
+Assume Dirichlet GRH. Put $\rho=10^{-4}$. There are absolute constants $A,D,b>0$ with the following property. For $0<\eta\le1/2$ set
+\[
+ \eta'=\rho\eta/64,\qquad K=\lceil A/\eta\rceil,\qquad
+ T(v)=\exp(\exp(D/v^2)).
+\]
+Suppose $\B(z)\le z^{1-\eta}$ for every $z\ge1$ and $\B(T(\eta))=0$. For $X\ge T(\eta')$ and $y=(\log X)^K$, all but $O(X^{1-\rho\eta/8})$ primes $p\in[X/2,X]$ have at least
+\[
+                      b\,\Psi(X,y)^2/X
+\]
+ordered representations $p=u+v$ by allowed positive $y$-smooth integers. The implied constant is absolute.
+
+Let $\B'$ consist of the primes $p>T(\eta')$ with no allowed representation at smoothness $(\log(2p))^K$. Then $\B'(z)\le z^{1-\eta'}$ for every $z\ge1$.
+\end{theorem}
+
+The last assertion allows repeated application with the same $A,D$. Balog and S\'ark\"ozy proved an earlier almost-all binary theorem at the larger cutoff $y\ge\exp(5\sqrt{\log X\log\log X})$ \cite[Theorem~2]{bs}. Two recent all-target theorems give a fixed power of the target for one summand (Jain) or for both (Howe et al.) \cite{jain,howe}. Here both summands use a power of $\log X$ and avoid the prescribed primes.
+
+\section{Proof of the quantitative binary filter}
+Use $e(t)=\exp(2\pi i t)$ and normalized measure on $\T=\mathbb R/\mathbb Z$. Fix a smooth $0\le\Phi\le1$ supported in $(1/10,4/5)$ and positive on $[1/5,3/5]$. Set $\nu=10^{-3}$, $\epsilon=10^{-3}$ and $\delta=1/8$. Write $\Psi=\Psi(X,y)$ and $\alpha=\alpha(X,y)$ for the smooth-number saddle, defined by $\sum_{\ell\le y}\log\ell/(\ell^\alpha-1)=\log X$, the sum being over primes.
+
+For $Z=X/d\ge X^{1-\rho}$ both the true saddle $c=\alpha(Z,y)$ and $c_0=1-\log\log Z/\log y$ lie in $[0.97,1]$, and $1-c\le2/K\le\eta/4$. Indeed the saddle sum at $1$ is $O(\log y)$, and at $1-2/K$ the primes in $(y/2,y]$ alone contribute $\gg y^{2/K}=(\log X)^2$. Taking $D$ large after $A$ gives $(\log Z)^{2+\delta}\le y\le\exp((\log Z)^{1/10})$, since $K=O_A(\sqrt{\log\log X})$. Take $A\ge1000$ large enough for the fixed moment exponents below and the $k=1$ smoothness threshold of Drappeau and Shao. The fixed-exponent estimate $\Psi(X,(\log X)^{1000})=X^{1-1/1000+o(1)}$ gives $\Psi\ge X^{0.98}$ uniformly by monotonicity \cite[Section~2.1]{harper}.
+
+\paragraph{Truncation.}
+Let $S(\theta)$ be the sum of $\Phi(n/X)e(n\theta)$ over allowed $y$-smooth $n$. Let $\mathcal D$ consist of squarefree products of primes in $\B\cap[1,y]$, including $1$. M\"obius inversion gives
+\[
+ S=\sum_{d\in\mathcal D}\mu(d)E_d,\qquad
+ E_d(\theta)=\sum_{P^+(m)\le y}\Phi(dm/X)e(dm\theta).
+\]
+Write $F$ for the terms with $d\le X^\rho$ and $U=S-F$. Partial summation gives
+\[
+ \sum_{\ell\in\B}\ell^{-1+\eta/2}\ll \eta^{-1}T(\eta)^{-\eta/2}.
+\]
+This is uniformly small as $D$ increases. Harper's dilation estimate $\Psi(X/d,y)\ll d^{-\alpha}\Psi$ \cite[Smooth Numbers Result~2]{harper} and $\alpha-\eta/4\ge1-\eta/2$ therefore give
+\[
+ \|U\|_\infty\ll\Psi X^{-\rho\eta/4},\qquad \|F\|_\infty\ll\Psi .
+\]
+The coefficients of $U,F,S+F$ are bounded by twice the divisor function $d_0(n)$. For $n\le X$, $d_0(n)\le X^{3/\log\log X}$ for all sufficiently large $X$. Indeed, primes up to $\sqrt{\log X}$ contribute $O(\sqrt{\log X}\log\log X)$ to $\log d_0(n)$, and the sum of the other exponents is at most $2\log X/\log\log X$. Choose $A$ large enough for Harper's weighted restriction theorem at exponents $3$ and $5/2$ \cite[Theorem~2]{harper}. Its third-moment bound for each sum above is $O(\Psi^3 X^{-1+\omega})$, where $\omega=9/\log\log X$. Taking one supremum and applying H\"older to $|U|\,|S+F|^2$ yields
+\begin{equation}\label{eq:tail}
+ \int_\T |S^2-F^2|^2\ll \Psi^4 X^{-1-\rho\eta/4+\omega}.
+\end{equation}
+
+\paragraph{Minor arcs.}
+The major arcs are the disjoint intervals $|\theta-a/q|\le X^{-1+\nu}$ about reduced fractions with $q\le X^\nu$, taken modulo one. On their complement $\mathfrak m$, approximate $d\theta$ at scale $Z=X/d$ by a reduced fraction $a'/r$ with $r\le\sqrt Z$, $|\beta|=|d\theta-a'/r|\le1/(r\sqrt Z)$, allowing integer translates. If both $r$ and $|Z\beta|$ are at most $X^{\nu/2}$, then $\theta$ has an approximant of denominator at most $d r\le X^{\rho+\nu/2}$ and error at most $X^{-1+\nu/2}$. Thus for $d\le X^\rho$ one of these bounds fails on $\mathfrak m$. In \cite[Theorem~2.4]{ls}, either $E_d\ll Z^{3/4+\epsilon}$ or there is also a term of size
+\[
+ \ll \Psi(Z,y)r^{-3/4}(1+|Z\beta|)^{-2}.
+\]
+Here $c_0\ge0.97$, the smooth local factors have modulus at most one, the rough part contributes an inverse totient, and the smooth transform decays by integration by parts. This term saves $X^{-3\nu/8}$. Sum the relative bounds using $\sum_{\mathcal D}d^{-\alpha}\ll1$ and the absolute errors over at most $X^\rho$ terms. Since $\Psi\ge X^{0.98}$ we get $\sup_{\mathfrak m}|F|\ll\Psi X^{-\nu/4}$. The third moment now gives
+\begin{equation}\label{eq:minor}
+ \int_{\mathfrak m}|F|^4\ll\Psi^4 X^{-1-\nu/4+\omega}.
+\end{equation}
+
+\paragraph{Major arcs at prime frequencies.}
+Set $\lambda=X(\theta-a/q)$, $r=q/(q,d)$ and $c=\alpha(X/d,y)$. For $r=r_0r_1$ split its prime powers at $y$, with $r_0$ smooth. Define
+\[
+ H_r(c)=\frac{\mu(r_1)}{\varphi(r_1)}r_0^{-c}
+    \prod_{\ell\mid r_0}\left(1-\frac{\ell^c-1}{\ell-1}\right),
+ \qquad I_c(\lambda)=\int_0^\infty c v^{c-1}\Phi(v)e(\lambda v)\,dv ,
+\]
+where the product runs over primes. Propositions 6.1 and 6.3 and (6.5) of \cite{ls} apply at $Z=X/d$. The reduced denominator is $r$, the displacement is $d\lambda/X$, $2\nu+\rho/2<1/2$ and $\nu<(1-\rho)\delta$. They give an approximation to $E_d$ independent of $a$, up to absolute error $O(X^{3/4+\epsilon})$. More precisely, we may take the approximation to be
+\[
+ M_d(q,\lambda)=\Psi(Z,y)\left[H_r(c)I_c(\lambda)
+       +O\!\left(\frac{r^{-3/4}}{(1+|\lambda|)^2\log y}\right)\right].
+\]
+To preserve independence of $a$ in the displayed error, start with the exact principal term of Proposition~6.1. Subtract its explicit main term and project the residual onto the disk given by the decaying error in Proposition~6.3. The discarded part is bounded by its absolute-error term. We used $\varphi(m)^{-1}\ll_\epsilon m^{-1+\epsilon}$ and $c\ge0.97$ to weaken the denominator decay.
+
+Replace $F$ by $\sum_{d\le X^\rho,\,d\in\mathcal D}\mu(d)M_d$ on these arcs. Both sums are $O(\Psi)$ and their difference is $O(X^{3/4+\epsilon+\rho})$. The arc measure is $O(X^{-1+3\nu})$, so in any coefficient of the square this costs $o(\Psi^2/X)$ uniformly. For a prime $X/2\le p\le X$ the sum of $e(-pa/q)$ over reduced numerators is $\mu(q)$, since $p>q$. After this summation the quadratic expression uses counting measure in $q$ and $d\lambda/X$, with a multiplier of modulus at most one.
+
+In counting measure times $d\lambda$, the $L^2$ norm of $M_d/\Psi$ on the retained ranges is $\ll d^{-\alpha}\sqrt{d_0(d)}$ by the dilation estimate. Indeed $\sum_q(q/(q,d))^{-3/2}\le d_0(d)\zeta(3/2)$. Thus the combined norm of the terms with $d>1$ is bounded by a constant times
+\[
+ \prod_{\ell\in\B}(1+\sqrt2\,\ell^{-\alpha})-1 .
+\]
+This is uniformly as small as desired. Cauchy--Schwarz bounds the resulting change in the squared coefficient in units of $\Psi^2/X$. For $d=1$ the relative error has norm $O(1/\log y)$. Since $|H_q(\alpha)|\ll q^{-3/4}$ and $I_\alpha$ decays rapidly and uniformly, we may extend $q$ to infinity and $\lambda$ to the real line at cost $o(1)$ in the same units. Fourier inversion and multiplicativity give the normalized main coefficient
+\[
+ (f_\alpha*f_\alpha)(p/X)\prod_{\ell}(1-H_\ell(\alpha)^2),
+ \qquad f_\alpha(v)=\alpha v^{\alpha-1}\Phi(v)\quad(v>0),
+\]
+with $f_\alpha=0$ elsewhere. The convolution is uniformly positive since $p/(2X)\in[1/4,1/2]$. For $\ell\le y$, $|H_\ell|\le\ell^{-0.97}$, and for $\ell>y$, $|H_\ell|=1/(\ell-1)$. Their squares are summable with each bounded away from one. Hence the real part of the major-arc coefficient of $F^2$ is at least $m\Psi^2/X$ for an absolute $m>0$ after increasing $D$.
+
+Finally $\omega\le\rho\eta/16$. Apply Bessel's inequality to \eqref{eq:tail} and \eqref{eq:minor}, discarding frequencies where either error coefficient exceeds $m\Psi^2/(4X)$. There are $O(X^{1-\rho\eta/8})$ of them. At every remaining prime the coefficient of $S^2$ exceeds $m\Psi^2/(2X)$, and each ordered pair contributes at most one. This proves the counting assertion. Increasing $D$ absorbs the implied constant into $X^{\eta'}$, leaving at most $X^{1-7\eta'}$ exceptions on the block. Since $X\le2p$, its smoothness bound is admissible for $\B'$. Summing the blocks with upper endpoints $z,z/2,\ldots\ge T(\eta')$ gives at most $4z^{1-7\eta'}\le z^{1-\eta'}$. Smaller primes are exempt. This proves Theorem~\ref{th:binary}.
+
+\section{A ternary representation at every root}
+\begin{lemma}\label{lem:root}
+Under the size and counting hypotheses on $\eta,\B$ in Theorem~\ref{th:binary}, put $y=(\log n)^K$. Every integer $n\ge T(\eta')$ has $\gg\Psi(n,y)^3/n$ ordered representations by three positive $y$-smooth integers free of factors in $\B$. This assertion is unconditional.
+\end{lemma}
+\begin{proof}
+Write $\Psi=\Psi(n,y)$ and $\alpha=\alpha(n,y)$. Drappeau and Shao \cite[Theorem~2.4 and Section~8]{ds} count all such triples before exclusion, with normalized error $O(\log y/\log n)$ after division by $\Psi^3/n$ (take $k=1,s=3$). The real density $\Gamma(1+\alpha)^3/\Gamma(3\alpha)$ has a positive minimum for $0.97\le\alpha\le1$.
+
+To check uniformity in the target, consider the local density at a prime $\ell\le y$. Modulo $\ell^j$, a primitive additive character averages to zero on each valuation class below $j-1$ and to $-1/(\ell-1)$ on the class of valuation $j-1$. The mass at zero is $\ell^{-j\alpha}$ and the latter class has mass $\ell^{-(j-1)\alpha}(1-\ell^{-\alpha})$. Thus the Fourier coefficient is
+\[
+ h_j=\ell^{-j\alpha}\frac{\ell-\ell^\alpha}{\ell-1}.
+\]
+Writing $c_m(n)$ for the Ramanujan sum, the local density is $1+\sum_{j\ge1}c_{\ell^j}(n)h_j^3$. Its deviation from one is at most $(\ell^{3\alpha-1}-1)^{-1}$ since $|c_{\ell^j}(n)|\le\ell^j$. For $\ell>y$ the distribution is uniform on units, so only $h_1=-1/(\ell-1)$ contributes, with deviation at most $(\ell-1)^{-2}$. The bounds are summable and individually below one, including at $\ell=2$. The unfiltered count is therefore at least $b_0\Psi^3/n$ for an absolute $b_0>0$, for either parity of $n$.
+
+Let $F_0$ and $G_0$ be the exponential sums over all smooth integers up to $n$ and over those divisible by some $\ell\in\B$, respectively. The proportion $\Delta$ in the latter set is $\ll\sum_{\ell\in\B}\ell^{-\alpha}\ll\eta^{-1}T(\eta)^{-\eta/2}$ by the dilation estimate and partial summation. Contamination in one specified position contributes at most
+\[
+ \int_{\T}|G_0F_0^2|
+ \le(\Delta\Psi)^{1/2}\|G_0\|_{5/2}^{1/2}\|F_0\|_{5/2}^{2}
+ \ll\sqrt{\Delta}\,\Psi^3/n
+\]
+by Harper's weighted moment bound \cite[Theorem~2]{harper}. Choose $D$ so that three times this error is at most $b_0\Psi^3/(2n)$ throughout $0<\eta\le1/2$.
+\end{proof}
+
+\section{Packet widths and the depth of the recursion}
+A packet of length $n$ and width $2^w$ is a polynomial matrix $V(z)=\sum_{j=0}^{n-1}V_jz^j$ as in \cite[Section~2]{kol}. It satisfies $V(z^{-1})^{\mathsf T}V(z)=2nI$. The indices are divided into two equal classes. In each coefficient matrix, each row and column has one nonzero entry from each class, all nonzero entries being signs. We call $w$ its log-width. Kolpakov's Lemmas~4 and~5 give the rules we use. Two packets of lengths $a,b$ and log-widths $v,w$ give length $2ab$ at log-width $\max(v,w)$ and length $2a+b$ at log-width $v+w+1$. Width may be raised freely, and length may be doubled at fixed width. An exact packet of length $q$ and log-width $w$ gives a Hadamard matrix of order $2^wq$.
+
+Put $E(n)=\max(0,\lfloor(\log_2 n)/16\rfloor-2)$. Write $W(t)$ for the least common log-width giving every $1\le n<2^t$ a packet of length $2^en$ with $0\le e\le E(n)$, and $F(t)$ for the analogous exact-length bound. We use two results of Kolpakov \cite[(2) and Section~4.2]{kol}:
+\begin{equation}\label{eq:exact}
+ F(t)\ll 3^{\ls t},\qquad
+ F(t)\le 2W(t)+F(B(t))+4,\quad B(t)=\lceil C_0\log_2(2t)\rceil
+\end{equation}
+for all sufficiently large $t$, increasing the absolute $C_0$ if necessary.
+
+\paragraph{Paying for a sum.}
+Suppose $n=u_1+\cdots+u_r$, $r=2$ or $3$, with all prime factors at most $(\log(2n))^K$. Suppose the prime packets have log-width at most $w$ and excess exponents at most $E(p)$. Include in $w$ the bounded exact widths for integers through $2^{128}$. Within a summand $u$ list the prime factors with multiplicity. Keep each prime at least $2^{64}$ separate. Group the rest until the running product reaches $2^{64}$, then start a new group. Each group is below $2^{128}$ and uses an exact packet. At most one is short. Use an exact singleton for $u=1$.
+
+For $g$ resulting components, multiplication adds $g-1$ to their total excess. At least $g-1$ components save two units each against $(\log_2 v)/16$ at component $v$. Consequently for $g\ge4$ the product has excess $f\le\lfloor(\log_2 u)/16\rfloor-(g-1)\le E(n)-1$. For $g\le3$ we have $f=O(1+K\log\log(2n))$, again at most $E(n)-1$ above a cutoff depending on $K$. Double the first $r-1$ products to lengths $2^{E(n)-1}u_j$ and the last to $2^{E(n)}u_r$. Inserting from right to left by the rule $2a+b$ gives length $2^{E(n)}n$ at log-width plus one at most $r(w+1)$.
+
+\paragraph{Letting the binary depth grow.}
+Start with $\B_0=\varnothing$, $\eta_0=1/2$. Apply Theorem~\ref{th:binary} with input $(\B_{i-1},\eta_{i-1})$ to form $\B_i$ and $\eta_i=\rho\eta_{i-1}/64$. Then $\B_i(z)\le z^{1-\eta_i}$ at every $z$, and $\B_i(T(\eta_i))=0$. For $p>T(\eta_i)$ outside $\B_i$, its two summands have all prime factors outside $\B_{i-1}$. At any integer $n\ge T(\eta_i)$ Lemma~\ref{lem:root} gives the corresponding three summands with the same input set. Below the cutoff we use exact packets.
+
+Choose an absolute $L>1$ large enough that for either split at stage $i$ the child bit lengths at a $t$-bit input are at most $L^i\log_2(2t)$. This is possible since $K_i=\lceil A/\eta_{i-1}\rceil$ grows geometrically. The target cutoffs, including the short-product cutoff above, are at most $M_i=\exp_h(L^i)$ for a fixed $h$, where $\exp_h$ denotes $h$ iterations of the exponential. Indeed $T(\eta_i)$ is double exponential in $D/\eta_i^2$, and the other cutoff only requires $O(1+K_i\log\log(2n))<(\log_2 n)/16-4$. By \eqref{eq:exact} all such fallbacks cost $O(3^{\ls M_i})=O(3^{\ls i})=o(2^i)$ in log-width.
+
+Choose large fixed integers $S_0,U_0$ with $U_0\ge8LS_0$, and put
+\[
+ S_i=2^{S_{i-1}},\qquad U_i=\left\lfloor2^{U_{i-1}/(2L^i)}\right\rfloor .
+\]
+The inequality $U_{i-1}\ge8L^iS_{i-1}$ propagates because the next $U_i$ is at least $2^{4S_{i-1}}-1\ge8L^{i+1}S_i$. In particular $L^i\log_2(2U_i)\le U_{i-1}$.
+
+Fix $H$ large enough to pay for the initial $U_0$-bit range, the bounded groups and every stage-$i$ fallback, the last at log-width plus one at most $H2^{i-1}$. Induction now gives a packet for each prime $p\notin\B_i$ of at most $U_i$ bits, with excess at most $E(p)$ and log-width plus one at most $H2^i$. Above the cutoff its factors belong to the preceding level and fit in $U_{i-1}$ bits. The two-summand construction doubles their common bound. At an arbitrary root of at most $U_i$ bits the ternary construction costs at most $3H2^{i-1}$ including the unit offset. For given $t$ choose the least $i\ge1$ with $S_i\ge t$. Then $U_i\ge t$ and $i\le\ls t+O(1)$, proving $W(t)\ll 2^{\ls t}$.
+
+Finally iterate the second inequality in \eqref{eq:exact}. For a fixed sufficiently large $a$ we have $B(az)\le a\log_2 z$ above a fixed threshold. Thus $B^j(t)\le a\log_2^{(j)}t$ down to a bounded terminal range, and the corresponding $W$ bounds sum to $O(2^{\ls t})$ by a geometric series. This proves $F(t)\ll 2^{\ls t}$. Apply the exact-packet construction at $t=1+\lfloor\log_2 q\rfloor$ to obtain Theorem~\ref{th:had}.
+
+\section{Sharpness for certificates that pay for each child}
+To see what forces the base two, consider a finite recursive certificate with the following rules. A node of parameter $t$ certifies a class of primes up to $X=e^t$ and pays its worst cost over that class. Write
+\[
+ b=b(t)=\exp(\sqrt{\log t}),\qquad J=J(t)=t/b .
+\]
+At every sufficiently large node the class must contain at least $Xe^{-J}$ primes in $[X/2,X]$. The node fixes a menu of at most $e^J$ positive integer multipliers. For each required prime $p$ above a fixed base cutoff it chooses a multiplier from the menu and a split
+\[
+ Qp=\sum_{j=1}^m \varepsilon_j u_j,\qquad m\ge2,\quad
+ \varepsilon_j\in\{-1,1\},\quad u_j\in\mathbb N .
+\]
+Child $j$ has parameter $b_j<t$ and certifies a class containing every prime factor of $u_j$. Thus $P^+(u_j)\le e^{b_j}$. Except for one term of largest parameter, require $\log u_j\le2(t+t^{A_0})$ for fixed $A_0\ge1$. Free products are permitted inside each summand. The charge for a split is the sum of the child costs plus $m-1$. Base cases have unit cost. The base and the threshold for the coverage condition are fixed independently of the tree.
+\begin{theorem}\label{th:sharp}
+Every such certificate has worst-case cost $\Omega(2^{\ls t})$. Assuming Dirichlet GRH, the least worst-case cost has order $\Theta(2^{\ls t})$, even if the root must cover every prime up to $e^t$.
+\end{theorem}
+\begin{proof}
+First count the primes reachable with $m\le t^{1/8}$, largest parameter below $b$, and second largest below $(\log t)/4$. In each of the $m-1$ smaller terms all primes are at most $t^{1/4}$ and all exponents are $O_{A_0}(t^{A_0})$. The entire list of small terms, signs, large position and arity has at most $\exp(O_{A_0}(t^{3/8}\log t))=\exp(o(J))$ possibilities. Fix these data, with signed small sum $V$, and fix $Q$. The remaining smooth term $u$ lies in a single class modulo $Q$ in an interval of length at most $QX$. Dividing by $g=\gcd(V,Q)=\gcd(u,Q)$ puts $u/g$ in a unit class modulo $M=Q/g$ in an interval of length at most $MX$.
+
+For any such interval and class, the number of $e^b$-smooth positive integers is
+\[
+ \ll_D X^{3/4}+X b^{C_D}\exp(-Dt/(2b))\qquad (2D\le b\le t/4).
+\]
+Indeed, above $\sqrt X$ one can multiply prime factors up to the first divisor $d\ge\sqrt X$, obtaining $d\le X^{3/4}$. Its cofactor has at most $1+X/d$ choices by invertibility modulo $M$. Below $\sqrt X$ the trivial count suffices. The sum of $1/d$ over eligible divisors is at most
+\[
+ X^{-D/(2b)}\prod_{\ell\le e^b}(1-\ell^{-1+D/b})^{-1}
+ \ll_D X^{-D/(2b)} b^{C_D},
+\]
+using $\sum_{\ell\le e^b}1/\ell\ll\log(1+b)$ over primes. With $D=10$, summation over the menu and all small terms counts at most $Xe^{-3J}$ targets for large $t$. Some required prime therefore forces $m>t^{1/8}$, one parameter at least $b$, or two parameters at least $(\log t)/4$.
+
+For the cost induction let $G=1$ on $[0,2]$, interpolate linearly to $G(e^2)=2$, and put $G(t)=2G(\log t)$ thereafter. Then $G(t)\asymp2^{\ls t}$ and $G'(t)=O(1/(t\log t))$ almost everywhere at large $t$, by two iterations of the derivative recursion starting with bounded derivative. Hence $G(az)=G(z)+o(1)$ and $G(z^a)=2G(a\log z)=G(z)+o(1)$ for fixed $0<a<1$. Large arity pays $G(t)$ in joins alone. One large child pays potential at least $G(b)=2G(\sqrt{\log t})=G(t)+o(1)$. Two large children pay at least $2G((\log t)/4)=G(t)+o(1)$. One join absorbs the vanishing loss at each large node. Scaling $G$ down to cover bounded parameters and inducting from the leaves proves the lower bound.
+
+For the upper bound use the previous section's size schedule with menu $\{1\}$ and positive summands. At any cap $X$, the class of primes outside $\B_i$ has $\gg X/\log X$ members in its upper half, uniformly for sufficiently large $X$. Below $T(\eta_i)$ all primes are allowed, and above it $X^{-\eta_i}\log X$ is uniformly small. Here we used the prime number theorem. Certify the entire good class up to each child cap, chosen at the actual smoothness bound, and pay its worst cost. At stage $i$ a prime above the cutoff has child parameters strictly smaller than its own log size. A bounded-range fallback also has a certificate in this model. Recursively use three ordinary smooth summands from \cite[Theorem~2.4]{ds} at each large target, with all primes allowed and child parameter $O(\log(2t))$, down to the fixed base. Its cost is $O(3^{\ls t})$ by the same scale comparison as in \eqref{eq:exact}. Expand this fallback at the small target's own size. Its stage-$i$ cost is $o(2^i)$ as $i$ grows. If a split costs $C$ and its children cost $C_j$, then $C+1=\sum_j(C_j+1)$. The binary induction and the single ternary root now give $O(2^{\ls t})$ with the stated charge.
+\end{proof}
+
+The lower bound concerns the worst cost of a uniform certificate. Its proof uses both the coverage requirement on each child class and the charge for both children in full. A packet construction that shares width between related summands, or uses special algebraic families outside those coverage conditions, falls outside the theorem. Whether $\tau(q)=O(\ls q)$, or even $O(1)$, remains open.
+
+\paragraph{Verification and assistance.}
+AI assisted with the proof development, source checks and exposition. Three fresh Codex agents first tested statements in isolation, then checked the manuscript against the cited results. One checked the binary filter, one the ternary root and packet recursion, and one the signed certificate theorem including its multiplier menu. A Codex coordinator reviewed their findings and checked the interfaces. These checks used the same AI platform. No independent human expert has reviewed the proof. We inspected the GRH statements and verification record without rebuilding the Lean development.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.5pt}
+\bibitem{alp} L.~Alp\"oge, \href{https://alpo.ge/remark.pdf}{announcement of a formal proof of RH and Dirichlet GRH}, November 2026. See also the \href{https://github.com/leanprover-community/riemann-hypothesis/blob/main/src/Statements.lean}{formal theorem statements}.
+\bibitem{bs} A.~Balog and A.~S\'ark\"ozy, \href{https://real-j.mtak.hu/5485/1/StudScientMath_19.pdf\#page=83}{On sums of integers having small prime factors, II}, \emph{Studia Sci. Math. Hungar.} \textbf{19} (1984), 81--88.
+\bibitem{craigen} R.~Craigen, \href{https://doi.org/10.1016/0097-3165(95)90002-0}{Signed groups, sequences, and the asymptotic existence of Hadamard matrices}, \emph{J. Combin. Theory Ser. A} \textbf{71} (1995), 241--254.
+\bibitem{chk} R.~Craigen, W.~H.~Holzmann and H.~Kharaghani, \href{https://onlinelibrary.wiley.com/doi/abs/10.1002/\%28SICI\%291520-6610\%281997\%295\%3A5\%3C319\%3A\%3AAID-JCD1\%3E3.0.CO\%3B2-I}{On the asymptotic existence of complex Hadamard matrices}, \emph{J. Combin. Des.} \textbf{5} (1997), 319--327.
+\bibitem{ds} S.~Drappeau and X.~Shao, \href{https://arxiv.org/abs/1602.07885}{Weyl sums, mean value estimates, and Waring's problem with friable numbers}, \emph{Acta Arith.} \textbf{176} (2016), 249--299.
+\bibitem{du} C.~Du and Y.~Jiang, \href{https://arxiv.org/abs/2401.15381}{Golay complementary sequences of arbitrary length and asymptotic existence of Hadamard matrices}, arXiv:2401.15381 (2024).
+\bibitem{ft} \'E.~Fouvry and G.~Tenenbaum, \href{https://doi.org/10.1112/plms/s3-63.3.449}{Entiers sans grand facteur premier en progressions arithm\'etiques}, \emph{Proc. Lond. Math. Soc.} (3) \textbf{63} (1991), 449--494.
+\bibitem{harper} A.~J.~Harper, \href{https://arxiv.org/abs/1408.1662}{Minor arcs, mean values, and restriction theory for exponential sums over smooth numbers}, \emph{Compos. Math.} \textbf{152} (2016), 1121--1158.
+\bibitem{howe} W.~Howe, G.~Huffman, J.~Kohlmeyer and L.~Kruer, \href{https://hexagonmath.org/2611.00787v1}{Two smooth summands for every large integer}, Hexagon 2611.00787v1 (2026).
+\bibitem{jain} S.~Jain, \href{https://arxiv.org/abs/2611.21136}{Sums of integers with small prime factors}, arXiv:2611.21136 (2026).
+\bibitem{jensen} J.~L.~Jensen, \href{https://arxiv.org/abs/0706.1720}{Correction of paper published in J. Combinatorial Theory 21, 1976: On the Existence of Hadamard Matrices}, arXiv:0706.1720 (2007).
+\bibitem{kline-sub} J.~Kline, \href{https://doi.org/10.5281/zenodo.24867900}{A subpower bound on the doublings needed for Hadamard orders}, Zenodo, v0.2.1 (2026).
+\bibitem{kol} A.~Kolpakov, \href{https://hexagonmath.org/pdf/2612.00445v2}{Hadamard orders in short intervals}, Hexagon 2612.00445v2, December 4, 2026.
+\bibitem{ls} J.~C.~Lagarias and K.~Soundararajan, \href{https://arxiv.org/abs/1102.4911}{Counting smooth solutions to the equation $A+B=C$}, \emph{Proc. Lond. Math. Soc.} (3) \textbf{104} (2012), 770--798.
+\bibitem{liv} I.~Livinskyi, \href{https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/46d98169-d70f-4d13-b3c7-a657d0ce68e2/content}{Asymptotic existence of Hadamard matrices}, M.Sc. thesis, University of Manitoba (2012).
+\bibitem{mark} J. Mark, \href{https://aixiv.online/abs/2611.00465}{Sparse multi-base representations and asymptotic existence of Hadamard matrices}, aiXiv:2611.00465 (2026).
+\bibitem{wallis} J. Seberry Wallis, \href{https://doi.org/10.1016/0097-3165(76)90062-5}{On the existence of Hadamard matrices}, J. Combin. Theory Ser. A 21 (1976), 188--195.
+\bibitem{suth} A.~V.~Sutherland, \href{https://math.mit.edu/~drew/grh/}{RH Lean proof: verification files}, November 2026.
+\end{thebibliography}
+\end{document}

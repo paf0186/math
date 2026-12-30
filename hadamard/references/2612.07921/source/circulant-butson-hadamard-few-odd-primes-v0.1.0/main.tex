@@ -1,0 +1,919 @@
+\documentclass[10pt]{article}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}\pdfgentounicode=1
+\fi
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,hmargin=1in,top=0.84in,bottom=0.86in]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs,colortbl}
+\usepackage{url}
+\def\UrlBreaks{\do\_\do-\do/\do.}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Circulant Butson Hadamard matrices BH(n,4) with few odd prime factors},
+ pdfauthor={Jeffery Kline}}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\DeclareTextSymbol{\textsection}{OMS}{120}\DeclareTextSymbolDefault{\textsection}{OMS}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\review}[1]{\textcolor{red!70!black}{\textsf{[review: #1]}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\linespread{1.05}
+\setlength{\emergencystretch}{1.2em}
+\title{Circulant Butson Hadamard matrices $BH(n,4)$\\with few odd prime factors}
+\author{Jeffery Kline}
+\date{Version 0.1.0, 6 December 2026\\[3pt]
+  \small\href{https://doi.org/10.5281/zenodo.24901975}{DOI 10.5281/zenodo.24901975}\\[2pt]First public release and DOI: 6 December 2026 (UTC)}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A perfect quaternary sequence of length $n$ is a sequence of $n$ fourth roots of unity whose periodic autocorrelation vanishes at every nonzero shift; equivalently, it is the first row of a circulant Butson Hadamard matrix $BH(n,4)$. Such sequences exist at lengths $1,2,4,8$ and $16$, and it is conjectured that there are no others. We prove this for every length with at most one distinct odd prime factor, and for every length $4m$ with $m$ odd. Further results, under arithmetic conditions on the primes, exclude many lengths with two or more odd prime factors; together they prove the conjecture for every length up to $10^7$. The arguments build on the odd-prime comparison in OpenAI's proof of the circulant Hadamard conjecture and on Schmidt's field descent. The new ingredients are a local ring at $1+i$, an energy bound for differences of columns, and several ways to control the cosets of an index-$p$ subgroup. We end with explicit objects that pass every test used here.
+\end{abstract}
+
+
+\section{Introduction}
+
+\subsection{The problem}
+
+A sequence $x_0,\dots,x_{n-1}$ with entries in $\mu_4=\{1,i,-1,-i\}$ is \emph{perfect} if
+\[
+  \sum_{j=0}^{n-1}x_j\overline{x_{j+t}}=0\qquad(1\le t<n),
+\]
+with indices modulo $n$. Its circulant matrix is then a Butson Hadamard matrix $BH(n,4)$, and conversely. Perfect quaternary sequences exist at lengths $1,2,4,8$ and $16$.
+
+\medskip\noindent\textbf{Conjecture.} A perfect quaternary sequence of length $n$ exists only for $n\in\{1,2,4,8,16\}$.
+\medskip
+
+This is the case $h=4$ of a conjecture of Do Duc on group-invariant Butson Hadamard matrices~\cite{doduc}. Write $n=2^am$ with $m$ odd. Odd $n>1$ is impossible, since a vanishing sum of $n$ fourth roots of unity needs $n$ even. Turyn excluded $2^a$ for $a\ge5$ and $2p^e$ (see~\cite[Thm.~4.6]{arasu}; Parraud~\cite{parraud} credits the case $2^a$ to Chung and Kumar). Arasu, de Launey and Ma studied circulant complex Hadamard matrices systematically~\cite{adm}; Bailera, Borges and Rif\`a attribute the conjecture to them~\cite[Remark~3.24]{bbr}, and Parraud stated it in 2001, together with necessary conditions on the numbers of each symbol~\cite{parraud}. Arasu's survey lists the orders up to $1000$ that were open at the time~\cite{arasu}. Banica's recent survey covers the circulant Butson case, with exhaustive counts at small orders~\cite{banica}. Field descent~\cite{schmidt,leungschmidt} and self-conjugacy~\cite{doduc,ducschmidt} exclude many further lengths, one length or one family at a time. More recently, Bailera, Borges and Rifà excluded every $2m$ with $m>1$ odd~\cite{bbr}, and a Lean development excludes every length divisible by an odd prime exactly once~\cite{acprk}.
+
+In September 2026 OpenAI released a proof of the circulant Hadamard conjecture: there is no real circulant Hadamard matrix of order greater than $4$~\cite{openai}. The argument compares character values on each cyclic Sylow subgroup of odd order, and then applies Kronecker's theorem to an alternating product of ratios. The real case corresponds to the alphabet $\{\pm1\}$ and the $2$-part $4$. This paper asks how far the same ideas go for the alphabet $\mu_4$, where the $2$-part of the length is no longer fixed.
+
+\subsection{Results}
+
+\begin{theorem}\label{th:single}
+Let $p$ be an odd prime, $e\ge1$ and $a\ge0$. There is no perfect quaternary sequence of length $2^ap^e$. Consequently a perfect quaternary sequence whose length has at most one distinct odd prime factor has length $1,2,4,8$ or $16$.
+\end{theorem}
+
+\begin{theorem}\label{th:small2}
+Let $m>1$ be odd.
+\begin{enumerate}
+\item[(a)] For $b\ge2$ there is no circulant $BH(2m,2^b)$, that is, no sequence of length $2m$ over the $2^b$-th roots of unity with vanishing nontrivial periodic autocorrelations.
+\item[(b)] There is no perfect quaternary sequence of length $4m$.
+\end{enumerate}
+\end{theorem}
+
+Part~(a) for $b=2$ is the result of~\cite{bbr}; for $b\ge3$ it settles, for instance, the case $(18,8)$ that~\cite{acprk} lists as open. Leung, Chue and Zhao~\cite{lcz} study cyclic Butson matrices of order $2p$. Part~(b) contains the real case $4u^2$, $u>1$ odd, of the circulant Hadamard conjecture.
+
+For two or more odd primes we use Schmidt's field descent~\cite{schmidt}, through the following arithmetic condition. Let $p$ be a prime with $p^2\mid n$; if $p=2$, assume $8\mid n$. For a prime $\ell\mid n$, write $n_\ell$ for the largest divisor of $n$ prime to $\ell$. If $\ell\ne p$, then $p\mid n_\ell$, and the multiplicative order of $\ell$ modulo $n_\ell$ is a multiple of its order modulo $n_\ell/p$. We say that $\ell$ is \emph{fixed at $p$} if
+\[
+  \ord(\ell\bmod n_\ell)>\ord(\ell\bmod n_\ell/p),
+\]
+and \emph{moved at $p$} otherwise. We say that $p$ \emph{descends in $n$} if every prime $\ell\ne p$ dividing $n$ is fixed at $p$.
+
+For example, $7$ descends in $n=8\cdot3^2\cdot5^2\cdot7^2$. The orders of $2$ and $3$ modulo $n_2$ and $n_3$ are $420$, against $60$ modulo $n_2/7$ and $n_3/7$, and the order of $5$ modulo $n_5$ is $42$, against $6$. By contrast, $2^{3510}\equiv1\pmod{3511^2}$, so $2$ has the same order modulo $3511^2$ as modulo $3511$. It is therefore moved at $3511$, and $3511$ does not descend in $8\cdot1093^2\cdot3511^2$.
+
+The condition has a Galois meaning (Section~\ref{sec:descent}): $\ell$ is fixed at $p$ exactly when the automorphism $\zeta_n\mapsto\zeta_n^{1+n/p}$ of $\Q(\zeta_n)$ fixes every prime ideal above $\ell$. When $p$ descends, the Fourier value of a perfect sequence at a faithful character comes from a single coset of the subgroup of index $p$ (Lemma~\ref{lem:descent}). When some prime is moved, the value can spread over several cosets; Sections~\ref{sec:cosetcount} and~\ref{sec:examples} control how many.
+
+\begin{theorem}\label{th:twoprime}
+Let $p,q$ be distinct odd primes, $e,f\ge2$, $a\ge0$ and $n=2^ap^eq^f$. There is no perfect quaternary sequence of length $n$ in each of the following cases:
+\begin{enumerate}
+\item[(i)] $a\le2$;
+\item[(ii)] some prime $\ge5$ among $p,q$ descends in $n$;
+\item[(iii)] $a\le6$ and $p$ or $q$ descends in $n$;
+\item[(iv)] $a=3$ and $p\equiv q\equiv3\pmod 4$;
+\item[(v)] $p=3$ descends in $n$, and either $q^2\nmid 2^{q-1}-1$ and $q^2\nmid 3^{q-1}-1$, or $2$ descends in $n$;
+\item[(vi)] $a=3$, $p\ge11$ and $\ord(q\bmod p^e)>\ord(q\bmod p^{e-1})$.
+\end{enumerate}
+\end{theorem}
+
+By (v), if $3$ descends and $a\ge7$, a perfect sequence needs $q$ to be a Wieferich prime to base $2$ or $3$ with $q\equiv1\pmod{2^{a-2}}$ or $q\equiv-1\pmod{2^{a-1}}$, and there is no such prime below $10^7$ (direct check) or, by the searches of Dorais and Klyve~\cite{dk11}, below $9.7\cdot10^{14}$. Case (vi) needs no descent at either prime. It excludes, for example, every length $8\cdot1093^f\cdot3511^e$ with $e,f\ge2$, where at $e=f=2$ descent fails at both primes.
+
+For $2$-part $8$ there is a uniform necessary condition, valid for any number of odd prime factors.
+
+\begin{theorem}\label{th:largest}
+Let $m>1$ be odd, let $p$ be the largest prime factor of $m$, and let $p^e\parallel m$. If a perfect quaternary sequence of length $8m$ exists, then $e\ge2$, $p\ge11$, and
+\[
+  q^{p-1}\equiv1\pmod{p^e}
+\]
+for some prime $q\mid m$ with $q<p$.
+\end{theorem}
+
+So a counterexample of length $8m$ needs its largest prime to be a Wieferich prime, to the full exponent $e$, for a smaller prime of the length. With two odd primes the condition holds in both directions: a perfect sequence of length $8s^eP^f$ needs $P^f\mid s^{P-1}-1$ and $s^e\mid P^{s-1}-1$ (Corollary~\ref{cor:twoprime8} and Proposition~\ref{prop:oneway}).
+
+\begin{theorem}\label{th:census}
+There is no perfect quaternary sequence of length $8m$ for any odd $m>1$ with $8m\le10^7$. Consequently, if $n\le10^7$ and $2^4\nmid n$, a perfect quaternary sequence of length $n$ exists only for $n\in\{1,2,4,8\}$.
+\end{theorem}
+
+Lengths with three odd prime factors need separate arguments. Section~\ref{sec:examples} excludes several infinite families of them, among them every $2^a3^b5^c11^e$ with $a,b,c,e\ge2$, using a new single-coset criterion at a ramified prime (Proposition~\ref{prop:eleven}). A descent count, once it succeeds, holds for all larger exponents (Lemma~\ref{lem:persist}); so every length $2^am$ with $a\ge4$ whose odd part has at least three primes, each squared, and product at most $790$ is excluded (Corollary~\ref{cor:radical}). Together with the theorems above, this proves the conjecture for every $n\le10^7$ (Corollary~\ref{cor:million}). Table~\ref{tab:status} summarizes what is known. The uniform statement for $8m$ remains open. The known pairs of primes that satisfy both congruences leave one length, $8\cdot911^2\cdot318917^2$ (Remark~\ref{rem:911}), and Proposition~\ref{prop:911} excludes it.
+
+\begin{table}[t]
+\centering\small
+\newcommand{\nw}{\cellcolor{black!22}}
+\newcommand{\pt}{\cellcolor{black!8}}
+\newcommand{\ct}[1]{{\scriptsize\color{black!60}#1}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l*{8}{c}@{}}
+\toprule
+Odd part $m$ & $a=0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $\ge7$\\
+\midrule
+$m=1$ & exists & exists & exists & exists & exists & Turyn & Turyn & Turyn\\
+ & \ct{1} & \ct{1} & \ct{1} & \ct{1} & \ct{1} & \ct{1} & \ct{1} & \ct{17}\\
+some $p\parallel m$ & parity & BBR & acprk & acprk & acprk & acprk & acprk & acprk\\
+ & \ct{4997542} & \ct{2498271} & \ct{1248779} & \ct{624141} & \ct{311896} & \ct{155825} & \ct{77828} & \ct{77436}\\
+$p^e$, $e\ge2$ & parity & Turyn & \nw Th.~\ref{th:small2} & \nw Th.~\ref{th:single} & \nw Th.~\ref{th:single} & \nw Th.~\ref{th:single} & \nw Th.~\ref{th:single} & \nw Th.~\ref{th:single}\\
+ & \ct{533} & \ct{406} & \nw\ct{312} & \nw\ct{240} & \nw\ct{183} & \nw\ct{140} & \nw\ct{109} & \nw\ct{354}\\
+$p^eq^f$, $e,f\ge2$ & parity & BBR & \nw Th.~\ref{th:small2} & \pt(a) & \pt(b) & \pt(b) & \pt(b) & \pt(c)\\
+ & \ct{1366} & \ct{980} & \nw\ct{700} & \pt\ct{494} & \pt\ct{351} & \pt\ct{249} & \pt\ct{170} & \pt\ct{304}\\
+three or more, & parity & BBR & \nw Th.~\ref{th:small2} & \pt(d) & \pt(e) & \pt(e) & \pt(e) & \pt(e)\\
+\quad all squared & \ct{558} & \ct{342} & \nw\ct{208} & \pt\ct{124} & \pt\ct{69} & \pt\ct{35} & \pt\ct{17} & \pt\ct{14}\\
+\bottomrule
+\end{tabular}
+\caption{Status of perfect quaternary sequences of length $n=2^am$, $m$ odd. The rows are disjoint: the last three apply only when every odd prime occurs at least squared. Each cell names the result that excludes it, with the number of lengths $n\le10^7$ in the cell below. Dark cells are new here and hold for all $n$; light cells are new and hold under a condition or up to a bound. ``Parity'': odd $n>1$; BBR: Bailera, Borges and Rif\`a~\cite{bbr}; acprk:~\cite{acprk}; Turyn: see~\cite{arasu}.
+(a)~Both congruences $P^f\mid s^{P-1}-1$ and $s^e\mid P^{s-1}-1$ are needed (Corollary~\ref{cor:twoprime8}, Proposition~\ref{prop:oneway}); none for $n\le10^7$ (Theorem~\ref{th:census}); $8\cdot911^2\cdot318917^2$ is excluded (Proposition~\ref{prop:911}), so no known pair gives an open length (Remark~\ref{rem:911}).
+(b)~Excluded if $p$ or $q$ descends (Theorem~\ref{th:twoprime}).
+(c)~Excluded if a prime $\ge5$ descends, or under Theorem~\ref{th:twoprime}(v).
+In (b) and (c), every $n\le10^7$ is excluded (Corollary~\ref{cor:million}).
+(d)~The largest prime needs a Wieferich-type congruence (Theorem~\ref{th:largest}); none for $n\le10^7$ (Theorem~\ref{th:census}).
+(e)~Excluded when the product of the odd primes is at most $790$, for all exponents (Corollary~\ref{cor:radical}); so every $n\le10^7$ is excluded. Open in general.}
+\label{tab:status}
+\end{table}
+
+\subsection{Method}
+
+Theorem~\ref{th:small2} follows the pattern of~\cite{openai}. The new step is $2$-adic. For $2$-part $4$ we find a ring $E$, slightly larger than the integral group ring of $C_4$ over a dyadic completion, that contains every nonprincipal normalized factor and its inverse but not the principal one (Lemma~\ref{lem:local}). Beyond $2$-part $4$ this pattern stops: two local factors that satisfy every nonprincipal divisibility multiply to an actual perfect sequence of length $8$ (Section~\ref{sec:limits}).
+
+For larger $2$-parts we use field descent. If a prime $\ell$ descends in $n$, a faithful Fourier value is carried by one coset of the index-$\ell$ subgroup (Lemma~\ref{lem:descent}). Theorem~\ref{th:single} plays descent at $2$, which bounds $a$, against an energy bound for the difference of two columns, which bounds $p^{e-1}$ by $2^{a+1}$ (Lemma~\ref{lem:column}).
+
+With two odd primes, descent alone leaves a residue. We control it with three tools.
+\begin{itemize}
+\item \emph{Zeros on a descended coset} (Lemma~\ref{lem:zeros}). Each coset carries the full Fourier value at a set of dyadic frequencies and vanishes at the rest. Each frequency it does not carry contributes a monic integral linear factor to its Fourier polynomial, which gives a lower bound for the dyadic valuation of every value it does carry. The bound is pointwise and uses no divisibility at odd primes that split.
+\item \emph{Equality propagates} (Lemma~\ref{lem:propagate}). If that bound is an equality at one carried frequency, it is an equality at all of them.
+\item \emph{A coset count} (Proposition~\ref{prop:cosetcount}). When descent fails because some primes are moved, ideal norms at the primes that are fixed still bound the number of cosets that contribute to a faithful value, and Parseval on the quaternary slices bounds it from below.
+\end{itemize}
+The first two work when a small prime descends; the third works when a large prime is fixed by everything except $2$. At the largest prime of $8m$, every smaller prime that fails the congruence of Theorem~\ref{th:largest} is fixed, so the coset count, together with the way a single moved prime permutes the occupied cosets (Lemma~\ref{lem:affine}), proves that theorem. Up to $10^6$, the coset count alone excludes $239$ of the $304$ lengths with $2$-part at least $8$ and at least two odd primes, all exponents at least two, that pass the sum-of-two-squares condition; the $65$ it leaves involve only the primes $3,5,7,11$, where descent applies.
+
+\subsection{What is not new}
+
+The descent lemma is Schmidt's~\cite{schmidt}, and strict Parseval on a coset is a standard companion to it~\cite{leungschmidt}. The permutation of occupied cosets by a moved prime (Lemma~\ref{lem:affine}) is the coefficient-orbit mechanism of Leung and Schmidt~\cite[Lemma~5.2]{lsanti}, which they use for circulant Hadamard matrices and Barker sequences. Lemma~\ref{lem:primeonce} is the cyclic case of~\cite{acprk}, with a short proof. We use the odd-prime comparison of~\cite{openai} without change. Leung, Schmidt and Zhao~\cite{lszp2} also combine a local ring with field descent, to classify the circulant Butson matrices of order $p^2$.
+
+\subsection{Organization}
+
+Section~\ref{sec:tools} collects the tools we use from the literature. Section~\ref{sec:small2} proves Theorem~\ref{th:small2} and Section~\ref{sec:single} proves Theorem~\ref{th:single}. Sections~\ref{sec:cosets} and~\ref{sec:cosetcount} develop the coset tools, and Section~\ref{sec:two} applies them to prove Theorem~\ref{th:twoprime}. Section~\ref{sec:examples} proves Theorem~\ref{th:largest}, studies a smaller prime that satisfies its congruence, excludes families with three odd primes and every such length up to $10^7$, proves Theorem~\ref{th:census}, and excludes $8\cdot911^2\cdot318917^2$. Section~\ref{sec:limits} describes where the method stops, and Section~\ref{sec:comp} the computations.
+
+\section{Preliminaries}\label{sec:tools}
+
+Let $G$ be a finite abelian group. A sequence indexed by $G$ with entries in $\mu_4$ is the element $h=\sum_g h_g g$ of $\Z[i][G]$. Star conjugates coefficients and inverts group elements. The sequence is perfect if and only if $hh^*=|G|$, if and only if $|\chi(h)|^2=|G|$ for every character $\chi$ of $G$. For cyclic $G=C_n$ we write $C_n=C_{2^a}\times C_m$ and use coordinates $(j,x)$, with $Z$ a generator of the dyadic factor.
+
+Throughout, $\pi=1+i$. At a prime above $2$ in a cyclotomic field containing $i$ we normalize either $v(\pi)=1$ or $v(2)=1$; each section states which. Every element of $\mu_4$ is $\equiv1\pmod\pi$. If $\chi$ is a nonprincipal character of the odd part, then $\sum_x\chi(x)=0$, so each partial sum $\sum_x h_{j,x}\chi(x)$ is divisible by $\pi$.
+
+\begin{lemma}[Kronecker]\label{lem:kron}
+An algebraic integer all of whose conjugates have absolute value $1$ is a root of unity.
+\end{lemma}
+
+\begin{lemma}\label{lem:torsion}
+Let $\zeta$ be a root of unity in a number field, and $\mathfrak P$ a prime above the rational prime $r$. If $\zeta\equiv1\pmod{\mathfrak P}$, then the order of $\zeta$ is a power of $r$.
+\end{lemma}
+
+\begin{proof}
+If the prime-to-$r$ part $\eta$ of $\zeta$ has order $b>1$, then $\eta\equiv1$ and $0=\sum_{s<b}\eta^s\equiv b\pmod{\mathfrak P}$, which is impossible.
+\end{proof}
+
+The following is the odd-prime comparison of~\cite{openai}, in the form we use.
+
+\begin{lemma}[{\cite[Lemma~3.1]{openai}}]\label{lem:openai}
+Let $p$ be a prime, $L$ a positive integer prime to $p$, $\eta$ a primitive $L$-th root of unity, and $\cO$ the localization of $\Z[\eta]$ at a maximal ideal containing $p$. Let $e\ge1$, and let $x,y\in\cO[C_{p^e}]$ satisfy $xy=p^eb$ with $b\in\cO^\times$. Let $\rho$ be a primitive $p$-th root of unity, and let $\chi_\rho$ and $\chi_1$ be the characters of $C_{p^e}$ sending a fixed generator to $\rho$ and to $1$. Then $\chi_\rho(x)/\chi_1(x)$ and $\chi_\rho(y)/\chi_1(y)$ are units of $\cO[\rho]$ with residue $1$ at its maximal ideal.
+\end{lemma}
+
+The $p$-adic valuation of the scalar must equal the exponent of the cyclic group; for larger valuations the conclusion fails~\cite[Remark~3.2]{openai}. We use the lemma in the following form, as in~\cite[Proposition~3.4]{openai}.
+
+\begin{corollary}\label{cor:openai}
+Let $p,L,\eta,\rho$ be as in Lemma~\ref{lem:openai}, and let $x,y\in\Z[\eta][C_{p^e}]$ satisfy $xy=s$ for a rational integer $s$ with $v_p(s)=e$. In every number field containing $\eta$ and $\rho$, the quotient $\chi_\rho(x)/\chi_1(x)$ is a unit of residue $1$ at every prime above $p$.
+\end{corollary}
+
+\begin{proof}
+Let $\mathfrak P$ be such a prime. Then $\mathfrak P\cap\Z[\eta]$ is a maximal ideal containing $p$. The localization $\cO$ there lies in the local ring at $\mathfrak P$, and $s/p^e\in\cO^\times$. By Lemma~\ref{lem:openai} the quotient is a unit of $\cO[\rho]$ with residue $1$ at its maximal ideal. The ring $\cO[\rho]$ is local and lies in the local ring at $\mathfrak P$, and $\mathfrak P$ contains $p$, so $\mathfrak P$ meets $\cO[\rho]$ in that maximal ideal.
+\end{proof}
+
+\subsection{Field descent}\label{sec:descent}
+
+Let $L=\Q(\zeta_n)$ and let $\ell^c\parallel n$ with $c\ge2$ ($\ell$ odd, or $\ell=2$ with $c\ge3$). Let $\sigma$ be the automorphism $\zeta_n\mapsto\zeta_n^{1+n/\ell}$. It generates the kernel of $\mathrm{Gal}(L/\Q)\to\mathrm{Gal}(\Q(\zeta_{n/\ell})/\Q)$, of order $\ell$. It fixes the primes above $\ell$, since it lies in the inertia group. It fixes the primes above another prime $r\mid n$ exactly when it lies in the decomposition group of $r$, which happens exactly when the order of $r$ modulo $n_r$ differs from its order modulo $n_r/\ell$. This is the descent condition above.
+
+\begin{lemma}[Schmidt~\cite{schmidt}]\label{lem:descent}
+Suppose $\ell$ descends in $n$, and let $X\in\Z[\zeta_n]$ satisfy $X\overline X=n$. Then $\sigma(X)=\varepsilon X$ for some $\ell$-th root of unity $\varepsilon$ (for $\ell=2$, $\varepsilon=\pm1$). Writing $X=\sum_{r=0}^{\ell-1}\zeta_n^rX_r$ with $X_r\in\Z[\zeta_{n/\ell}]$, exactly one $X_r$ is nonzero.
+\end{lemma}
+
+\begin{proof}
+The ideal $(X)$ is supported on primes dividing $n$, all fixed by $\sigma$, so $\sigma(X)/X$ is a unit. All its conjugates have modulus $1$, because conjugations commute in $L$. By Lemma~\ref{lem:kron} it is a root of unity $\varepsilon$, and $\sigma^\ell=1$ gives $\varepsilon\,\sigma(\varepsilon)\cdots\sigma^{\ell-1}(\varepsilon)=1$. The exponent sum $\sum_{s<\ell}(1+n/\ell)^s$ is congruent to $\ell$ modulo $n$ for odd $\ell$, and to $2(1+n/4)$ for $\ell=2$, where $1+n/4$ is prime to $n$ because $8\mid n$; either way $\varepsilon^\ell=1$. Since $\sigma(\zeta_n)=\zeta_n\zeta_\ell$ and $\sigma$ fixes each $X_r$, the $\varepsilon$-eigenspace of $\sigma$ is spanned by $\zeta_n^r$ times the lower field, for the unique $r$ with $\zeta_\ell^r=\varepsilon$.
+\end{proof}
+
+When $4\mid n$ and $X=\chi(h)$ is a faithful character value of a perfect row $h$, the nonzero component is the value of the row restricted to one coset of the index-$\ell$ subgroup. We say that coset \emph{carries} $\chi$.
+
+\begin{remark}\label{rem:lowerlevel}
+The proof of Lemma~\ref{lem:descent} uses only that $X$ is integral and that $X\overline X$ is an integer whose prime factors divide the level. So the lemma holds for $X\in\Z[\zeta_{n'}]$ with $X\overline X=n$, where $n'\mid n$ has the same prime factors as $n$ and $\ell$ descends in $n'$. In particular a value obtained by descent can be descended again, at a prime that descends at the new level, and keeps the norm $n$.
+\end{remark}
+
+\begin{lemma}[Joint descent]\label{lem:jointdescent}
+Let $\ell_1,\dots,\ell_k$ be distinct primes, each descending in $n$, and $M=\ell_1\cdots\ell_k$. If $X\in\Z[\zeta_n]$ and $X\overline X=n$, then $X=\zeta_n^rY$ with $Y\in\Z[\zeta_{n/M}]$, for exactly one $r\bmod M$; and $Y\overline Y=n$.
+\end{lemma}
+
+\begin{proof}
+Each $\ell_i$ divides $n/M$, because $\ell_i^2\mid n$. Hence $[\Q(\zeta_n):\Q(\zeta_{n/M})]=\varphi(n)/\varphi(n/M)=M$, so $T^M-\zeta_n^M$ is the minimal polynomial of $\zeta_n$ over $\Q(\zeta_{n/M})$, and $1,\zeta_n,\dots,\zeta_n^{M-1}$ is a basis of $\Z[\zeta_n]$ over $\Z[\zeta_{n/M}]$. Write $X=\sum_{r<M}\zeta_n^rY_r$. Let $\sigma_i$ be $\zeta_n\mapsto\zeta_n^{1+n/\ell_i}$. It fixes $\zeta_n^M$, hence every $Y_r$, and $\sigma_i(\zeta_n^r)=\omega_i^r\zeta_n^r$ with $\omega_i=\zeta_n^{n/\ell_i}$ of order $\ell_i$. By Lemma~\ref{lem:descent}, $\sigma_iX=\varepsilon_iX$ with $\varepsilon_i\in\mu_{\ell_i}\subset\Q(\zeta_{n/M})$. Comparing coefficients gives $(\omega_i^r-\varepsilon_i)Y_r=0$ for every $r$ and $i$. So $Y_r\ne0$ forces $\omega_i^r=\varepsilon_i$ for every $i$, which fixes $r$ modulo each $\ell_i$, hence modulo $M$. Since $X\ne0$, exactly one $Y_r$ is nonzero, and $Y_r\overline{Y_r}=X\overline X=n$.
+\end{proof}
+
+When $X=\sum_jh_j\zeta_n^j$ is the value of a row $h$ at a faithful character, $Y_r=\sum_mh_{r+Mm}\zeta_{n/M}^m$ is the value of the restriction of $h$ to the coset $r+\langle g^M\rangle$, translated to $H=\langle g^M\rangle$, at a faithful character of $H$. If $4\mid n/M$ and $h$ is quaternary, the conjugates of $Y_r$ over $\Q(i)$ are the values of the same translated row at $\varphi(n/M)/2$ distinct faithful characters of $H$, all of squared modulus $n$; Parseval on $H$ then gives
+\begin{equation}\label{eq:jointcount}
+  \frac{n\,\varphi(n/M)}2\le\Bigl(\frac nM\Bigr)^2 .
+\end{equation}
+
+\begin{lemma}[Strict Parseval on a coset]\label{lem:parseval}
+Let $h$ be a perfect quaternary row on $C_n$, $\ell$ an odd prime descending in $n$, and $b$ the restriction of $h$ to one coset of the subgroup $H$ of index $\ell$, translated to $H$. Let $\mathcal T$ be a set of characters of $H$ at which $|\widehat b|^2=n$, all nontrivial on the order-$\ell$ subgroup of $H$. Then
+\[
+  n\,|\mathcal T|+\Bigl(\frac{|H|}{\ell}\Bigr)^2\le|H|^2,\qquad\text{that is,}\qquad \frac{n|\mathcal T|}{|H|^2}\le1-\frac1{\ell^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+By Parseval, $\sum_\psi|\widehat b(\psi)|^2=|H|\sum_g|b_g|^2=|H|^2$. The characters trivial on the order-$\ell$ subgroup $K$ are disjoint from $\mathcal T$. Their values are the transform of the projection of $b$ to $H/K$, whose coefficients are sums of $\ell$ fourth roots of unity, hence nonzero Gaussian integers. Parseval on $H/K$ shows these characters contribute at least $|H/K|^2=(|H|/\ell)^2$.
+\end{proof}
+
+\section{The \texorpdfstring{$2$}{2}-part at most four}\label{sec:small2}
+
+Both parts of Theorem~\ref{th:small2} follow one pattern. Normalize the Fourier transform of the row along the dyadic factor by its value at the trivial dyadic character. Lemma~\ref{lem:openai} and Kronecker's theorem force an alternating product of these normalized elements over the odd characters to equal $1$. A $2$-adic argument then shows that the nonprincipal factors lie in a ring that the principal factor cannot belong to. For $2$-part $2$ the ring is described by one congruence; for $2$-part $4$ it is the ring $E$ of Section~\ref{sec:4m}.
+
+\subsection{Length \texorpdfstring{$2m$}{2m} over \texorpdfstring{$2$}{2}-power roots of unity}\label{sec:butson}
+
+\begin{proof}[Proof of Theorem~\ref{th:small2}(a)]
+Write $C_{2m}=C_2\times P$ with $P=C_m$, let $Z$ generate $C_2$, and write $h=H_0+H_1Z$, where the coefficients of $H_j\in\Z[\zeta][P]$ lie in $\mu_{2^b}$ and $\zeta=\zeta_{2^b}$. Then $hh^*=2m$. Let $I$ be the set of primes dividing $m$. Choose a character of order $p$ on each Sylow factor, and for $S\subseteq I$ let $\chi_S$ be the product of the chosen characters for $p\in S$. Put $K=\Q(\zeta,\zeta_p:p\in I)$ and
+\[
+ a_{j,S}=\chi_S(H_j),\quad t_S=a_{0,S}+a_{1,S},\quad c_S=a_{1,S}/t_S,\quad U_S=1+c_S(Z-1),
+\]
+so that $U_S=\chi_S(h)/t_S$, $U_S(-1)=1-2c_S$ and $t_S\overline{t_S}=2m$. Fix a dyadic place of $K$. Since $K$ is generated over $\Q(\zeta)$ by roots of unity of odd order, it is unramified over $\Q(\zeta)$ at $2$, so we may normalize $v(\lambda)=1$ for $\lambda=1-\zeta$. Then $v(2)=e_0=2^{b-1}$, and every element of $\mu_{2^b}$ is $\equiv1\pmod\lambda$.
+
+\emph{Step 1: $v(c_S)\ge1-e_0/2$ for $S\ne\varnothing$.} Both $a_{0,S}$ and $a_{1,S}$ are divisible by $\lambda$, and so are the corresponding values for $h^*$, whose augmentation is $\overline{t_S}$. Let $x=c_S$ and let $y$ be the corresponding ratio for $h^*$. From $\chi_S(h)\chi_S(h^*)=2m$ we get $(1+x(Z-1))(1+y(Z-1))=1$ in $K[C_2]$, that is, $x+y=2xy$. Divisibility gives $v(x)\ge1-v(t_S)$ and $v(y)\ge1-v(\overline{t_S})$, while $v(t_S)+v(\overline{t_S})=e_0$. Hence $v(x)+v(y)\ge2-e_0$. Suppose $v(x)<1-e_0/2$. Then $v(2x)\ge e_0+1-v(t_S)\ge2$, because $v(t_S)\le e_0-1$, so $1-2x$ is a unit. From $y(1-2x)=-x$ we get $v(y)=v(x)$, and therefore $v(x)+v(y)<2-e_0$, a contradiction. Consequently $U_S(-1)\equiv1\pmod{\lambda^{e_0/2+1}}$, and likewise for $U_S^{-1}(-1)=1-2y$.
+
+\emph{Step 2: the principal character.} $H_1(1)$ is a sum of $m$ elements $\equiv1\pmod\lambda$, hence a unit. The element $t_\varnothing\in\Z[\zeta]$ satisfies $t_\varnothing\overline{t_\varnothing}=2m$. The unique dyadic prime of $\Q(\zeta)$ is fixed by conjugation, so $v(t_\varnothing)=e_0/2$ and $v(2c_\varnothing)=e_0/2$ exactly. Thus $U_\varnothing(-1)\not\equiv1\pmod{\lambda^{e_0/2+1}}$.
+
+\emph{Step 3: the product.} Let $Q=\prod_{S\subseteq I}U_S(-1)^{(-1)^{|S|}}$. At a prime above $p\in I$, pair each $S$ with $S\cup\{p\}$. Apply Corollary~\ref{cor:openai} on the full cyclic Sylow $p$-subgroup, at $Z=1$ and at $Z=-1$, over the ring generated by $\zeta$ and the other $\zeta_{p'}$, which is unramified at $p$. The scalar $2m$ has $p$-adic valuation equal to the Sylow exponent. So $Q$ is a unit of residue $1$ at every prime above $p$. At every prime above $2$, each factor is $\equiv1\pmod\lambda$: by Step~1 for $S\ne\varnothing$, and by Step~2 for $S=\varnothing$, since $v(2c_\varnothing)=e_0/2\ge1$; so $Q$ is a unit of residue $1$ there. At every other finite prime each factor is a unit, and every conjugate of $Q$ has modulus $1$. By Lemmas~\ref{lem:kron} and~\ref{lem:torsion}, $Q$ is a root of unity whose order is a power of $2$ and a power of each $p\in I$. Since $m>1$, the set $I$ is nonempty, so $Q=1$.
+
+\emph{Step 4.} Now $U_\varnothing(-1)=\prod_{S\ne\varnothing}U_S(-1)^{\pm1}\equiv1\pmod{\lambda^{e_0/2+1}}$ by Step~1, contradicting Step~2.
+\end{proof}
+
+\begin{remark}
+The cyclicity of each Sylow subgroup enters through Lemma~\ref{lem:openai}; a group-invariant $BH(18,4)$ exists on $C_2\times C_3\times C_3$. At $m=1$ the product $Q=U_\varnothing(-1)$ is unconstrained, and $(1,i)$ is perfect.
+\end{remark}
+
+\subsection{Length \texorpdfstring{$4m$}{4m}}\label{sec:4m}
+
+Write $P=C_m$, let $Z$ generate $C_4$, and $h=\sum_{j<4}H_jZ^j$ with $H_j\in\Z[i][P]$ having coefficients in $\mu_4$, so $hh^*=4m$. Let $I$ and $\chi_S$ be as in Section~\ref{sec:butson}, $K=\Q(i,\zeta_p:p\in I)$, and
+\[
+ A_S=\chi_S(h),\quad B_S=\chi_S(h^*)\in K[C_4],\quad F_{k,S}=A_S(i^k),\quad t_S=F_{0,S},\quad U_S=A_S/t_S.
+\]
+Then $A_SB_S=4m$, $U_S^{-1}=B_S/\overline{t_S}$, $U_S(1)=1$ and $U_S(i^k)=F_{k,S}/F_{0,S}$.
+
+Fix a prime of $K$ above $2$ and let $\cO$ be the localized ring of integers. Adjoining odd roots of unity to $\Q(i)$ is unramified at $2$, so $\pi$ is a uniformizer; set $v(\pi)=1$. Let $\kappa$ be the residue field and
+\[
+  R=\cO[C_4],\qquad T=Z-1,\qquad E=R+\frac{T^2}{\pi}R\subseteq\pi^{-1}R.
+\]
+From $(1+T)^4=1$ we get $T^4=-4T-6T^2-4T^3\in\pi^2R$, so $(T^2/\pi)^2\in R$ and $E$ is a ring. For $u\in E$ and any $k$, $u(i^k)\in\cO$ has the same residue as $u(1)$, because $(i^k-1)^2/\pi\in\pi\cO$.
+
+\begin{lemma}[Local lemma]\label{lem:local}
+For every $S\ne\varnothing$, $U_S\in E^\times$.
+\end{lemma}
+
+\begin{proof}
+All coefficients of $A_S$ and of $B_S$ lie in $\pi\cO$. Let $w=v(t_S)$. Since $t_S\overline{t_S}=4m$, $v(\overline{t_S})=4-w$, so $w\in\{1,2,3\}$; all valuations are taken at the same place. If $w=1$, then $U_S\in R$ has augmentation $1$, and each of its four evaluations is a unit. Their product is the determinant of multiplication by $U_S$ on the free $\cO$-module $R$, so $U_S\in R^\times$. The case $w=3$ is symmetric, applied to $U_S^{-1}$.
+
+Let $w=2$ and $U=U_S$. Then $G=\pi U$ and $L=\pi U^{-1}$ lie in $R$ and $G(1)=L(1)=\pi$. Evaluating at $i\equiv1\pmod\pi$ shows that $U(i)$ and $U(i)^{-1}$ are integral, hence reciprocal units. Reduce modulo $\pi$ to $\kappa[T]/(T^4)$. The constant coefficients of $G$ and $L$ vanish there. If $a_1$ is the linear coefficient of $G$, then $U(i)-1\equiv ((i-1)/\pi)a_1=ia_1\pmod\pi$, and similarly for $L$ with $U(i)^{-1}$. A unit has residue $1$ exactly when its inverse does, so the linear coefficients of $G$ and $L$ are both zero modulo $\pi$ or both nonzero. In the second case the coefficient of $T^2$ in the reduction of $GL$ is nonzero. But $GL=\pi^2$ reduces to zero. Hence both reductions lie in $(T^2)$, so $G,L\in\pi R+T^2R$ and $U,U^{-1}\in E$.
+\end{proof}
+
+At the principal character, each $H_j(1)$ is a sum of $m$ Gaussian units, hence $\equiv1\pmod\pi$. The Gaussian integer $t_\varnothing$ has $|t_\varnothing|^2=4m$, so $v(t_\varnothing)=2$ and \emph{every} coefficient of $U_\varnothing$ has valuation $-2$. In particular $U_\varnothing\notin\pi^{-1}R\supseteq E$.
+
+\begin{proof}[Proof of Theorem~\ref{th:small2}(b)]
+For $0\le k<4$ put $Q_k=\prod_{S\subseteq I}U_S(i^k)^{(-1)^{|S|}}$. At a prime above $p\in I$, pair $S$ with $S\cup\{p\}$ and apply Corollary~\ref{cor:openai} on the cyclic Sylow $p$-subgroup at the frequencies $k$ and $0$, over the ring generated by $i$ and the other odd roots, which is unramified at $p$. The scalar $4m$ has the required $p$-adic valuation. So $Q_k$ is a unit of residue $1$ above every $p\in I$. At a dyadic place, each nonprincipal $U_S$ lies in $E^\times$ with $U_S(1)=1$, so all its evaluations are units of residue $1$; the principal evaluations $F_{k,\varnothing}/F_{0,\varnothing}$ are quotients of Gaussian integers of norm $4m$, each divisible by exactly $(1+i)^2$, so they are units of $\Q(i)$ at $1+i$, whose residue field is $\mathbb F_2$; hence they have residue $1$ as well. Elsewhere every $F_{k,S}$ is a unit, and all conjugates of $Q_k$ have modulus $1$. By Lemmas~\ref{lem:kron} and~\ref{lem:torsion}, $Q_k$ is a root of unity whose order is a power of $2$ and of every $p\in I$, so $Q_k=1$. Evaluation at the four fourth roots of unity is injective on $K[C_4]$, hence
+\[
+  U_\varnothing=\prod_{S\ne\varnothing}U_S^{\pm1}\in E^\times.
+\]
+This contradicts $U_\varnothing\notin\pi^{-1}R$.
+\end{proof}
+
+\begin{remark}
+Integrality of the four separate values $U_\varnothing(i^k)$ holds and gives no contradiction; the argument needs the coefficient statement $U_\varnothing\notin E$. At $m=1$ the row $(1,1,1,-1)$ has $U_\varnothing=(1,1,1,-1)/2$, as the local computation predicts.
+\end{remark}
+
+\section{One odd prime}\label{sec:single}
+
+Let $n=2^ap^e$ with $d=2^a$. Write the row on $C_d\times C_{p^e}$ with entries $h_{x,y}$. For $a\le2$ the result also follows from Theorem~\ref{th:small2}; the arguments below do not need it. The proof plays two kinds of bound against each other. Field descent at $2$ bounds $a$ from above in terms of $p$ (Lemma~\ref{lem:dyadic}). The energy of a difference of two columns bounds $p^{e-1}$ from above in terms of $2^a$ (Lemmas~\ref{lem:column} and~\ref{lem:compress}). Between them only a few small cases survive, and odd descent and a four-term argument remove those.
+
+\begin{lemma}[Column differences]\label{lem:column}
+Let $e\ge2$, and let $y,y'\in C_{p^e}$ with $y\equiv y'\pmod{p^{e-1}}$. Put $b_x=h_{x,y}-h_{x,y'}$ and $E=\sum_{x\in C_d}|b_x|^2$. Then $p^{e-1}\mid E$. If the row is not constant on the fibres of $C_{p^e}\to C_{p^{e-1}}$, some such $E$ is nonzero, and therefore $p^{e-1}\le 2d$.
+\end{lemma}
+
+\begin{proof}
+At a dyadic frequency $k$ let $c_y(k)=\sum_xh_{x,y}\zeta_d^{kx}$ and, for a primitive $p^e$-th root $\eta$, $X=\sum_yc_y(k)\eta^y$. Let $K=\Q(i,\zeta_d)$ and fix a prime of $K$ above $p$, with $v(p)=1$. The extension $K(\eta)/K$ is totally ramified at $p$, and locally $1,\eta,\dots,\eta^{\varphi(p^e)-1}$ is an integral basis. Using $\Phi_{p^e}(Y)=\sum_{t<p}Y^{tp^{e-1}}$ to eliminate the last block, the coefficients of $X$ in this basis are the differences $B(k)=c_{j+up^{e-1}}(k)-c_{j+(p-1)p^{e-1}}(k)$. Let $u_0=v(X)$. Then $X/p^{\lfloor u_0\rfloor}$ is integral at this prime, so $v(B(k))\ge\lfloor u_0\rfloor$. Applying the same argument at the conjugate prime and conjugating back gives $v(\overline{B(k)})\ge\lfloor e-u_0\rfloor$, since $X\overline X=dp^e$. Hence $v(B(k)\overline{B(k)})\ge e-1$. Differences of two arbitrary members of a fibre are differences of two such $B$. Parseval gives $\sum_k|B(k)|^2=d\sum_x|b_x|^2$, and $p\nmid d$. Each $|b_x|^2\in\{0,2,4\}$, so a nonzero $E$ is an even multiple of $p^{e-1}$ that is at most $4d$. If every fibre were constant, every primitive $p^e$-th character value would vanish.
+\end{proof}
+
+\begin{remark}\label{rem:column}
+The proof uses only that $p\nmid d$. For a perfect quaternary row on $C_d\times C_{p^e}$ with any $d$ prime to $p$, the same argument gives $p^{e-1}\le2d$.
+\end{remark}
+
+
+
+For $p\equiv3\pmod4$ there is a sharper bound. Put $s=v_2(p+1)$, $d_0=2^{\min(a,s)}$ and $D=d/d_0$.
+
+\begin{lemma}[Compression]\label{lem:compress}
+If $p\equiv3\pmod4$ and $e\ge1$, then $e$ is even and $p^{e/2}\le 2^{\max(a-s,0)}$.
+\end{lemma}
+
+\begin{proof}
+The principal Gaussian value has norm $dp^e$, so $e$ is even. Project the dyadic coordinate onto $C_{d_0}$ by summing fibres of size $D$. At every character of the quotient, complex conjugation fixes each prime above $p$ in $\Q(i,\zeta_{d_0},\eta)$: modulo $\mathrm{lcm}(4,d_0)$ it acts as $p\equiv-1$, and the odd cyclotomic extension is totally ramified at $p$. Hence $v(X)=e/2$ at every such character, and the argument of Lemma~\ref{lem:column} shows every fibre difference of the projected row is divisible by $p^{e/2}$. Some difference is nonzero, and after division by $p^{e/2}$ it is still divisible by $\pi$. Its Gaussian $\ell^1$ norm is at least $2p^{e/2}$ and at most $2D$.
+\end{proof}
+
+The descent steps below act on a single coset, so the group and the field shrink while the norm stays $n$. This is the case of Remark~\ref{rem:lowerlevel} used below.
+
+\begin{lemma}[One descent step]\label{lem:step}
+Let $m=2^jp^k$ with $j\ge2$ and $k\ge1$, and let $\ell\in\{2,p\}$ with $\ell^2\mid m$, where $j\ge3$ if $\ell=2$. Let $b$ be a quaternary row on $C_m=\langle g\rangle$, and suppose its value $Y=\sum_tb_t\zeta_m^t$ satisfies $Y\overline Y=N$ for a positive integer $N$ with no prime factor other than $2$ and $p$. Suppose that $\sigma:\zeta_m\mapsto\zeta_m^{1+m/\ell}$ fixes every prime of $\Q(\zeta_m)$ above $2$ and above $p$. Then for some $r$ the quaternary row $b'_s=b_{r+\ell s}$ on $\langle g^\ell\rangle\cong C_{m/\ell}$ satisfies $\sum_sb'_s\zeta_{m/\ell}^s=\zeta_m^{-r}Y$.
+\end{lemma}
+
+\begin{proof}
+The ideal $(Y)$ is a product of primes above $2$ and $p$, all fixed by $\sigma$, so $\varepsilon=\sigma(Y)/Y$ is a unit. Complex conjugation commutes with every automorphism $\tau$ of $\Q(\zeta_m)$, so $|\tau(Y)|^2=|\tau\sigma(Y)|^2=N$, and every conjugate of $\varepsilon$ has modulus $1$. By Lemma~\ref{lem:kron}, $\varepsilon=\zeta_m^c$ for some $c$. Since $\sigma^\ell=1$, $\prod_{t<\ell}\sigma^t(\varepsilon)=1$, that is, $m\mid cS$ with $S=\sum_{t<\ell}(1+m/\ell)^t$. As $\ell^2\mid m$, $S\equiv\ell+\binom\ell2m/\ell\pmod m$. For $\ell=p$ this is $p$, so $\varepsilon^p=1$. For $\ell=2$ it is $2+m/2=2(1+m/4)$, where $1+m/4$ is odd and prime to $p$; so $\gcd(S,m)=2$, $m/2\mid c$ and $\varepsilon=\pm1$. In both cases $\varepsilon\in\mu_\ell$.
+
+The field $\Q(\zeta_{m/\ell})$ is fixed by $\sigma$ and contains $i$, because $4\mid m/\ell$. Since $\ell\mid m/\ell$, the powers $1,\zeta_m,\dots,\zeta_m^{\ell-1}$ form a basis of $\Q(\zeta_m)$ over it. Write $Y=\sum_{r<\ell}\zeta_m^rY_r$ with $Y_r=\sum_sb_{r+\ell s}\zeta_{m/\ell}^s\in\Q(\zeta_{m/\ell})$. Then $\sigma(\zeta_m)=\rho\zeta_m$ with $\rho=\zeta_m^{m/\ell}$ of order $\ell$, and $\sigma(Y)=\varepsilon Y$ gives $(\rho^r-\varepsilon)Y_r=0$ for every $r$. Exactly one $r$ has $\rho^r=\varepsilon$, and $Y\ne0$, so $Y=\zeta_m^rY_r$.
+\end{proof}
+
+The new row is again quaternary, its faithful value again has squared modulus $N$, and $N$ has the same prime factors, so Lemma~\ref{lem:step} can be applied again at level $m/\ell$ whenever $\sigma$ fixes the relevant primes there. Whether it does depends only on $j$ and $k$; see the proofs of Lemmas~\ref{lem:dyadic} and~\ref{lem:odddescent}.
+
+\begin{lemma}[Dyadic descent]\label{lem:dyadic}
+Put $B=v_2(p-1)$ if $p\equiv1\pmod4$ and $B=1+v_2(p+1)$ if $p\equiv3\pmod4$. Then $a\le B+2$.
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem:dyadic}]
+Note $B\ge2$. Suppose $a>B$. Starting with $h$ and its value at $\zeta_n$, apply Lemma~\ref{lem:step} with $\ell=2$ and $N=n$ at the levels $m=2^jp^e$ for $j=a,a-1,\dots,B+1$; each such $j$ is at least $3$. Identify $\mathrm{Gal}(\Q(\zeta_m)/\Q)$ with $(\Z/2^j)^\times\times(\Z/p^e)^\times$. Then $\sigma=(1+2^{j-1},1)$. It fixes $\zeta_{p^e}$, so it lies in the inertia group of $2$ and fixes the primes above $2$. The decomposition group of $p$ is $\langle p\rangle\times(\Z/p^e)^\times$. Put $q=p$ if $p\equiv1\pmod4$ and $q=p^2$ otherwise, so $v_2(q-1)=B$. Since $q^{2^t}+1\equiv2\pmod4$, $v_2(q^{2^t}-1)=B+t$ for $t\ge0$, and $t=j-1-B$ gives $q^{2^t}\equiv1+2^{j-1}\pmod{2^j}$. So $\sigma$ fixes the primes above $p$. This condition depends only on $j$, so it holds at every level of the chain, and the norm stays $n$ throughout.
+
+After $a-B$ steps we have a quaternary row $c$ on $C_{h_0}$, $h_0=2^Bp^e$, whose value $Y$ at $\zeta_{h_0}$ has $|Y|^2=n$. For $\tau\in\mathrm{Gal}(\Q(\zeta_{h_0})/\Q(i))$, $|\tau(Y)|^2=\tau(n)=n$, and since $4\mid h_0$ these are the values of $c$ at $\varphi(h_0)/2$ distinct characters of $C_{h_0}$. Parseval on $C_{h_0}$ gives $n\varphi(h_0)/2\le h_0\sum_t|c_t|^2=h_0^2$. With $\varphi(h_0)/2=2^{B-2}p^{e-1}(p-1)$ this reads $2^{a-B}(p-1)\le4p$. Since $4p/(p-1)\le6$, $a\le B+2$.
+\end{proof}
+
+\begin{lemma}[Odd descent]\label{lem:odddescent}
+Let $a\ge2$ and $e\ge2$, put $w=v_p(2^{p-1}-1)$, and let $B$ be as in Lemma~\ref{lem:dyadic}. A step from level $2^jp^k$ to $2^{j-1}p^k$ is \emph{available} if $j>B$; a step to $2^jp^{k-1}$ is \emph{available} if $k>w$. Suppose a sequence of available steps leads from $n=2^ap^e$ to a level $h_0=2^jp^k$ with $j\ge2$ and $k\ge1$, and put $M=n/h_0$. Then
+\[
+  M(p-1)\le\frac{4(p^2-1)}p;\qquad\text{in particular } M(p-1)<4p.
+\]
+If $w=1$, then $p^{e-2}(p-1)<4$.
+\end{lemma}
+
+\begin{proof}
+We show that each available step satisfies the hypotheses of Lemma~\ref{lem:step} at its level, with $N=n$. The current row is quaternary and its faithful value has squared modulus $n$. Since $j$ never increases and ends at least $2$, every level has $j\ge2$, and a dyadic step has $j>B\ge2$. For a dyadic step, $\sigma$ fixes the primes above $2$ and $p$ by the proof of Lemma~\ref{lem:dyadic}, which used only $j>B$. For an odd step at $m=2^jp^k$, $k>w\ge1$ gives $p^2\mid m$. Identify $\mathrm{Gal}(\Q(\zeta_m)/\Q)$ with $(\Z/2^j)^\times\times(\Z/p^k)^\times$; then $\sigma=(1,1+m/p)$ fixes $\zeta_{2^j}$, so it lies in the inertia group of $p$. The decomposition group of $2$ is $(\Z/2^j)^\times\times\langle2\rangle$. Since $v_p(2^{\ord_p(2)}-1)=w$, order lifting gives $\ord(2\bmod p^k)=\ord_p(2)\,p^{\max(0,k-w)}$, which is divisible by $p$ because $k>w$. So $\langle2\rangle$ contains the subgroup of order $p$ of the cyclic group $(\Z/p^k)^\times$, which consists of the residues $\equiv1\pmod{p^{k-1}}$ and contains $1+m/p$. Hence $\sigma$ fixes the primes above $2$.
+
+The steps therefore end with a quaternary row $c$ on $C_{h_0}$, the translate of the restriction of $h$ to a coset of the subgroup of index $M$, whose value at $\zeta_{h_0}$ and its $\varphi(h_0)/2$ conjugates over $\Q(i)$ all have squared modulus $n$. Let $K$ be the subgroup of order $p$ of $C_{h_0}$. The characters trivial on $K$ are not faithful. Their values are the transform of the projection of $c$ to $C_{h_0}/K$, whose coefficients are sums of $p$ fourth roots of unity, hence $\equiv1\pmod\pi$ and nonzero. By Parseval on $C_{h_0}/K$ they contribute at least $(h_0/p)^2$. Parseval on $C_{h_0}$ gives $n\varphi(h_0)/2+(h_0/p)^2\le h_0^2$. Since $\varphi(h_0)/2=h_0(p-1)/(4p)$, dividing by $h_0^2$ gives $M(p-1)/(4p)\le1-1/p^2$.
+
+If $w=1$, the $e-1$ odd steps from $k=e$ down to $k=1$ are available, with $h_0=2^ap$ and $M=p^{e-1}$. Then $p^{e-1}(p-1)\le4(p^2-1)/p<4p$.
+\end{proof}
+
+\begin{lemma}[Four-term bound]\label{lem:fourterm}
+If some power of $2$ is $\equiv-1$ modulo $p^e$, then $a\le4$.
+\end{lemma}
+
+\begin{proof}
+Let $z=\zeta_d$ with $z^{d/4}=i$, $K=\Q(i,\zeta_{p^e})$ and $L=K(z)$. Complex conjugation lies in the decomposition group of every prime above $2$: on the odd roots it is a power of Frobenius, and the full inertia group is available on the dyadic roots. So every character value $X=h(z,\theta)$ has $v_2(X)=a/2$ at every dyadic prime ($v(2)=1$), and $X/\pi^a$ is integral. The powers $1,z,\dots,z^{d/4-1}$ form an integral basis of $\cO_L$ over $\cO_K$. In this basis the coefficients of $X$ are the odd Fourier transforms of the Gaussian integers $b_j(y)=\sum_{u=0}^3i^uh_{j+ud/4,y}$. They are divisible by $\pi^a$ for every $\theta$, and inverting over the odd coordinate divides by $p^e$, a unit at $2$. Some $b_j(y)$ is nonzero; it has squared modulus at least $2^a$ and at most $16$.
+\end{proof}
+
+\begin{lemma}[Prime once; cf.~\cite{acprk}]\label{lem:primeonce}
+If an odd prime $p$ divides $n$ exactly once, there is no perfect quaternary sequence of length $n$.
+\end{lemma}
+
+\begin{proof}
+Write $C_n=C_d\times C_p$ with $d=n/p$ prime to $p$. At each character $k$ of $C_d$, evaluating that coordinate of $h$ and $h^*$ gives $F,G$ on $C_p$ with $FG=n$, over the local ring of $\Q(i,\zeta_d)$ at a prime above $p$, which is unramified. The valuations of the augmentations sum to $1$, so one augmentation is a unit and that factor is a unit in $\kappa[C_p]=\kappa[T]/(T^p)$. The product reduces to zero, so the other factor reduces to zero coefficientwise. The coefficient of $G$ at $-y$ is $\overline{c_y(k)}$, so $|c_y(k)|^2\equiv0$ for all $k,y$, at any prime above $p$. Summing over $k$ for fixed $y$ gives $d\sum_x|h_{x,y}|^2=d^2$ by Parseval, which is prime to $p$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:single}]
+Lemma~\ref{lem:primeonce} handles $e=1$; let $e\ge2$. Odd $n$ is impossible. If $a=1$, Lemma~\ref{lem:column} gives $p^{e-1}\le4$, so $p=3$ and $e=2$, and Lemma~\ref{lem:compress} gives $3\le1$. So let $a\ge2$ and $f=\ord_p(2)$.
+\emph{Odd $f$, $p\equiv1\pmod4$.} Write $p-1=2^sc$ with $c$ odd. Lemmas~\ref{lem:column} and~\ref{lem:dyadic} give $p\le2d\le8\cdot2^s$, so $c\le7$, and $f\mid c$. Then $p$ divides $2^1-1$, $2^3-1$, $2^5-1$ or $2^7-1$, whose prime factors $7,31,127$ are all $\equiv3\pmod4$.
+\emph{Odd $f$, $p\equiv3\pmod4$.} Lemmas~\ref{lem:compress} and~\ref{lem:dyadic} give $p^{e/2}\le8$, so $p\in\{3,7\}$; $2$ has even order modulo $3$, so $p=7$, $e=2$ and $a=6$. Since $v_7(2^6-1)=1$, Lemma~\ref{lem:odddescent} excludes $3136=2^6\cdot7^2$.
+\emph{Even $f$.} Some power of $2$ is $-1$ modulo $p^e$, so $a\le4$ by Lemma~\ref{lem:fourterm}, and Lemma~\ref{lem:column} gives $p\le32$. Every odd prime $p\le32$ satisfies $p^2\nmid2^{p-1}-1$, so one odd descent step is available, with $M=p$ in Lemma~\ref{lem:odddescent}; this excludes $p\ge5$. For $p=3$, $e$ is even and Lemma~\ref{lem:compress} forces $a\ge4$; one dyadic step is also available, and with $M=6$ the bound $M(p-1)\le4(p^2-1)/p$ of Lemma~\ref{lem:odddescent} would need $12\le\frac{32}3$.
+\end{proof}
+
+\section{Cosets after descent}\label{sec:cosets}
+
+When an odd prime $p$ descends, Lemma~\ref{lem:descent} puts each faithful Fourier value on one coset of the index-$p$ subgroup. This section studies which dyadic frequencies a coset can carry. Lemma~\ref{lem:parseval} limits how many; Lemmas~\ref{lem:zeros} and~\ref{lem:propagate} limit which, through the dyadic valuations of the values carried; and Lemma~\ref{lem:packing} is the combinatorial estimate that turns the second kind of limit into the first.
+
+
+Let $n=dp^eu$ with $d=2^a$, $4\mid d$, $e\ge2$ and $u$ odd and prime to $p$. Suppose $p$ descends in $n$. Fix primitive characters $\alpha$ of $C_{p^e}$ and $\beta$ of $C_u$, and let $z=\zeta_d$. For a residue $r\bmod p$ define the \emph{coset polynomial}
+\[
+  P_r(Z)=\sum_{j<d}Z^j\sum_{x\equiv r\,(p),\;y}h_{j,x,y}\,\alpha(x)\beta(y),\qquad S_r=\{k\in C_d: P_r(z^k)\ne0\}.
+\]
+For even $k$ the value $X_k=h(z^k,\alpha,\beta)$ lies in $\Z[\zeta_{n_k}]$ with $n_k=\mathrm{lcm}(4,\ord z^k)\,p^eu$, a divisor of $n$ with the same prime factors, and $p$ descends in $n_k$: for $\ell=2$ the condition is unchanged, and for odd $\ell$ the generator $1+n_\ell/p$ of the kernel at level $n_\ell$ reduces to a nontrivial element of the kernel at level $(n_k)_\ell$, which has the same $p$-part. So by Lemma~\ref{lem:descent} and Remark~\ref{rem:lowerlevel} the sets $S_r$ partition $C_d$, and $P_r(z^k)=X_k=h(z^k,\alpha,\beta)$ for $k\in S_r$. Galois conjugation fixing $i$ and $z$ permutes the primitive pairs $(\alpha,\beta)$ transitively and preserves each coset, so $S_r$ does not depend on the pair. Conjugation fixing the odd roots and $i$ shows $k\in S_r\Rightarrow vk\in S_r$ for $v\equiv1\pmod4$; each orbit of odd frequencies has $d/4$ elements.
+
+\begin{lemma}[Dyadic residues]\label{lem:residue}
+Let $d=2^a$ with $a\ge2$, let $G$ be a finite abelian group of odd order, and let $b\in\Z[i][C_d\times G]$ have all coefficients in $\mu_4$. Let $\chi$ be a nonprincipal character of $G$, $z=\zeta_d$, $K=\Q(z,\chi)$, and $Y_k=b(z^k,\chi)$ for $k\in C_d$. Suppose $Y_k\overline{Y_k}=N$ for every $k$, where $N$ is a positive integer with $2^{a+1}\nmid N$. Then for every $k$ the quotient $Y_{k+d/4}/Y_k$ is a unit of residue $1$ at every prime of $K$ above $2$.
+\end{lemma}
+
+\begin{proof}
+Fix a prime of $K$ above $2$, let $\cO$ be its local ring, and let $v$ be its valuation with $v(2)=1$, extended to an algebraic closure of the completion. Put $c_j=\sum_{x\in G}b_{j,x}\chi(x)$. Every element of $\mu_4$ is $\equiv1\pmod\pi$ and $\sum_x\chi(x)=0$, so $c_j\in\pi\cO$. Fix $k$ and put
+\[
+  F=\pi^{-1}\sum_jc_jz^{kj}Z^j,\qquad G'=\overline\pi^{-1}\sum_j\overline{c_j}\,z^{-kj}Z^{-j}\qquad\text{in }\cO[C_d].
+\]
+Then $F(z^l)=Y_{k+l}/\pi$ and $G'(z^l)=\overline{Y_{k+l}}/\overline\pi$, so $F(z^l)G'(z^l)=N/2$ for every $l$. Evaluation at the $d$-th roots of unity is injective on $K[C_d]$, so $FG'=N/2$.
+
+Put $T=Z-1$ and $R=(1+T)^d-1$, so that $\cO[C_d]=\cO[T]/(R)$. Let $f=\sum_{j<d}f_jT^j$ and $g=\sum_{j<d}g_jT^j$ be the representatives of $F$ and $G'$ of degree less than $d$. Since $R$ is monic, $fg-N/2=RQ$ with $Q\in\cO[T]$. For a polynomial $\sum_ju_jT^j$ over the completion put $W=\min_j(v(u_j)+j/4)$. The substitution $T=2^{1/4}T'$ turns $W$ into the least valuation of the coefficients, which is multiplicative by Gauss's lemma, so $W$ is multiplicative. For $1\le j\le d$ the coefficient $\binom dj=\frac dj\binom{d-1}{j-1}$ has valuation $a-v_2(j)$, because $\binom{2^a-1}{j-1}$ is odd. With $t=v_2(j)$ we have $j\ge2^t$ and $2^t/4-t\ge-1$, so $W(R)\ge a-1$. Hence
+\[
+  W(f)+W(g)=W(N/2+RQ)\ge\min\bigl(v(N/2),\,a-1\bigr)=v(N/2),
+\]
+because $W(Q)\ge0$ and $v(N)\le a$. On the other hand $W(f)\le v(f_0)$, $W(g)\le v(g_0)$, and $f_0g_0=F(1)G'(1)=N/2$. So $W(f)=v(f_0)$, that is, $v(f_j/f_0)\ge-j/4$ for every $j$, and likewise for $g$.
+
+Let $\zeta=z^{d/4}$, so $\zeta\in\{\pm i\}$ and $v(\zeta-1)=1/2$. Then
+\[
+  \frac{Y_{k+d/4}}{Y_k}=\frac{f(\zeta-1)}{f(0)}=1+\sum_{j\ge1}\frac{f_j}{f_0}(\zeta-1)^j,
+\]
+and the term of index $j$ has valuation at least $j/4>0$. So the quotient is integral with residue $1$. The same holds for $g(\zeta-1)/g(0)$, which is its inverse because $FG'$ is constant. Hence it is a unit.
+\end{proof}
+
+A perfect quaternary row $h$ of length $2^am$, $m$ odd and $a\ge2$, satisfies the hypotheses with $N=n$ for every nonprincipal character $\chi$ of $C_m$. So $X_{k+d/4}/X_k$ is a unit of residue $1$ at every prime above $2$, in every field containing $z$ and the values of $\chi$. No condition on the action of Galois automorphisms on the dyadic primes is needed.
+
+\begin{lemma}[Same coset across a quarter turn]\label{lem:quarter}
+If $a\ge3$, then $S_r+d/4=S_r$.
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem:quarter}]
+The automorphism $\sigma$ fixes $z$, $i$ and the values of $\beta$, and sends $\alpha(x)$ to $\rho^x\alpha(x)$ for a primitive $p$-th root of unity $\rho$. So it multiplies $P_t(z^l)$ by $\rho^t$, and $\sigma(X_l)=\rho^tX_l$ when $l\in S_t$. Let $k\in S_r$ and $k+d/4\in S_{r'}$. By Lemma~\ref{lem:residue} with $b=h$, $G=C_{p^e}\times C_u$, $\chi=\alpha\beta$ and $N=n$, the quotient $R=X_{k+d/4}/X_k$ is a unit of residue $1$ at every prime of $L$ above $2$. Since $\sigma$ permutes these primes, $\sigma(R)$ also has residue $1$ at each of them, and so does $\sigma(R)/R=\rho^{r'-r}$. If $r'\ne r$, then $1-\rho^{r'-r}$ divides $p$, a unit at $2$. Hence $r'=r$, so $S_r+d/4\subseteq S_r$, with equality because both sets have the same size.
+\end{proof}
+
+Lemma~\ref{lem:parseval} applied with $\mathcal T$ the characters carried by coset $r$, of which there are $|S_r|\,\varphi(p^{e-1})\,\varphi(u)$, gives
+\begin{equation}\label{eq:capacity}
+  (p-1)\frac{\varphi(u)}{u}\,\frac{|S_r|}{d}\le1-\frac1{p^2}.
+\end{equation}
+
+\begin{lemma}[Zeros on a descended coset]\label{lem:zeros}
+Normalize $v(2)=1$ at a dyadic place. For every $k\in S_r$,
+\[
+  W_r(k):=\sum_{l\in S_r,\ l\ne k}v(z^k-z^l)\ \ge\ \frac{a+1}2.
+\]
+\end{lemma}
+
+\begin{proof}
+Every coefficient of $P_r$ is divisible by $\pi$, because replacing every entry by $1$ gives $\sum_{x\equiv r}\alpha(x)\cdot\sum_y\beta(y)$, and the first factor vanishes since $\alpha$ is primitive on $C_{p^e}$ with $e\ge2$. The polynomial $P_r$ vanishes at $z^l$ for every $l\notin S_r$. Successive division by the monic factors $Z-z^l$ gives $P_r=\pi B_rQ_r$ with $B_r=\prod_{l\notin S_r}(Z-z^l)$ and $Q_r$ integral. Hence $v(X_k)\ge\tfrac12+\sum_{l\notin S_r}v(z^k-z^l)$. Conjugating the factorization and evaluating at $z^{-k}$ gives the same lower bound for $v(\overline{X_k})$ at the same place, because $z^{-k}-z^{-l}$ is a unit multiple of $z^k-z^l$. Since $v(X_k)+v(\overline{X_k})=a$ and $\sum_{l\ne k}v(z^k-z^l)=v(d)=a$ (differentiate $Z^d-1$), the claim follows.
+\end{proof}
+
+\begin{lemma}[Equality propagates]\label{lem:propagate}
+In the notation of the proof of Lemma~\ref{lem:zeros}, for $k\in S_r$,
+\[
+  v(Q_r(z^k))+v(\overline{Q_r(z^k)})=2W_r(k)-(a+1).
+\]
+Either $W_r(k)=(a+1)/2$ for every $k\in S_r$, or $W_r(k)>(a+1)/2$ for every $k\in S_r$.
+\end{lemma}
+
+\begin{proof}
+The identity follows from $|X_k|^2=n$ as in Lemma~\ref{lem:zeros}. Both terms on the left are nonnegative. Since $z^k\equiv1$ at the fixed place, $Q_r(z^k)\equiv Q_r(1)$ and $\overline{Q_r(z^k)}\equiv\overline{Q_r}(1)$ for every $k$. So the left side vanishes at one $k$ if and only if $Q_r(1)$ and $\overline{Q_r}(1)$ are units, and then it vanishes at every $k$.
+\end{proof}
+
+\begin{lemma}[Packing]\label{lem:packing}
+For every nonempty set $T$ of $t$ distinct $d$-th roots of unity, some $w\in T$ satisfies $\sum_{u\in T,u\ne w}v(w-u)\le\lfloor\log_2t\rfloor$.
+\end{lemma}
+
+\begin{proof}
+Induct on $t$. Let $L$ be the order of the smallest coset of a subgroup of $\mu_d$ containing $T$. Both halves of it meet $T$. Choose the half with fewer points, $s\le t/2$ of them, and apply induction there. For a point in that half, each point in the other half differs from it by a root of exact order $L$, contributing $2/L$, and there are at most $L/2$ of them. The weight is therefore at most $\lfloor\log_2s\rfloor+1\le\lfloor\log_2t\rfloor$.
+\end{proof}
+
+\section{Counting occupied cosets without descent}\label{sec:cosetcount}
+
+Descent needs every prime dividing $n$ to be fixed by the relative automorphism. When some are moved, a faithful value can spread over several cosets. Proposition~\ref{prop:cosetcount} bounds how many: ideal norms at the fixed primes give each contributing coset a share of the energy, and Parseval on the quaternary slices gives a lower bound.
+
+
+Let $n=2^am$ with $a\ge2$ and $m$ odd, let $p^e\parallel m$ with $e\ge2$, and put $N=n/p$, $L=\Q(\zeta_n)$ and $K=\Q(\zeta_N)$. Call a prime $\ell\mid n$ with $\ell\ne p$ \emph{good} if $\mathrm{Gal}(L/K)$ fixes every prime of $L$ above $\ell$, and \emph{bad} otherwise. By Section~\ref{sec:descent}, good means fixed at $p$ in the sense of the introduction, that is, $\ord(\ell\bmod n_\ell)>\ord(\ell\bmod n_\ell/p)$. Put
+\[
+ B=\prod_{\ell\ \mathrm{bad}}\ell^{v_\ell(n)},\qquad D=\begin{cases}2&\text{if $2$ is bad},\\1&\text{otherwise},\end{cases}\qquad E=\varphi(p^{e-1}).
+\]
+Let $g$ generate $C_n$ and $z=\zeta_n$. For a quaternary row $h$, write $X=\sum_{r=0}^{p-1}z^rx_r$ with $x_r=\sum_{j<N}h_{r+pj}(z^p)^j\in\cO_K$, the contribution of the coset $r+\langle g^p\rangle$ to the faithful value $X=h(z)$.
+
+\begin{proposition}\label{prop:cosetcount}
+If $h$ is perfect and $s$ is the number of $r$ with $x_r\ne0$, then
+\[
+  \frac{p\,\varphi(N)}{2N(1-1/p^2)}\ \le\ s\ \le\ \frac BD\,p^{1/E}.
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Integral basis.} Since $z^p\in K$, $[L:K]=p$ and $\cO_L=\Z[z]=\cO_K[z]$, the powers $1,z,\dots,z^{p-1}$ form an $\cO_K$-basis of $\cO_L$, also after localization.
+
+\emph{Good primes.} Let $\ell\ne p$ be good, $Q$ a prime of $K$ above $\ell$ and $P$ a prime of $L$ above $Q$. Since $\mathrm{Gal}(L/K)$ acts transitively on the primes above $Q$ and fixes $P$, $P$ is the only one, and $L/K$ is unramified at $\ell$; so $QO_L=P$. If $X\in P^k=Q^k\cO_L$, the basis gives $x_r\in Q^k$ for every $r$. Applying this at $\overline Q$ and conjugating, $\mathrm{ord}_Q(\overline{x_r})\ge\mathrm{ord}_P(\overline X)$. With $y_r=x_r\overline{x_r}$ and $X\overline X=n$ we get $\mathrm{ord}_Q(y_r)\ge\mathrm{ord}_Q(n)$.
+
+\emph{The prime $p$.} Since $v_p(N)=e-1\ge1$, $L/K$ is totally ramified at $p$, and $Q\cO_L=P^p$ for the unique $P$ above $Q$. If $X\in P^k\subseteq Q^{\lfloor k/p\rfloor}\cO_L$, then $x_r\in Q^{\lfloor k/p\rfloor}$. The two exponents for $X$ and $\overline X$ sum to $p\,\mathrm{ord}_Q(n)$, so their floors sum to at least $\mathrm{ord}_Q(n)-1$, and $\mathrm{ord}_Q(y_r)\ge\mathrm{ord}_Q(n)-1$. The ramification index of $p$ in $K$ is $E$, so $\prod_{Q\mid p}Q$ has norm $p^{[K:\Q]/E}$.
+
+\emph{Bad primes.} Here only $\mathrm{ord}_Q(y_r)\ge0$ is used, except at $2$: every entry is $\equiv1\pmod\pi$ and $\sum_{j<N}(z^p)^j=0$, so $\pi\mid x_r$ and $2\mid y_r$.
+
+\emph{Norms.} Multiplying the local bounds, for every $x_r\ne0$,
+\[
+  \bigl|N_{K/\Q}(y_r)\bigr|^{1/[K:\Q]}\ \ge\ \frac{nD}{B}\,p^{-1/E}.
+\]
+For an embedding $\tau$ of $K$, its $p$ extensions to $L$ send $z$ to the $p$ roots of $T^p-\tau(z^p)$. Averaging $|\tilde\tau(X)|^2=n$ over them gives $\sum_r|\tau(x_r)|^2=n$ by orthogonality. Averaging over $\tau$ and comparing the arithmetic mean of $|\tau(x_r)|^2$ with the geometric mean $|N_{K/\Q}(y_r)|^{1/[K:\Q]}$ gives $s\cdot(nD/B)p^{-1/E}\le n$.
+
+\emph{Lower bound.} Let $b_r(j)=h_{r+pj}$ on $C_N$. Galois conjugation over $\Q(i)$ moves $z^p$ through $\varphi(N)/2$ faithful characters of $C_N$ (as $4\mid N$) and preserves which $x_r$ vanish. At each of them, $\sum_r|\widehat{b_r}|^2=n$. Each slice has total energy $N^2$, of which at least $(N/p)^2$ lies on the characters trivial on the order-$p$ subgroup of $C_N$ (projected coefficients are sums of $p$ fourth roots of unity), and these are disjoint from the faithful orbit since $p\mid N$. Hence $s\,(N^2-(N/p)^2)\ge n\varphi(N)/2$.
+\end{proof}
+
+\begin{remark}
+Descent is the case in which every prime other than $p$ is good; then the upper bound is $p^{1/E}<2$, because $E\ge p-1$ and $2^{p-1}>p$, so $s=1$. A bad prime $2$ charges $2^{a-1}$, so the proposition is strongest at small $a$.
+\end{remark}
+
+When exactly one prime is bad, the occupied cosets have more structure. The following adapts the coefficient-orbit argument of Leung and Schmidt~\cite[Lemma~5.2, Case~1]{lsanti}, which they use for circulant Hadamard matrices, to the form we need.
+
+\begin{lemma}[A moving prime permutes the support]\label{lem:affine}
+In the setting of Proposition~\ref{prop:cosetcount}, suppose exactly one prime $b\mid n$, $b\ne p$, is bad. Then $\{r:x_r\ne0\}$ is invariant under a map $r\mapsto br+c$ of $\Z/p$.
+\end{lemma}
+
+\begin{proof}
+Let $\sigma$ generate $\mathrm{Gal}(L/K)$. The ideal of $W=\sigma X/X$ is supported on primes above $b$. Choose $\tau\in\mathrm{Gal}(L/\Q)$ acting as $\zeta\mapsto\zeta^b$ on the roots of unity of order prime to $b$. It lies in the decomposition group at $b$, which in this abelian extension fixes every prime above $b$, so $\tau W/W$ is a unit; all its conjugates have modulus $1$, so it is a root of unity. Since $\tau W/W=\sigma V/V$ with $V=\tau X/X$, the relative norm to $K$ shows $\sigma V/V\in\mu_p$, so $V=z^jv$ with $v\in K$. Comparing $\tau X=z^jvX$ in the basis $1,z,\dots,z^{p-1}$, and using that $\tau$ acts on the $p$-power roots of unity by $b$, gives $b\cdot\mathrm{supp}=\mathrm{supp}+j$.
+\end{proof}
+
+
+
+\begin{remark}
+Lemma~\ref{lem:affine} is Leung and Schmidt's coefficient-orbit argument~\cite[Lemma~5.2, Case~1]{lsanti} in our setting. The averaging step in Proposition~\ref{prop:cosetcount} is the arithmetic--geometric mean bound for Cassels' function $M$; see~\cite[\S2]{lsanti}. What Proposition~\ref{prop:cosetcount} adds is the two-sided bound on the original quaternary slices.
+\end{remark}
+
+
+
+\section{Two odd primes}\label{sec:two}
+
+We now prove Theorem~\ref{th:twoprime}. Throughout, $n=2^ap^eq^f$ with $e,f\ge2$; the notation of Sections~\ref{sec:cosets} and~\ref{sec:cosetcount} is in force.
+
+\begin{proof}[Proof of Theorem~\ref{th:twoprime}]
+Case (i) is Theorem~\ref{th:small2} for $a=1,2$ and parity for $a=0$. Cases (ii)--(v) use descent and Section~\ref{sec:cosets}; case (vi) uses Section~\ref{sec:cosetcount}. Let $a\ge3$ unless stated.
+
+\emph{Case (ii), every $a\ge2$.} Suppose $p\ge5$ descends, and take $u=q^f$. The coset carrying an odd frequency carries its whole orbit, so $|S_r|\ge d/4$, and \eqref{eq:capacity} gives $(1-1/q)/4\le(p+1)/p^2$. This fails for $p\ge7$, even at $q=3$. For $p=5$ it forces $q\le25$. For $q\in\{7,11,13,17,19,23\}$, neither $2^{q-1}$ nor $5^{q-1}$ is $1$ modulo $q^2$, so the orders of $2$ and $5$ modulo $q^f$ grow by a factor $q$ at each level; the auxiliary orders of $2$ modulo $5^e$ and of $5$ modulo $2^a$ contain no factor $q$. Hence $q$ descends, and the previous sentence applies with $p$ and $q$ exchanged. For $q=3$, the prime $3$ also descends: the order of $2$ modulo $3^f5^e$ is the least common multiple of $2\cdot3^{f-1}$ and $4\cdot5^{e-1}$, and the order of $5$ modulo $2^a3^f$ is that of a power of $2$ and $2\cdot3^{f-1}$ (as $5^2\not\equiv1\pmod9$); both lose a factor $3$ modulo $n_\ell/3$. By Lemma~\ref{lem:jointdescent} with $M=15$, a faithful value is carried by one coset of index $15$. With $h_0=n/15=2^a3^{f-1}5^{e-1}$ we have $\varphi(h_0)/h_0=4/15$, so the left side of \eqref{eq:jointcount} is $2h_0^2$: that is, $2\le1$.
+
+
+\emph{The prime $3$.} It remains to treat $p=3$ descending and $q\ge11$; if $q\in\{5,7\}$ then $q$ descends, by the same lifting test with bases $2,3$ (since $2^4,3^4\not\equiv1\pmod{25}$ and $2^3,3^6\not\equiv1\pmod{49}$), and case (ii) applies. By \eqref{eq:capacity}, $|S_r|\le 4qd/(9(q-1))<d/2$.
+
+\emph{$a=3$.} By Lemma~\ref{lem:quarter} the coset that carries $k=1$ also carries $3,5,7$, so $|S_r|\ge4=d/2$, against $|S_r|<d/2$. Explicitly, \eqref{eq:capacity} with $|S_r|=4$, $d=8$ and $u=q^f$ reads $1-1/q\le8/9$, so $q\le9$. (In Lemma~\ref{lem:parseval}, $\mathcal T$ consists of the $4\,\varphi(3^{e-1})\,\varphi(q^f)$ characters $(k,\alpha|_H,\beta)$ with $k$ odd.)
+
+\emph{$a=4$.} By Lemma~\ref{lem:quarter} each $S_r$ is a union of classes modulo $4$, each of size $4$, and $|S_r|<8$. So each of the three cosets contains at most one class, but there are four classes.
+
+\emph{$a=5$.} Each $S_r$ is a union of classes modulo $8$, of size $4$, and $|S_r|<16$, so it contains at most three classes. Two members of one class differ by $8,16$ or $24$, contributing $\tfrac12+1+\tfrac12=2$ to $W_r$; a member of a class of the opposite parity contributes $1/16$, so a whole class contributes $1/4$. If a coset contained both parities, one parity would occupy a single class, and a frequency $k$ in it would have $W_r(k)\le2+2\cdot\tfrac14<3$, contradicting Lemma~\ref{lem:zeros}. So each coset carries one parity. Each parity has four classes and needs at least two cosets, but there are only three.
+
+\emph{$a=6$.} A coset that carries an odd frequency carries its whole orbit $\{k\equiv1\}$ or $\{k\equiv3\}\pmod 4$, of size $16$, and not both, since $|S_r|<32$. Within the orbit, $W\ge a-2=4>(a+1)/2$ (differentiate $Z^{d/4}\mp i$), so by Lemma~\ref{lem:propagate} the inequality is strict at every frequency of that coset. An even frequency in the same coset receives exactly $\tfrac12$ from the orbit, so the set $T$ of its even frequencies has internal weight $>a/2=3$ at every point, and $|T|\ge16$ by Lemma~\ref{lem:packing}. Then $|S_r|\ge32$, against $|S_r|<32$. So the two odd orbits occupy two cosets alone, and the third coset must carry all $32$ even frequencies, again exceeding capacity.
+
+\emph{$a=3$, both primes $\equiv3\pmod4$.} No descent is used. By quadratic reciprocity $\bigl(\frac pq\bigr)\bigl(\frac qp\bigr)=-1$, so we may label the two primes $s,r$ with $s$ a quadratic nonresidue modulo $r$; put $E=v_s(n)$ and $j=v_r(n)$. Since $r\equiv3\pmod4$, the order of $s$ modulo $r$ divides $r-1=2\cdot\mathrm{odd}$ and is even, and its order modulo $r^j$ is that times a power of $r$; so it is $2t$ with $t$ odd. As $-1$ is the only element of order $2$ in the cyclic group $(\Z/r^j)^\times$, $s^t\equiv-1\pmod{r^j}$, and $s^t\equiv-1\pmod4$ because $t$ is odd. Put $d_0=4r^j$ and $D=n/s^E=8r^j$, and project $C_D$ onto $C_{d_0}$ by summing fibres of size $D/d_0=2$. At a character $(\kappa,\eta)$ of $C_{d_0}\times C_{s^E}$ with $\eta$ primitive, the value $X$ of the projected row is a character value of $h$, so $|X|^2=n$. The decomposition group of $s$ in $\Q(\zeta_{d_0s^E})$ consists of the classes congruent to a power of $s$ modulo $d_0$, so it contains complex conjugation, which therefore fixes every prime above $s$; hence $v(X)=E/2$ with $v(s)=1$. The field $\Q(\zeta_{d_0})$ is unramified at $s$, so the proof of Lemma~\ref{lem:column} shows that every fibre difference of the projected row along $C_{s^E}\to C_{s^{E-1}}$ is divisible by $s^{E/2}$; inversion over $C_{d_0}$ is harmless since $s\nmid d_0$. Here $E$ is even, because $s\equiv3\pmod4$ is inert in $\Z[i]$ and the principal value has norm $n$. Some difference is nonzero, since otherwise every value at primitive $\eta$ vanishes, and it is divisible by $\pi$, since its two terms are sums of two elements of $\mu_4$. Its Gaussian $\ell^1$ norm is therefore at least $2s^{E/2}\ge6$ and at most $2D/d_0=4$. The argument uses $p,q$ only through the labels $s,r$, so it covers every $e,f\ge2$ and either order of the primes. For example, at $8712=8\cdot3^2\cdot11^2$ we have $s=11$, $r=3$, $11^3\equiv-1\pmod{36}$, and the bound reads $11\le2$.
+
+\emph{Case (v).} Let $p=3$ descend. If $a\le6$, case (iii) applies, and if $q\in\{5,7\}$, then $q$ descends and case (ii) applies; so let $a\ge7$ and $q\ge11$.
+
+\emph{Descent at $q$.} The orders of $2$ modulo $n_2=3^eq^f$ and of $3$ modulo $n_3=2^aq^f$ are the least common multiples of $\ord_{q^f}(2)$ with $2\cdot3^{e-1}$, and of $\ord_{q^f}(3)$ with $2^{a-2}$; the second entries have no factor $q$. For $b\in\{2,3\}$ let $w=v_q(b^{q-1}-1)\ge1$; then $\ord_{q^j}(b)=\ord_q(b)\,q^{\max(0,j-w)}$. So $b$ is moved at $q$ exactly when $f\le w$, that is, when $q^f\mid b^{q-1}-1$. Hence $q$ descends unless $q^f$ divides $2^{q-1}-1$ or $3^{q-1}-1$. If $q^2$ divides neither, then $q$ descends, since $f\ge2$, and case (ii) applies.
+
+\emph{Descent at $2$.} Since $\ord_{2^a}(3)=2^{a-2}$ and $\ord_{2^{a-1}}(3)=2^{a-3}$, the prime $3$ is moved at $2$ exactly when $2^{a-2}$ divides $\ord_{q^f}(3)$, which divides $q^{f-1}(q-1)$; this needs $q\equiv1\pmod{2^{a-2}}$. The order of $q$ modulo $3^e$ divides $2\cdot3^{e-1}$, so its $2$-part is at most $2$. If $q\equiv1\pmod4$ and $t=v_2(q-1)\le a-2$, then $\ord_{2^j}(q)=2^{\max(0,j-t)}$ grows from $2^{a-1-t}$ to $2^{a-t}\ge4$ between $j=a-1$ and $j=a$, so $q$ is fixed at $2$. If $q\equiv3\pmod4$ and $t=v_2(q+1)\le a-2$, then $\ord_{2^j}(q)=2^{\max(1,j-t)}$ grows in the same way. So if $2$ does not descend, then $q\equiv1\pmod{2^{a-2}}$ or $q\equiv-1\pmod{2^{a-1}}$.
+
+\emph{Both steps.} If $2$ also descends, Lemma~\ref{lem:jointdescent} with $M=6$ puts a faithful value on one coset of index $6$. With $h=n/6$, the $\varphi(h)/2$ faithful conjugates contribute $n\varphi(h)/2=(1-1/q)h^2$, and, as in the proof of Lemma~\ref{lem:parseval}, the characters trivial on the order-$3$ subgroup of the coset's group contribute at least $h^2/9$, since the projected coefficients are sums of three elements of $\mu_4$. The total exceeds $h^2$ for $q>9$.
+
+\emph{The sieve.} So if $3$ descends, $a\ge7$ and no case applies, then $q^2$ divides $2^{q-1}-1$ or $3^{q-1}-1$, and $q\equiv1\pmod{32}$ or $q\equiv-1\pmod{64}$. An exact sieve over the $62{,}226$ primes $11\le q\le10^7$ in these classes finds none with $q^2\mid2^{q-1}-1$ or $q^2\mid3^{q-1}-1$. As a control, the same test run over all primes below $10^7$ finds exactly the Wieferich primes $1093,3511$ (base $2$) and $11,1006003$ (base $3$); their residues modulo $64$ are $5,55,11,51$.
+
+\emph{Case (vi).} Let $n=8p^eq^f$. The order of $q$ modulo $8p^e$ is the least common multiple of its orders modulo $8$, which divides $2$, and modulo $p^e$, which is $p$ times its order modulo $p^{e-1}$; so $q$ is good. By Proposition~\ref{prop:cosetcount}, $s\ge p\varphi(N)/(2N(1-1/p^2))>(p-1)(q-1)/(4q)\ge(p-1)/6>1$, so $s\ge2$. If no prime is bad, Lemma~\ref{lem:descent} gives $s=1$. Otherwise $2$ is the only bad prime, $B/D=4$, and $s\le4p^{1/(p-1)}$, which is less than $6$ for $p=11$ and less than $5$ for $p\ge13$. By Lemma~\ref{lem:affine} the support is a union of orbits of $r\mapsto2r+c$: one fixed point and orbits of length $\ord_p(2)$, which is $10$ for $p=11$ and at least $5$ for $p\ge13$ (the primes dividing $2^j-1$ for $j\le4$ are $3,5,7$). Hence $s=1$, a contradiction.
+
+For $p=3511$, $q=1093$: the order of $1093$ is $270$ modulo $3511$ and $270\cdot3511$ modulo $3511^2$. Writing $1093^{270}=1+3511u$ with $3511\nmid u$, the binomial theorem gives $v_{3511}(1093^{270\cdot3511^k}-1)=1+k$, so the order modulo $3511^j$ is $270\cdot3511^{j-1}$ for every $j\ge1$, and the hypothesis holds for every $e\ge2$.
+\end{proof}
+
+At $2$-part $8$, Theorem~\ref{th:twoprime} leaves only arithmetic exceptions.
+
+\begin{corollary}\label{cor:twoprime8}
+Let $s<P$ be odd primes, $e,f\ge2$ and $n=8s^eP^f$. If no case of Theorem~\ref{th:twoprime} applies to $n$, then $P\ge11$, at least one of $s,P$ is $\equiv1\pmod4$, $P^f\mid s^{P-1}-1$, and either
+\begin{enumerate}
+\item[(a)] $s^e\mid P^{s-1}-1$, or
+\item[(b)] $s\in\{3,5,7\}$, $s^e\nmid P^{s-1}-1$ and $s^{e-1}\mid\ord_P(2)$; then $e=1+v_s(P-1)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For $r\in\{s,P\}$ with other prime $b$, order lifting shows that the order of $b$ modulo $r^{v_r(n)}$ exceeds its order modulo $r^{v_r(n)-1}$ exactly when $r^{v_r(n)}\nmid b^{r-1}-1$; the auxiliary modulus $8$ cannot mask growth by an odd prime. If $P\le7$, then $P$ descends: the bases $2,3$ grow from $5$ to $25$, and $2,3,5$ from $7$ to $49$, with auxiliary unit groups of order prime to $P$; case~(ii) applies. So $P\ge11$, and case~(vi) forces $P^f\mid s^{P-1}-1$. If $s\ge11$, case~(vi) with the roles exchanged forces~(a). Case~(iv) forces a prime $\equiv1\pmod4$. Let $s\in\{3,5,7\}$ and suppose (a) fails, so $P$ is fixed at the top $s$-step. Case~(iii) then requires the step to fail at $2$. Since $v_s(2^{s-1}-1)=1$, the order of $2$ modulo $s^e$ contains $s^{e-1}$, and the step fails at $2$ exactly when this power is already present in the order of $2$ modulo $P^f$, which differs from $\ord_P(2)$ by a power of $P$. Finally $s^{e-1}\mid\ord_P(2)\mid P-1$ gives $v_s(P-1)\ge e-1$, while $v_s(P^{s-1}-1)=v_s(P-1)$ (as $s\mid P-1$) and the failure of~(a) give $v_s(P-1)\le e-1$.
+\end{proof}
+
+The second alternative of Corollary~\ref{cor:twoprime8} does not occur.
+
+\begin{proposition}\label{prop:oneway}
+Let $s<P$ be odd primes with $s\in\{3,5,7\}$, let $e,f\ge2$ and $n=8s^eP^f$. If $P^f\mid s^{P-1}-1$ and $s^e\nmid P^{s-1}-1$, there is no perfect quaternary sequence of length $n$.
+\end{proposition}
+
+\begin{proof}
+By Corollary~\ref{cor:twoprime8} we may assume $P\ge11$. Since $s^e\nmid P^{s-1}-1$, $P$ is fixed at $s$. If $2$ were also fixed at $s$, then $s$ would descend and case~(iii) of Theorem~\ref{th:twoprime} would apply, so $2$ is the only prime moved at $s$. We work at the top $s$-step. Let $L=\Q(\zeta_n)$, $K=\Q(\zeta_{n/s})$, $\sigma$ a generator of $\mathrm{Gal}(L/K)$, $z=\zeta_{s^e}$ and $\rho=\sigma(z)/z$, a primitive $s$-th root of unity in $K$. Put $E=\varphi(s^{e-1})$.
+
+\emph{Small exponents.} If $s=3$ and $e\le4$, or $s=5$ and $e=2$, then Remark~\ref{rem:column} with $d=8s^e$ gives $P\le P^{f-1}\le16s^e$, so $P\le1296$ or $P\le400$. Among these primes $P\ge11$, the only one with $P^2\mid s^{P-1}-1$ is $P=11$ for $s=3$, which case~(iv) excludes. So assume $e\ge5$ if $s=3$, and $e\ge3$ if $s=5$.
+
+\emph{Slice energies.} Fix an odd dyadic frequency and primitive characters of $C_{s^e}$ and $C_{P^f}$, and write the Fourier value as $X=\sum_{r<s}w_r$ with $w_r=z^rx_r$, where $z^rx_r$ is the sum over the physical coset $r$ of the subgroup of index $s$ and $x_r\in\cO_K$. Put $U_r=4x_r\overline{x_r}/n$. As in the proof of Proposition~\ref{prop:cosetcount}, $\sum_rU_r=4$ at every embedding of $K$. The local bounds in that proof make each $U_r$ integral at the primes above $P$ (which is good) and above $2$ (where $2\mid x_r\overline{x_r}$), and give it at most a simple pole at each prime above $s$. The primes of $K$ above $s$ have product of norm $s^{[K:\Q]/E}$. Hence, for every integer polynomial $D$ of degree $\delta$ with $D(U_r)\ne0$,
+\begin{equation}\label{eq:normU}
+  \bigl|N_{K/\Q}D(U_r)\bigr|^{1/[K:\Q]}\ \ge\ s^{-\delta/E},
+\end{equation}
+and by the arithmetic–geometric mean inequality at most $4s^{1/E}$ of the $U_r$ are nonzero.
+
+\emph{Three constraints.} (1) In the proof of Lemma~\ref{lem:affine} with $b=2$, $\tau X=z^jvX$ with $v\in K$. Since $|\tau X|^2=|X|^2$ at every embedding, $v\overline v=1$, and comparing coefficients gives $\tau(U_r)=U_{2r-j}$, with indices modulo $s$. So the support of $(U_r)$ is a union of orbits of $r\mapsto2r-j$, and rational values of $U_r$ are constant on each orbit. (2) The $s$ relative conjugates $\sigma^kX=\sum_r\rho^{kr}w_r$ all have squared modulus $n$, so
+\[
+  \sum_{r-t\equiv d}w_r\overline{w_t}=0\qquad(d\not\equiv0\bmod s).
+\]
+Affine relabelling of the indices preserves these equations. (3) For $r\ne t$, $\sigma(w_r/w_t)=\rho^{r-t}w_r/w_t$, and with $u_r=w_r/\overline{w_r}$, $\sigma(u_r/u_t)=\rho^{2(r-t)}u_r/u_t$. So none of these quotients is a root of unity lying in $K$. Every root of unity in $L$ whose order divides $3s$ lies in $K$: for $s=3$ because $e\ge3$, and for $s\ne3$ because $3\nmid n$ and $\mu_s\subset K$.
+
+\emph{A trace gap.} For real $t>0$, $t\ne1$, one has $t-\tfrac45\log t-\tfrac12\log|t-1|>\tfrac{69}{50}$; the function is convex on $(0,1)$ and on $(1,\infty)$, since its second derivative is $\frac4{5t^2}+\frac1{2(t-1)^2}$, and its minima there lie at the roots of $10t^2-23t+8$. If $U=U_r\notin\{0,1\}$, apply this at every embedding, average, and use~\eqref{eq:normU} for $U$ and $U-1$. Writing $M(U)$ for the mean of the conjugates,
+\[
+  M(U)\ >\ \frac{69}{50}-\frac{13\log s}{10E}.
+\]
+This exceeds $4/3$ for $s=3$, $E\ge54$, and exceeds $1$ for $s=5$, $E\ge20$.
+
+\emph{$s=3$.} A support of size $2$ has only one product at its nonzero displacement, contradicting~(2). Suppose all three $U_r$ are nonzero. Their means sum to $4$, so by the trace gap some $U_r$ equals $1$. Label the fixed point of $r\mapsto2r-j$ as $0$ and its other orbit as $\{1,2\}$. If $U_1=1$ or $U_2=1$, both equal $1$ by~(1). Then $V=w_1/w_2$ has modulus $1$, and with $C=w_0/w_2$, displacement $1$ gives $V\overline C+\overline V+C=0$. Conjugating and multiplying by $V$ gives $C+V^2+V\overline C=0$, so $V^2=\overline V$ and $V^3=1$, contradicting~(3). If $U_0=1$, then $U_1+U_2=3$, and $x=U_1U_2$ lies in $[0,9/4]$ at every embedding. There $|x(x-1)(x-2)|\le45/64<3^{-6/54}$, and $x(x-1)(x-2)$ is an integer polynomial of degree $6$ in $U_1$, so by~\eqref{eq:normU} it vanishes. Now $x\ne0$; $x=1$ would put $\sqrt5$ in $K$, where $5$ is unramified; and $x=2$ makes $U_1,U_2$ the rational numbers $1,2$ in some order, contradicting~(1). So exactly one $U_r$ is nonzero.
+
+\emph{$s=5$.} The support has at most $4\cdot5^{1/20}<5$ points, and the orbits of $r\mapsto2r-j$ have sizes $1$ and $4$. If the support is the orbit of size $4$, its means sum to $4$, so by the trace gap some $U_r$, hence by~(1) every $U_r$ on it, equals $1$. Relabel the support as $\{1,2,3,4\}$. At each nonzero displacement there are three products, of equal modulus, with sum $0$; so their ratios are cube roots of unity, and the cubes $(w_r/w_t)^3$ agree along each displacement. Displacement $1$ gives $w_{i+1}^3/w_i^3=v$ for $i=1,2,3$; displacement $2$, through the pairs $(3,1)$ and $(1,4)$, gives $v^2=v^{-3}$. Hence $(w_2/w_1)^{15}=1$, contradicting~(3).
+
+\emph{$s=7$.} Here $E\ge6$, so the support has at most $4\cdot7^{1/6}<6$ points; the orbits of $r\mapsto2r-j$ have sizes $1,3,3$. Up to affine relabelling, a support of size $3$ is $\{1,2,4\}$, whose six nonzero differences are distinct, contradicting~(2). A support of size $4$ is $\{0,1,2,4\}$. At each displacement the two products cancel, so $u_r/u_t=u_{r'}/u_{t'}$ for the two pairs. Displacements $1,2,3$ give $u_2/u_0=(u_1/u_0)^2$, $u_4/u_0=(u_2/u_0)^2$ and $(u_4/u_0)^2=u_1/u_0$, so $(u_1/u_0)^7=1$, contradicting~(3).
+
+\emph{Closing.} So at every faithful character with an odd dyadic frequency, a single physical coset $r$ carries $X$, and $\sigma X/X=\rho^{\,r}$. For two odd dyadic frequencies $k,k+2$ with the same odd characters, the quotient $X_{k+2}/X_k$ has residue $1$ at every dyadic place (Lemma~\ref{lem:residue} with $a=3$ and $N=n$). Hence so does its image under $\sigma$, and the quotient of the two multipliers, which lies in $\mu_s$, is $1$. So one coset carries all four odd dyadic frequencies. Galois conjugation of the odd characters over $\Q(\zeta_8)$ maps the sum over a physical coset to the sum over the same coset, so this coset carries the value at every odd dyadic frequency and every pair of primitive odd characters. Restricted to the subgroup $H$ of index $s$, which has order $N=n/s$, the row on this coset has $|\widehat b(\psi)|^2=n$ at $4\varphi(s^{e-1})\varphi(P^f)$ distinct characters $\psi$ of $H$, all nontrivial on the subgroup of order $s$ in $H$. The characters trivial on that subgroup carry energy at least $(N/s)^2$, since the projected coefficients are sums of $s$ fourth roots of unity. Parseval on $H$ requires
+\[
+  \frac{s-1}2\Bigl(1-\frac1P\Bigr)\le1-\frac1{s^2},
+\]
+which fails for $s=3$ and $P\ge11$, and for $s=5,7$.
+\end{proof}
+
+
+
+Together, Corollary~\ref{cor:twoprime8} and Proposition~\ref{prop:oneway} show that a perfect quaternary sequence of length $8s^eP^f$, with odd primes $s<P$ and $e,f\ge2$, requires $P\ge11$, a prime $\equiv1\pmod4$ among $s,P$, and both $P^f\mid s^{P-1}-1$ and $s^e\mid P^{s-1}-1$.
+
+\begin{remark}\label{rem:911}
+Remark~\ref{rem:column} with $d=8s^e$ adds $P^{f-1}\le16s^e$. The pair $911,318917$ satisfies both congruences, and $318917\equiv1\pmod4$. The residues of $(b^{r-1}-1)/r^2$ modulo $r$ are $183$ for $r=911$ and $242589$ for $r=318917$, so each congruence holds to exponent exactly two. Hence $8\cdot911^2\cdot318917^2=675277191693534152$ is the only length for this pair that the results above leave open; Proposition~\ref{prop:911} in Section~\ref{sec:911} excludes it. The other known pairs of primes satisfying both congruences~\cite[\S\S1,4]{kr05} either consist of two primes $\equiv3\pmod4$ ($83,4871$; $2903,18787$; $3,1006003$) or fail the bound above ($5,1645333507$ and $5,188748146801$, where the congruence at $5$ holds only to exponent two). Keller and Richstein found no further pair of primes $(a,p)$ with $a,p>5$, $a<10^6$ and $p<\max(10^{11},a^2)$~\cite[\S1]{kr05}; pairs involving $3$ or $5$ are covered by the searches for Wieferich primes to those bases~\cite{dk11,kr05}. The check is \path{code/known_wieferich_pairs.py}.
+\end{remark}
+
+
+\section{Any number of odd primes}\label{sec:examples}
+
+With more than two odd primes the tools of Sections~\ref{sec:cosets} and~\ref{sec:cosetcount} still apply, but they no longer decide every case. At $2$-part $8$ they give a uniform condition at the largest prime (Theorem~\ref{th:largest}). We then study what a smaller prime satisfying that condition forces, exclude families with three odd primes, prove Theorem~\ref{th:census}, and exclude $8\cdot911^2\cdot318917^2$.
+
+\subsection{The largest prime}
+
+\begin{proof}[Proof of Theorem~\ref{th:largest}]
+By Lemma~\ref{lem:primeonce} every exponent in $m$ is at least $2$, and by Theorem~\ref{th:single} $m$ has at least two prime factors. Write $n=8m$.
+
+\emph{$p\le7$.} If $p=5$, then $m=3^a5^b$ and $5$ descends: $2^4,3^4\not\equiv1\pmod{25}$, and the orders of $2$ modulo $3^a$ and of $3$ modulo $8$ have no factor $5$. Case~(ii) of Theorem~\ref{th:twoprime} applies. If $p=7$, then $7$ descends: $2^3,3^6,5^6\not\equiv1\pmod{49}$, and the orders modulo $8$, $3^a$ and $5^b$ have no factor $7$. With two odd primes case~(ii) applies. If $m=3^a5^b7^c$, Lemma~\ref{lem:quarter} puts the four odd dyadic frequencies on one coset, and \eqref{eq:capacity} with $u=3^a5^b$ would need $6\cdot\frac8{15}\cdot\frac12\le\frac{48}{49}$, which is false.
+
+\emph{$p\ge11$.} Suppose no prime $q\mid m$ with $q<p$ satisfies $q^{p-1}\equiv1\pmod{p^e}$. For such $q$ put $w=v_p(q^{p-1}-1)$, so $1\le w<e$. The order of $q$ modulo $p$ divides $p-1$, so the order of $q$ modulo $p^j$ is $\ord_p(q)\,p^{\max(0,j-w)}$, and it is multiplied by $p$ from $p^{e-1}$ to $p^e$. The orders of $q$ modulo $8$ and modulo the other prime powers $r^c\parallel m$ divide $2$ and $r^{c-1}(r-1)$, which are prime to $p$ because $r<p$. So every odd $q\ne p$ is good in the sense of Section~\ref{sec:cosetcount}, and only $2$ can be bad.
+
+For the lower bound in Proposition~\ref{prop:cosetcount}, $N=n/p$ has $\varphi(N)/N=\frac12\prod_{r\mid m}(1-1/r)$, a product over the primes $r\le p$ dividing $m$, which is at least the product of $1-1/t$ over all odd $t$ with $3\le t\le p$. Hence
+\[
+  s\ \ge\ \frac{p\,\varphi(N)}{2N}\ \ge\ \frac p4\prod_{\substack{3\le t\le p\\ t\text{ odd}}}\Bigl(1-\frac1t\Bigr).
+\]
+At $p=11$ the right side is $64/63>1$, and replacing an odd endpoint $t$ by $t+2$ multiplies $t\prod(1-1/t)$ by $(t+1)/t$. So $s\ge2$. If $2$ is good, every prime other than $p$ is good, and Lemma~\ref{lem:descent} gives $s=1$. Otherwise $2$ is the only bad prime, and the argument of case~(vi) applies verbatim: $s\le4p^{1/(p-1)}$, which is less than $6$ for $p=11$ and less than $5$ for $p\ge13$, while by Lemma~\ref{lem:affine} the support is a union of a fixed point and orbits of length $\ord_p(2)\ge5$. So $s=1$, a contradiction.
+\end{proof}
+
+Case~(vi) of Theorem~\ref{th:twoprime} is the two-prime instance; there $p$ need not be the larger prime, because with two odd primes no auxiliary unit group can contain the factor $p$.
+
+\subsection{A smaller prime that satisfies the congruence}
+
+When the congruence of Theorem~\ref{th:largest} holds for $q$, the prime $q$ is moved by the top $p$-step. If it is the only prime moved, the faithful values at different characters of the $q$-part are tied together.
+
+\begin{lemma}[Transfer]\label{lem:transfer}
+Let $n=2^am$ with $a\ge2$ and $m$ odd, let $p^e\parallel m$ with $e\ge2$, $q^f\parallel m$ with $q\ne p$, and let $L,K,\sigma$ be as in Section~\ref{sec:cosetcount}. Suppose $\sigma$ fixes every prime of $L$ above every prime dividing $n$ other than $q$, and let $H\in\Z[i][C_n]$ satisfy $HH^*=n$. Fix a primitive character of $C_{p^e}$, with $z=\zeta_{p^e}$, and characters of the primary factors other than $C_{p^e}$ and $C_{q^f}$. For a character $\beta$ of $C_{q^f}$ write the resulting value of $H$ as $X_\beta=\sum_{r<p}z^rx_r(\beta)$ with $x_r(\beta)\in K$.
+\begin{enumerate}
+\item[(a)] If $\beta$ has order dividing $q$, then $x(\beta)=R\,x(1)$ for some $R\in K$ with $|R|=1$.
+\item[(b)] If $p\nmid q-1$ and $\beta,\beta'$ have the same order, then $x(\beta')=A\,x(\beta)$ for some $A\in K$ with $|A|=1$.
+\end{enumerate}
+Consequently, if $p\nmid q-1$, the $p\times q^f$ matrix $(x_r(\beta))$ has rank at most $f$. If $p\nmid q-1$ and $M_r$ denotes the inverse Fourier transform of $\beta\mapsto x_r(\beta)$ on $C_{q^f}$, the matrix $T_{r,y}=M_r(y+q^{f-1})-M_r(y)$ has rank at most $1$.
+\end{lemma}
+
+\begin{proof}
+(a) Put $R=X_\beta/X_1$. Specializing $H$ and $H^*$ at every character except the one on $C_{q^f}$ gives elements of $\Z[\zeta_{n/q^f}][C_{q^f}]$ with product $n$, and $v_q(n)=f$. If $\beta=1$ then $R=1$; otherwise Corollary~\ref{cor:openai} makes $R$ a unit of residue $1$ at every place above $q$. Put $D=\sigma(R)/R$. It is a unit above $q$, and a unit elsewhere because $\sigma$ fixes the remaining primes dividing $n$ and the ideals of both values are supported there. All its conjugates have modulus $1$, so $D$ is a root of unity (Lemma~\ref{lem:kron}) with residue $1$ above $q$, hence of $q$-power order (Lemma~\ref{lem:torsion}). Such roots lie in $K$, so the relative norm gives $D^p=1$, and $D=1$. Thus $R\in K$, comparison in the basis $1,z,\dots,z^{p-1}$ gives $x(\beta)=Rx(1)$, and $|R|^2=|X_\beta|^2/|X_1|^2=1$.
+
+(b) Let $I=\mathrm{Gal}(L/\Q(\zeta_{n/q^f}))$, of order $\varphi(q^f)$, prime to $p$. Each $\delta\in I$ fixes every prime above $q$. For $X=X_\beta$ put $A_\delta=\delta X/X$ and $D_\delta=\sigma(A_\delta)/A_\delta=\delta(\sigma X/X)\big/(\sigma X/X)$. As in (a), $D_\delta$ is a root of unity with relative norm $1$. On roots of unity of $L$ the relative norm is the $p$-th power, because $\sum_{k<p}(1+cn/p)^k\equiv p\pmod n$ for $p$ odd and $p^2\mid n$; so $D_\delta\in\mu_p$. Since $D_{\delta\tau}=D_\delta\,\delta(D_\tau)$ and $I$ fixes $\mu_p$, $\delta\mapsto D_\delta$ is a homomorphism from a group of order prime to $p$ into $\mu_p$, hence trivial. So $A_\delta\in K$, $|A_\delta|=1$, and $x(\beta^{k})=A_\delta x(\beta)$ for the $\delta$ that maps $\beta$ to $\beta^{k}$, fixing the other characters and $i$.
+
+By (a) and (b) the columns lie on at most $f$ lines: one for the characters of order dividing $q$, and one for each order $q^2,\dots,q^f$. Fourier inversion on $C_{q^f}$ preserves rank. Translation by $q^{f-1}$ multiplies the column at $\beta$ by $\beta(q^{f-1})-1$, which vanishes unless $\beta$ is primitive, and the primitive columns lie on one line.
+\end{proof}
+
+The lemma uses only integrality and the norm, not the alphabet. Section~\ref{sec:limits} gives integral rows with zero entries that satisfy it, and a quaternary array that satisfies both rank-one conditions at $8\cdot911^2\cdot318917^2$ but is not perfect. Proposition~\ref{prop:911} uses part~(a) at that length.
+
+\subsection{Three odd primes}
+
+\begin{proposition}\label{prop:357}
+There is no perfect quaternary sequence of length $2^a3^b5^c7^e$ with $a\ge4$ and $b,c,e\ge2$. In particular there is none of length $176400$, $352800$, $529200$, $705600$ or $882000$.
+\end{proposition}
+
+For $a\in\{2,3\}$ the same holds by Theorems~\ref{th:small2} and~\ref{th:largest}.
+
+\begin{proof}
+\emph{The case $a\ge6$.} The prime $7$ descends: the orders of $2,3,5$ modulo $7$ are $3,6,6$, and $2^3,3^6,5^6\not\equiv1\pmod{49}$, so their orders modulo $7^j$ are these times $7^{j-1}$, while their orders modulo the other prime powers dividing $n$ are prime to $7$. The prime $2$ descends as well. For $j\ge4$ the orders of $3$ and $5$ modulo $2^j$ are $2^{j-2}$ and that of $7$ is $2^{j-3}$. The orders of $3$ modulo $5$ and $7$ are $4$ and $6$, of $5$ modulo $3$ and $7$ are $2$ and $6$, and of $7$ modulo $3$ and $5$ are $1$ and $4$; lifting to higher powers of odd primes adds only odd factors. So the $2$-parts of the auxiliary orders are at most $4$, $2$ and $4$, and since $a\ge6$ the order of each of $3,5,7$ modulo $n_\ell$ has a larger $2$-part than modulo $n_\ell/2$. By Lemma~\ref{lem:jointdescent} with $M=14$ and \eqref{eq:jointcount}, with $H=n/14$ and $\varphi(H)/H=\frac12\cdot\frac23\cdot\frac45\cdot\frac67=\frac8{35}$, we would need $n\varphi(H)/2=\frac85H^2\le H^2$.
+
+\emph{The case $a=4$.} The prime $7$ descends. The orders of $2,3,5$ modulo $7$ are $3,6,6$, and $2^3,3^6,5^6\equiv8,43,43\pmod{49}$, so each order grows by $7$ at every level; the orders on $16\cdot3^b5^c$ have no factor $7$. Fix primitive odd characters, and let $S$ be the set of dyadic frequencies carried by the coset that carries $k=1$. It contains the orbit $\{1,5,9,13\}$. With $u=3^b5^c$, \eqref{eq:capacity} reads $6\cdot\tfrac8{15}\cdot|S|/16\le\tfrac{48}{49}$, so $|S|\le4$ and $S=\{1,5,9,13\}$. Then $W(1)=a-2=2<5/2$, contradicting Lemma~\ref{lem:zeros}. Explicitly, the coset polynomial is a multiple of $(Z^{16}-1)/(Z^4-i)$, so its value at $\zeta_{16}$ is $-4i$ times an element divisible by $\pi$, and $32$ would divide $n$.
+
+\emph{The case $a=5$.} Here we also use that the two coordinates of a quaternary entry are signs. The prime $7$ descends in $n=32\cdot3^b5^c7^e$: the orders of $2,3,5$ modulo $7^j$ are $3\cdot7^{j-1}$, $6\cdot7^{j-1}$ and $6\cdot7^{j-1}$, since $2^3,3^6,5^6\not\equiv1\pmod{49}$, and their orders modulo $32$, $3^b$ and $5^c$ are prime to $7$. If $e\ge3$, it descends again in $n/7$. If $b\ge3$, the prime $3$ descends: the orders of $2,5,7$ modulo $3^j$ are $2\cdot3^{j-1}$, $2\cdot3^{j-1}$ and $3^{j-1}$, and the other prime powers contribute the factor $3$ at most once (through $\ord_{7^e}(2)=3\cdot7^{e-1}$ and $\ord_{7^e}(5)=6\cdot7^{e-1}$). If $c\ge3$, the prime $5$ descends: the orders of $2,3$ modulo $5^j$ are $4\cdot5^{j-1}$, that of $7$ is $4\cdot5^{j-2}$ for $j\ge2$ because $v_5(7^4-1)=2$, and the other orders are prime to $5$. These give a faithful value on one coset of index $J=49$, $21$ or $35$ (Lemma~\ref{lem:jointdescent} and Remark~\ref{rem:lowerlevel}), and all of $2,3,5,7$ still divide $n/J$. So \eqref{eq:jointcount} would need $\frac J2\cdot\frac8{35}=\frac{4J}{35}\le1$. It remains to treat $b=c=e=2$.
+
+Write the row $h$ on $C_{32}\times C_9\times C_{25}\times C_{49}$. Call a character of $C_9$ \emph{high} if it is primitive and \emph{low} otherwise, and likewise for $C_{25}$. This sorts the characters that are primitive on $C_{49}$ into four classes $\mathrm{HH},\mathrm{HL},\mathrm{LH},\mathrm{LL}$, the first letter referring to $C_9$.
+
+\emph{Carriers.} Fix a class and a dyadic frequency $k$. By Lemma~\ref{lem:descent} each character of the class is carried by one residue modulo $7$. Galois conjugations fixing the dyadic roots preserve the carrying coset and act transitively on the characters of given orders, and Corollary~\ref{cor:openai} on $C_9$ or on $C_{25}$ shows that the orders $1$ and $p$ select the same residue: for $\beta$ of order $p$, $R=X_\beta/X_1$ is a unit with residue $1$ at each place above $p$, because before the $C_{p^2}$-coordinate is evaluated the coefficient field is unramified at $p$ and the product is $n$, of $p$-adic valuation $2$; so $\sigma R/R$ has residue $1$ there as well, and reduction is injective on $\mu_7$. So one residue carries the whole class at $k$. For each class, the sets $S_r$ of frequencies carried by the residues $r$ partition $C_{32}$.
+
+\emph{Sizes.} Each $S_r$ satisfies $S_r+8=S_r$, by Lemma~\ref{lem:residue} as in the proof of Lemma~\ref{lem:quarter}, so it is a union of classes modulo $8$, of four elements each. Lemmas~\ref{lem:zeros} and~\ref{lem:propagate} apply, because the restricted $C_7$-character is nonprincipal in every class; with $v(1-\zeta_{32}^j)=2^{v_2(j)}/16$ they require $W_r(k)\ge3$ on a nonempty $S_r$, with equality at every element or at none. One class modulo $8$ gives $W_r=\frac12+1+\frac12=2$. For three classes modulo $8$: if both parities occur, a point in the class of the lone parity has $W_r=2+\frac14+\frac14$; otherwise two of the classes differ by $4$ modulo $8$ and the third differs from both by $2$ modulo $4$, and its points have $W_r=3$ while the other points have $W_r=\frac72$. So no $S_r$ has $4$ or $12$ elements, and since the sizes add to $32$, every $S_r$ has size divisible by $8$.
+
+\emph{Energies.} Let $b$ be the restriction of $h$ to one residue, translated to $C_{32}\times C_9\times C_{25}\times C_7$, of order $N=n/7$. For a set of characters write $E$ for $N^{-2}\sum|\widehat b|^2$ over the set, so that all characters together give $1$. A carried character contributes $n/N^2=1/7200$. Counting the six nonprincipal characters of $C_7$, and $6$ or $3$ characters of $C_9$ and $20$ or $5$ of $C_{25}$, each carried frequency contributes $\frac8{80},\frac2{80},\frac4{80},\frac1{80}$ in the classes $\mathrm{HH},\mathrm{HL},\mathrm{LH},\mathrm{LL}$. By Lemma~\ref{lem:parseval} these classes together have $E\le\frac{48}{49}$ on one residue. So an $\mathrm{HH}$ set has $8$ elements, four residues carry $\mathrm{HH}$ with $E_{\mathrm{HH}}=\frac45$ each, and neither mixed class can be carried there, since it would add at least $\frac{16}{80}$.
+
+\emph{A sign inequality.} Fix one of these four residues. For $p=3,5,7$ let $A_p$ average over the subgroup of order $p$ of the $p$-coordinate ($C_3\subset C_9$, $C_5\subset C_{25}$, and $C_7$) and $D_p=I-A_p$. The characters of $C_9$ that are low are those trivial on $C_3$, so the projections onto the four classes are $D_3D_5D_7$, $D_3A_5D_7$, $A_3D_5D_7$ and $A_3A_5D_7$. They act on each fibre, a $3\times5\times7$ box obtained by fixing the dyadic coordinate and the cosets of $C_3$ and $C_5$. Write $b=\frac12\bigl((U+V)+i(U-V)\bigr)$ with $U=\Re b+\Im b$ and $V=\Re b-\Im b$; both are arrays of signs. The projections are real, so both mixed projections of $U$ and of $V$ vanish, and the energy of each projection of $b$ is the mean of those of $U$ and $V$.
+
+Take a sign array on one fibre, with $3\times5$ layers $L_v$ ($v\in C_7$) of totals $s_v$. Since $D_3A_5D_7$ and $A_3D_5D_7$ vanish, $L_v-L_w$ has equal row sums and equal column sums, so $s_v-s_w$ is divisible by $3$ and by $5$, and by $2$ since each total is odd. As $|s_v|\le15$, either all totals agree, and then $A_3A_5D_7$ vanishes on the fibre, or every total is $\pm15$, every layer is constant, and $D_3D_5D_7$ vanishes. A sum of three signs is odd, so $D_3$ keeps at most $\frac89$ of the energy of a fibre, and likewise $D_7$ keeps at most $\frac{48}{49}$. In both cases, therefore, $\frac98$ times the $\mathrm{HH}$ energy plus $\frac{49}{48}$ times the $\mathrm{LL}$ energy is at most the energy of the fibre. Summing over fibres and over $U,V$ gives
+\[
+  \tfrac98E_{\mathrm{HH}}+\tfrac{49}{48}E_{\mathrm{LL}}\le1 .
+\]
+A nonempty $\mathrm{LL}$ set on this residue has $E_{\mathrm{LL}}\ge\frac8{80}$, and then the left side is at least $\frac9{10}+\frac{49}{480}=\frac{481}{480}$. So $\mathrm{LL}$ is not carried on the four $\mathrm{HH}$ residues either.
+
+\emph{Counting.} The other three residues carry $\mathrm{HL}$, $\mathrm{LH}$ and $\mathrm{LL}$ at all $32$ frequencies. On one of them, with set sizes $x,y,w$ divisible by $8$, Lemma~\ref{lem:parseval} gives $2x+4y+w\le80\cdot\frac{48}{49}<80$, hence $2x+4y+w\le72$. The three residues allow at most $216$, while the classes need $32(2+4+1)=224$.
+\end{proof}
+
+For the primes $3,5,11$ a different tool is needed, because $3^5\equiv1\pmod{121}$ moves $3$ at every top $11$-step and $11$ never descends. Exact flatness still forces a single coset. The first ingredient is a valuation lemma at a ramified prime.
+
+\begin{lemma}[Sparse support]\label{lem:sparse}
+Let $p$ be an odd prime with $p^e\parallel n$, $e\ge2$, let $K=\Q(\zeta_{n/p})$ and $z=\zeta_{p^e}$, and let $X=\sum_{r<p}z^rx_r\ne0$ with $x_r\in\cO_K$ and $X\overline X\in\Q$. If at most $(p+1)/2$ of the $x_r$ are nonzero, then at every prime $\mathfrak P$ of $\Q(\zeta_n)$ above $p$ the valuation $v_{\mathfrak P}(X)$ is divisible by $p$, and $v_{\mathfrak P}(x_r)\ge v_{\mathfrak P}(X)$ for every $r$.
+\end{lemma}
+
+\begin{proof}
+Let $v=v_{\mathfrak P}$ and $\mathfrak q=\mathfrak P\cap K$. The extension is totally ramified of degree $p$ at $\mathfrak P$, so $v(\mathfrak q)=p$, and $T=z-1$ is a uniformizer. Work in the completion. Let $m=\min_rv_{\mathfrak q}(x_r)$ and write $x_r=\varpi^my_r$ with $\varpi$ a uniformizer at $\mathfrak q$ and $y_r$ integral, not all in the maximal ideal. Then $X/\varpi^m=\sum_{j<p}c_jT^j$ with $c_j=\sum_r\binom rjy_r$. Let $r_1<\dots<r_t$ be the indices with $y_r$ a unit, so $1\le t\le(p+1)/2$. The matrix $\bigl(\binom{r_i}j\bigr)_{0\le j<t,\,1\le i\le t}$ has determinant $\prod_{i<i'}(r_{i'}-r_i)/\prod_{j<t}j!$, which is prime to $p$. So some $c_j$ with $j\le t-1$ is a unit; for the least such $j_0$, the terms with $j<j_0$ have valuation at least $p$ and those with $j>j_0$ valuation greater than $j_0$, so $v(X)=pm+j_0$ with $j_0\le(p-1)/2$. The same holds for $\overline X=\sum_rz^{-r}\overline{x_r}$, which after writing $z^{-r}=z^{p-r}z^{-p}$ for $r>0$ has the same number of nonzero coefficients. Since $X\overline X$ is a nonzero rational number and $p\mid e(\mathfrak P|p)$, the two remainders add to a multiple of $p$ that is at most $p-1$, so both vanish. Hence $v(X)=pm\le v(x_r)$.
+\end{proof}
+
+The second ingredient is Smyth's theorem on totally positive algebraic integers of small trace~\cite{smyth}: apart from the roots of $x-1$, $x^2-3x+1$, $x^3-5x^2+6x-1$, $x^4-7x^3+13x^2-7x+1$ and $x^4-7x^3+14x^2-8x+1$, whose mean traces are $1,\frac32,\frac53,\frac74,\frac74$, every totally positive algebraic integer has mean trace greater than $1.7719$.
+
+The third ingredient is a phase lemma.
+
+\begin{lemma}\label{lem:fivepoint}
+Let $X=\sum_{r<11}z^rx_r$ with $z$ a primitive $11^e$-th root of unity, $e\ge2$, $x_r$ in the field fixed by the top step $\sigma$, and $|\tilde X|^2$ equal for all eleven relative conjugates $\tilde X$. If the support contains $A=\{1,3,4,5,9\}$ and, at each displacement $d\ne0$, the two products $z^rx_r\overline{z^tx_t}$ with $r,t\in A$, $r-t=d$ are collinear, then no such $X$ exists.
+\end{lemma}
+
+\begin{proof}
+Put $w_r=z^rx_r$ and $u_r=w_r/\overline{w_r}$. Collinearity at displacement $d$ gives $u_r/u_t=u_v/u_w$ for the two pairs. The displacements $1,2,3,4$ give four binomial relations in $u_3/u_1,u_4/u_1,u_5/u_1,u_9/u_1$ whose exponent matrix has determinant of absolute value $11$, so each quotient is an $11$-th root of unity. But $\sigma(u_r/u_t)=\zeta_{11}^{2(r-t)}u_r/u_t$, so no such quotient with $r\ne t$ lies in $\mu_{11}$, which is contained in the fixed field.
+\end{proof}
+
+\begin{proposition}[One coset at $11$ despite a moved $3$]\label{prop:eleven}
+Let $11^e\parallel n$ with $e\ge2$ and $9\parallel n$, and suppose the top $11$-step $\sigma$ fixes every prime of $L=\Q(\zeta_n)$ above each prime divisor of $n$ other than $3$. Write $X\in\Z[\zeta_n]$ as $\sum_{r<11}z^rx_r$ with $z=\zeta_{11^e}$ and $x_r\in\cO_K$, $K=\Q(\zeta_{n/11})$. If $X\overline X=n$, then exactly one $x_r$ is nonzero.
+\end{proposition}
+
+\begin{proof}
+Put $w_r=z^rx_r$ and $U_r=9x_r\overline{x_r}/n\in K$. Each $U_r$ is totally nonnegative, and averaging $|\sigma^kX|^2=n$ over $k$ gives $\sum_rU_r=9$ at every embedding.
+
+\emph{Denominators.} At a prime of $K$ above a prime $\ell\mid n$ with $\ell\ne3,11$, the prime is inert in $L$, because $\sigma$ fixes the prime above it and $L/K$ is unramified at $\ell$. So the reductions of $1,z,\dots,z^{10}$ form a basis of the residue extension, $v(x_r)\ge v(X)$ and $v(\overline{x_r})\ge v(\overline X)$, and $U_r$ is integral there. At $3$ the factor $9$ cancels the $3$-part of $n$. At a prime $\mathfrak q$ of $K$ above $11$, the proof of Lemma~\ref{lem:sparse}, without its support hypothesis, gives $v_{\mathfrak q}(x_r)\ge\lfloor v_{\mathfrak P}(X)/11\rfloor$ and the same for $\overline{x_r}$. Since $v_{\mathfrak P}(X)+v_{\mathfrak P}(\overline X)=11v_{\mathfrak q}(n)$, $U_r$ has at most a simple pole at $\mathfrak q$. As for~\eqref{eq:normU}, with $s=11$ and $E=\varphi(11^{e-1})\ge10$, and by the trace gap in the proof of Proposition~\ref{prop:oneway}, every $U_r\notin\{0,1\}$ has mean $M(U_r)>\frac{69}{50}-\frac{13\log11}{100}>1$. So at most nine $U_r$ are nonzero.
+
+\emph{Support.} By the proof of Lemma~\ref{lem:affine} with $b=3$, $\tau X=z^jvX$ with $v\in K$ and $v\overline v=1$, where $\tau$ cubes the roots of unity of order prime to $3$; comparing coefficients gives $\tau(U_r)=U_{3r-j}$. The map $r\mapsto3r-j$ has one fixed point and two orbits of size $5$, so the support has $1$, $5$ or $6$ elements. After an affine relabelling the $5$-orbit in the support is $A=\{1,3,4,5,9\}$ and the fixed point is $0$.
+
+\emph{Size six.} By Lemma~\ref{lem:sparse}, the $U_r$ are now integral above $11$ as well, so the nonzero $U_r$ are totally positive algebraic integers. The centre has mean at least $1$, and the five others are conjugate under $\tau$, so each has mean at most $\frac85$. By Smyth's theorem each of them is $1$ or a root of $x^2-3x+1$. In the second case $\sqrt5\in K$, and $\tau^5$, which fixes $U_r$, acts on $\Q(\sqrt5)\subset\Q(\zeta_5)$ by $\zeta_5\mapsto\zeta_5^{3^5}$; since $3^5\equiv3$ is not a square modulo $5$, it moves $\sqrt5$, which is impossible. So $U_r=1$ on $A$ and $U_0=4$.
+
+\emph{Phases.} The relative conjugates all have squared modulus $n$, so $\sum_{r-t\equiv d}w_r\overline{w_t}=0$ for $d\not\equiv0\pmod{11}$. Each $d\ne0$ is a difference of exactly two pairs from $A$. With support $A$ the two products cancel. With support $A\cup\{0\}$ there is one more product; at a fixed embedding the three moduli are $n/9$, $n/9$ and $2n/9$, so the first two are collinear. In both cases Lemma~\ref{lem:fivepoint} gives $X=0$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:3511}
+There is no perfect quaternary sequence of length $2^a3^b5^c11^e$ with $a,b,c,e\ge2$. In particular there is none of length $217800$, $435600$ or $871200$.
+\end{proposition}
+
+\begin{proof}
+If $b\ge3$, the prime $3$ descends in $n$ and in $n/3$: the orders of $2,5,11$ modulo $3^j$ are $2\cdot3^{j-1}$, and their orders modulo $2^a$, $5^c$ and $11^e$ divide a power of $2$, $4\cdot5^{c-1}$ and $10\cdot11^{e-1}$. Two steps (Lemma~\ref{lem:descent} and Remark~\ref{rem:lowerlevel}) put a faithful value on one coset of index $M=9$. Since $2,3,5,11$ all divide $H=n/9$, $\varphi(H)/H=\frac8{33}$, and the count~\eqref{eq:jointcount} would need $\frac92\cdot\frac8{33}=\frac{12}{11}\le1$.
+
+If $b=2$, Proposition~\ref{prop:eleven} applies: the orders of $2$ and $5$ modulo $11^j$ are $10\cdot11^{j-1}$ and $5\cdot11^{j-1}$, since $2^{10},5^5\not\equiv1\pmod{121}$, and their orders modulo $9$, $2^a$ and $5^c$ are prime to $11$. So every faithful value is carried by one physical coset of the subgroup of index $11$. Galois conjugation fixing $i$ maps the sum over a coset to the sum over the same coset, so this coset carries $\varphi(H)/2$ distinct faithful characters of $H=n/11$, each of squared modulus $n$. Parseval on the coset would need $\frac{n\varphi(H)}{2H^2}=\frac{11}2\cdot\frac8{33}=\frac43\le1$.
+\end{proof}
+
+A successful descent count does not depend on the exponents. The following lemma is an elementary property of multiplicative orders.
+
+\begin{lemma}[Descent persists]\label{lem:persist}
+Suppose $p$ descends in $n$, and let $n'$ have the same prime divisors as $n$, with $v_r(n')\ge v_r(n)$ for every prime $r$. Then $p$ descends in $n'$. If $\ell_1,\dots,\ell_k$ descend in $n$, $M=\ell_1\cdots\ell_k$ and $4\mid n/M$, then $4\mid n'/M$ and \eqref{eq:jointcount} reads $\frac M2\prod_{r\mid n}(1-\frac1r)\le1$ for $n$ and for every such $n'$.
+\end{lemma}
+
+\begin{proof}
+Let $\ell\ne p$ divide $n$, and for a prime $r\ne\ell$ let $o_r(j)$ be the order of $\ell$ modulo $r^j$. The order of $\ell$ modulo $n_\ell$ is the least common multiple of the $o_r(v_r(n))$, and modulo $n_\ell/p$ the same with $o_p(e-1)$ in place of $o_p(e)$, where $e=v_p(n)$. Since $o_r(j+1)/o_r(j)\in\{1,r\}$, the prime $\ell$ is fixed at $p$ exactly when $o_p(e)=p\,o_p(e-1)$ and $v_p(o_p(e))>v_p(o_r(v_r(n)))$ for every prime $r\ne p,\ell$ dividing $n$. Raising the exponent of a prime $r\ne p$ multiplies $o_r$ by a power of $r$, and raising the exponent of $\ell$ does not change the order modulo $n_\ell$; neither changes these $p$-adic valuations. For the exponent of $p$, put $t=o_p(e-1)$. Then $v_p(\ell^t-1)=e-1$, which is at least $1$, and at least $2$ if $p=2$ because $8\mid n$. So $v_p(\ell^{tp^k}-1)=e-1+k$ for all $k\ge0$, hence $o_p(j)=tp^{\,j-e+1}$ for $j\ge e-1$, and $v_p(o_p(j))$ increases by one at each step. So $\ell$ is fixed at $p$ in $n'$.
+
+For the second statement, each $\ell_i$ descends in $n'$, and since $\ell_i^2\mid n$ the number $n'/M$ has the same prime divisors as $n$, so $\varphi(n'/M)/(n'/M)=\prod_{r\mid n}(1-\frac1r)$. Dividing \eqref{eq:jointcount} by $(n'/M)^2$ gives the stated form.
+\end{proof}
+
+At $2$-part $16$ with odd primes $3,7,11$, the argument for $a=4$ in Proposition~\ref{prop:357} applies. Let $n=16\cdot3^b7^c11^e$ with $b,c,e\ge2$. The prime $7$ descends in $16\cdot9\cdot49\cdot121=853776$: the orders of $2,3,11$ modulo $49$ are $21,42,21$, and their orders modulo $16$, $9$ and $121$ are prime to $7$. By Lemma~\ref{lem:persist} it descends in $n$. With $u=3^b11^e$, $\varphi(u)/u=\frac{20}{33}$, and \eqref{eq:capacity} gives $6\cdot\frac{20}{33}\cdot\frac{|S|}{16}\le\frac{48}{49}$, so $|S|\le4$ and $S=\{1,5,9,13\}$; then $W(1)=2<\frac52$ contradicts Lemma~\ref{lem:zeros}.
+
+\begin{corollary}\label{cor:radical}
+Let $n=2^am$ with $a\ge4$ and $m$ odd, divisible by at least three distinct primes, each at least squared, and let $R$ be the product of these primes. If $R\le790$, there is no perfect quaternary sequence of length $n$. In particular there is none with $n\le10^7$.
+\end{corollary}
+
+\begin{proof}
+Since $n\ge16R^2$, the second statement follows from the first. As $3\cdot5\cdot7\cdot11>790$, each such $R$ is a product of three primes, and there are $31$ of them. Propositions~\ref{prop:357} and~\ref{prop:3511} cover $\{3,5,7\}$ and $\{3,5,11\}$. For $\{3,7,11\}$ the paragraph above covers $a=4$; for $a\ge5$, the primes $2$ and $7$ descend in $32\cdot231^2$, and \eqref{eq:jointcount} with $M=14$ would need $7\cdot\frac12\cdot\frac23\cdot\frac67\cdot\frac{10}{11}=\frac{20}{11}\le1$. For each of the other $28$ supports, let $M$ be the product of the primes that descend in $n_0=16R^2$. Then $4\mid n_0/M$ and $\frac M2\prod_{r\mid n_0}(1-\frac1r)\ge\frac{20}{11}>1$ (\path{radical_supports_check.py} lists $M$ and the ratio for each). By Lemma~\ref{lem:persist} these contradictions hold for every $a$ and every choice of exponents.
+\end{proof}
+
+\begin{corollary}\label{cor:million}
+A perfect quaternary sequence of length $n\le10^7$ has length $1,2,4,8$ or $16$.
+\end{corollary}
+
+\begin{proof}
+Write $n=2^am$ with $m$ odd. For $m=1$ this is Turyn's theorem~\cite[Thm.~4.6]{arasu}, so let $m>1$. Odd $n$, $a=1$, and $m$ divisible by an odd prime exactly once are excluded by the results recalled in the introduction, $a=2$ by Theorem~\ref{th:small2}, one odd prime by Theorem~\ref{th:single}, and $a=3$ by Theorem~\ref{th:census}. So let $a\ge4$ and let every prime of $m$ occur at least squared. With two odd primes, every such $n\le10^7$ satisfies a condition of Theorem~\ref{th:twoprime} (\path{status_table_counts.py}). With three odd primes, Corollary~\ref{cor:radical} applies. With four or more odd primes, $n\ge16\cdot(3\cdot5\cdot7\cdot11)^2>10^7$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:census}]
+Let $n=8m\le10^7$ with $m>1$ odd. By Lemma~\ref{lem:primeonce}, $m$ is powerful; by Theorem~\ref{th:largest}, its largest prime $p$ is at least $11$, and some smaller prime $q\mid m$ has $q^{p-1}\equiv1\pmod{p^2}$. An exact enumeration of the powerful odd $m\le1.25\cdot10^6$ with at least two prime factors leaves the $22$ values in the following table.
+\begin{center}
+\begin{tabular}{lll}
+$m$ & exponents & excluded by\\\hline
+$3^a\cdot11^2$ & $2\le a\le8$ & Theorem~\ref{th:twoprime}(iv)\\
+$11^2\cdot71^2$, $19^2\cdot43^2$ & & Theorem~\ref{th:twoprime}(iv)\\
+$3^a5^b\cdot11^2$ & $3^a5^b\le1.25\cdot10^6/121$ (8 values) & Proposition~\ref{prop:3511}\\
+$3^a7^b\cdot11^2$ & $3^a7^b\le1.25\cdot10^6/121$ (5 values) & descent at $7$
+\end{tabular}
+\end{center}
+In the last row $7$ descends: $2^3,3^6,11^3\not\equiv1\pmod{49}$, and the orders modulo $8$, $3^a$ and $121$ have no factor $7$. Lemma~\ref{lem:quarter} puts the four odd dyadic frequencies on one coset, and \eqref{eq:capacity} with $u=3^a\cdot11^2$ would need $6\cdot\frac23\cdot\frac{10}{11}\cdot\frac12\le\frac{48}{49}$, which is false. The second statement follows from Theorem~\ref{th:small2} and parity.
+\end{proof}
+
+The enumeration is \path{code/largest_prime_8m.py} (Section~\ref{sec:comp}).
+
+\subsection{The length \texorpdfstring{$8\cdot911^2\cdot318917^2$}{8*911\textasciicircum 2*318917\textasciicircum 2}}\label{sec:911}
+
+Remark~\ref{rem:911} leaves one length from the known pairs of primes that satisfy both congruences. Lemma~\ref{lem:transfer}(a), an integral normalization of the principal value, and a trace count exclude it.
+
+\begin{lemma}\label{lem:gaussnorm}
+Let $p\equiv5\pmod8$ and $q\equiv3\pmod4$ be primes, $n=8p^2q^2$, $E=\Q(\zeta_8)$, $z=\zeta_{p^2}$, $L_0=E(z)$ and $K_0=E(\zeta_p)$. If $X_0\in\cO_{L_0}$ and $X_0\overline{X_0}=n$, there is $S\in\cO_{K_0}$ with $S\overline S=8p^2$ and $X_0/S\in\cO_{L_0}$.
+\end{lemma}
+
+\begin{proof}
+Normalize valuations by $v(\ell)=1$. Since $2$ is not a square modulo $p$, the powers of $2$ modulo $p^2$ include $-1$; with the inertia group at $2$, which acts on $E$ through all of $\mathrm{Gal}(E/\Q)$, this puts complex conjugation in the decomposition group at $2$. So $v(X_0)=\frac32$ at every prime above $2$.
+
+Let $\tau$ act on the roots of unity of $L_0$ by $\zeta\mapsto\zeta^{-q}$. On $E$ it acts by $-q\in\{1,5\}=\langle p\rangle\bmod 8$, and on $z$ through the inertia group at $p$, so $\tau$ fixes every prime above $p$. Composed with complex conjugation it is the Frobenius at $q$, which fixes every prime above $q$; hence $v(\tau X_0)=v(\overline{X_0})$ there. So $Y=X_0\,\tau(X_0)/(8q^2)$ is integral, its ideal is supported above $p$, $Y\overline Y=p^4$, and $\ord_{\mathfrak P}(Y)=2\ord_{\mathfrak P}(X_0)$ at every $\mathfrak P\mid p$.
+
+For $\delta$ in the inertia group at $p$, $\delta Y/Y$ is a unit whose conjugates all have modulus $1$, hence a root of unity (Lemma~\ref{lem:kron}). For the top step $\sigma$, the relative norm to $K_0$ gives $(\sigma Y/Y)^p=1$, so $z^{-j}Y\in K_0$ for some $j$, and total ramification of $\mathfrak P$ over $K_0$ gives $p\mid\ord_{\mathfrak P}(Y)$. For $\delta$ acting on $z$ by a primitive root $g$ modulo $p$, the residue of $\delta Y/Y$ is $g^{\ord_{\mathfrak P}(Y)}$, because $z-1$ is a uniformizer and $\delta$ acts trivially on the residue field; a root of unity of $L_0$ with residue in $\mathbb F_p^\times$ has order dividing $\gcd(8,p-1)=4$. So $(p-1)/4$ divides $\ord_{\mathfrak P}(Y)=2\ord_{\mathfrak P}(X_0)$; being odd, it divides $\ord_{\mathfrak P}(X_0)$, as does $p$, and since the ramification index is $p(p-1)$, $v(X_0)\in\frac14\Z$ at $\mathfrak P$. There are two primes above $p$, interchanged by complex conjugation because $-1\notin\langle p\rangle\bmod8$, and the two values of $v(X_0)$ add to $2$.
+
+At a fixed $\mathfrak P$, elements of $K_0$ of squared modulus $p$ with valuations $0$ and $1$ are the two Gaussian primes above $p$. For $k=(p-1)/4$ or $(p-1)/2$, take the character $\chi$ of $\mathbb F_p^\times$ with $\chi(a)\equiv a^{-k}$ at $\mathfrak P$ and $G=\sum_a\chi(a)\zeta_p^a\in K_0$, so $G\overline G=p$. Expanding at $\zeta_p=1+T$, the coefficient of $T^j$ is $\sum_a\chi(a)\binom aj$, which vanishes at $\mathfrak P$ for $j<k$ and is $\equiv-1/k!$ for $j=k$. Since $E$ is unramified at $p$, the coefficients for $j<k$ have valuation at least $1$, and $v(T)=1/(p-1)$; so $v(G)=k/(p-1)$, and $\overline G$ for $k=(p-1)/4$ gives $\frac34$. Take two of these elements whose valuations at $\mathfrak P$ add to $v(X_0)$, and multiply by $(1+i)^3$. The product $S$ matches $X_0$ at $\mathfrak P$, at its conjugate (each factor $F$ has $v_{\overline{\mathfrak P}}(F)=1-v_{\mathfrak P}(F)$) and at $2$, and is a unit elsewhere.
+\end{proof}
+
+\begin{proposition}\label{prop:911}
+There is no perfect quaternary sequence of length $8\cdot911^2\cdot318917^2$.
+\end{proposition}
+
+\begin{proof}
+Let $p=318917$, $q=911$, $n=8p^2q^2$, $d=\ord_p(q)=24532$ and $h=(p-1)/d=13$; here $p\equiv5\pmod8$ and $q\equiv3\pmod4$. The top $p$-step fixes the primes above $p$, and those above $2$ because $2^{p-1}\not\equiv1\pmod{p^2}$ and $p\nmid\ord_{q^2}(2)=82901$. So Lemma~\ref{lem:transfer} applies. Fix an odd dyadic frequency and a primitive character of $C_{p^2}$, and write $X_\beta=\sum_{r<p}z^rx_r(\beta)$ as there. Let $S$ be as in Lemma~\ref{lem:gaussnorm} for $X_0=X_1$, and put $b_r=x_r(1)/S$, which lies in $\cO_{K_0}$ because $\cO_{L_0}=\bigoplus_{r<p}z^r\cO_{K_0}$, and $m_r=M(b_r\overline{b_r})$, the mean over the embeddings of $K_0$. Averaging $|\sigma^kX_1|^2=n$ over $k$ gives $\sum_rm_r=q^2$.
+
+\emph{Slice bound.} The term $z^rx_r(\beta)$ is the value of the row restricted to a coset of the subgroup of index $p$, of order $N=n/p$. By Lemma~\ref{lem:transfer}(a), $|x_r(\beta)|^2=|x_r(1)|^2$ at every embedding for the $q$ characters $\beta$ of order dividing $q$. Conjugation over $\Q(i)$ preserves the coset and gives $2(p-1)q$ distinct characters of the coset group, all nontrivial on its subgroup of order $p$, whose squared moduli average $8p^2m_r$. The characters trivial on that subgroup take at least $(N/p)^2$, as in the proof of Lemma~\ref{lem:parseval}. So $2(p-1)q\cdot8p^2m_r\le N^2(1-p^{-2})$, that is, $m_r\le C=4q^3(p+1)/p^2<9483$.
+
+\emph{Orbits.} $Z=X_1/S$ has $Z\overline Z=q^2$, so the Frobenius $\gamma$ at $q$ fixes its ideal and $\gamma Z/Z$ is a root of unity. Writing it as $z^j$ times a root of unity of $K_0$ and comparing coefficients, as in the proof of Lemma~\ref{lem:affine}, shows that $m_r$ is constant on the orbits of $r\mapsto qr-j$ modulo $p$: one fixed index $r_*$ and $h$ orbits of length $d$.
+
+\emph{Traces.} For $b\in\cO_{K_0}$ write $b=\sum_{j<p}a_j\zeta_p^j$ with $a_j\in\cO_E$, and put $T=\sum_jM(a_j\overline{a_j})$ and $D=M(|\sum_ja_j|^2)$, means over the embeddings of $E$. Parseval over the characters of $C_p$ gives $(p-1)M(b\overline b)=pT-D$. Subtracting one $a_k$ from every $a_j$ does not change $b$, and the average of $T$ over the $p$ choices of $k$ is $2(p-1)M(b\overline b)/p$, so some choice has $T\le2(p-1)M(b\overline b)/p$. In the basis $1,\zeta_8,\zeta_8^2,\zeta_8^3$ the form $M(a\overline a)$ is a sum of four integer squares; so $T$ is a nonnegative integer, at most $T$ of the $a_j$ are nonzero, and $D\le T^2$.
+
+Apply this to one $b_r$ in each orbit of length $d$, and let $t$ and $D_\Sigma$ be the sums of the $T$'s and $D$'s. Then $q^2=m_{r_*}+dt+(t-D_\Sigma)/h$ with $0\le D_\Sigma\le t^2$, $0\le m_{r_*}\le C$ and $t\le2(p-1)q^2/(pd)<68$. Hence
+\[
+  dt-\frac{t(t-1)}h\ \le\ q^2\ \le\ dt+C+\frac th .
+\]
+For $t\le33$ the right side is below $819042$, and for $34\le t\le67$ the left side is above $834001$; but $q^2=829921$.
+\end{proof}
+
+\section{Where the method stops}\label{sec:limits}
+
+\begin{enumerate}
+\item \emph{Local data at $2$ cannot decide $a\ge3$.} At $2$-part $8$, two local factors that satisfy every nonprincipal dyadic divisibility multiply, after scaling by $2-2i$, to the normalized row of an actual perfect sequence of length $8$.
+\item \emph{Sylow comparisons without integrality.} There are rational rows of norm $1800$ and of norm $8\cdot97^{10}17^{50}$ that are integral at $2$ and at every prime dividing the length and satisfy every Sylow comparison; they fail only through auxiliary denominators (an $11$-adic denominator at $1800$).
+\item \emph{Integrality plus oddness is the whole problem.} If $H\in\Q(i)[C_n]$ has $HH^*=n$ and all coefficients are Gaussian integers $\equiv1\pmod\pi$, then each $|h_x|^2\ge1$ and $\sum_x|h_x|^2=n$, so $H$ is a perfect quaternary row.
+\item \emph{The pointwise tests at $2$-part $128$.} With $p=3$ descending, the partition of $C_{128}$ into $\{1\bmod4\}\cup\{2\bmod8\}$, $\{3\bmod4\}\cup\{6\bmod8\}$ and $\{0\bmod4\}$ satisfies \eqref{eq:capacity}, Lemmas~\ref{lem:quarter}--\ref{lem:propagate}, and is realized by an integral Gaussian element of the correct norm at every character. Its coefficients are not quaternary.
+\item \emph{Bounded entries alone.} A four-term column contrast bounds the smallest dyadic valuation of a faithful value by $9/2-2/d$, but not the largest; a quaternary array attains the bound without a flat spectrum, and an integral flat-norm element keeps a fixed contrast at valuation $7/2$ for $a=7+52k$.
+\item \emph{Integrality and the norm without oddness.} At the lengths $8\cdot11^2\cdot3^{4+2t}$ there are Gaussian integral rows $H$ with $HH^*=n$ exactly, built from the circulant weighing matrix of order $121$ and weight $81$. Only a fraction $3^{-t}$ of the characters of the $3$-part lie on a single $11$-slice, so the common slice of Lemma~\ref{lem:transfer}(a) does not extend to higher conductors; for $t\ge3$ every slice passes the capacity test of Lemma~\ref{lem:parseval}. These rows have zero entries, and Lemmas~\ref{lem:transfer}, \ref{lem:affine} and Proposition~\ref{prop:cosetcount} hold for them.
+\item \emph{Two odd primes at $2$-part $8$.} At $8\cdot911^2\cdot318917^2$ (Remark~\ref{rem:911}), each prime is the only one moved by the other's top step, so Lemma~\ref{lem:transfer} applies in both orientations. A quaternary array on this group satisfies both rank-one conditions, $HH^*\equiv n\pmod8$, and $|\chi(H)|^2=n$ at the eight characters principal on the odd part. Its values vanish at the characters that are principal at $318917$ and primitive at $911$. So these conditions do not exclude the length; Proposition~\ref{prop:911} also uses an integral normalization of the principal value and a trace count. That count does not extend to all pairs: for $q<p\le4q$, the principal value $X_1=qS$, supported on the fixed index, satisfies the inequality in its proof with $t=0$.
+\item \emph{Counting alone at three primes.} At $217800$, a quaternary array realizes every block energy required by \eqref{eq:capacity}, and the coset count gives the overlapping intervals $[1,1]$, $[1,5]$ and $[2,11]$ at $p=3,5,11$ (at $p=5$ the bound of Proposition~\ref{prop:cosetcount} is $53$, and the number of cosets, $5$, is smaller). The exclusion in Proposition~\ref{prop:3511} needs exact flatness at $11$ (Proposition~\ref{prop:eleven}).
+\item \emph{Small primes without descent.} Proposition~\ref{prop:cosetcount} needs the lower bound $p\varphi(N)/(2N)$ to exceed $B/D$, which fails when $p$ is small or a bad prime carries a large power. The lengths $352800$, $435600$, $705600$ and $871200$ pass all of these tests; Propositions~\ref{prop:357} and~\ref{prop:3511} exclude them by joint descent at $2$ and $7$, the sign coordinates of quaternary entries, and exact flatness at $11$.
+\end{enumerate}
+
+\paragraph{Open problem.} Does a perfect quaternary sequence exist at any length outside $\{1,2,4,8,16\}$? We invite a proof or a counterexample. One concrete case remains open already at length $8p^eq^f$, where $p,q$ are distinct odd primes and $e,f\ge2$. Any example must satisfy both (Corollary~\ref{cor:twoprime8} and Proposition~\ref{prop:oneway})
+\[
+  p^e\mid q^{p-1}-1,\qquad q^f\mid p^{q-1}-1.
+\]
+Can the requirement that the Fourier values at both primes come from the same quaternary sequence rule out this family? A resolution would settle the conjecture at $2$-part $8$ for lengths with exactly two distinct odd prime factors.
+
+\section{Computations}\label{sec:comp}
+
+The scripts are in the folder \path{code} of the release repository, and their pinned outputs are in \path{evidence}. The command \path{make verify} reruns every script listed in \path{code/checks.tsv} and compares each output, byte for byte, with the pinned log. It needs Python~3 with NumPy and SymPy (versions in \path{code/requirements.txt}), runs on one core and takes under two minutes on a laptop.
+
+Six computations enter proofs. The enumeration in the proof of Theorem~\ref{th:census} lists the $22$ lengths $8m\le10^7$ that satisfy the condition of Theorem~\ref{th:largest} (\path{largest_prime_8m.py}). The sieve in the proof of Theorem~\ref{th:twoprime}(v) is in \path{bounded-entry-all-a-check.py}. The certificates for Proposition~\ref{prop:oneway}, namely the trace gap and the small-exponent cases, are in \path{one_way_check.py}. The two-prime part of Corollary~\ref{cor:million} uses \path{status_table_counts.py}, the $31$ supports of Corollary~\ref{cor:radical} and their descent certificates are in \path{radical_supports_check.py}, and the arithmetic in Proposition~\ref{prop:911} is in \path{prime_pair_911_check.py}. Every other result is proved by hand.
+
+Lemma~\ref{lem:local} and Steps~1 and~2 of the proof of Theorem~\ref{th:small2}(a) are also formalized in Lean~4, in the directory \texttt{lean} of the repository \url{https://github.com/jeff-kline/circulant-butson-hadamard-few-odd-primes}; the theorems themselves are not yet formalized.
+
+The remaining scripts confirm statements of the paper independently or check the examples of Section~\ref{sec:limits}.
+\begin{itemize}
+\item Exhaustive search (\path{pq_exhaust.py}). Among perfect quaternary sequences of length at most $10$ with first entry $1$, there are $2$, $8$ and $32$ at lengths $2$, $4$ and $8$, and none at other lengths. \path{butson_2m_search.py} and \path{array12_search.py} make the corresponding counts for $BH(n,8)$ at small $n$ and for perfect arrays on the abelian groups of orders $4$, $8$ and $12$.
+\item Section~\ref{sec:small2}: \path{two-prime-check.py} checks the ring $E$ on all spectra of length $4$ and the length-$4$ example after Lemma~\ref{lem:local}.
+\item Sections~\ref{sec:single} to~\ref{sec:examples}: \path{single-prime-uniform-check.py}, \path{mixed-eight-energy-check.py}, \path{higher-two-prime-check.py} and \path{coset_count_census.py} check the descent conditions, masses and capacities that the proofs use at sample lengths. \path{known_wieferich_pairs.py} checks Remark~\ref{rem:911} against the known double Wieferich pairs. \path{quaternary_survivors_check.py} checks the orders and energies at $705600$, and \path{survivor_families_check.py} checks the descent conditions of Propositions~\ref{prop:357} and~\ref{prop:3511} over a range of exponents. \path{common_row_352800_check.py} checks the orders, the possible carrier sets, the sign bounds and the margins in the case $a=5$ of Proposition~\ref{prop:357}. \path{eleven_coset_check.py} checks the orders, the trace bound, the binomial minors of Lemma~\ref{lem:sparse} for $p=11$, the phase determinant and the ratios in Propositions~\ref{prop:eleven} and~\ref{prop:3511}. \path{status_table_counts.py} produces the counts of Table~\ref{tab:status} and checks the condition of Theorem~\ref{th:twoprime} used in Corollary~\ref{cor:million}.
+\item Section~\ref{sec:limits}, items 1, 2, 4, 5, 6, 8 and 9: \path{perfect_length8_local_factors.py}; \path{rational_row_1800_denominator.py} and \path{rational_row_97_17_joint_sylow.py}; \path{dyadic64-column-check.py}; \path{bounded-entry-all-a-check.py}; \path{cw121_81_slice_energy.py} and \path{cw121_81_orbit_valuations.py} (at $t=3$); \path{coset_intervals_217800.py}; and \path{screens_352800_to_871200.py}.
+\item Section~\ref{sec:limits}, item 7: the array has length about $6.8\cdot10^{17}$ and is not built. \path{two_odd_primes_911_318917_array.py} checks its ingredients: the orders and congruences, the correlations of the $911$-part, and the rank-one bounds in both orientations. The vanishing of the values at mixed characters is proved by hand.
+\end{itemize}
+
+\section*{Role of AI}
+AI assisted the derivations, the computer verification, the literature search and the exposition under the author's direction. Process-separated AI reviews checked the proofs and certificates; they are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.
+
+\section*{Release history}
+Version 0.1.0 was released publicly at {\def\UrlBreaks{\do\/\do-}\url{https://github.com/jeff-kline/circulant-butson-hadamard-few-odd-primes}} on 6 December 2026 at 18:50 UTC, and its DOI, \href{https://doi.org/10.5281/zenodo.24901975}{doi:10.5281/zenodo.24901975}, was registered the same minute. It contains every result stated here; this copy differs from it only in the version line, the release dates and this section.
+
+\begin{thebibliography}{99}
+\bibitem{acprk} acprk, \emph{Group-invariant Butson Hadamard matrices: a prime dividing the order exactly once}, Lean~4 development and paper, \url{https://github.com/acprk/butson-hadamard-prime-once}, commit \texttt{f1660eb}, October 2026.
+\bibitem{adm} K.~T. Arasu, W.~de Launey and S.~L. Ma, On circulant complex Hadamard matrices, \emph{Des. Codes Cryptogr.} \textbf{25} (2002), 123--142.
+\bibitem{arasu} K.~T. Arasu, Sequences and arrays with desirable correlation properties, lecture notes, NATO Advanced Study Institute, 2010, \url{https://www.math.uniri.hr/NATO-ASI/abstracts/arasu.pdf}.
+\bibitem{banica} T.~Banica and Opus~5.5, Circulant Hadamard matrices, old and new, preprint, December 2026, \url{https://github.com/teobanica/040}.
+\bibitem{bbr} I.~Bailera, J.~Borges and J.~Rif\`a, On Hadamard full propelinear codes with associated group $C_{2t}\times C_2$, \emph{Adv. Math. Commun.} \textbf{15} (2021), 35--54; arXiv:1808.08747v3 (numbering cited from arXiv).
+\bibitem{doduc} T.~Do Duc, Necessary conditions for the existence of group-invariant Butson Hadamard matrices and a new family of perfect arrays, \emph{Des. Codes Cryptogr.} \textbf{88} (2020), 73--90.
+\bibitem{ducschmidt} T.~Do Duc and B.~Schmidt, Bilinear forms on finite abelian groups and group-invariant Butson Hadamard matrices, \emph{J. Combin. Theory Ser. A} \textbf{166} (2019), 337--351.
+\bibitem{dk11} F.~G. Dorais and D.~Klyve, A Wieferich prime search up to $6.7\times10^{15}$, \emph{J. Integer Seq.} \textbf{14} (2011), Article~11.9.2.
+\bibitem{kr05} W.~Keller and J.~Richstein, Solutions of the congruence $a^{p-1}\equiv1\pmod{p^r}$, \emph{Math. Comp.} \textbf{74} (2005), 927--936.
+\bibitem{leungschmidt} K.~H. Leung and B.~Schmidt, The field descent method, \emph{Des. Codes Cryptogr.} \textbf{36} (2005), 171--188.
+\bibitem{lcz} K.~H. Leung, J.~H.~E. Chue and M.~Zhao, On vanishing sums and cyclic Butson matrices, \emph{Des. Codes Cryptogr.} \textbf{93} (2025), 5143--5157.
+\bibitem{lszp2} K.~H. Leung, B.~Schmidt and M.~Zhao, Classification of circulant Butson matrices of order $p^2$, preprint, arXiv:2611.39328, 2026.
+\bibitem{lsanti} K.~H. Leung and B.~Schmidt, The anti-field-descent method, \emph{J. Combin. Theory Ser. A} \textbf{139} (2016), 87--131.
+\bibitem{mang} S.~L. Ma and W.~S. Ng, On non-existence of perfect and nearly perfect sequences, \emph{Int. J. Inf. Coding Theory} \textbf{1} (2009), 15--38.
+\bibitem{openai} OpenAI, The circulant Hadamard conjecture, preprint, 23 September 2026, \url{https://github.com/openai/math/tree/main/preprints/The-circulant-Hadamard-conjecture-September-23-2026}.
+\bibitem{parraud} P.~Parraud, On the non-existence of (almost-)perfect quaternary sequences, in \emph{Applied Algebra, Algebraic Algorithms and Error-Correcting Codes (AAECC-14)}, Lecture Notes in Comput. Sci. \textbf{2227}, Springer, 2001, 210--218.
+\bibitem{schmidt} B.~Schmidt, Cyclotomic integers and finite geometry, \emph{J. Amer. Math. Soc.} \textbf{12} (1999), 929--952.
+\bibitem{smyth} C.~J.~Smyth, Totally positive algebraic integers of small trace, \emph{Ann. Inst. Fourier (Grenoble)} \textbf{34} (1984), no.~3, 1--28.
+\end{thebibliography}
+
+\end{document}

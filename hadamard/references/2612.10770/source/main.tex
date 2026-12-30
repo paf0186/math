@@ -1,0 +1,883 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,geometry,fancyhdr,microtype}
+\geometry{left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=15pt}
+\definecolor{sea}{HTML}{08675F}
+\definecolor{ink}{HTML}{142F44}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,pdftitle={Hidden correlations in fractional Hadamard completions},pdfauthor={Viktor Diakin}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}VIRAMELIS \quad / \quad DISCRETE MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{ink}Preprint \quad 29 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Viktor Diakin \quad / \quad VIRAMELIS XI  $\cdot$  Working paper}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ones}{\mathbf{1}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\sffamily\bfseries #1}\par\smallskip}
+\newcommand{\sect}[1]{\par\noindent{\Large\color{ink}\sffamily\bfseries #1}\par\medskip}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\linespread{1.10}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\pr}{\mathbb P}
+\begin{document}
+{\color{ink}\sffamily\bfseries\LARGE Hidden correlations in fractional\\[3pt] Hadamard completions\par}
+\medskip
+{\color{sea}\sffamily\large Sharp recovery thresholds, Gram-matrix prediction, and a finite limit of 86 copies\par}
+\medskip
+{\sffamily Viktor Diakin \quad $\cdot$ \quad Viramelis Laboratory \quad $\cdot$ \quad 29 December 2026\par}
+\medskip
+\heading{Abstract}
+We study fractional completions of partial real Hadamard matrices and the constraints that recover their support and second moments. For 198 labelled row transpositions of three order-12 blocks, exact certificates give 99 feasible instances and sharp uniform recovery costs 28 (feasibility and support) and 32 (all laws). An orthogonal mixing theorem characterizes hidden cross-moment discrepancies; a signed graph constructed from the column Gram matrix predicts their invisible subspace. For 18 exceptional feasible transpositions, we give a conditional-mean criterion for unlimited perfect correlation. One admits 86 copies but not 87, and the other 17 admit arbitrarily many. The exceptional system gives a positive semidefinite sign-correlation matrix of order 3132 outside the cut polytope despite passing all odd-integer tests and every restriction to at most 86 whole blocks. The proofs combine general mathematical arguments with exact integer certificates and deterministic verification programs.
+\heading{Contents}
+\begin{enumerate}
+\item Short even forms and fractional Hadamard completions.
+\item Exact thresholds under orthogonal mixing.
+\item A signed graph test for hidden correlations.
+\item How many copies can share a hidden linear statistic?
+\end{enumerate}
+The four parts retain their local section and theorem numbering. The public source archive contains verification scripts and certificates in \texttt{anc/base} and \texttt{anc/threshold} (the original 86-copy tuple list is split into three JSON arrays, concatenated in order by the verifier), together with logs of the independent rerun on 29 December 2026.
+\heading{AI assistance and reproducibility}
+GPT-6.3 Astra (Extra High) contributed mathematical analysis, computational certificate construction and drafting; Nova contributed structural research ideas, checks and publication preparation. Viktor Diakin is the human author. This preprint is computer-assisted, not a Lean formalization or independently peer-reviewed result.
+\medskip
+\small\textit{Keywords:} fractional Hadamard completion, Gram matrix, hidden correlation, cut polytope, exact certificates.
+\normalsize
+
+\clearpage
+\normalsize\setcounter{thm}{0}\setcounter{equation}{0}
+\providecommand{\theHthm}{}\renewcommand{\theHthm}{p1.\arabic{thm}}
+\providecommand{\theHequation}{}\renewcommand{\theHequation}{p1.\arabic{equation}}
+\pdfbookmark[1]{Part 1}{part1}
+
+{\color{ink}\sffamily\bfseries\LARGE Short even forms and fractional\\[3pt] Hadamard completions\par}
+\medskip
+{\color{sea}\sffamily\large Two sharp thresholds and a symmetry behind fourteen forced zeros\par}
+\medskip
+{\sffamily Viktor Diakin \quad $\cdot$ \quad Viramelis Laboratory \quad $\cdot$ \quad Part I\par}
+\medskip
+\heading{Abstract}
+We study which sign directions can receive positive weight in a fractional completion of three Hadamard blocks. We impose the tight odd inequalities, then require selected columns of the second moment in integer directions of increasing cost. For the 198 labelled one-block row transpositions of a fixed order-twelve triple, the sharp uniform cost is 28 for recovering feasibility and support, and 32 for recovering the full set of probability laws. The two thresholds persist under orthogonal mixing. A general bound for recovery of all laws is $4m-8$ for block order $m\ge8$. For one transposition a signed symmetry pairs fourteen otherwise undetected exclusions. We give local tests, a complete relative supporting cone and exact computational certificates.
+
+\sect{1 \quad Two questions about the same target}
+Let $S=[A\mid B\mid C]$ consist of three real Hadamard matrices of order $m$ divisible by four. Thus $SS\T=3mI$. Put
+\[
+ G=3mI-S\T S,\qquad R=G/(2m),\qquad
+ \V=\{v\in\{\pm1\}^{3m}:Sv=0\}/\{\pm1\}.
+\]
+A fractional completion is a probability law on $\V$ with $\E vv\T=R$. Multiplication by $2m$ gives the Gram weights of \cite{p1:V}. A direction is \emph{live} if some law gives it positive mass. Denote the union of such directions by $\A$. Averaging finitely many witnesses gives a law positive on every live direction whenever a completion exists.
+
+For an integer vector $h$ define its cost $c(h)=h\T Gh$. Its parity is the parity of the sum of its entries. Every odd $h$ has $|h\T v|\ge1$, so feasibility requires $c(h)\ge 2m$. Equality forces $|h\T v|=1$ on $\A$. These are classical hypermetric inequalities in correlation coordinates \cite{p1:Deza}. Reject the instance if any odd cost is too small. Otherwise let $P$ consist of the directions passing every odd equality test.
+
+For $b\ge0$, let $\mathcal L_b$ consist of the probability laws on $P$ satisfying
+\begin{equation}
+ (\E vv\T-R)h=0 \qquad(h\text{ even},\ c(h)\le b). \label{p1:level}
+\end{equation}
+Write $P_b$ for the union of their supports. A cost-zero form vanishes on the kernel of $S$, so $P_0=P$. We ask when $P_b=\A$ and when every law in $\mathcal L_b$ has second moment $R$. These thresholds refer to this particular hierarchy.
+
+\newpage
+\sect{2 \quad What the 198 transpositions establish}
+Use indices $0,\ldots,11$. Let $H_{ij}=+1$ when $ij=0$ or $j-i\bmod 11\in\{1,3,4,5,9\}$, and $-1$ otherwise. Write $D(a)_{ii}=(-1)^{\operatorname{bit}_i(a)}$, with bit zero least significant. Starting with
+\[
+ S_*=[H\mid D(3376)H\mid D(3776)H],
+\]
+swap rows $i<j$ in exactly one block. Denote the resulting matrix by $A(i,j)$, $B(i,j)$ or $C(i,j)$ according to the changed block. These are $3\binom{12}{2}=198$ labelled experiments. Equivalent instances can occur. The original matrix, the class 57 representative from the project on \cite{p1:V}, is outside this count.
+
+\begin{thm}[Exact support and law thresholds]\label{p1:main}
+Exactly 99 transpositions are feasible. Over all 198, the smallest uniform budget recovering feasibility and support is 28. The smallest uniform budget recovering the entire law set is 32. In five feasible instances the two law sets still differ at 28.
+\end{thm}
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+First stage giving the exact support & Odd only & 16 & 24 & 28 & Total\\\midrule
+Feasible instances &63&28&5&3&99\\
+Infeasible instances &60&13&14&12&99\\\bottomrule
+\end{tabular}\par\medskip
+\begin{tabular}{lrrrrr}\toprule
+Across feasible instances & All & Odd only & 16 & 24 & 28\\\midrule
+Surviving instance--direction pairs &76,129&65,017&64,892&64,837&64,816\\
+New exclusions & &11,112&125&55&21\\\bottomrule
+\end{tabular}
+\end{center}
+An infeasible instance has empty exact support. The first table counts when emptiness is established. In the second, the same direction in two instances counts twice. The 201 additional exclusions occur in 36 feasible instances. Section 3 gives the complete cost lists. Sections 4--5 give the positive and negative certificates proving the theorem.
+
+\heading{Three instructive cases}
+For $A(0,1)$ the counts are $772\to682\to668$ and the remaining levels leave the support unchanged. Sections 6--7 identify the mechanism. In $B(6,10), B(7,10), C(8,11)$ the counts are each $749\to606\to606\to598\to591$. All seven final losses in each case have positive witnesses at 24. For $A(0,5)$ there are 778 directions, then 640, then 639, and no law at 24.
+
+\heading{Scope}
+These statements concern fractional completions. No conclusion about the existence of an ordinary Hadamard completion follows from fractional feasibility alone. The tests can be generated from the matrix. The full census also enumerates sign directions.
+
+\newpage
+\sect{3 \quad Exhaustive low-cost forms at order twelve}
+Write $h=(h_1,h_2,h_3)$, $a_1=Ah_1$, $a_2=Bh_2$, $a_3=Ch_3$. For each block $M$,
+\[
+ M\Z^{12}=\{a:M\T a\equiv0\pmod {12}\},\qquad
+ c(h)=\sum_{j<k}\|a_j-a_k\|^2.
+\]
+The second identity follows by expanding $3\sum_j\|a_j\|^2-\|\sum_j a_j\|^2$. The entries of each $a_j$ all have the parity of its block sum. Write $a_j=a+d_j$ with one $d_j=0$. Define $f=(A\T d_1,B\T d_2,C\T d_3)$. A common shift exists precisely when $S\T a+f\equiv0\pmod {12}$. Then $12h=S\T a+f$, so $f/12$ represents $h$ on $\ker S$.
+
+\heading{Equal parities}
+Take $d_1=0,d_2=2u,d_3=2w$. Then $c(h)=8E$, with
+\[
+ E=\sum_i (u_i^2+w_i^2-u_iw_i).
+\]
+For odd forms through cost 24 and even forms through cost 28 one only needs $E\le3$. The nonzero single-site costs are 1 for $(1,0),(0,1),(1,1)$ and their negatives, or 3 for $(1,-1),(1,2),(2,1)$ and their negatives within this budget. This gives 25,021 pairs including zero up to sign.
+
+Let $\rho_M$ count minus signs in a column of $M$ modulo two. It is constant since two columns differ in six places. With all three $a_j$ odd, the mod-four requirements are $\sum u_i\equiv\rho_A+\rho_B$ and $\sum w_i\equiv\rho_A+\rho_C$ modulo two. Indeed an odd string has zero signed sum mod four precisely when the minus parity of its residues matches that of the signing column. For three even strings every signed sum equals the unsigned sum mod four. Thus both sums of $u,w$ must be even, and $a=0\bmod4$ suffices. In particular $E=1$ is impossible for even forms.
+
+\heading{Mixed parities}
+For odd $h$, two even strings and an odd one cost at least 24. At equality the two even strings coincide and the third differs by a sign string. For even $h$ use the even string as $a$. The other two differ from it by odd strings $\lambda,\mu$. Up to 28 each is a sign string, since one entry of magnitude three adds at least eight. The cost is $24+4d_H(\lambda,\mu)$, so at most one position differs. Each sign string must match the column parity of its own block. The even common shift can be zero modulo four.
+
+\heading{The last congruence}
+In both cases require $f\in\operatorname{im}(S\T\bmod3)$ by testing against a basis of $\ker(S\bmod3)$. The Chinese remainder theorem combines the shifts. Thus the lists are exhaustive. All even costs are multiples of four since each entry of $Sh$ is even.
+
+\newpage
+\sect{4 \quad Proof of the support threshold}
+\heading{Enumeration}
+For each of the 198 instances, \texttt{predict.py} implements Section 3 for odd forms. The odd minimum is 8 in nine cases, 16 in 51, and 24 in 138. A singleton always costs 24. In the 138 remaining cases, \texttt{even.py} generates the even lists, omitting the zero form.
+
+Write $v=(x,y,z)$. Fix $x_0=1$, enumerate the $2^{11}$ possible $x$ and $2^{12}$ possible $y$ separately and use
+\[
+ 12z=-C\T Ax-C\T By.
+\]
+The code matches the first three entries against the eight possible sign patterns, then checks the other nine. Every intermediate block sum has magnitude at most 144 by Cauchy--Schwarz. Base 512 is injective for the matched triples since differences of possible digits have magnitude below 512. The procedure keeps all collisions.
+
+\heading{Exact certificates}
+Let $f_j$ be the rows from Section 3 for even forms of the current level. Write $w_j(v)=f_j\T v/24$, an integer. The moment condition becomes
+\[
+ 24\,\E[w_j(v)v]=G f_j/24.
+\]
+Start with the odd survivors. On the current set of directions the checker verifies a function of the form
+\[
+ q(v)=u_0+\sum_j w_j(v)\,a_j\T v,\qquad
+ 24\,\E q=24u_0+\sum_j a_j\T Gf_j/24.
+\]
+Only the first 24 entries of $a_j$ are needed because $z$ is determined linearly. Each stored cut has $q\ge0$ on the current set. If the target expectation is zero, all rows with $q>0$ disappear. A strictly positive minimum with a nonpositive target proves infeasibility. Earlier exclusions remain valid as the budget grows.
+
+For the converse use positive integers $n_v$ on every remaining direction and divide by their sum. Each intermediate witness satisfies the displayed moment conditions exactly. Once a full witness satisfies $24\sum n_vvv\T=(\sum n_v)G$, it certifies that support at all later levels. Empty lists impose no additional restrictions. The archive has 99 full laws and 47 intermediate witnesses. All weight sums use unbounded integers.
+
+\heading{Sharpness}
+The program \texttt{check.py} verifies the rows of both tables in Section 2. In particular a law giving positive weight to all 598 remaining directions exists at cost 24 for each of the three sharp feasible examples. At 28 only 591 remain. There are also twelve infeasible examples still admitting laws at 24. No intermediate cost occurs. This proves sharpness for both support and feasibility within \eqref{p1:level}.
+
+\newpage
+\sect{5 \quad The full set of laws needs a higher budget}
+For a probability law on $P$ put $X=\E vv\T-R$. It is symmetric, has zero diagonal, and satisfies $SX=0$. Let $M_b$ stack the even test rows $f_j\T$ through cost $b$. Then
+\[
+ \operatorname{im} X\ \subseteq\ \ker\begin{pmatrix} S\\ M_b\end{pmatrix}.
+\]
+If this kernel has dimension at most one then $X=0$, since a nonzero real symmetric rank-one matrix has a nonzero diagonal entry.
+
+\heading{Five explicit failures at 28}
+For 94 of the 99 feasible instances the stacked matrix has rank at least 35 modulo the prime $1\,000\,003$, hence also over the rationals. For the other five the following table gives signed changes of mass. Each integer encodes a direction with bit $i$ set precisely when $v_i=-1$. The entries are ordered by sign of the change.
+\begin{center}\footnotesize
+\begin{tabular}{lrrrr}\toprule
+Instance & $+1$ & $+1$ & $-1$ & $-1$\\\midrule
+$A(1,8)$ &42604127266&26970987406&42839008304&27205868444\\
+$A(2,5)$ &12145084042&55517427892&14292567818&57664911668\\
+$A(3,7)$ &4263207596&4262282190&4263338700&4262151086\\
+$C(4,9)$ &27105469620&42705582600&27087643894&42687756874\\
+$C(6,7)$ &12127169640&1658187480&9711250680&4074106440\\\bottomrule
+\end{tabular}
+\end{center}
+For each row form $D=v_1v_1\T+v_2v_2\T-v_3v_3\T-v_4v_4\T$. Direct multiplication gives $D\ne0$ and $DM_{28}\T=0$. All four directions have strictly positive weight under the corresponding full witness. Make the indicated changes times any sufficiently small $\varepsilon>0$. The new law preserves every equation at 28 and has second moment $R+\varepsilon D$. These perturbations prove the strict inclusions.
+
+\heading{A spanning argument at 32}
+Append the even forms $e_i-\operatorname{sgn}(G_{ij})e_j$ for $i<j$ with $|G_{ij}|\ge8$. Each costs $48-2|G_{ij}|\le32$. Where needed, use the mixed construction in Section 3 with even block $A$ and sign strings in $B,C$ differing at two positions. Retain the same mod-four and mod-three conditions. Each such form costs 32. The expanded stack has rank 36 modulo the same prime in every feasible case. This uses only a sufficient subset of the cost-32 forms.
+
+It follows that $X=0$ at 32. The other 99 instances already have empty law sets by 28. The five perturbations and divisibility by four prove the remaining assertion of Theorem~\ref{p1:main}. Here recovery of all laws means equality of two sets of distributions. It does not imply uniqueness of the distribution.
+
+\newpage
+\sect{6 \quad A local explanation of the fourteen zeros}
+Fix $A(0,1)$ and write $v_i$ for global coordinates indexed from zero. The two nonzero even forms through cost 16 are represented on $\ker S$ by $h/3$ and $j/3$, where only the middle block is nonzero and
+\[
+ h_B=(B_{7,*}-B_{9,*})\T/2,\qquad
+ j_B=(B_{5,*}+B_{8,*})\T/2.
+\]
+Both have six entries of magnitude one. Both lie in the row space of $S$ modulo three. Thus for $r=h,j$, the even number $r\T v$ is divisible by three and bounded by six. It is $0$ or $\pm6$. Since $r\T Gr=144$, every law at level 16 must satisfy
+\[
+ \Pr(r\T v\ne0)=1/6,\qquad
+ \E[\operatorname{sgn}(r\T v)v\mid r\T v\ne0]=Gr/24.
+\]
+Indeed $\E (r\T v)^2=6$ and $\E[(r\T v)v]=Gr/24$. Orient each active direction as $y$ with $r\T y=6$. Six signs are now fixed. This conditional mean must belong to the convex hull of those oriented rows.
+
+\heading{The first seven}
+Define two integer linear forms on the oriented $h$ rows by
+\begin{align*}
+ a\T y&=2(-y_7-y_{11}+y_{31}+y_{35}),\\
+ b\T y&=-2y_1+y_8-y_{11}-2y_{13}-2y_{25}-y_{32}+y_{35}.
+\end{align*}
+Both vanish at $Gh/24$. To check their signs, try the 64 possible middle blocks and the 4,096 first blocks, forcing the third as in Section 4. There are 69 oriented rows, of which 59 pass the odd tests. On those 59 both forms take values in $\{0,8\}$. The exact frequency table is
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+$(a\T y,b\T y)$ & $(0,0)$ & $(8,0)$ & $(0,8)$ & $(8,8)$\\\midrule
+Number of rows &52&1&5&1\\\bottomrule
+\end{tabular}
+\end{center}
+Nonnegativity and zero conditional mean force all seven positive rows to have zero weight. For $j$ the same argument applies after the signed coordinate change in Section 7. The two events are disjoint on the admissible set. This accounts for $2(2+6-1)=14$ exclusions. One common full law is positive on the other 668 directions.
+
+\heading{A local optimum}
+Within either set of 52 rows the largest achievable minimum conditional weight subject just to the mean above is $1/88$. The file \texttt{tiny.json} gives positive counts summing to 88 with this mean. It also gives a linear form $u$ nonnegative on the 52 rows with $\sum_y u\T y=88$ and $u\T Gr/24=1$. If all weights are at least $t$, then $1\ge88t$. No global extension of these particular conditional optimizers is assumed.
+
+\newpage
+\sect{7 \quad A symmetry pairing the exclusions}
+Here only, a signed list encodes $e_i\mapsto\operatorname{sgn}(p_i)e_{|p_i|}$ with \emph{one-based} indices. Take $J$ to be the direct sum of the three signed permutations with the following lists on their own twelve coordinates,
+\[
+\begin{split}
+ J_A&=(-12,11,-10,5,-4,-8,-9,6,7,3,-2,1),\\
+ J_B=J_C&=(12,-11,10,-5,4,8,9,-6,-7,-3,2,-1).
+\end{split}
+\]
+Let $K=(-2,1,12,-11,-7,-8,5,6,10,-9,4,-3)$. Direct multiplication gives
+\[
+ J^2=-I,\qquad K^2=-I,\qquad SJ=KS,\qquad Jh=j.
+\]
+Consequently $J$ commutes with $G$ and preserves the odd tests as a set of restrictions. The two forms for the second group are $Ja,Jb$. Since $J^2=-I$, the action on real sign directions modulo global sign is a fixed-point-free involution. This gives a bijection of the two groups of seven. The 772 admissible directions form 386 pairs, of which 341 pass the odd tests and 334 are live.
+
+\heading{Where this symmetry occurs}
+For a block-preserving signed $J$ and a signed row permutation $K$ with $K^2=-I$, the relation $SJ=KS$ determines each $J_M=M\T KM/12$. The underlying row permutation of $K$ consists of six transpositions. The program tries all $11!!=10,395$ pairings. For one unchanged block the image of its first column is a signed column. Up to the overall sign of $K$, twelve choices determine all row signs. Check the square and each $J_M$. Exactly ten labelled swaps admit this symmetry, uniquely up to simultaneous sign. They all occur in block $A$, for pairs
+\[
+ (0,1),(0,4),(0,6),(1,8),(1,9),(2,3),(2,5),(2,9),(3,4),(3,7).
+\]
+All ten are feasible. This count refers to the specified signed, block-preserving action.
+
+\heading{Complex coordinates}
+Choosing signed bases $(e,Je)$ and $(f,Kf)$ turns each real block into the real representation of a complex matrix with entries $\pm1\pm i$. Division by $1+i$ gives a quaternary Hadamard matrix of order six, a familiar correspondence \cite{p1:OP}. Apply the same division to the sign vector in paired coordinates. Global sign and $J$ then generate the four scalar phases. If $D$ stacks the three complex blocks horizontally, the target becomes $(18I-D^*D)/12$. Indeed averaging $vv\T$ with $(Jv)(Jv)\T$ gives the real representation of $zz^*$ for the normalized complex vector $z$. Pushing forward a law, or splitting each complex mass equally between its two real directions, preserves feasibility and the union of supports.
+
+\newpage
+\sect{8 \quad Eighteen independent supporting inequalities}
+Let $\PP=\operatorname{conv}\{vv\T:v\in\V\}$ for $A(0,1)$. Consider affine functionals on its affine hull which are nonnegative on $\PP$ and vanish at $R$. Functions agreeing on the affine hull are identified. We specify them by their evaluations on $vv\T$.
+
+Use the order of the rows $f_i$ of the list in \texttt{predict.py}, starting at zero. The first 14 come from all-odd block sums. The last 50 are identities on $\V$. Put
+\[
+ s_i(v)=\frac{(f_i\T v/12)^2-1}{8}\quad(0\le i<14),\qquad
+ p_{r,u}(v)=\frac{(r\T v)(u\T v)}{48}.
+\]
+Each quadratic is linear in $vv\T$ up to a constant. For clarity, $f_2$ and $f_4$ are the following three-block rows, with $0$ denoting a whole zero block,
+\begin{align*}
+ f_2/2&=(0,\ {-1,3,3,1,1,3,1,1,1,-1,-1,1},\\[-2pt]
+       &\hspace{35mm}{1,-1,-1,-1,1,-1,-1,1,-1,1,1,1}),\\
+ f_4/2&=(0,\ {1,1,-1,-1,1,1,1,-3,-1,-3,3,1},\\[-2pt]
+       &\hspace{35mm}{1,-1,1,-1,-1,1,-1,1,1,1,-1,-1}).
+\end{align*}
+
+\begin{thm}[A complete relative cone]
+The eighteen functionals
+\[
+ s_0,\ldots,s_{13},\quad p_{h,a},\quad p_{j,Ja},\quad
+ p_{j,Jb}+s_2,\quad p_{h,b}+s_4
+\]
+generate this cone freely with nonnegative coefficients. The polytope has dimension 253 and its smallest face containing $R$ has dimension 235.
+\end{thm}
+\begin{proof}
+The two added odd slacks ensure nonnegativity even off $P$. The checker verifies that all eighteen functionals are binary on the 772 directions. All vanish at $R$ by tightness and Section 6. Every functional has a private vertex where only it equals one. Their common zeros are the 668 live directions.
+
+Symmetric forms on $\ker S$ have dimension $24\cdot25/2=300$. The last fifty squared forms are constant on the vertices. Their projected matrices $(G f_i)(G f_i)\T$ have modular rank 47 or higher. Thus at least 46 independent homogeneous relations hold among evaluations. The evaluation matrix thus has rank at most 254. On the live rows the constant and pair products of the first 24 coordinates have modular rank 236. Adding the eighteen private vertices proves equality in both rank bounds. Subtract one for affine dimension.
+
+Positivity of the common law forces any such supporting functional to vanish on the live rows. The space of these vanishing functions has dimension $254-236=18$. Private vertices give independence and force every coefficient to be nonnegative.
+\end{proof}
+
+\newpage
+\sect{9 \quad General bounds and infinite families}
+\begin{thm}[A uniform recovery bound]
+For any three real Hadamard blocks of order $m\ge8$, the even moment equations at cost $4m-8$ determine the full second moment on $\V$. This assertion requires no odd filtering.
+\end{thm}
+\begin{proof}
+Whenever $i,j$ are in different blocks and $|G_{ij}|\ge4$, the even form $e_i-\operatorname{sgn}(G_{ij})e_j$ has cost $4m-2|G_{ij}|$. Suppose $x\in\ker S$ is orthogonal to all such forms. Then $x_i=\operatorname{sgn}(G_{ij})x_j$ on every such pair.
+
+Each block has constant minus parity across its columns. Two blocks, say $A,B$, have the same parity. Every entry of $D=A\T B$ is then divisible by four. For every nonzero $D_{ij}$ the two corresponding entries of $x$ are related as above with sign $-\operatorname{sgn}(D_{ij})$. Thus
+\[
+ x_A\T D x_B=-\sum_i (x_A)_i^2\sum_j |D_{ij}|\le -m\|x_A\|^2.
+\]
+Here every row and column of $D$ has Euclidean norm $m$. The same bound holds with $B$ replacing $A$. Adding the bounds gives $\|Ax_A+Bx_B\|^2\le0$, so $x_C=0$. Each row of $A\T C$ has an entry of magnitude at least $\sqrt m>2$. Entries are even, hence the pair relations force $x_A=0$ and then $x_B=0$. Apply this to each column of $X=\E vv\T-R$.
+\end{proof}
+
+\begin{thm}[Sharp scaled thresholds]
+For any real Hadamard matrix $U$ of order $t$, replace each of the 198 matrices by $U\otimes S$, reordering the columns into three blocks. The two sharp uniform budgets are $28t$ and $32t$.
+\end{thm}
+\begin{proof}
+In slice order $G'=tI_t\otimes G$ and $R'=I_t\otimes R$. Each sign slice must separately lie in $\ker S$. Odd rejection in one slice lifts immediately. Otherwise every odd slice costs at least 24 before scaling. A tight odd test has exactly one odd slice and all other slices have zero cost. For even tests of budget $bt$ with $b<48$, every slice must be even. Thus each marginal of a relaxed law is a level-$b$ law. Conversely use independent slices with independent fair signs. This realizes every product of marginal supports and kills cross moments. After quotienting by global sign the count is $2^{t-1}|P_b|^t$. The analogous formula holds for full laws' supports.
+
+This proves the support statement. A perturbed law from Section 5 lifts to a failing law through every budget below $32t$ and at least $28t$. At $32t$ the single-slice spanning tests from Section 5 apply to each slice, including equations for cross moments. They force every column of the full moment discrepancy to vanish.
+\end{proof}
+
+\newpage
+\linespread{1.0}\selectfont
+\sect{10 \quad Reproduction and limits}
+\heading{Three ways to check the main example}
+All files use Python 3 and NumPy except the separate standard-library audit. Work from the extracted archive directory.
+\begin{itemize}
+\item \texttt{python classify.py 8580033386} checks a single sign direction for $A(0,1)$ using the odd and four product tests. It reads no stored sign list or law.
+\item \texttt{python structure.py} constructs the two local sets from six prescribed signs each and verifies the local tests and the optimum $1/88$. The two columns below are paired by $J$ and use a positive first sign.
+\item \texttt{python crosscheck.py} independently matches opposite signed column sums in two halves of length eighteen, packed in base 64. It checks all 666 upper triangular moments of the common positive law.
+\end{itemize}
+\begin{center}\small
+\begin{tabular}{rr@{\qquad\qquad}rr}\toprule
+$h$ group & $j$ group & $h$ group & $j$ group\\\midrule
+8580033386&19106873760&48334311932&22293489778\\
+25468402534&53558879152&49223434712&67516443378\\
+31646861792&55105521044&66111803860&33064437986\\
+42697167692&24105429214&&\\\bottomrule
+\end{tabular}
+\end{center}
+\heading{Complete verification}
+Run \texttt{python check.py}. It verifies the local cone, all 198 support histories, the five perturbations, the spanning bounds and the signed symmetry count. The table \texttt{swaps.csv} is checked against the computed values. Empty initial counts mean the odd minimum already rejected the matrix. Solvers were used to discover certificates. Verification uses integer matrix products, modular elimination with a checked prime and arbitrary-precision sums for the weights.
+
+\heading{Limits and provenance}
+The finite thresholds apply to the specified hierarchy and the labelled family and its lifts. The general recovery bound has a separate proof. The full census does not provide an enumeration-free method for arbitrary triples. The odd inequalities are classical. The real--quaternary correspondence also has prior literature. The derivations and computer-assisted results in this working paper await independent review. There is no claim of absolute priority or Lean verification.
+
+\small
+\begin{thebibliography}{3}\setlength{\itemsep}{2pt}
+\bibitem{p1:V} V. Diakin. \href{https://hexagonmath.org/pdf/2612.00559v1}{Three Signed Hadamard Blocks: Exact Extension Maxima and Structural Rigidity of Equivalence Classes}. Hexagon 2612.00559v1 (2026).
+\bibitem{p1:Deza} M. Deza and M. Dutour Sikiri\'c. \href{https://arxiv.org/abs/1503.04554}{The hypermetric cone on 8 vertices and some generalizations}. arXiv:1503.04554 (2015).
+\bibitem{p1:OP} P. R. J. \"Osterg\aa rd and W. T. Paavola. \href{https://doi.org/10.1016/j.disc.2018.05.012}{Mappings of Butson-type Hadamard matrices}. Discrete Mathematics 341 (2018), 2387--2397.
+\end{thebibliography}
+\footnotesize\textit{Draft disclosure.} OpenAI Codex assisted with the mathematical analysis, computations and writing. The author approved publication of this preprint.
+
+\clearpage
+\normalsize\setcounter{thm}{0}\setcounter{equation}{0}
+\providecommand{\theHthm}{}\renewcommand{\theHthm}{p2.\arabic{thm}}
+\providecommand{\theHequation}{}\renewcommand{\theHequation}{p2.\arabic{equation}}
+\pdfbookmark[1]{Part 2}{part2}
+
+{\color{ink}\sffamily\bfseries\LARGE Exact thresholds under orthogonal mixing\par}
+\medskip
+{\color{sea}\sffamily\large Why a second copy can expose an undetected correlation\par}
+\medskip
+{\sffamily Viktor Diakin \quad $\cdot$ \quad VIRAMELIS XI \quad $\cdot$ \quad Research addendum\par}
+\medskip
+\heading{Result}
+Theorem 4 of the working paper gives worst-case thresholds for identical copies of 198 labelled swaps. We derive a formula for individual inputs, including unequal feasible blocks. Eighteen of the 99 feasible swaps exhibit a strict increase in the full-law threshold per copy. The support threshold per copy stays fixed in those examples.
+
+\sect{1 \quad Three different thresholds}
+Let $S$ have $k<n$ orthogonal sign rows of length $n$, $d=n-k$, $G=nI-S\T S$, and $R=G/d$. Assume that a probability law on sign vectors $v$ in $\ker S$, identified up to overall sign, achieves $\E vv\T=R$. Call such a law exact. The cost of an integer vector $h$ is $c(h)=h\T Gh$. Its parity is the parity of the sum of its entries.
+
+Keep rows satisfying $|h\T v|=1$ for every odd $h$ of cost $d$. Every exact law obeys this filter because $h\T v$ is odd and $\E(h\T v)^2=1$. At budget $b\ge0$, let $\mathcal L_b$ be the laws on the filtered set satisfying $(\E vv\T-R)h=0$ for every even $h$ of cost at most $b$. Define
+\[
+ N(b)=\ker S\cap\{h\in\Z^n:\ h\text{ even},\ c(h)\le b\}^{\perp}.
+\]
+Define $\alpha,\beta,\gamma$ as the first budgets at which, respectively, the union of possible supports equals the exact one, every allowed law is exact, and $N(b)=0$. Then $\alpha\le\beta\le\gamma\le 4d$. Indeed every column of the symmetric discrepancy lies in $N(b)$, and $2e_i$ costs $4d$.
+
+\begin{thm}[Exact transfer]\label{p2:transfer}
+Take $t\ge2$ feasible matrices $S_j$ of these same dimensions and a real Hadamard matrix $U$ of order $t$. Form the block matrix $S'=(U_{ij}S_j)_{i,j=1}^t$. Let $\gamma_{[2]}$ be the second largest of the $\gamma_j$, with repetitions counted. Then
+\[
+ \boxed{\begin{aligned}
+ \alpha'/t &=\min\{2d,\ \max_j\alpha_j\},\\
+ \beta'/t &=\min\{2d,\ \max(\max_j\beta_j,\ \gamma_{[2]})\}.
+ \end{aligned}}
+\]
+For identical copies, $\beta'/t=\min(2d,\gamma)$.
+\end{thm}
+The theorem applies to any feasible orthogonal sign rows, including matrices outside the three-block family. Exactness concerns the set of laws and does not require uniqueness.
+
+\newpage
+\sect{2 \quad Proof and dimension of the missing correlations}
+\begin{proof}[Proof of Theorem~\ref{p2:transfer}]
+In slice order $S'=(U\otimes I_k)\operatorname{diag}(S_j)$. Hence its sign kernel is the product of the individual sign kernels before quotienting by global sign, and
+\[
+ G'=t\operatorname{diag}(G_j),\qquad R'=\operatorname{diag}(R_j).
+\]
+Every odd charge on a slice has cost at least $d$ by feasibility. A tight odd test on the product therefore uses just one odd slice with cost $d$ and only cost-zero slices elsewhere. A cost-zero charge acts trivially on the corresponding kernel. Thus the odd filter acts slice by slice.
+
+Fix $0\le b<2d$. An even charge of product cost at most $tb$ cannot contain any odd slices since they would come in pairs. Conversely every single-slice even test of cost at most $b$ is available. The product equations are therefore equivalent to the following two conditions.
+\begin{enumerate}
+\item Each marginal law belongs to $\mathcal L_{j,b}$.
+\item Each cross moment $C_{ij}=\E[v_i v_j\T]$, $i<j$, has column space in $N_i(b)$ and row space in $N_j(b)$.
+\end{enumerate}
+For the second condition use the cross equations, symmetry and $S_jv_j=0$. Conversely all allowed multi-slice equations follow by linearity. Marginals here are taken modulo sign. Cross moments use a common representative of the joint direction.
+
+Independent slice laws lifted with independent fair signs satisfy the cross equations. They realize every tuple of supported directions with every choice of relative signs. Thus support recovery is equivalent to support recovery in every slice. A failure of marginal law recovery likewise gives a product failure. If all marginals are exact, the cross blocks vanish whenever at most one $N_j(b)$ is nonzero.
+
+For necessity take nonzero $u\in N_i(b)$ and $w\in N_j(b)$. Start with independent exact laws with fair signs and multiply the probability of each tuple by
+\[
+  1+\varepsilon (u\T v_i)(w\T v_j).
+\]
+For sufficiently small nonzero $\varepsilon$ this is strictly positive and invariant under global sign reversal. Centering preserves total mass and each marginal. The only changed off-diagonal pair has
+\[
+ C_{ij}=\varepsilon R_i u w\T R_j
+       =\varepsilon (n/d)^2 u w\T\ne0 .
+\]
+This passes all equations at $tb$ and violates exactness. At $b=2d$, both sums and differences of distinct-slice coordinate vectors are available. They span the whole space. This proves both formulas, including the cap at $2d$.
+\end{proof}
+\heading{A dimension formula}
+For fixed exact marginals let $r_j=\dim N_j(b)$. Below the cap, the attainable cross moments have affine dimension $\sum_{i<j}r_i r_j$. Condition 2 gives the upper bound. Summing sufficiently small perturbations over pairs of basis vectors realizes a neighbourhood of zero in that space.
+
+\newpage
+\sect{3 \quad Exact refinement for the 99 feasible swaps}
+For the triple of order twelve in VIRAMELIS XI, $n=36$, $k=12$ and $2d=48$. The table distinguishes the threshold $\beta$ for one matrix from the threshold $\beta'$ for two identical copies mixed by the order-two Hadamard matrix. All figures below are individual thresholds.
+\begin{center}
+\begin{tabular}{rrrrl}\toprule
+Cases & $\beta$ & $\gamma$ & $\beta'$ & Behaviour at cost 56\\\midrule
+76 & 28 & 28 & 56 & Full recovery\\
+18 & 28 & 32 & 64 & Exact marginals, hidden correlation\\
+5  & 32 & 32 & 64 & Marginal failure already possible\\\bottomrule
+\end{tabular}
+\end{center}
+For every Hadamard order $t\ge2$ the corresponding full-law thresholds are $28t,32t,32t$. In particular the earlier worst-case result $32t$ is preserved. The middle row shows why scaling each individual $\beta$ by $t$ would fail.
+
+\heading{One explicit counterexample}
+Use $A(0,11)$, the swap of rows 0 and 11 in the first block of the representative from Section 2 of XI. The odd tests already give the correct support of 608 directions. Exact elimination gives
+\[
+ N(28)=\R u,\qquad u=-e_4+e_{10}+e_{18}+e_{25}
+\]
+in zero-based global coordinates. A one-dimensional space cannot carry a nonzero symmetric discrepancy with zero diagonal, so at cost 28 every single-copy law is exact.
+
+Use two identical copies and set $w=u$, $\varepsilon=1/32$ in the proof. Since $|u\T v|\le4$, the reweighting factor is between $1/2$ and $3/2$. Both marginals stay exact, yet the cross block becomes
+\[
+ C_{12}=\frac9{128}uu\T .
+\]
+For example, the same coordinate 4 in the two copies has expected product $9/128$ instead of zero. The new law can be positive on all $2\cdot608^2=739,328$ product directions. At level 56 the product has exactly one free cross-moment dimension. At 64 it has none.
+
+\heading{Certificate audit}
+Run \texttt{python check.py} followed by \texttt{python check\_lift.py} in the supplied directory. The former verifies the full positive laws, ranks at 28, spanning at 32 and five four-point changes. The latter checks 94 additional signed changes supported on live directions. Each has mass zero, nonzero moment change and zero action on every even form through cost 24. A sufficiently small multiple preserves positivity. All costs for even forms are multiples of four, so 28 is necessary in each of these 94 cases. At 28 the stack of the seed and the tested forms has full rank in 76 cases. In 18 more a modular lower bound of 35 and an explicit null vector give exact rank 35. The five remaining cases require 32 already for one copy, hence also for spanning. This proves all entries of the table.
+
+\small\textit{Status.} Preprint with integer certificates. OpenAI Codex assisted with analysis and writing. Independent review and a priority assessment are pending.
+
+\clearpage
+\normalsize\setcounter{thm}{0}\setcounter{equation}{0}
+\providecommand{\theHthm}{}\renewcommand{\theHthm}{p3.\arabic{thm}}
+\providecommand{\theHequation}{}\renewcommand{\theHequation}{p3.\arabic{equation}}
+\pdfbookmark[1]{Part 3}{part3}
+
+{\color{ink}\sffamily\bfseries\LARGE A signed graph test for hidden correlations\par}
+\medskip
+{\color{sea}\sffamily\large Recovering unobserved directions from the column Gram matrix\par}
+\medskip
+{\sffamily Viktor Diakin \quad $\cdot$ \quad VIRAMELIS XI \quad $\cdot$ \quad Research supplement\par}
+\medskip
+\heading{Main result}
+For any three real Hadamard blocks of order 12 passing the odd lower bound, a graph built from odd projections at costs 24 and 32 recovers the complete space invisible to the even equations through cost 28. Its input is the labelled column Gram matrix. No completion list or weights are needed. We extend the construction to all block orders $m\ge8$. Among the 99 feasible transpositions of XI, it finds the eighteen cases where the one-copy law threshold is 28 and two copies require 64. We give an example where a simpler component test fails on a feasible three-cycle.
+
+\sect{1 \quad What is predicted}
+Let $S=[A\mid B\mid C]$ with blocks as above and put
+\[
+ D=S\T S,\qquad G=36I-D,\qquad R=G/24,\qquad c(h)=h\T G h .
+\]
+Then $G^2=36G$ and $G/36$ is the orthogonal projection onto $\ker S=\ker D$. The parity of $h\in\Z^{36}$ is that of its coordinate sum. An exact law on signs $v\in\ker S$ has $\E vv\T=R$. Opposite signs represent the same direction. Necessarily $c(h)\ge24$ for odd $h$ since $(h\T v)^2\ge1$. We impose this lower bound throughout.
+
+At level 28 retain the odd equalities $|h\T v|=1$ for odd $h$ of cost 24 and require $(\E vv\T-R)h=0$ for every even $h$ of cost at most 28. Define
+\[
+ N=\ker D\ \cap\!\!\!\!\bigcap_{\substack{h\ {\rm even}\\ c(h)\le28}}\!\!\!\!h^\perp,\qquad
+ r=\dim N .
+\]
+Every column of the moment error lies in $N$. If $r=1$, the error is a multiple of $uu\T$ and its zero diagonal forces it to vanish.
+
+\heading{Two copies}
+Assume feasibility. Combine copies as $\left(\begin{smallmatrix}S&S\\S&-S\end{smallmatrix}\right)$ in block-row notation. The residual is $2\operatorname{diag}(G,G)$. Through cost 56 an even test cannot have two odd slices. Thus the cross moment between slices has both spaces in $N$. For exact marginals the attainable cross moments have dimension $r^2$. Indeed, take independent fair orientations and reweight by $1+\varepsilon(u\T v)(w\T z)$ for $u,w\in N$ and sufficiently small $\varepsilon$. Marginals stay fixed and the cross moment becomes $(9/4)\varepsilon uw\T$. Combinations span the claimed space. This is the two-slice case of the mixing addendum. The graph computes $N$ even when feasibility has yet to be decided.
+
+\newpage
+\sect{2 \quad Odd projections as graph vertices}
+Use a vertex for each distinct $p=Gh$ up to sign with $h$ odd and $c(h)\le32$. Write $a(p)=p\T p/36$, either 24 or 32. Indeed $Sh$ has odd entries for odd $h$, so $c(h)\equiv36-12=0\bmod8$. Keep distinguished vertices $Ge_i$ for the coordinates. They may also be entered as labelled copies. Choose an orientation of each vertex. Join $p,q$ whenever
+\[
+ a(p)+a(q)-2|p\T q|/36\le28,\qquad s_{pq}=\operatorname{sgn}(p\T q).
+\]
+The inner product cannot be zero on an edge. On a vector $x\in\ker D$ the vertex reads $y_p=p\T x/36$. An edge enforces $y_p=s_{pq}y_q$. Reversing a vertex orientation switches its incident signs and preserves the solution space.
+
+\begin{thm}[Exact reconstruction at cost 28]\label{p3:anchor}
+The vectors $x\in\ker D$ satisfying all edge equations are exactly $N$. Even the edges with at least one distinguished coordinate endpoint suffice, with the readouts as defined above.
+\end{thm}
+\begin{proof}
+Each edge is the difference of two odd charges with the stated sign. Its even cost is the left side of the inequality. This proves necessity.
+
+Conversely, let $h$ be even, $c=c(h)\le28$ and $z=Gh$. We show that
+\[
+ \min_{i,\ s=\pm1}c(h-se_i)=c+24-2\|z\|_\infty\le32.
+\]
+Split $h$ into its three blocks. Write $w_1=Ah_1,w_2=Bh_2,w_3=Ch_3$. Expanding $3\sum_i\|w_i\|^2-\|\sum_i w_i\|^2$ gives $c=\sum_{i<j}\|w_i-w_j\|^2$. Each string has constant parity. If all are even, $c$ is divisible by eight. Otherwise two are odd and the cost is at least 24. For $c\le16$, $\|z\|^2=36c$ gives $\|z\|_\infty\ge\sqrt c$, which suffices.
+
+For $c=24$, each $z_i$ is divisible by four. In fact $t=Sh$ is even, $t_j^2\equiv2t_j\bmod8$, and $36\|h\|^2$ is divisible by eight. Hence $z_i\equiv-\sum t_j\equiv c/2\bmod4$. The norm bound now gives $\|z\|_\infty\ge8$.
+
+At $c=28$ take $w_1$ even after relabelling. The differences $\lambda=w_2-w_1$ and $\mu=w_3-w_1$ are sign strings differing at exactly one position. The first block of $z$ is $-A\T(\lambda+\mu)$ with squared norm $12\cdot44=528$. Its entries are $2\bmod4$, so some magnitude is at least 10 since $12\cdot6^2<528$.
+
+Choose $i,s$ attaining the minimum. The odd vertex for $h-se_i$ is joined to $Ge_i$ with the sign giving $h$. The other sign costs more than 28 since the endpoint costs sum to at least 48. A zero difference acts trivially. This proves sufficiency.
+\end{proof}
+
+\newpage
+\sect{3 \quad Building and reducing the graph}
+\heading{Recover an auxiliary sign factor}
+The input is $D$ with the three twelve-column blocks marked. For each of the $2^{11}$ twelve-sign rows $x$ with first sign positive, retain $xD_{A,*}/12$ if all entries are signs. These rows lie in the range of $D$ and include the rows of $S$ up to sign, since $AA\T=12I$. Choose twelve mutually orthogonal such rows as a matrix $T$. Then $T\T T=D$, since both sides are 36 times the projector onto the same space. The enumeration is in the row space, whereas the sign directions of a completion are in its orthogonal complement.
+
+\heading{Exhausting the two odd costs}
+For the recovered blocks write $w_i=a+d_i$ with one zero offset. Set $f=(A\T d_1,B\T d_2,C\T d_3)$. The shift must solve $T\T a+f=0\bmod12$. Then $12h=T\T a+f$ and $p=Gf/12$. Modulo three we require $f\perp\ker(T\bmod3)$. Combine it with the mod-four test below by the Chinese remainder theorem.
+
+Write $\rho_M$ for the minus parity of any column of $M$, constant since columns differ in six places. An odd string $a$ satisfies $M\T a=0\bmod4$ precisely when the minus parity of its residues modulo four equals $\rho_M$. All signed sums of an even string agree modulo four.
+
+For three odd strings take $d_1=0,d_2=2u,d_3=2w$. Enumerate
+\[
+ \sum_i(u_i^2+w_i^2-u_iw_i)\le4,\qquad
+ \sum_i u_i\equiv\rho_A+\rho_B,\quad
+ \sum_i w_i\equiv\rho_A+\rho_C\pmod2.
+\]
+This covers all cases since the cost is eight times the sum. There are at most four nonzero sites with entries between $-2$ and 2. Choose $a$ odd with parity $\rho_A$.
+
+When just $w_1$ is odd after relabelling, take $a=w_1$ and $d_2=\lambda,d_3=\mu$. Both differences must be sign strings. A magnitude three adds at least eight to 24 and then either another eight or at least four from the third difference. Their minus parities must both be $\rho_A$, so they can differ at zero or two sites. These conditions suffice modulo four.
+
+\heading{Compress by balanced components}
+A signed component is balanced if all cycle signs are positive. Propagating edge signs assigns one free value per balanced component and zero to all others. Record signed membership on the 36 coordinate vertices as columns of $Z$, discarding components without coordinates. Necessarily $x=Zt$ with $Z\T DZt=0$ by positive semidefiniteness. Let $B$ be the matrix of coordinate-edge differences $p-sGe_i$. By Theorem~\ref{p3:anchor},
+\[
+ N=\{Zt: Z\T DZt=0,\ BZt=0\}.
+\]
+The last test checks that propagated labels agree with the actual linear readouts.
+
+
+\newpage
+\sect{4 \quad A sufficient vertex budget for every order}
+Take any three real Hadamard blocks of the same order $m\ge8$, with $4\mid m$. Now $n=3m$, $G=nI-S\T S$, $c(h)=h\T G h$ and $p=Gh$ has $a(p)=p\T p/n$. Suppose all odd costs are at least $2m$ as required for feasibility. Define $N_b$ as in Section 1 with $28$ replaced by $b$.
+
+\begin{thm}[Uniform graph construction]\label{p3:uniform}
+Set
+\[
+ b=2m+4,\qquad \lambda=4\left\lceil\frac{\sqrt{2m}}{4}\right\rceil,\qquad
+ L=4m-2\lambda=4m-8\left\lceil\sqrt{m/8}\right\rceil.
+\]
+Use all odd projections of cost at most $L$ as vertices. Join two vertices when $a(p)+a(q)-2|p\T q|/n\le b$, with signs as in Section 2. On $\ker S$, their readouts $p\T x/n$ satisfy the signed edge equations exactly for $x\in N_b$. Coordinate-incident edges suffice.
+\end{thm}
+\begin{proof}
+The argument of Theorem~\ref{p3:anchor} applies once we prove $\min_{i,s=\pm1}c(h-se_i)\le L$ for each even $h$ with $c=c(h)\le b$. The minimum equals $c+2m-2\|z\|_\infty$, where $z=Gh$. Again $\|z\|^2=nc$. The three transformed strings either have all even entries or have two odd strings. In the first case $c$ is a multiple of eight. In the second the baseline cost is $2m$, and the only possibilities within budget are $2m$ and $2m+4$.
+
+For $c\le2m$, all entries of $z$ are divisible by four. Indeed $n\|h\|^2$ is divisible by eight and $z_i\equiv c/2\bmod4$ as before. Hence $\|z\|_\infty\ge4\lceil\sqrt c/4\rceil$. On nonnegative multiples of eight, $x-8\lceil\sqrt x/4\rceil$ is nondecreasing, since the ceiling rises by at most one per step. Comparing with $x=2m$ gives the bound.
+
+At $c=2m+4$, the two sign differences from the even block disagree at one site, so the corresponding block of $z$ has squared norm $4m(m-1)$. Thus $\|z\|_\infty\ge2\sqrt{m-1}>\lambda-2$. The strict inequality holds directly for $m=8,12$. For $m\ge16$ use $2\sqrt{m-1}>\sqrt{2m}+2$. Now $z_i\equiv2\bmod4$, so $\|z\|_\infty\ge\lambda+2$. Substitution gives $c+2m-2\|z\|_\infty\le L$.
+\end{proof}
+At $m=12$, the pair $(b,L)$ is $(28,32)$. The theorem bounds the odd vertex list needed to recover an even test space. It gives no polynomial running-time guarantee and makes no optimality claim at other orders. The vertex budget and the full-law budget measure different things.
+
+\newpage
+\sect{5 \quad Predictions and two reduced matrices}
+Take the 198 labelled transpositions of XI. Here $A(i,j)$ swaps zero-based rows $i,j$ of block $A$ alone, and similarly for $B,C$. The graph routine receives only $D$. It computes its output before the comparison program opens the earlier feasibility certificates. The odd minimum rules out 60 cases. Of the 138 survivors, the earlier audit proves that 99 are feasible. The following counts are restricted to those 99.
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+$r$ & Cases & Free cross dimensions & One-copy cost & Two-copy cost\\\midrule
+0&76&0&28&56\\
+1&18&1&28&64\\
+2&3&4&32&64\\
+3&2&9&32&64\\\bottomrule
+\end{tabular}
+\end{center}
+The last two columns come from the separate mixing proof. The 18 one-dimensional spaces agree up to sign with all archived directions. The largest $Z\T DZ$ on feasible instances has order ten. For all 138 survivors the final readout check leaves the compressed nullity unchanged. Over all 138 its values $0,1,2,3,4$ occur $81,44,10,2,1$ times. Feasibility therefore remains a separate question.
+
+\heading{A four-coordinate example}
+For $A(0,11)$ there are 51 odd vertices at cost 24 and 414 at 32, modulo sign. Up to choosing column signs the retained components give
+\[
+ Z=(e_4-e_{25},e_{10},e_{18}),\qquad
+ Z\T DZ=\begin{pmatrix}12&6&6\\6&12&-6\\6&-6&12\end{pmatrix}.
+\]
+The reduced kernel is spanned by $(-1,1,1)\T$, yielding $u=-e_4+e_{10}+e_{18}+e_{25}$. This recovers the direction responsible for the cross entry $9/128$ in the mixing addendum, before computing a law. Seventeen of the eighteen cases have a generator with precisely four nonzero entries, all signs.
+
+\heading{The eight-coordinate exception}
+For $B(8,10)$ the two retained columns of $Z$ are
+\[
+ e_1+e_4-e_{25}-e_{28},\qquad e_7+e_8-e_{31}-e_{32}.
+\]
+The reduced matrix has diagonal 16 and off-diagonal $-16$. The sum of the two columns is the unique hidden direction up to scale. This is the only one of the eighteen with eight nonzero coordinates.
+
+\heading{A sharp cutoff within this construction}
+With cost-24 vertices alone and all edges allowed by the same budget 28, the exact readout equations give the wrong dimension for $A(0,6),A(2,7),A(4,6),A(4,7),A(8,9)$ as recorded in the accompanying data. In each case the actual space is zero. Odd costs are divisible by eight, so 32 is necessary uniformly for this graph rule at order twelve.
+
+\newpage
+\sect{6 \quad A boundary case and reproducibility}
+\heading{Three-cycles}
+In each block choose $i<j<k$ and apply one of the two cyclic permutations to those rows, leaving the other blocks unchanged. There are $3\cdot 2\binom{12}{3}=1,320$ labelled trials. The independent enumeration of even tests in XI verifies the dimension computed by the graph whenever the odd minimum is 24.
+\begin{center}\small
+\begin{tabular}{lr}\toprule
+Outcome & Count\\\midrule
+Odd minimum 8 or 16, hence infeasible &428\\
+Odd minimum 24, compression alone gives the exact space &860\\
+Odd minimum 24, final readout check reduces the space &32\\\bottomrule
+\end{tabular}
+\end{center}
+For all 892 trials in the last two rows the full graph calculation agrees with the direct even-form calculation. This is a check of the procedure on inputs beyond the original 198. No feasibility classification is claimed for the full three-cycle family.
+
+\heading{Why the final check matters}
+In block $A$, put old rows $(2,7,0)$ in positions $(0,2,7)$ respectively. The graph has 43 vertices at cost 24 and 348 at 32. There are 15 retained components. The matrix $Z\T DZ$ has nullity three. Enforcing the actual readouts gives $N=0$. The file \texttt{cycle\_example.json} supplies positive integer masses on 655 distinct admissible directions. Normalization gives exactly $R$ in all entries, proving that this failure of compression occurs in a feasible system.
+
+\heading{How to reproduce}
+Use Python 3 and NumPy from the extracted \texttt{Viramelis\_XI} folder.
+\begin{itemize}
+\item \texttt{python forecast.py --example} runs the graph predictor on $A(0,11)$. Replace \texttt{--example} by a CSV file containing the labelled $36\times36$ column Gram matrix $D$ without headers.
+\item \texttt{python verify\_graph.py --cycles} regenerates both tables in a temporary directory, checks the separate even-form ranks, and verifies the three-cycle law. The graph nullspaces use rational elimination. The comparison uses explicit null vectors and modular lower bounds.
+\item \texttt{python check.py} and \texttt{python check\_lift.py} check the earlier support and mixing results. The historical masks, block labels, and zero-based conventions follow the included working paper.
+\end{itemize}
+\heading{Context and status}
+Signed graph balance is classical. See F. Harary, \href{https://doi.org/10.1307/mmj/1028989917}{On the notion of balance of a signed graph}, Michigan Math. J. 2, 143--146. The graph construction and the vertex budget are derived here. This working supplement was prepared with OpenAI Codex. Independent mathematical review, formalization and any priority assessment remain open.
+
+\clearpage
+\normalsize\setcounter{thm}{0}\setcounter{equation}{0}
+\providecommand{\theHthm}{}\renewcommand{\theHthm}{p4.\arabic{thm}}
+\providecommand{\theHequation}{}\renewcommand{\theHequation}{p4.\arabic{equation}}
+\pdfbookmark[1]{Part 4}{part4}
+
+{\color{ink}\sffamily\bfseries\LARGE How many copies can share\\[3pt] a hidden linear statistic?\par}
+\medskip
+{\color{sea}\sffamily\large A sharp limit of 86 in a fractional Hadamard problem\par}
+\medskip
+{\sffamily Viramelis XI \quad $\cdot$ \quad Viktor Diakin \quad $\cdot$ \quad 29 December 2026\par}
+\medskip
+\heading{Question}
+Each copy of a finite system has prescribed second moments. Between different copies, all cross moments must vanish except along a specified line. Can every copy carry exactly the same random value on that line? We allow the one-copy law to vary subject to its constraints. A simultaneous sign flip lets us work with centered laws in the sign problems below.
+
+\begin{thm}[Computer-assisted classification]\label{p4:main}
+For the eighteen labelled feasible transpositions in XI with a one-dimensional unobserved space at cost 28, the largest number of copies admitting perfect positive correlation on the line is
+\[
+ \boxed{\quad 86\ \text{for }B(8,10),\qquad \infty\ \text{for the other seventeen.}\quad}
+\]
+Among the latter seventeen, all $\binom{17}{2}=136$ pairs of distinct labels can agree perfectly with one copy each. Exactly 116 pairs allow arbitrarily many of both types. The remaining twenty pairs fail this stronger requirement.
+\end{thm}
+The data for the eighteen labels are verified here, independently of the earlier census that selected them. We also certify seven additional four-cycles. A separate analytic family exhibits finite thresholds of unbounded size with only four signs per copy.
+
+\heading{What the cutoff measures}
+At 87 copies a common perfectly correlated value is impossible for the exceptional input. Small nonzero correlations are still possible. The rank of the unobserved space alone does not determine the maximum strength of a joint correlation. The distinction between 86 and 87 concerns a coupling problem. When the original real Hadamard mixer is required, the adjacent realizable orders are 84 and 88.
+
+\heading{Guide}
+Sections 1--2 give a one-copy criterion and a quantitative obstruction. Sections 3--5 prove the finite classification. Section 6 gives the analytic family. Section 8 gives an explicit matrix outside the cut polytope which passes every odd integer test. Sections 7 and 9 cover verification and discovery. The numerical search plays no role in the validity of the integer checks.
+
+\newpage
+\sect{1 \quad A one-copy test for unbounded extension}
+Let $\Omega\subset\R^n$ be finite. Let $\PP$ be a nonempty compact convex set of centered laws on $\Omega$ with common second moment $R$. Fix $a$ with $\sigma^2=a\T R a>0$ and write
+\[
+ Y=a\T V,\qquad d=Ra/\sigma^2,\qquad W=V-dY,\qquad \Sigma=R-\sigma^2dd\T .
+\]
+Then $\E[WY]=0$ and $\E[WW\T]=\Sigma$. Admissible copies have marginals in $\PP$ and
+\[
+ \E[V_i V_j\T]=d d\T\,\E[Y_iY_j]\quad(i\ne j).
+\]
+In particular $\E[W_iW_j\T]=0$. Call the copies perfectly correlated if all $Y_i$ agree almost surely. This is equivalent to all their pairwise correlations being one. Restricting a joint law to fewer copies preserves admissibility.
+
+\begin{thm}[Conditional mean test]\label{p4:iff}
+There are perfectly correlated admissible copies of arbitrarily large finite sizes if and only if a law $p\in\PP$ satisfies
+\[
+ \sum_{v:\,a\T v=y}p_v(v-dy)=0\qquad\text{for every score }y. \tag{1}
+\]
+When $\PP$ is specified by linear constraints, this is a linear feasibility test. A single such law gives a joint construction for countably many copies.
+\end{thm}
+\begin{proof}
+Given (1), draw a common $Y$, then sample the copies independently from the law conditional on $Y$. The conditional mean is $dY$, so all pair moments have the required form.
+
+Conversely, for $t$ perfect copies, set $\bar W=t^{-1}\sum_iW_i$. Then $\E[\bar W\bar W\T]=\Sigma/t$. Average the $t$ marginal laws to obtain $p^{(t)}\in\PP$. For each $y$ the left side in (1) at $p^{(t)}$ equals $\E[\bar W\,\mathbf 1_{\{Y=y\}}]$, whose norm is at most $\sqrt{\tr(\Sigma)/t}$. A convergent subsequence gives (1) at every level.
+\end{proof}
+\heading{Several types}
+Use $d_i,d_j$ on the two sides of each pair equation. Assume equal score variances and a fixed finite collection of types. Arbitrarily many copies of every type can agree simultaneously exactly when the types admit laws satisfying (1) with the same score distribution. Apply the averaging argument separately along a common subsequence. The converse uses conditional independence as above. The original copies need not be exchangeable.
+
+\newpage
+\sect{2 \quad A finite obstruction and a stability bound}
+Let $A$ be a real matrix with $Ad=0$ and let $b(y)$ take values in its output space. Suppose every allowed marginal satisfies
+\[
+ \E\big[2b(Y)\T AV-\norm{b(Y)}^2\big]\ge\delta>0,\quad
+ K=\tr(ARA\T),\quad L=\max_{y\ne z}\frac{\norm{b(y)-b(z)}}{|y-z|}.
+\]
+\begin{thm}[Quantitative bound]\label{p4:bound}
+Perfect correlation requires $t\le K/\delta$. For arbitrary admissible copies with $t>1$, let $\bar\rho$ be their mean pairwise score correlation. Then
+\[
+ 1-\bar\rho\ \ge\
+ \frac{(t\delta-K)_+^2}{4K L^2\sigma^2(t-1)^2}. \tag{2}
+\]
+Here $x_+=\max(x,0)$. If (1) has no solution, some such certificate always exists.
+\end{thm}
+\begin{proof}
+Write $X_i=AV_i$, $B_i=b(Y_i)$ and use bars for empirical means. The $X_i$ are pairwise orthogonal in $L^2$, hence $\E\norm{\bar X}^2=K/t$. For perfect copies $B_i=\bar B$, and $2\bar B\T\bar X-\norm{\bar B}^2\le\norm{\bar X}^2$ proves the first assertion.
+
+In general set $D_B=t^{-1}\sum_i\E\norm{B_i-\bar B}^2$. Split the averaged expression into its mean and centered parts. Completing the square for the mean and using Cauchy--Schwarz for the rest gives
+\[
+ \delta\le K/t+2\sqrt{K(1-1/t)D_B}-D_B,\qquad
+ D_B=\frac1{t^2}\sum_{i<j}\E\norm{B_i-B_j}^2
+ \le L^2\sigma^2(1-1/t)(1-\bar\rho).
+\]
+Dropping $-D_B$ gives (2). Positivity implies $K,L>0$ by centering.
+
+If (1) fails, the compact convex image of $\PP$ under its left sides excludes zero. Strict separation gives vectors $c_y$ with $\inf_{p\in\PP}\E[c_Y\T W]>0$. Take $A=I-da\T$ and $b(y)=\varepsilon c_y$ for small $\varepsilon>0$.
+\end{proof}
+\heading{A search relaxation}
+For a perfect coupling put $m_y=\E_{p^{(t)}}[W\mathbf1_{\{Y=y\}}]$, $p_y=\pr(Y=y)$. Conditional Jensen gives $\sum_{p_y>0}m_y m_y\T/p_y\preceq\Sigma/t$. This one-copy semidefinite constraint is necessary. A finite lower bound still requires an actual construction.
+
+\newpage
+\sect{3 \quad The sign systems and the original tests}
+Use zero-based indices throughout. For $0\le i,j<12$ put $H_{ij}=+1$ if $ij=0$ or $j-i\bmod 11\in\{1,3,4,5,9\}$, and $-1$ otherwise. Let $D(q)_{ii}=(-1)^{\mathrm{bit}_i(q)}$ with bit zero least significant. Start from the triple
+\[
+ S_*=[H\mid D(3376)H\mid D(3776)H].
+\]
+The label $B(8,10)$ means interchange rows 8 and 10 only in the middle block. In any indicated cycle each listed row receives the next listed row, cyclically. For a resulting $S$ let
+\[
+ G=36I-S\T S,\quad R=G/24,\quad
+ \Omega=\{v\in\{\pm1\}^{36}:Sv=0\}.
+\]
+The allowed laws are symmetric under $v\mapsto-v$ and have $\E VV\T=R$. These are fractional completions, with no assertion of an ordinary Hadamard completion.
+
+\heading{The level-28 model}
+For integer $h$ let $c(h)=h\T G h$ and take parity from $\sum h_i$. The original tests retain $|h\T V|=1$ for odd $h$ of cost 24 and impose $(\E VV\T-R)h=0$ for even $h$ of cost at most 28. Exact laws obey the odd tests since $\E(h\T V)^2=c(h)/24$ and an odd integer has magnitude at least one. Define
+\[
+ N=\ker S\cap\!\!\!\!\bigcap_{h\ {\rm even},\ c(h)\le28}h^\perp.
+\]
+For every label certified here $N=\R u$. A symmetric moment error supported on this line has zero diagonal only if it vanishes. Thus each marginal passing the tests is exact.
+
+\heading{Why only one correlation remains per pair}
+For a real Hadamard mixer $U$ of order $t$, form $S'=(U_{ij}S_j)$. Its kernel is the product of the kernels and $G'=t\,\mathrm{diag}(G_j)$. Odd slice costs are at least 24 by marginal feasibility. Thus at total cost $28t$ an even test contains no odd slices. The tight odd tests act separately because a cost-zero slice vanishes on the kernel. Single-slice even tests force each cross moment to have column and row spaces in the corresponding lines, which also suffices by linearity.
+
+Use $Y=u\T V/2$, so $\sigma^2=3\|u\|^2/8$ and $d=2u/\|u\|^2$. The pair equations are precisely those in Section 1. They make sense for every integer $t$, with no mixer required. For actual mixers, the Paley constructions from the primes 83 and 43 give orders 84 and 88, respectively. All real Hadamard orders above two are divisible by four.
+
+\newpage
+\sect{4 \quad Two certificates that meet at 86}
+For $B(8,10)$ take
+\[
+ u=-e_1-e_4-e_7-e_8+e_{25}+e_{28}+e_{31}+e_{32}.
+\]
+Here $\sigma^2=3$, $d=u/4$, and $Y\in\{-4,-3,\dots,4\}$. Perfect agreement requires the cross block $(3/16)uu\T$. The checker obtains 64 even representatives and joint rank 35 with $S$.
+
+\heading{Lower certificate}
+File \texttt{t86\_1.json, t86\_2.json, t86\_3.json} contains 4,557 rows. A row is a positive integer weight and an ordered tuple of 86 signed masks. Bit $j$ of the absolute mask encodes a minus at coordinate $j$. The sign of the mask multiplies the whole vector. Choose a row proportionally to its weight, permute its entries uniformly and apply an independent common fair sign.
+
+In each row all scores agree. With $w_r$ its weight, $v_{ri}$ its entries, $s_r=\sum_i v_{ri}$, $W_0=\sum_r w_r$, $D_0=\sum_r w_r\sum_i v_{ri}v_{ri}\T$ and $t=86$, the two checked identities are
+\[
+ 24D_0=W_0tG,\qquad
+ 16\left(\sum_r w_r s_rs_r\T-D_0\right)=3W_0t(t-1)uu\T.
+\]
+Division by the numbers of positions and ordered pairs proves the claim. Restriction gives every smaller size.
+
+\heading{Upper certificate}
+There are 809 directions modulo global sign. Each of the 14 rows $f$ of \texttt{filters.json} obeys $|f\T v|\ge12$ on them all and $f\T Rf=144$. Every allowed law is therefore supported on the 688 directions attaining all equalities. Completeness of this support is unnecessary.
+
+In \texttt{bound.json}, $A$ has three rows annihilating $u$, $b$ stores the four positive levels, extended oddly with $b(0)=0$, and $q$ is indexed lexicographically by $0\le i\le j<24$. On all 688 directions, and hence on both signs, the checker verifies
+\[
+ 2b(Y)\T Av-\norm{b(Y)}^2\ \ge\ \sum_{i\le j<24}q_{ij}v_iv_j .
+\]
+Thus $\delta=\sum q_{ij}R_{ij}$. The exact integers are
+\[
+ 24\delta=2151677774115148764352,\quad
+ 24K=186623742161510068236768 .
+\]
+Consequently $K/\delta=86.7340567\ldots<87$. Moreover $L^2=400444112237612587200$, so (2) gives $\liminf_{t\to\infty}(1-\bar\rho)>1/5000$ along every admissible sequence. Small nonzero correlations remain possible by mixing a perfectly correlated pair with independent copies and randomizing the pair.
+
+\newpage
+\sect{5 \quad Perfect pairs that cannot grow together}
+The other seventeen labels have $\|u\|^2=4$ and $Y\in\{0,\pm1,\pm2\}$. Symmetry and $\E Y^2=3/2$ determine the score law from one parameter
+\[
+ p=\pr(|Y|=1),\qquad \pr(|Y|=2)=(3/2-p)/4 .
+\]
+The following partition uses the conditional equations (1). The displayed values are witnesses, not necessarily all possible values.
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}\toprule
+Group & Labels & Certified $p$ in (1)\\\midrule
+L & $B(1,11), B(4,6), B(4,7), C(3,10), C(8,9)$ & $2/5$\\
+H & $B(1,8),B(2,5),B(4,9),C(3,7)$ & $1/2$\\
+F & $A(0,11), A(1,10), A(2,10), A(3,11)$ & $2/5,\ 1/2$\\
+  & $B(1,10), B(3,11), C(0,11), C(2,10)$ & $2/5,\ 1/2$\\\bottomrule
+\end{tabular}
+\end{center}
+\heading{The separation}
+The 25 rational laws in \texttt{laws.json} certify the table. Every H law has $p>49/100$. Every L law satisfying (1) has $p<49/100$. To check these claims let $I=\mathbf 1_{\{|Y|=1\}}$, $M=10^9$, and let $Q$ be the same type of quadratic as in Section 4, with label-specific coefficients. For H, the checker verifies $Q(v)\le MI$ on the whole kernel of signs and $\E Q>0.49M$. For L, using the last 36 coefficients as $z$, it checks
+\[
+ Q(v)+4\mathbf1_{\{|Y|=2\}}\,z\T(\mathrm{sgn}(Y)v-u)\le -MI,\qquad
+ \E Q>-0.49M .
+\]
+The extra term has expectation zero under (1). These nine bounds use \texttt{dual.json}. Section 1 now excludes simultaneous unbounded repetition of any L--H pair. All other pairs share a certified profile, so $136-5\cdot4=116$ extend indefinitely.
+
+\heading{A single pair still works}
+Each L label has a further exact law at $p=1/2$ in \texttt{half.json}, without (1). Couple it to an H law independently given the common score. Since the H conditional mean is $d_HY$, the cross moment is $\E[V_LY]d_H\T=\sigma^2d_Ld_H\T$ as required. In fact one L copy may join any number of H copies.
+
+\heading{Seven further inputs}
+Write $A_j=A(0,1,2,j)$ and similarly for $B,C$. The laws in \texttt{cycles.json} certify both profiles for $A_9,B_3,B_9$, the half profile for $B_{11},C_4,C_7$, and the two-fifths profile for $C_3$. Thus each permits unlimited identical copies. Section 7 checks that none is equivalent to an original transposition under signed row and column permutations.
+
+\newpage
+\sect{6 \quad An analytic family with arbitrarily large limits}
+This separate model keeps the one-copy law fixed. It shows how a higher moment alone can change the number of copies even though all pair moments within a copy are unchanged.
+
+Take any odd $m\ge3$, $m$ fair signs $X_1,\ldots,X_m$ and one auxiliary sign $Z$ with joint mass
+\[
+ p_\theta(x,z)=2^{-m-1}\left(1+\theta z\prod_{j=1}^m x_j\right),\qquad |\theta|\le1.
+\]
+Then the $X_j$ are jointly independent, $R=I$, and every proper subset of the $m+1$ signs is uniform. Set $Y=\sum_jX_j$. Thus $d=(1,\ldots,1,0)\T/m$, and $g(Y)=(-1)^{(m-Y)/2}$ equals their product. In particular $\E[Z\mid Y]=\theta g(Y)$.
+
+\begin{thm}[Exact formula]\label{p4:parity}
+Let $r$ be the largest nonnegative integer with $r^2\le t$ and $r\equiv t\pmod 2$. Perfect agreement of $t$ admissible copies is possible precisely when
+\[
+ |\theta|\ \le\ c_t=\frac{t+r(r+2)}{2t(r+1)} .
+\]
+\end{thm}
+\begin{proof}
+With a shared score, let $J=\sum_{i=1}^t Z_i$. Admissibility gives $\E J^2=t$ and $t|\theta|=|\E[g(Y)J]|\le\E |J|$. Since $(|J|-r)(|J|-r-2)\ge0$ by parity, taking expectations gives the bound.
+
+For sufficiency, independently of $Y$, choose $D\in\{r,r+2\}$ with $\E D^2=t$, so $\E D=tc_t$. If $r^2=t$, take $D=r$. Choose a further independent sign $F$ of mean $\theta/c_t$. Given $Y,D,F$, choose the auxiliary signs uniformly with sum $g(Y)FD$. This has the correct parity and magnitude. Each conditional mean given $Y$ is $\theta g(Y)$. Distinct auxiliary signs have product expectation zero by symmetry and $\E J^2=t$.
+
+Given the common score, sample the $X$-vectors independently from uniform sign strings of sum $Y$, independently of the auxiliary signs. Their conditional means are $Y/m$ per coordinate. Since $\E[Yg(Y)]=0$, all mixed auxiliary cross terms vanish. This realizes the specified marginals and pair matrices.
+\end{proof}
+\heading{Predictions}
+For $\theta=0$ there is no limit. For $|\theta|=1/k$, $k\ge1$ integral, the maximum is $k^2$ by equality there and $t|\theta|\le\sqrt t$. Even $m=3$ suffices. As a numerical illustration chosen after Section 4, $83/774=c_{86}>107/1000>c_{87}=31/290$. This supplies a second model with cutoff 86, not an explanation for the first number.
+
+\newpage
+\sect{7 \quad Reproducibility and scope}
+\heading{Exhaustion of even forms at cost 28}
+Write $S=[A|B|C]$ and $w_j=M_jh_j$ for its three blocks. Expansion gives $c(h)=\sum_{j<k}\norm{w_j-w_k}^2$. Each string has constant parity. Write $w_j=a+d_j$ with one difference zero. Set $f=(M_j\T d_j)_j$. A common integer shift exists exactly when $S\T a+f=0\bmod12$, since $12h=S\T a+f$. On the kernel $f$ acts as $12h$.
+
+For an even charge all three strings are even, or two are odd. In the first case put $(d_1,d_2,d_3)=(0,2x,2z)$. The cost is $8\sum_i(x_i^2+z_i^2-x_iz_i)$. A site can cost 1 in units of eight, with pairs $\pm(1,0),\pm(0,1),\pm(1,1)$, or cost 3 with $\pm(1,-1),\pm(1,2),\pm(2,1)$. In the latter group no other site fits. Modulo four the even shift has the same signed sum for every column, forcing $\sum x_i$ and $\sum z_i$ even. This excludes the cost-three sites and suffices by taking $a=0\bmod4$.
+
+Otherwise take the even string as shift. The other differences are odd strings. Each site costs at least two, and an entry of magnitude at least three adds at least eight. Hence both strings are signs differing in at most one place. Their inner products with the first column of their respective blocks must vanish modulo four, which suffices since columns differ in six places. Again choose $a=0\bmod4$. In both cases the remaining mod-three condition is membership of $f$ in the row space of $S$ modulo three. The Chinese remainder theorem supplies the shift. The all-zero difference acts trivially.
+
+The checker verifies $Su=0$, $fu=0$ for every listed row and stacked rank 35 modulo 1009. Thus the rational rank is exactly 35. For the new cycles put $P=|S\T S|$ entrywise. For each column $p_j$ form the sorted triples $(P_{ij},(Pp_j)_i,((P\circ P)p_j)_i)$ over $i$, with $\circ$ denoting entrywise product. Sort these lists over $j$. This invariant separates all seven cycles from one another and all 198 earlier labels.
+
+\heading{What to run}
+Use \texttt{python verify.py} with NumPy, then \texttt{python crosscheck.py} with the standard library. The second program checks Section 4 using separate half-string enumeration. All decisive comparisons are exact. These are two programs from one investigation, not external peer review or a proof-assistant formalization.
+
+\newpage
+\sect{8 \quad A consequence for the cut polytope}
+Let $\mathcal B_n=\mathrm{conv}\{vv\T:v\in\{\pm1\}^n\}$, the sign version of the cut polytope \cite{p4:HM}. For the exceptional input of Section 4 set $C=3uu\T/16$, $J_t=\mathbf1\mathbf1\T$, and
+\[
+ M_t(\rho)=I_t\otimes(R-\rho C)+J_t\otimes\rho C,\qquad 0\le\rho\le1 .
+\]
+This is now a question about an explicit matrix, with no restrictions on a representing sign law.
+
+\begin{thm}[Local and global tests]\label{p4:cut}
+All $M_t(\rho)$ are positive semidefinite with diagonal one. Every principal submatrix meeting at most 86 blocks is a sign second moment, and
+\[
+ h\T M_t(\rho)h\ge1 \quad \text{for every integer } h \text{ of odd coordinate sum.} \tag{3}
+\]
+Yet $M_t(1)\in\mathcal B_{36t}$ exactly for $t\le86$. Even $M_t(4999/5000)\notin\mathcal B_{36t}$ for every $t\ge2399$.
+\end{thm}
+\begin{proof}
+$R-C$ equals $3/2$ times the orthogonal projection onto $\ker S\cap u^\perp$. This proves positivity. In any sign representation of the proposed matrix, $\E\|SV_i\|^2=\tr(SRS\T)=0$ forces every block into $\ker S$. Global sign symmetrization preserves all moments. The cross blocks then give precisely the admissible model with pair correlations $\rho$. Section 4 proves the assertion at one, and independence gives zero. Taking convex combinations gives every intermediate value on at most 86 blocks. For $\rho=4999/5000$, insert the integers of Section 4 in (2). At $t=2399$ the lower bound is strictly greater than $1/5000$ and increases thereafter.
+
+It remains to justify the infinitely many hypermetric tests (3) \cite{p4:DD}. At zero they follow from a sign representation. At one write $h=(h_1,\ldots,h_t)$. Then
+\[
+ h\T M_t(1) h=\sum_i h_i\T (R-C)h_i+
+       \left(\sum_i h_i\right)\T C\left(\sum_i h_i\right).
+\]
+Since $48(R-C)$ is integral, each positive summand in the first sum is at least $1/48$. A violation uses at most 47 such blocks. Every remaining $h_i$ lies in $\ker(R-C)$, so combine them by addition into a single block. Both parity and cost are preserved. The resulting violation on at most 48 blocks contradicts the local sign representation. Linearity proves (3) for all $\rho$.
+\end{proof}
+Thus a matrix of order $36\cdot87=3132$ becomes representable on deleting any one whole block. The separation persists under sufficiently small positive admixture of the identity, by closedness of the sign polytope. This yields positive definite examples with strict (3) except on signed coordinate vectors.
+
+
+\newpage
+\sect{9 \quad Discovery method and related work}
+\heading{How the limit was located}
+For $B(8,10)$ the orthogonal projection away from $u$ inside $\ker S$ is $P=G/36-uu\T/8$. The residual covariance on its 23-dimensional range is $1.5 I$. With sign-symmetric marginals we can group by $j=|Y|>0$, set $m_j=\E[\mathrm{sgn}(Y)PV\mathbf1_{\{|Y|=j\}}]$ in an orthonormal basis of this range and set $p_j=\pr(|Y|=j)$. Minimize $\lambda$ subject to the marginal equations and
+\[
+ \begin{pmatrix}\lambda I_{23}&M\\ M\T&\mathrm{diag}(p_1,\ldots,p_4)\end{pmatrix}\succeq0,
+ \qquad M=[m_1\ \cdots\ m_4].
+\]
+The Schur complement gives the relaxation in Section 2, suggesting a limit near $1.5/\lambda\approx86.7$. Three dominant dual directions were retained. Rounding the factors, projecting the rows of $A$ exactly into the required subspace and adjusting the constant term of the test quadratic as necessary gave a pointwise inequality. On signs, $v_0^2=1$ supplies that constant.
+
+\heading{How the lower witness was found}
+At each score level the search sampled two lists of half-tuples. Matching nearly opposite deviations from their conditional means in three restrictive residual directions gave candidate tuples. The two moment matrices of a tuple depend only on its histogram and vector sum. We fitted nonnegative weights on 5,200 candidates, retained 4,557, rounded free weights and solved the remaining linear system by modular lifting with rational reconstruction. Checking the resulting integers removes dependence on sampling, numerical conditioning or the solver. The archive contains the witnesses and deterministic verifiers.
+
+\heading{Context and priority}
+Finite exchangeability and its extension problem have a substantial literature. Konstantopoulos and Yuan study extension of a given joint law \cite{p4:KY}. Carlier, Friesecke and V\"ogler describe finite exchangeable marginals via quantized probability measures \cite{p4:CFV}. Pass and Spektor treat extremal moments of signs under limited independence \cite{p4:PS}. Here the unknown joint law may vary with the number of copies. We fix selected moments and require equality of a linear statistic. The explicit XI certificates are the most specific candidates for novelty. The literature search was selective and does not establish priority.
+
+\small
+\footnotesize
+\begin{thebibliography}{5}\setlength{\itemsep}{1pt}
+\bibitem{p4:HM} M. Huber and N. Mari\'c. Bernoulli correlations and cut polytopes. \href{https://arxiv.org/abs/1706.06182}{arXiv:1706.06182}.
+\bibitem{p4:DD} M. Deza and M. Dutour Sikiri\'c. The hypermetric cone on 8 vertices and some generalizations. \href{https://arxiv.org/abs/1503.04554}{arXiv:1503.04554}.
+\bibitem{p4:KY} T. Konstantopoulos and L. Yuan. On the extendibility of finitely exchangeable probability measures. \href{https://arxiv.org/abs/1501.06188}{arXiv:1501.06188}.
+\bibitem{p4:CFV} G. Carlier, G. Friesecke and D. V\"ogler. Convex geometry of finite exchangeable laws and de Finetti style representation with universal correlated corrections. \href{https://arxiv.org/abs/2106.09101}{arXiv:2106.09101}.
+\bibitem{p4:PS} B. Pass and S. Spektor. On Khintchine type inequalities for $k$-wise independent Rademacher random variables. \href{https://arxiv.org/abs/1708.08775}{arXiv:1708.08775}.
+\end{thebibliography}
+\footnotesize\textit{Provenance.} Research prepared with OpenAI Codex for the Viramelis XI project. It uses the project seed and level-28 convention of the 28 December 2026 working notes. The author approved publication of this preprint.
+
+\end{document}

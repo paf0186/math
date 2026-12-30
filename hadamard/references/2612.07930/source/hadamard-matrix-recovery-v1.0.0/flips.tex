@@ -1,0 +1,309 @@
+\paperpart{V}{Exact recovery from hidden sign flips}
+We prove Theorem~\ref{thm:main}. Fix $0\le r_0<r_{\rm B}$. We first design the score for a single independent channel. We then give a decoder that simulates this channel to sufficient accuracy without knowing the original rate. As in Part S write $U=H/\sqrt n$, $S(X)=H\circ X$ and $\norm X_{\av}=\norm X_F/n$.
+
+\subsection{The raw iteration and its truncations}\label{raw}
+\paragraph{Which moment constants occur.}
+For a bounded multiplier the ideal polynomial calculation of Parts C and N identifies the constants in Theorem~\ref{mom} also for the \emph{uncapped} programs used here. We give the justification since normalized Frobenius errors alone cannot be composed freely. Every physical intermediate $Y$ has, with probability tending to one,
+\[
+    \norm Y_{\max}+\norm Y_{\op}/\sqrt n\le n^\delta
+\]
+for every fixed $\delta>0$. For the first term use the uniform high moments. For the second, the expected normalized trace of $(YY^\top/n)^l$ is bounded for every fixed $l$, since it is the expected cell average of
+$Y\circ\{Y(Y^\top Y/n)^{l-1}\}$, covered by Theorem~\ref{mom}. Apply Markov's inequality with $l$ sufficiently large. Constants in the norm bound can be absorbed by reducing $\delta$.
+
+Compare each step to the corresponding ideal step in Parts C and L. On ideal inputs entry and matrix polynomials have the stated formal expansion up to a negative-power error in normalized Frobenius norm with probability tending to one. Those inputs obey the same subpower norm bounds by Part C and the typed extension in N. Telescoping a fixed polynomial between raw and ideal inputs costs at most $n^{O(\delta)}$ on these events, using the maximum norm for entry multiplications and operator norm on matrix scale for matrix multiplications. Choosing $\delta$ small enough at each step preserves a negative power through any fixed finite list. Thus the empirical limits in probability agree. The high moments just proved give uniform integrability both for cell averages and normalized spectral moments (square a moment and use a higher moment). Consequently expected limits agree too. In particular the constant for an expected signed output is its formal mean. This reasoning only uses the ideal rules for the single-input spectral and scalar steps below and their moment tests.
+
+\paragraph{Fixed channel.}
+Choose rationals $0<\theta<1-2r_0$ and $0<\gamma<1$ so that
+$q=\theta^2(1-2\gamma/3)>q_{\rm B}$. The core experiment starts with independent signs of correlation $\theta$ with the truth. At each cell independently take $w=1$ with probability $1-\gamma$ and otherwise draw $w$ uniformly on $[0,1]$. Multiply the report by an independent conditional sign of mean $w$ and by $\theta w$, obtaining $X$. Then $\E S(X)=q\one$ and the entry second moment is $q$. The gauged law has a continuous part of density at least $\gamma(1-\theta)/(2\theta)$ on $[-\theta,\theta]$. Its Gaussian quantile representation, with possible flat intervals, is Lipschitz. Gaussian coordinates are for proof only. The same representation works after fixed sign changes.
+
+\paragraph{Polynomial path.}
+Start at $X/q$. Since $q>q_{\rm B}$, the comparison in Theorem~\ref{thm:channels} allows arbitrarily small limiting error. A fixed finite path of alternating odd spectral polynomials and odd-total-degree entry polynomials in the latest score and $X$ reaches a pure B input $1+\sqrt v\,c$ of mean one and variance $v\le10^{-3}$. Here $c$ is a unit combination of positive letters, as in Part R. At each spectral input the variance is at most $(1-q)/q<1$, the formal singular support on matrix scale lies in $[0,3]$, and the gauged spectral output has law $1+\sqrt s G$ independent of the original multiplier in that law. These facts use the constrained projections of Parts B and N and the finite descent in Part N, Sections 3 and 4. The finite projection problems may be solved over the rationals. In the spectral basis the Gram entries are word pairings at rational variance, and the coefficient of the positive singleton is tested by pairing with the centered input. The scalar basis uses polynomial moments of $X$ and a shifted normal at rational variance, with the linear constraint tested against the centered normal coordinate. All these inner products are rational. Discard dependent columns or solve the consistent constrained normal equations by elimination. This keeps each new variance rational.
+
+Append $t$ repetitions of the following cubic pair, fixing $t$ before taking the limit in $n$.
+\[
+ Z=2(1+v)Y-YY^\top Y/n,\quad s=v+3v^2+v^3,\qquad
+ Y_{\rm next}=\tfrac12\big((3+3s) Z-Z^{\circ3}\big).
+\]
+The scalar expansion has mean one and centered terms $-\tfrac32s(G^2-1)-\tfrac12s^{3/2}(G^3-3G)$. Thus $v_{\rm next}=\tfrac92s^2+\tfrac32s^3\le24v^2$. The untruncated final output $Y_*$ has
+\begin{equation}\label{bias}
+ \norm{\E Y_*-H}_F=O_t(n^{1/4}),\qquad
+ \limsup_n \E\norm{Y_*-H}_{\av}^2\le .024^{2^t}/24.
+\end{equation}
+
+\subsubsection{A four-pair calculation for ten percent}\label{ten}
+A separate calculation avoids the numerical threshold enclosure and the existence argument for the initial path at $r_0=.10$. Take $\theta=.799$, $\gamma=.001$, with $q=956963099/1500000000$. This leaves strict room for the splits since $.799<.8$. In each of four pairs use the mean-one minimum-variance constrained spectral polynomial through degree 13 and the constrained entry polynomial through total degree 9. Starting from $v_0=(1-q)/q\le .567459$, the following are upper bounds in millionths.
+\[
+\begin{array}{c|rrrr}
+\text{Pair}&1&2&3&4\\\hline
+10^6 s&980930&502960&220340&43858\\
+10^6 v_{\rm next}&366545&189479&42466&304
+\end{array}
+\]
+Thus the four pairs already meet the starting condition for the cubic tail. This is an average-variance calculation. The exact decoder still uses the tail, truncations, fallback and convex program.
+
+Here is the calculation in \texttt{descent.py}. The variance for a step with Gram matrix $G$, mean vector $b$ and constraint column $l$ is
+\[
+  \frac{l^\top G^{-1}l}{(b^\top G^{-1}b)(l^\top G^{-1}l)-(b^\top G^{-1}l)^2}-1
+\]
+by minimizing squared norm with the two prescribed pairings $1,0$. For the spectral step put $m_0=1$ and
+\[
+ m_k=m_{k-1}+v\!\!\sum_{\substack{2\le d\le k\\d\text{ even}}}m_{d-2}m_{k-d}.
+\]
+This is the constant coefficient for an alternating product, by leaving the initial unit or pairing the first letter to an opposite letter and contracting the intervening interval. At odd indices through 13 take $G_{ij}=m_{i+j}$, $b_i=m_i$, $l_i=m_{i+1}-m_i$ by pairing against the centered input. For the scalar step take the monomials in $(Z,W)$ of odd total degree at most 9. Here $Z=1+\sqrt{s}G_0$ for a standard normal $G_0$ independent of the gauged report $W$ with
+$\E W^k=\theta^a(1-\gamma+\gamma/(a+1))$ for $a=k+(k\bmod 2)$. Use their ordinary second moments, means and pairings with $Z-1$. Both step variances are nondecreasing in their input variance by Parts B and N, so rounding up after each minimization is valid. The actual filters are chosen at the actual formal variances. The rounded bounds are used only for verification.
+
+\subsubsection{Truncation levels}
+At level $j\ge0$ clip every spectral input to singular values at most $R_j=2^{t+j}$ on matrix scale (divide by $\sqrt n$ first), and clip each spectral output used in an entry gate to $[-R_j,R_j]$. Do not change $X$ in the entry gates. Denote the resulting final scalar output by $Y_j$. Each level is computed from the same $X$. For some integer $D_*$ independent of $t,j,n$, putting $A=D_*(t+1)^2$ gives
+\begin{equation}\label{lip}
+  \Lip(Y_j)+\sup\norm{Y_j}_{\max}\le 2^{A(j+1)} .
+\end{equation}
+Here and below Lipschitz costs use ordinary Frobenius distance in independent standard Gaussian inputs. Indeed singular clipping is Frobenius projection, the spectral polynomial costs at most its maximum absolute derivative on the clipped interval by symmetric dilation, and scalar polynomials have polynomial costs on the scalar box. There are $O(t+1)$ gates of bounded degrees with bounded coefficients, with constants allowed to depend on the initial path. The final gate is scalar.
+
+Let $J=J(n,t)$ grow so that $2^J$ is a sufficiently large fixed power of $2+\log n$, rounded up to a power of two. Except with probability smaller than every fixed inverse power of $n$, $Y_J=Y_*$ everywhere. To see this, the raw intermediate means have bounded maximum norm and operator norm $O_t(\sqrt n)$ by Theorem~\ref{mom}. Inductively truncate each previous step at a sufficiently large power of $2+\log n$ so that the preceding intermediate inputs agree with the raw ones outside a superpolynomially small event. The next polynomial, evaluated with those truncations, is polylogarithmically Lipschitz, and its mean differs negligibly from the raw mean by deterministic polynomial range bounds. Concentration for its coordinates and for bilinear tests on two $1/4$-nets of size at most $9^n$ gives both next norm bounds at a larger polylogarithmic level. In the bilinear tests use a deviation of $\sqrt n$ times the Lipschitz cost times $2+\log n$. The initial bounded input satisfies the same argument. For example, when all previous truncations use exponent $b$, and the entire list has at most $m$ polynomial gates of degree at most $d$, the next cost is at most $C_t(2+\log n)^{(b+1)(m+1)(d+1)}$. One may start at $b=2$ for the initial input and replace $b$ by $(b+1)(m+1)(d+1)+3$ after each gate. Take the maximum of the finitely many exponents. On their common event the single largest level makes no changes. The power can be chosen as an integer depending only on the gate degrees and count. In particular \eqref{bias} holds with $Y_J$ too.
+
+\begin{lemma}\label{lines}
+Increase $D_*$ if needed so $A\ge100$. Write $\Delta_j=Y_j-Y_{j-1}$ for $j\ge1$ and define for every row or column $\ell$
+\[
+ e_\ell=\frac1n\sum_{a\in\ell}\E|(Y_0-H)_a|^2,\quad
+ Q_\ell^2=\frac1n\sum_{a\in\ell}\sum_{j=1}^{J}2^{100A(j+1)}|(\Delta_j)_a|^2,\quad
+ q_\ell^2=\E Q_\ell^2 .
+\]
+For sufficiently large fixed $t$, for all sufficiently large $n$, the average of $e_\ell+q_\ell^2$ on either axis is at most $2^{-1000A}$. Simultaneously $\max_\ell |Q_\ell-q_\ell|\le n^{-1/8}$ except with superpolynomially small probability.
+\end{lemma}
+\begin{proof}
+For fixed $t,j$, compare $Y_j$ to $Y_*$ by telescoping one gate at a time with raw inputs and clipped downstream gates. The intrinsic normalized root mean square cost of clipping a spectral input and applying the polynomial tends to zero for $t\ge2$, by the limiting singular support and convergence of arbitrarily high moments. At a scalar gate the argument clipped has a limiting Gaussian law of mean one and bounded variance in the gauge. The other argument is bounded. The limiting upper bound on the intrinsic root mean square cost is $C\exp(-c4^{t+j})$ by Gaussian tails, with fixed positive $c,C$ for the entire path. The use of these laws for the clipping costs follows by the empirical ideal comparison above, truncation and uniform integrability. Downstream costs give
+\[
+ \limsup_n\big(\E\norm{Y_j-Y_*}_{\av}^2\big)^{1/2}
+ \le \exp(C'(t+1)(t+j+1)-c4^{t+j}).
+\]
+For passing to the sum, at fixed $t$ each raw intrinsic error is bounded in normalized root mean square by $C_{t,B}2^{-Bj}$ for every fixed $B$, uniformly in $n$, by higher raw entry and spectral moments and polynomial growth beyond the cutoff. This also holds for the final discrepancy by raising $B$ to absorb the downstream costs. Thus the weighted sum is dominated at fixed $t$, even if extended over all $j\ge1$. Use the triangle inequality on successive discrepancies. The terms $4^{t+j-1}$ in the exponential dominate $100A(j+1)+1001A$ uniformly in $j\ge1$ as $t$ grows, with a summable geometric majorant after extracting $2^{-1001A}$. Equation~\eqref{bias} gives the assertion for $e_\ell$ as well. Finally $Q_\ell$ is the norm of a weighted direct sum, with Lipschitz cost at most $(2+\log n)^{O_t(1)}/\sqrt n$ by \eqref{lip}. Its mean differs from $q_\ell$ by at most its standard deviation. Gaussian concentration proves the simultaneous estimate.
+\end{proof}
+
+\subsection{The geometry of feasible directions}\label{obj}
+Recall $\cK=\{A:\norm{A}_{\max}\le1,\ \norm A_{\op}\le\sqrt n\}$. In the next lemma $A$ denotes a competitor. In the truncation estimates the same letter denotes the exponent in \eqref{lip}.
+For $A\in\cK\setminus\{H\}$ define
+\[
+  d=\frac{H\circ(H-A)}{\norm{H-A}_1},\qquad
+  \cH(X)=\sup_{d}\ip{X}{d}.
+\]
+Every $d$ is a probability vector on the cells by the box constraint. Thus $\cH$ is convex, nondecreasing in each entry, and bounded in magnitude by $\norm X_{\max}$. It is also subadditive, and $\cH(X+a\one)=\cH(X)+a$ for the all-ones matrix $\one$.
+
+Let $U=H/\sqrt n$, $S(X)=H\circ X$ and
+\[
+ QX=S\big(U S(X)^\top U\big),\qquad
+ B(X)=\frac{S(X) U^\top+ U S(X)^\top}{\sqrt n}.
+\]
+The map $Q$ is a self-adjoint orthogonal involution on Frobenius space. Each of its coefficients in cell coordinates is $\pm 1/n$.
+
+\begin{lemma}\label{geom}
+Every direction satisfies $\norm d_F\le\sqrt{3/n}$. For arbitrary real arrays $X,Z$,
+\begin{equation}
+ \cH(X)\le \norm{X-Z}_{\max}+\lambda_{\max}(B(Z))+\cH(-QZ).       \label{transfer}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $C=S(d)U^\top$. Its symmetric part $(C+C^\top)/2$ is positive semidefinite, since $C$ is a positive multiple of $\sqrt n I-AU^\top$ and $\norm{AU^\top}_{\op}\le\sqrt n$. Its trace is $1/\sqrt n$. Also $S(d+Qd)U^\top=C+C^\top$, so $\norm{d+Qd}_F\le 2/\sqrt n$. Flatness and $\norm d_1=1$ give $|\ip d{Qd}|\le1/n$. Squaring the Frobenius bound now gives $2\norm d_F^2\le 6/n$.
+
+For the second assertion,
+\[
+ \ip Z{d+Qd}=\ip{S(Z)U^\top}{C+C^\top}
+  =\sqrt n\,\ip{B(Z)}{(C+C^\top)/2}\le \lambda_{\max}(B(Z)).
+\]
+Split $\ip Xd=\ip{X-Z}d+\ip Z{d+Qd}+\ip{-QZ}d$ and take the supremum.
+\end{proof}
+
+In particular $\cH$ has Frobenius Lipschitz constant at most $\sqrt{3/n}$. Below we use $\lambda_{\max}(B(Z))\le2\norm{S(Z)}_{\op}/\sqrt n$.
+\subsection{Fluctuations of a score and its transform}
+A line means a row or a column. We use Gaussian concentration and the Gaussian Poincar\'e inequality~\cite{blm}. The following estimates allow the Lipschitz bound to increase with the truncation level. They implement a sequence of clipping and redistribution steps, related to those in frame representations~\cite{lv}. All these steps belong to the proof of the margin.
+We record the constants for the two applications. Let $100\le B\le C_t(1+\log\log n)$ for fixed $C_t$ and write $\mathring V=V-\E V$.
+\begin{lemma}\label{clip}
+Suppose $\Lip(V)\le 2^{2B}$, $\norm V_F\le n2^{2B}$ surely and the mean variance on every line is at most $2^{-40B}$. Then
+$\E\cH(\pm\mathring V)<.004$ for large $n$, uniformly over $B$ in this range. Also, if $V$ has the same size and Lipschitz bounds but is supported on a fixed set of at most $2^{-16B}n^2$ cells, then $\E\cH(\pm Q\mathring V)<.004$.
+\end{lemma}
+\begin{proof}
+Let $V'$ be an independent copy and set $X_0=V-V'$. Conditional Jensen bounds the two expectations by those for the differences. The swap of the two copies absorbs either overall sign. Put
+\[
+ L=2^{2B+1},\quad\eta_0=2^{-16B},\quad\eta_l=\eta_0\,256^{-l},\quad
+ \tau_0=.001,\quad \tau_l=.001\cdot2^{-l}\quad (l\ge1).
+\]
+In the first case set $Z_0=\operatorname{sgn}(X_0)(|X_0|-\tau_0)_+$ entrywise. In the second case put $Z_0=X_0$ and start the transfer at $X_1=-QZ_0$. In both cases set
+\[
+ X_l=-QZ_{l-1},\qquad Z_l=\operatorname{sgn}(X_l)(|X_l|-\tau_l)_+
+ \quad(l\ge1).
+\]
+Stop at the first $T$ with $16^T\ge\log n$. The arrays are odd under the swap, $L$-Lipschitz and bounded in Frobenius norm by $nL$.
+
+\paragraph{Support of the iterates.}
+Let $E_l$ require that each line of $Z_l$ has at most $n\eta_l$ nonzero entries. At stage zero of the second case use the sure event of containment in the prescribed support instead. We show $\Pr(E_l^c)\le n^{-10}$ and mean activation probability at most $\eta_l$ on each line, with the latter assertion omitted at stage zero of the second case.
+
+In the first case use a ramp rising from zero at $.0005$ to one at $.001$ on the absolute difference. The average of its expectation on a line is at most $8\cdot10^6\,2^{-40B}<\eta_0/2$ by the variance assumption. Its line average has Lipschitz constant at most $2L/(\tau_0\sqrt n)$. Gaussian concentration and a union bound give the initial assertion.
+
+On $E_{l-1}$ a cell of $X_l$ has restricted Lipschitz constant $L\sqrt{2\eta_{l-1}}$. The difference of two eligible inputs to $Q$ is supported on at most $2n^2\eta_{l-1}$ cells, so this follows by flatness and Cauchy--Schwarz. Extend the scalar test to all inputs by the infimum of cones with this slope and antisymmetrize under the swap. This preserves its values on the good set and makes it centered. Hence
+\[
+ \Pr\{|(X_l)_{ik}|>\tau_l/2\}
+ \le n^{-10}+2\exp\left(-\frac{(\tau_l/2)^2}{4L^2\eta_{l-1}}\right).
+\]
+The magnitude of the exponent is at least
+\[
+ \frac{10^{-6}\,64^{l-1}}{64 L^2\eta_0}>10^5 B\,64^{l-1}.
+\]
+The probability is below $\eta_l/2$ uniformly through $T$. Apply the same ramp argument on $[\tau_l/2,\tau_l]$. The line average has Lipschitz constant at most $2L/(\tau_l\sqrt n)$. All of $L,1/\eta_l,1/\tau_l$ are at most fixed powers of $2+\log n$ times constants. Thus the concentration exponent dominates $\log n$ at every stage. At $T$ the cell exponent is at least a constant times $(\log n)^{3/2}$, giving $\Pr(Z_T\ne0)=O(n^{-8})$.
+
+\paragraph{Operator norm on the active sets.}
+For every $j<T$ at which a clip is applied, we claim
+\[
+ \norm{S(Z_j)}_{\op}\le 1.1 L\sqrt{n\eta_j}\log(1/\eta_j)
+\]
+simultaneously except on an event of probability $O(n^{-8})$.
+Fix $j$, abbreviate $D=S(Z_j)$, $\eta=\eta_j$, $\ell=\log(1/\eta)\ge82$, and $a=L\sqrt{n\eta}$. For every fixed unit vector $u$, $\E\norm{Du}^2\le a^2$. Indeed each row pairing is centered by the swap. Its squared gradient is bounded by $L^2$ times the sum of $u_k^2$ over the active positions in that row. This follows by projecting the differential onto active coordinates. Each Lipschitz component has zero gradient almost everywhere on its zero set, including for $Z_0$. Apply Gaussian Poincar\'e and sum using the column averages of the activation probabilities.
+
+Let $m=\lceil2n\eta\rceil\le2.01 n\eta$ for large $n$. We need two simultaneous bounds.
+
+\paragraph{Largest coordinates.}
+For all unit vectors on at most $m$ coordinates,
+\[
+              \norm{Du}\le 2.5a\sqrt\ell+.05\norm D_{\op}.
+\]
+Indeed take a $.05$-net on the unit sphere of each $m$-support of combined size at most $(41en/m)^m$. Each norm test is globally $L$-Lipschitz with mean at most $a$. A union bound with excess $L\sqrt{2m\log(41e^2n/m)}$ costs $e^{-m}$. The total bound on the net is at most $2.5a\sqrt\ell$ since $\log(41e^2n/m)\le\ell+5.1$. Approximating costs the remaining term.
+
+\paragraph{Signed level sets.}
+Let $s_k$ have exactly $k$ entries equal to $\pm1$, the rest zero, with $m\le k\le n$. Simultaneously for all such choices,
+\[
+ \norm{Ds_k}\le a f(k),\qquad
+ f(x)=\sqrt{x}\left(1.1+2\sqrt{\log(2e^2n/x)}\right).
+\]
+On $E_j$ the norm test at $s_k/\sqrt k$ has restricted Lipschitz constant at most $L\sqrt{2n\eta/k}$. Indeed each row of the difference has at most $2n\eta$ active coordinates. Apply Cauchy--Schwarz on each such support, then sum the squares. Extend the test to all Gaussian inputs and clip the extension to $[0,nL]$. The mean is at most $a+Ln^{-9}\le1.1a$. There are at most $(2en/k)^k$ choices, so Gaussian concentration with excess $2a\sqrt{\log(2e^2n/k)}$ costs at most $e^{-k}$ for the whole level. Charge the common excluded set once.
+
+\paragraph{Combining the bounds.}
+Order the magnitudes of a unit vector $u$ as $c_1\ge\dots\ge c_n\ge c_{n+1}=0$. Split off the excess above $c_m$, a vector of norm at most $\beta=(\sum_{i\le m}c_i^2)^{1/2}$ on at most $m$ coordinates. The remainder is exactly $\sum_{k=m}^n(c_k-c_{k+1})s_k$ with appropriate signs and nested supports. Its image has norm at most
+\[
+ a\left(c_m f(m)+\sum_{k=m+1}^n c_k(f(k)-f(k-1))\right).
+\]
+Since $\log(2e^2n/m)\le\ell+2$, we have $f(m)\le 2.4\sqrt{\ell m}$ and $0\le f'(x)\le(\sqrt{\log(2e^2n/x)}+.55)/\sqrt x$ on $[m,n]$. By Cauchy--Schwarz on unit intervals and integration with $u=\log(2e^2n/x)$,
+\[
+ \sum_{k=m+1}^n(f(k)-f(k-1))^2
+ \le\int_0^{\ell+2}(\sqrt u+.55)^2\,du\le .64\ell^2 .
+\]
+Since $c_m\le\beta/\sqrt m$, adding the two pieces gives
+\[
+ \norm{Du}\le .05\norm D_{\op}+a(4.9\sqrt\ell\,\beta+.8\ell\sqrt{1-\beta^2}).
+\]
+Now $\sqrt{4.9^2/\ell+ .64}<.95(1.1)$. Take the supremum and absorb the first term. Summing failure probabilities over the stages proves the claim since $n\eta_T$ grows faster than $\log n$.
+
+\paragraph{Total cost.}
+Apply \eqref{transfer} with $X=X_j$ and $Z=Z_j$ at each clipped stage, including $T$. On the good event the last remainder vanishes. The cost of the discarded events in expectation is $O(n^{-8}nL)=o(1)$. Using $\log(1/\eta_j)=(16B+8j)\log 2\le 16B+6j$, the spectral costs sum to at most
+\[
+ 2.2 L\sqrt{\eta_0}\sum_{l\ge0}(16B+6l)16^{-l}+o(1)<.001.
+\]
+The thresholds sum to at most $.002$, proving both bounds.
+\end{proof}
+
+\subsubsection{The main score on reliable lines}
+Let $a_\delta$ be one up to $\delta$, zero from $2\delta$ on, and linear between. Put the weight
+\[
+                 a_{2^{-60A}}(e_\ell)\,a_{2^{-30A}}(q_\ell)
+\]
+on each line and let $\Omega$ be the product of row and column weights. These weights are deterministic for now. By Lemma~\ref{lines}, on each axis at most $\beta n$ weights are below one, where $\beta=2^{-800A}$. For $\Omega\circ S(Y_0)$ the line-average variance is at most $2^{1-60A}$ by comparison to $H$, since the variance on a line is at most the mean of $|Y_0-H|^2$ there. Apply Lemma~\ref{clip} with $B=A$. For $j\ge1$ apply it to
+$2^j\Omega\circ S(\Delta_j)$ with $B=A(j+1)$. The line-average variance is at most $2^{2j+2-60A-100A(j+1)}$ on every line since positive weight implies $q_\ell<2\cdot 2^{-30A}$ and hence $q_\ell^2<2^{2-60A}$. Equation~\eqref{lip} gives both remaining hypotheses, including the scaling. By subadditivity and $\sum_{j\ge1}2^{-j}=1$,
+\begin{equation}\label{maincost}
+       \E\cH(-\Omega\circ S(\mathring Y_J))<.008.
+\end{equation}
+Although the last truncation level grows, this estimate has constant cost.
+
+\subsubsection{A fixed fallback on the discarded lines}
+At each entry add independent uniform noise on $[-a,a]$ to $X/q$, where $a^2=3(1-(1-q)/q)$. Call the result $D_0$. Its gauged entries have mean one and variance exactly one. The new component is symmetric and has a Lipschitz Gaussian representation. Let $D$ be $D_0$ projected to operator norm $100\sqrt n$. This changes nothing except with exponentially small probability. Indeed the centered entries are independent, bounded by $5$, and Hoeffding on two $1/4$-nets of size $9^n$ gives the claim with room. Use
+\[
+ P(z)=\frac{11259z-11382z^3+4503z^5-785z^7+49z^9}{1351},\qquad
+ Y=.72D+.28 P[D],\qquad E=\mathring Y ,
+\]
+where $z^{2l+1}$ acts as $D(D^\top D/n)^l$. This $Y$ has fixed Gaussian Lipschitz cost $L_f$ and deterministic Frobenius bound $C_f n$. Take $D_*$ in the definition of $A$ in \eqref{lip} large enough to dominate these fixed costs on the logarithmic scale.
+
+\begin{lemma}\label{cov}
+We have $\norm{\E Y-H}_F=O(n^{1/4})$, and in operator norm
+\[
+  \frac{\E EE^\top}{n}=V I+o(1),\qquad
+  \frac{\E E^\top E}{n}=V I+o(1),\qquad
+  \frac{\E E U^\top E}{n}=\kappa U+o(1),
+\]
+where
+\[
+ V=\frac{92821}{120625},\qquad \kappa=-\frac{8807798}{23280625},\qquad
+                 \frac{(V-\kappa)^2}{-4\kappa}<.934^2.
+\]
+\end{lemma}
+\begin{proof}
+One can drop the projection for moments because failure is exponentially rare and raw sizes are polynomial. Use the matrix word rule of Part C at variance one. In the coordinates with $H$ as unit, $D_0$ acts as $1+x_+$ with a positive primitive of squared length one. To evaluate a word, $x_\pm$ prepends its sign and also deletes the initial opposite sign when present. For the alternating powers in $P$ the constant is one after summation, the positive singleton coefficient is zero and the negative singleton coefficient is $-1$. The centered coefficients have squared sum $4327/1351$ and inner product with their reversed, sign-interchanged vector $578950/1825201$. Combining with $.72D_0$ gives the displayed $V,\kappa$. The script \texttt{check.py} performs these finite word calculations exactly.
+
+To promote the trace calculation to operator estimates, use Theorem~\ref{mom} on $Y$ and on the three raw products
+\[
+ (Y-H)(Y-H)^\top H/n,\quad H(Y-H)^\top(Y-H)/n,\quad
+               (Y-H)H^\top(Y-H)/n .
+\]
+Their signed empirical means are exactly the normalized traces giving $V,V,\kappa$ in the limit. They use only the one bounded primitive and $H$, so the ideal word comparison in Section~\ref{raw} applies. For each product the expected physical matrix differs from the indicated constant times $H$ by $O(n^{1/4})$ in Frobenius norm. Divide by $\sqrt n$ and remove the exterior orthogonal factor where appropriate. Replacing $H$ by $\E Y$ in the centering changes the scaled expectations by $O(n^{-1/2})$ in operator norm by the first estimate.
+\end{proof}
+
+\begin{lemma}\label{fall}
+For sufficiently large fixed $t$ and then sufficiently large $n$,
+$\E\cH(-(\one-\Omega)\circ S(E))<.955$.
+\end{lemma}
+\begin{proof}
+Put $P_0,P_1$ equal to the diagonal matrices of one minus the row and column weights respectively, and $P_2=UP_1U^\top$. Set
+\[
+ T=(P_0 E U^\top+U P_1 E^\top)/\sqrt n .
+\]
+Apply the transfer with no first clip, taking $X=Z=-(\one-\Omega)\circ S(E)$. The first spectral cost is at most
+$\norm{T+T^\top}_{\op}+2\norm{P_0 E P_1}_{\op}/\sqrt n$ by expanding the union weight. The transformed remainder has expected cost below $.004$ by Lemma~\ref{clip}, second assertion, with $B=A$, since its pre-transform support fraction is at most $2\beta$. By Lemma~\ref{cov},
+\[
+ \E TT^\top=V(P_0^2+P_2^2)+\kappa(P_0P_2+P_2P_0)+o_{\op}(1)
+ \preceq (V-\kappa)(P_0+P_2)+\kappa(P_0+P_2)^2+o(1)I .
+\]
+Both matrices are positive contractions. The scalar quadratic is at most $.934^2$ on the whole real line.
+
+Let $\Pi$ be projection onto the sum of their ranges, of dimension at most $2\beta n$. For each unit $z$ there, $\E\norm{T^\top z}\le .934+o(1)$, with Lipschitz cost at most $2L_f/\sqrt n$. A $.005$-net gives $\norm T_{\op}\le(.934+.002)/.995$ with exponentially small failure. On $1/4$-nets, centered bilinear tests give $\norm{\Pi T\Pi}_{\op}\le.001$ and $\norm{P_0 E P_1}_{\op}/\sqrt n\le.001$, using coordinate supports for the latter. For example take $t$ so large that $4\beta\log401<.0004^2/(8L_f^2)$. The range of $T$ lies in the range of $\Pi$, so the off-diagonal blocks of $T+T^\top$ together have norm at most $\norm T_{\op}$, and the remaining block costs at most $.002$. Polynomial ranges make excluded events negligible. The total is bounded by $(.934+.002)/.995+.004+.004+o(1)<.955$.
+\end{proof}
+
+\paragraph{Margin.}
+Take the physical score $C=\Omega\circ Y_J+(\one-\Omega)\circ Y$. The estimate \eqref{bias} for $Y_J$ and Lemma~\ref{cov} imply $\norm{\E C-H}_F=O_t(n^{1/4})$. Its entire bias costs $O_t(n^{-1/4})$ by the direction bound. Using \eqref{maincost} and Lemma~\ref{fall},
+\[
+                 \E\cH(-S(C))\le-1+.008+.955+o(1).
+\]
+The functional on Gaussian inputs costs at most $(2+\log n)^{O_t(1)}/\sqrt n$. The expectation is at most $-.037+o(1)$. Gaussian concentration therefore gives, except on an event of probability smaller than every inverse polynomial,
+\begin{equation}\label{gap}
+               \ip C{H-M}\ge .025\norm{H-M}_1\qquad(M\in\cK).
+\end{equation}
+
+\subsection{Implementation, unknown rates and counts}\label{implementation}
+\paragraph{Two splits.}
+Splitting one observation into an estimation part and a validation part is the idea of data fission~\cite{fission} and data thinning~\cite{thinning}. For a Bernoulli observation, Leiner et al.~\cite[Proposition~10]{fission} release a randomly flipped copy and then the observation itself, and data thinning does not apply~\cite[Remark~5]{thinning}. We route one sign to one of two destinations, supplying a fresh fair sign to the other. We will use conditional independence across cells.
+
+Initially suppose the flip law is independent, with true sign correlation $\nu\ge1-2r_0$. Use a dyadic $\rho$ of order $1/\log(n+2)$, for example the reciprocal of the least power of two at least $\lceil\log_2(n+2)\rceil$. At each cell pass its sign to training and an independent fair sign to validation, interchanging the two destinations with probability $\rho$. Hide the selector. Save the first validation signs, never using them in candidate generation. For each $l=0,\ldots,n^2$ multiply the first training signs by independent signs of mean $l/n^2$, then split once more in the same way to get $T_1,V_1$. Use $T_1$ as reports for the core. All randomizations use independent cells.
+
+For all large orders the grid point nearest $\theta/((1-\rho)^2\nu)$ is available. In that designated trial the correlation entering the second split is $\nu'=\theta/(1-\rho)+O(n^{-2})$, and the correlation of $T_1$ is $\theta+O(n^{-2})$. Its entire product likelihood ratio relative to the fixed core is bounded by $(1+C_\theta/n^2)^{n^2}=O_\theta(1)$. All small failure estimates for training and its private randomizations therefore transfer with the same fixed-core deterministic weights. No rate of convergence in a varying channel is needed.
+
+\paragraph{Observable weights.}
+Compute $Q_\ell$ directly. Estimate $e_\ell$ by the line average of $Y_0^{\circ2}+\one-2Y_0\circ Z_{\rm obs}$, where
+\[
+       Z_{\rm obs}=\theta T_1+
+             (1-\theta^2)\frac{V_1}{\rho\,\theta/(1-\rho)} .
+\]
+Indeed at a cell with true sign $h$ the conditional mean of the validation sign given training sign $u$ is $\rho\nu'h/(1+(1-\rho)\nu'hu)$, by the split probabilities. Thus the conditional mean of the displayed estimate of a sign is $h+O(n^{-2})$, uniformly. The cells are conditionally independent given training and the private randomness, with magnitude $O_\theta(\log n)$. Conditional Hoeffding makes the line estimates close to the realized losses. Those losses concentrate at their fixed-core expectations by Gaussian concentration and the likelihood bound, since \eqref{lip} makes each line loss $O_t(n^{-1/2})$-Lipschitz. Together with Lemma~\ref{lines} the errors are $O_t(n^{-1/8})$ simultaneously outside superpolynomially small failure. The ramps have fixed slopes. By \eqref{lip} and the fixed Lipschitz cost and bounded entry means of the fallback, the maximum score perturbation is $o(1)$, as the fallback maximum is $O_t(\log n)$ on such events. Use the actual computed weights throughout the score.
+
+\paragraph{Optimization and selection.}
+Cap the final coefficients at $n^2$ in absolute value, eventually inactive in the designated trial on the preceding events. Maximize the score pairing on $\cK$ to additive error $.0002$ with feasible rational output.
+
+For the polynomial bit-time claim, minimize $-\ip CA$ using the rational semidefinite lift
+\[
+ \mathcal X(A)=\operatorname{diag}\left(
+       \begin{pmatrix}nI&A\\A^\top&I\end{pmatrix},
+       (1+A_{ij})_{ij},(1-A_{ij})_{ij}\right)\succeq 0 ,
+\]
+where the scalar entries are individual diagonal blocks. The first block implements the operator constraint by the Schur complement. This affine subspace is specified by polynomially many rational equalities. The rational point $\mathcal X(0)$ is positive definite. Distances in the lift are twice the original Frobenius distances, so in the affine subspace an inner radius of one and an outer radius of $2n$ about this point suffice. Each upper-triangular coordinate other than one free copy of each $A_{ij}$ can be defined by one independent equality. The rational cost matrix $-(\mathcal X(C)-\mathcal X(0))/4$ gives the desired objective by the polarization identity. Capping bounds the objective range by $2n^4$. With relative range tolerance $.0001/n^4$, the rational SDP theorem of de Klerk and Vallentin~\cite[Theorem 7.1]{dkv} gives a feasible rational point in polynomial bit time with the required additive error.
+
+Even after reducing \eqref{gap} to $.01$, the absolute entry errors sum to at most $.02$. Round by sign and keep only sign Hadamards, verifying the identities exactly. Select a retained candidate of maximum agreement with the first validation signs, defaulting arbitrarily if necessary. Conditional on first training signs and downstream randomness, these validation signs are independent with signed means at least $\rho\nu/2$. If a different Hadamard matrix disagrees on $m$ cells, its normalized direction has Frobenius norm $1/\sqrt m$. Lemma~\ref{geom} gives $m\ge n/3$. Apply Hoeffding on the disagreement set of each competitor. Conditional on a list containing $H$, the error probability is at most the list length times $\exp(-n\rho^2\nu^2/24)$.
+
+\paragraph{Bit costs.}
+For a fixed prescription take a dyadic mesh at most $n^{-100}$ for uniforms and scalar rounding. Mixture and sign decisions can be coupled to the ideal ones by common uniforms with probability of any mismatch $O_t(n^{-80})$ even across the grid. On agreement entry errors are $O_t(n^{-100})$, using bisection for square roots. Round after each rational polynomial gate, first using exact arithmetic. All levels are evaluated separately. Their radii and derivative bounds are polylogarithmic and their depths are fixed. Each input to singular clipping has operator norm below $n^3$ eventually, even allowing small rounding errors, by the scalar caps and input bounds. On $[-n^3,n^3]$ use the Bernstein polynomial for the odd clipping function on the symmetric dilation. Choose the sampled values in opposite pairs so that the polynomial is odd. After affine rescaling, its value is the mean of the sampled clipping function at a binomial grid point. The function is $1$-Lipschitz and the grid point has standard deviation at most $n^3$ divided by the square root of the degree. Degree $n^{100}$ gives scalar error at most $n^{-47}$ by the binomial variance bound. Dyadic odd samples to precision $n^{-100}$ suffice. Exact rational evaluation before rounding costs polynomially many bit operations by common denominators. The Frobenius error per projection is $O(n^{-46})$. Propagation through the clipped polynomials on slightly enlarged intervals costs polylogarithmic factors only. This is also true for the weighted direct sums, norms, line losses and interpolations. Thus the numerical errors cost $o(1)$ in maximum score in the designated trial.
+
+For one algorithm independent of $r_0$, use the common first split above. Enumerate finite binary descriptions of rational channels, polynomial lists and integer parameters $t,A$ and the exponent defining $J$ in length order, trying at most the first $n$ descriptions with the entire grid. Only fixed descriptions eventually need succeed. One explicit way to ensure a common polynomial time bound is to skip lists of more than $n$ terms or gates, powers above $n$, parameters or rational bit lengths above $n$, and levels $J>n$. Encode exponents literally or check them before expansion. Use the prescribed fixed meshes, rounding at each gate. Guard numerical magnitudes before projections as above and skip any trial exceeding $n^{300}$ bits in any rational arithmetic operand before optimization. Every fixed valid prescription eventually fits in the designated trial. Indeed the rounded gate inputs have $O_t(\log n)$ bits, and powers in one Bernstein evaluation with common denominators require $O_t(n^{100}\log n)$ bits. Polynomial gates of fixed degree use $O_t(\log n)$ bits before rounding. Weighted sums use only $O_t(\log n)$ bits with the common mesh, or $O_t((\log n)^2)$ with separate denominators. Cap and round the score before the common polynomial-time optimization. Invalid descriptions or failed checks can be discarded. All lists use only first training data and private randomness, so validation still applies to at most $n(n^2+1)$ candidates. This is an existence construction, with no useful assertion about feasible computational scale.
+
+The independent-model failure probability is $O_{r_0}(n^{-6})$ uniformly. For a prescribed count $k\le r_0n^2$, the independent law at probability $k/n^2$ has mass at least $1/(n^2+1)$ at its mode $k$. Conditioning yields the uniform-count assertion and proves Theorem~\ref{thm:main}.

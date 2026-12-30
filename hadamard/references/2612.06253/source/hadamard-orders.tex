@@ -1,0 +1,1271 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{inkblue}{RGB}{24,65,103}
+\usepackage[colorlinks=true,allcolors=inkblue,bookmarksnumbered,
+  pdftitle={An iterated logarithm bound for ordinary and symmetric Hadamard orders},
+  pdfauthor={Caden Young},
+  pdfkeywords={Hadamard matrices, symmetric Hadamard matrices, complementary sequences, circle method}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\cost}{\mathcal P}
+\newcommand{\T}{\mathsf T}
+\newcommand{\sym}{\tau_{\mathrm{sym}}}
+\newcommand{\step}[1]{\par\smallskip\noindent\emph{#1}\enspace}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\widowpenalty=6000
+\clubpenalty=6000
+\title[Ordinary and symmetric Hadamard orders]{An iterated logarithm bound for\\ ordinary and symmetric Hadamard orders}
+\author{Caden Young}
+\date{}
+
+\begin{document}
+\begin{abstract}
+We prove that for every positive odd integer $q$ there is a symmetric
+Hadamard matrix of order $2^e q$ with $e\le 3\log^*q+O(1)$. Here
+$\log^*q$ counts the binary logarithms needed to reach a value at most
+two. In particular, the gap from $x$ to the next symmetric Hadamard
+order is $O(8^{\log^*x})$. For each $n$ we construct a packet in the
+sense of Kolpakov of length $n$ and width $O(8^{\log^*n})$. We first
+construct many lengths at small width and then use the circle method
+to write the prescribed length as a sum of three products and a
+correction of bounded width.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A Hadamard matrix of order $n$ is a matrix $H\in\{-1,1\}^{n\times n}$
+such that $H^\T H=nI_n$. Given an odd integer $q\ge1$, how many times
+must we double $q$ to obtain a Hadamard order? Write $\tau(q)$ for
+the least $e\ge0$ for which there is a Hadamard matrix of order
+$2^e q$, and $\sym(q)$ for the corresponding minimum if we require
+$H=H^\T$. Tensoring with
+$H_2=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$
+doubles the order and preserves symmetry. The Hadamard conjecture
+would give $\tau(q)\le2$ for every odd $q$.
+
+Write $\ell(x)=\log^*x$ for the number of binary logarithms needed
+to bring $x>0$ down to two or less. We prove the following.
+
+\begin{theorem}\label{thm}
+There is an absolute constant $C$ such that for every odd $q\ge1$,
+\[
+               \tau(q)\le\sym(q)\le 3\ell(q)+C .
+\]
+\end{theorem}
+
+Our main interest is the linear dependence on $\log^*q$. We expect
+that the coefficient $3$ can be improved. We have not optimized the
+additive constant.
+
+\begin{corollary}\label{cor:gaps}
+For every sufficiently large real $x$, some symmetric Hadamard order
+$h$ satisfies $0<h-x\ll 8^{\ell(x)}$. In fact $[x,2x]$ contains
+$\gg x/8^{\ell(x)}$ distinct symmetric Hadamard orders.
+\end{corollary}
+
+\begin{proof}
+Put $D=2^{\lceil 3\ell(2x)+C\rceil}$. Every multiple of $D$ in
+$[x,2x]$ is such an order, by applying Theorem~\ref{thm} to its odd
+part and doubling. Since $2x\le 2^x$ for $x\ge2$, we have
+$D\ll 8^{\ell(x)}=o(x)$. Take the first multiple strictly above $x$
+and count the multiples in the interval.
+\end{proof}
+
+Seberry Wallis~\cite{Wallis} proved that $\tau(q)$ is finite for
+every positive odd $q$. See also Jensen~\cite{Jensen} concerning
+the quantitative bound in that paper.
+Du and Jiang~\cite{DuJiang} constructed ordinary Hadamard matrices
+with exponent $6\lfloor(\log q)/40\rfloor+10$ using complementary
+sequences. For symmetric matrices Verma~\cite{Verma} gives the
+explicit upper bound $2w+1$, where $w$ counts the ones in the binary
+expansion of $(q-1)/2$.
+
+Using polynomial matrices called \emph{packets},
+Kolpakov~\cite[Theorem~1 and Corollary~7]{K} gives $\tau(q)=O(3^{\ell(q)})$ and
+$\sym(q)\le 2^{O(3^{\ell(q)})}$. Kline~\cite[Theorem~1]{Kline}
+obtains $\tau(q)=O(2^{\ell(q)})$ assuming the generalized Riemann
+hypothesis for Dirichlet $L$-functions. Volume~II of
+\cite{Siora} proposes the same ordinary bound without that
+hypothesis. Volume~VI gives a direct passage from packets to
+symmetric matrices. We include the algebraic proof of that
+transfer in Section~\ref{sec:sym} and use no analytic estimate from
+these works.
+
+\subsection{The cost of a sum}
+A packet has a length and a width. A packet of length $a$ and width
+$k$ gives a Hadamard matrix of order $ka$. Two packets of lengths $a,b$
+and width $k$ give a packet of length $2ab$ at width $k$, while
+the usual construction of length $2a+b$ has width $2k^2$. Thus
+each time we express an integer as a sum of three products, we
+may have to triple the logarithm of the width. The lower bound
+in \cite[Section~5]{Kline} applies to recursive decompositions
+that charge for each summand in this way.
+
+We begin by asking how many lengths we can realize at a given width.
+For a suitable class of packets we can pass from length $a$ to
+length $4a+1$ at twice the width and stay in the same class. Between
+successive applications of this operation we can take arbitrarily
+many products at no further increase in width.
+
+To prescribe the length we use three summands, each contributing at
+most $\ell(q)+O(1)$ to the logarithm of the width. The products
+introduce powers of two, so we must also match the low binary digits
+of $q$. We arrange for the third summand to do both jobs. This is
+where the coefficient three enters the proof.
+
+Throughout, $\log$ denotes the binary logarithm and $\ln$ the natural
+logarithm. We write $F\ll G$ for $F=O(G)$.
+
+\section{Packets and the two matrix constructions}\label{sec:algebra}
+
+For a polynomial matrix $V$ put $V^*(z)=V(z^{-1})^{\T}$.
+Split the indices of a $k$-by-$k$ matrix into two equal color classes,
+where $k\ge2$ is a power of two. A \emph{packet} of length $a$ and width
+$k$ is a real polynomial matrix
+\[
+    V(z)=\sum_{i=0}^{a-1}V_i z^i,\qquad V^*V=2aI_k,
+\]
+in which each of the four color blocks $V_i^{\alpha\beta}$ is a
+signed permutation matrix. Thus each row and column contains one sign
+of each color and zeros elsewhere. The polynomial identity encodes
+orthogonality at every nonzero shift, since the coefficient of $z^h$
+for $1\le h<a$ is $\sum_{i=0}^{a-1-h}V_i^\T V_{i+h}=0$.
+It also gives $VV^*=2aI_k$
+by inversion over $\R(z)$.
+
+\begin{theorem}[Exact lengths]\label{thm:exact}
+There is an absolute constant $C_1$ such that for every integer
+$n\ge1$ there is a packet of length exactly $n$ and width $2^w$ with
+\[
+                            w\le 3\ell(n)+C_1 .
+\]
+\end{theorem}
+
+We first explain how this statement implies Theorem~\ref{thm}.
+The proof of Theorem~\ref{thm:exact} begins in Section~\ref{sec:short}.
+
+\subsection{The ordinary operations}
+
+We recall Kolpakov's constructions~\cite[Lemmas 4 and 5]{K}. The matrix $H_2$ is
+a length-one packet. Direct sums of copies raise the width to any
+larger power of two. We can match the colorings by permuting indices.
+
+\step{Conversion to a Hadamard matrix.}
+Let $D$ be the direct sum of two Walsh matrices of order $k/2$, one
+on each color. A Walsh matrix of order $2^j$ is $H_2^{\otimes j}$,
+with order one allowed. Every coefficient $B_i$ of $B=VD$ has all
+entries $\pm1$, since the two selected rows of $D$ have disjoint
+supports covering all columns. Also $B^*B=kaI_k$. If $S$ is the cyclic
+shift of order $a$, then
+\[
+                   \sum_{i=0}^{a-1} B_i\otimes S^i
+\]
+is a sign matrix because the $S^i$ partition the positions of an
+$a$-by-$a$ matrix. Its Gram matrix is $kaI_{ka}$ since $S^\T=S^{-1}$.
+
+\step{Product.}
+Write $D(z)=\operatorname{diag}(1,z)$ on the color bit, with identity
+on the other indices. Given packets $V,U$ of lengths $a,b$ at a common
+width, form
+\[
+                         V(z^{2b})D(z^b)U(z).
+\]
+Its Gram matrix is $4abI$. Every degree occurs uniquely as
+$2bi+bc+j$ with $0\le i<a$, $c\in\{0,1\}$, $0\le j<b$.
+The block of colors $\alpha,\beta$ there is
+$V_i^{\alpha c}U_j^{c\beta}$, a signed permutation. This proves the
+product rule. Taking $b=1$ doubles the length at fixed width.
+
+\step{Insertion.}
+Now allow widths $k,l$ respectively. Put $n=2a+b$, let $C$ be a
+length-one packet at width $k$, and define
+\[
+ A=(C D(z^{a+b})V(z))\otimes I_l,\qquad B=I_k\otimes z^aU(z),
+ \qquad M^\#=z^{n-1}M^*.
+\]
+The matrix
+\[
+                  \begin{pmatrix}A&B\\-B^\#&A^\#\end{pmatrix}
+\]
+has Gram matrix $(4a+2b)I$. The cross terms vanish because the two
+tensor factors commute even after taking adjoints. At degrees
+$0,\ldots,a-1$ and $a+b,\ldots,n-1$ only the diagonal blocks occur,
+with the same intermediate-color selection as in the product.
+The off-diagonal blocks fill the intervening $b$ degrees. Color an
+index by the sum modulo two of its two tensor colors, ignoring the
+outer block bit. At every degree the active factor supplies exactly
+one sign of each color in each row and column. This gives length $2a+b$
+at width $2kl$.
+
+We call $\log k$ the \emph{log-width} of a packet of width $k$.
+The operations $a\mapsto2a$ and $a\mapsto2a+1$ now give an exact
+packet for every positive integer of $d$ bits at log-width at most
+$2d+1$ by reading the binary expansion from the leading bit.
+
+\subsection{The symmetric construction}\label{sec:sym}
+
+\begin{lemma}[{\cite[Vol.~VI, Theorem~A]{Siora}}]\label{lem:sym}
+A packet of length $a$ and width $k$ gives a symmetric Hadamard matrix
+of order $8k(2a+1)$.
+\end{lemma}
+
+\begin{proof}
+We give the transfer in block form. The aim is to place a sign
+polynomial on the $a$ positive shifts of a cycle of length $2a+1$,
+its adjoint on the negative shifts, and a symmetric sign matrix at
+zero. To control the square, we arrange that the polynomial squares
+to zero and anticommutes with the constant matrix.
+
+\step{Two ways to fill the zeros.}
+Let $V$ be the packet, $W=H_2^{\otimes\log(k/2)}$ the Walsh matrix
+of order $k/2$, and $d=2k$. Set
+\[
+ U=I_2\otimes V,\qquad T=H_2\otimes I_k,\qquad
+ Z=\operatorname{diag}(I_k,-I_k).
+\]
+Order the indices by copy, color, then position within the color
+class. Define
+\[
+ D=\begin{pmatrix}
+ 1&0&0&1\\
+ 0&1&1&0\\
+ 0&1&-1&0\\
+ 1&0&0&-1
+ \end{pmatrix}\otimes W,\qquad
+ G=DT,\qquad H=ZG.
+\]
+Then $D^\T=D$, $D^2=kI_d$, and $GG^\T=HH^\T=dI_d$.
+Indeed
+\[
+ H=\begin{pmatrix}
+ 1&1&1&-1\\
+ 1&1&-1&1\\
+ 1&-1&-1&-1\\
+ -1&1&-1&-1
+ \end{pmatrix}\otimes W,
+\]
+so $H$ is symmetric and both $G$ and $H$ are sign matrices.
+
+Put $A=UD$ and $B=ZDU$. In each coefficient of $U$ the two
+nonzeros of a row belong to the same copy and have different colors.
+The corresponding rows of $D$ have complementary supports. The
+column condition gives the analogous assertion for left multiplication.
+Thus every coefficient of $A$ and of $B$ is a sign matrix.
+Both satisfy $AA^*=BB^*=adI_d$. Since $T$ acts only on the copy
+index, $TU=UT$, and hence
+\[
+      HAG=ZDTUD^2T=dZDU=dB.
+\]
+In particular $HA=BG^\T$ and $HB=AG$.
+
+\step{A square-zero polynomial.}
+Define the $2d$-by-$2d$ matrices
+\[
+ M=\begin{pmatrix}H&0\\0&-H\end{pmatrix},\qquad
+ R=\begin{pmatrix}0&G\\G^\T&0\end{pmatrix},\qquad
+ P=\begin{pmatrix} A&-B\\ A&B\end{pmatrix}.
+\]
+The preceding identities give $MP=-PR$ and
+$PP^*=P^*P=2adI_{2d}$. Also $M^2=R^2=dI_{2d}$.
+Now set
+\[
+ E=\begin{pmatrix}M+R&R-M\\R-M&M+R\end{pmatrix},
+ \qquad
+ Y=\begin{pmatrix}P&P\\-P&-P\end{pmatrix}.
+\]
+The supports of $M$ and $R$ partition the square, so $E$ is a
+symmetric sign matrix and every coefficient of $Y$ is a sign matrix.
+In the orthonormal coordinates $(x+y,x-y)/\sqrt2$, these two matrices
+become
+\[
+ \begin{pmatrix}2R&0\\0&2M\end{pmatrix},
+ \qquad
+ \begin{pmatrix}0&0\\2P&0\end{pmatrix}.
+\]
+It follows that
+\[
+ E^2=4dI,\qquad EY+YE=0,\qquad Y^2=0,\qquad
+ YY^*+Y^*Y=8adI .
+\]
+
+\step{Closing the cycle.}
+The Laurent polynomial $S=E+zY+(zY)^*$ satisfies $S^*=S$ and
+$S^2=4d(2a+1)I$. Modulo $z^{2a+1}-1$ the three terms occupy,
+respectively, the degrees $0$, $1,\ldots,a$ and $a+1,\ldots,2a$.
+Substitute the cyclic shift of order $2a+1$ for $z$. Its transpose
+is its inverse, and its powers partition the square. The result is a
+symmetric sign matrix of the required order.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm} from Theorem~\ref{thm:exact}]
+Taking $n=q$ in Theorem~\ref{thm:exact} and using the ordinary
+conversion gives $\tau(q)\le 3\ell(q)+C_1$. For $q>1$, take instead
+$n=(q-1)/2$. Lemma~\ref{lem:sym} gives a symmetric Hadamard matrix of
+order $2^{w+3}q$, where $w\le 3\ell((q-1)/2)+C_1$. Since $\ell$ is
+nondecreasing, this proves the assertion with $C=C_1+3$. For $q=1$
+use the one-entry matrix.
+\end{proof}
+
+\section{Reducing exact length to two arithmetic lemmas}\label{sec:short}
+
+The product of $j$ packets of lengths $a_1,\ldots,a_j$ at a common
+width has length $2^{j-1}a_1\cdots a_j$. We keep track of these
+extra powers of two separately from the width.
+
+For integers $x,w\ge1$ and $e\ge0$, write $x\in\cost(w,e)$ if there
+is a packet of width $2^w$ and length $2^e x$. We call $e$ the
+\emph{excess}. Either $w$ or $e$ may be increased
+by the operations in Section~\ref{sec:algebra}. If $x\in\cost(u,e)$
+and $y\in\cost(v,f)$, the product and insertion rules give
+\begin{align*}
+ xy&\in\cost(\max\{u,v\},e+f+1),\\
+ 2x+y&\in\cost(u+v+1,e)\qquad\text{when } e=f.
+\end{align*}
+Consequently a sum of $h$ terms has log-width at most
+$\sum_i w_i+h-1$ and excess at most $1+\max_i e_i$. In fact we
+can equalize the excesses, double the first length and successively
+insert each remaining length around the previous result. We will
+also use the following two special cases of insertion.
+\begin{equation}\label{eq:shift}
+ x\in\cost(w,e),\quad j\ge1
+ \quad\Longrightarrow\quad
+ \begin{cases}
+  1+2^j x\in\cost(w+2,e),\\
+  1+2^j x\in\cost(w+2,0)&\text{if }e<j .
+ \end{cases}
+\end{equation}
+For the first assertion use exterior length $2^{e+j-1}x$ and central
+length $2^e$. For the second,
+double to length $2^{j-1}x$ and use central length one.
+
+To simplify the notation, $x\in\cost(W(t),e)$ means that some
+log-width $w\le\ell(t)+O(1)$ works with excess at most $e$.
+We use $W(t)$ only in upper bounds. The additive constants are uniform
+in the size parameters and may change from line to line.
+Set $\bits(n)=1+\lfloor\log n\rfloor$ and $\eps=10^{-14}$.
+
+The first lemma gives a small representative of an odd residue
+modulo a power of two. The second uses this representative as a
+coefficient in an additive representation.
+
+\begin{lemma}[Matching the low bits]\label{lem:low}
+For every odd $q$ and integer $r\ge1$ there is a positive integer
+$b\in\cost(W(r),O(1))$ such that
+\[
+ b\equiv q\pmod{2^r},\qquad
+ b\le 2^{20002r},\qquad \sum_{p\mid b}p^{-0.65}=O(1),
+\]
+where $p$ runs over distinct primes.
+\end{lemma}
+
+\begin{lemma}[Three summands]\label{lem:three}
+Fix $C_0>0$. Let $m$ be a sufficiently large integer, choose a power of two $N$
+with $16\le m/N<32$, and put $X=N^{1/4}$. For every integer
+$1\le b\le X^{0.001}$ with $\sum_{p\mid b}p^{-0.65}\le C_0$, we can write
+\[
+                 m=Z_1+Z_2+bZ_3+K.
+\]
+Here $K\in\cost(O(1),0)$, and for $t=\bits(m)$ we have
+$Z_i\in\cost(W(t),e_i)$ with $e_i\le 8\eps t+o(t)$.
+The bounds are uniform for fixed $C_0$.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact} assuming Lemmas~\ref{lem:low} and~\ref{lem:three}]
+First take an odd $q$ with $s=\bits(q)$ large. Put $r=\lfloor s/10^9\rfloor$.
+Choose $b$ by Lemma~\ref{lem:low}. Then $b<q$ and
+$m=(q-b)/2^r$ has $s-r+O(1)$ bits. Take $C_0$ to be an absolute
+upper bound for the prime sum in Lemma~\ref{lem:low}. With $X$ as in
+Lemma~\ref{lem:three}, we have
+\[
+ \log X=(s-r)/4+O(1),\qquad
+ \log b\le 20002r<0.001\log X.
+\]
+Applying that lemma and collecting the two occurrences of $b$ gives
+\begin{equation}\label{eq:identity}
+ q=2^r Z_1+2^r Z_2+b(1+2^r Z_3)+2^r K.
+\end{equation}
+Since $8\eps<10^{-9}$, each $e_i<r$ for large $s$. Thus we can double
+to the exact lengths $2^r Z_1$, $2^r Z_2$ and $2^{r-1}Z_3$.
+Inserting the last around a packet of length one gives $1+2^rZ_3$
+exactly at log-width $W(s)$. Multiplication by $b$ keeps this
+log-width and adds only bounded excess. The point of
+\eqref{eq:identity} is that $b$ and $1+2^rZ_3$ share a common width.
+
+The last term $2^r K$ in \eqref{eq:identity} has bounded log-width.
+The sum rule gives $q\in\cost(3\ell(s)+O(1),O(1))$. Since
+$s\le q$, the log-width here is at most $3\ell(q)+O(1)$.
+
+\step{Removing the bounded excess.}
+By binary expansion we may cover the finitely many small odd inputs
+at bounded width. Doubling the length extends the result to even
+inputs. Thus for some fixed integer $E\ge0$ and every $x\ge1$ we can
+form the length $2^E x$ at log-width at most $3\ell(x)+O(1)$.
+For the desired exact length $n$ write
+\[
+            n=2^{E+1}x+y,\qquad x\ge0,\quad 1\le y\le2^{E+1}.
+\]
+The finitely many possibilities for $y$ have exact packets at bounded
+width. If $x>0$, insert length $2^E x$ around length $y$. The
+result has length $n$ and log-width at most $3\ell(n)+O(1)$.
+If $x=0$, the packet for $y$ suffices.
+\end{proof}
+
+Section~\ref{sec:supply} builds a distribution on attainable integers
+in which no single value has much probability. Section~\ref{sec:joint}
+then controls both the residue and the size of a random integer.
+We use this twice, first to match binary digits in
+Section~\ref{sec:low}, then to count representations of $m$ in
+Sections~\ref{sec:fourier} and~\ref{sec:three}. The condition on
+the prime divisors of $b$ bounds the contribution of denominators
+sharing factors with $b$ in the last counting step.
+
+\section{Many attainable integers at small width}\label{sec:supply}
+
+\subsection{A reusable insertion at twice the width}
+
+Doubling a length $a$ and inserting it around a packet of length one
+gives length $4a+1$ at four times the width. We can reduce this
+factor to two by keeping track of a pairing within each color.
+For $k\ge4$, label indices $(b,p,r)$ with two bits $b,p$ and
+$1\le r\le k/4$. The color is $b$. Call a packet \emph{paired} if
+each color block permutes the pairs indexed by $r$, acting within
+each pair by a signed permutation of the bit $p$. Two direct copies
+of any packet are paired by using the copy bit for $p$. Further
+copies preserve pairing. So does the product, by the block formula above.
+
+\begin{lemma}\label{lem:paired}
+A paired packet of length $a$ and width $k$ gives a paired packet
+of length $4a+1$ and width $2k$.
+\end{lemma}
+
+\begin{proof}
+Write $H_b,H_p$ for $H_2$ acting on the indicated bit and put $C=H_p$.
+For this proof set $M^\#=z^{4a}M^*$. Define
+\[
+ E=H_b D(z^{2a+1})V(z^2)D(z)H_b,\qquad
+ F=\tfrac12 CE^\# C,\qquad
+ Z=\begin{pmatrix}E&z^{2a}C\\-z^{2a}C&F\end{pmatrix}.
+\]
+Since $H_b^2=C^2=2I$ and $D^*D=I$, we have
+$E^*E=EE^*=F^*F=8aI$. The off-diagonal Gram block is
+$z^{2a}E^*C-z^{-2a}CF=0$, so $Z^*Z=2(4a+1)I$.
+
+Let $u_\alpha$ be column $\alpha$ of $H_2$. At degree
+$(2a+1)\alpha+2i+\beta$ the coefficient of $E$ is
+\[
+            (u_\alpha u_\beta^{\T})\otimes V_i^{\alpha\beta}.
+\]
+These degrees cover $0,\ldots,4a$ exactly once except for the midpoint
+$2a$. For every $2$-by-$2$ signed permutation matrix $T$, $H_2TH_2/2$ is
+again a signed permutation. Indeed, conjugation by $H_2/\sqrt2$
+interchanges the swap and $\operatorname{diag}(1,-1)$, which generate
+all such $T$. Applying this on each pair proves integrality for $F$,
+with the same form of support as in $E$.
+
+Let $t$ be the outer block bit of $Z$. Relabel both axes by
+\[
+             (t,b,p,r)\longmapsto (b\oplus p,\ p,\ (t,r)),
+\]
+where $\oplus$ is addition modulo two. Fix new colors $c,c'$.
+Away from the midpoint, $(t,r)$ determines a unique pair $(t,r')$,
+the old signed permutation selects $p'$ from $p$, and
+$b'=c'\oplus p'$ is forced. At the midpoint, $t$ flips and $b,r$
+stay fixed. The two possible $p'$ occur in $C$, and exactly one
+satisfies $p'=p\oplus c\oplus c'$. Thus every new color block
+permutes pairs as required.
+\end{proof}
+
+\subsection{A distribution on attainable lengths}
+
+For example, two copies of $H_2$ give a paired packet of length one
+and width four. Two applications of Lemma~\ref{lem:paired} give
+lengths $5$ and $21$ at widths $8$ and $16$. Multiplying two packets
+of length $5$ gives length $50$ at width $8$, so the same lemma
+also gives length $201$ at width $16$.
+
+For an integer-valued random variable $Y$, its largest atom is
+$\max_y\Pr(Y=y)$. A small largest atom guarantees many distinct
+possible values. We will need this even after multiplying a large
+number of independent factors.
+
+\begin{lemma}\label{lem:supply}
+For all integers $1\le s\le t$ there is a random
+integer $Y$ in $[1,2^s]$ such that
+\[
+ \max_y\Pr(Y=y)\le 2^{-(1-\eps)s}.
+\]
+Every value in its support has a paired packet of log-width at most
+$W(t)$ and excess at most $\eps s$.
+\end{lemma}
+
+\begin{proof}
+Use the uniform law on $\{1,\ldots,2^s\}$ for each $s$ up to a sufficiently large fixed
+threshold $T_0$. A common finite width suffices for exact paired
+packets by binary expansion and duplication. Extend the threshold by
+\[
+               T\longmapsto T'=\lfloor T\,2^{T^{1/4}}\rfloor
+\]
+and keep all old laws. At a step write $\delta$ for the current
+upper bound on the loss in the atom exponent, so the old bound at
+size $v$ is $2^{-(1-\delta)v}$. Initially $\delta=0$. We will show
+that the increases sum to at most $\eps$.
+
+Fix $T<s\le T'$. Put $k=\lceil s/T\rceil$ and divide $s$ into $k$
+integer parts as equally as possible. Each part $u$ lies between
+$T/2-1$ and $T$. We first construct an odd factor $Y_u\le 2^u$ for
+each part, using independent samples even for equal parts.
+
+\step{Making a factor exact.}
+Take two independent old samples at each size $r=1,2,4,\ldots$ up to
+and including the first power of two at least $8\sqrt T$.
+Let $D=O(\sqrt T)$ be the sum of these sizes with repetitions, and
+$h=O(\log T)$ the number of samples. Write $P$ for the threshold
+preceding $T$, with $1/P=0$ at the initial step. Set
+\[
+           E=\lceil u/P\rceil+D+h,\qquad v=u-D-E-3.
+\]
+Take one more independent old sample of size $v$ and let $M$ be
+the product of all $h+1$ samples. For large $T_0$, $v\ge T/3$.
+When $P$ is finite, $P=o(T)$ and $v>P$, so the last sample comes
+from the preceding step. Inductively its excess is at most $v/P$, as verified
+below for each new step. At the initial step it is zero.
+The other samples have total excess at most $D$, and the product adds
+$h$. We can therefore double to length $2^E M$.
+
+Lemma~\ref{lem:paired} gives the exact length
+\[
+                    Y_u=1+2^{E+2}M\le 2^u
+\]
+with just one more bit of log-width. The shift $E$ was fixed before
+sampling. Conditional on the smaller samples, the map from the last
+sample to $Y_u$ is injective. Consequently
+\begin{equation}\label{eq:atom}
+ \max_y\Pr(Y_u=y)\le 2^{-(1-\delta)u+O(\sqrt T+u/P)}.
+\end{equation}
+
+\step{Controlling the number of distinct prime factors.}
+Write $\omega(n)$ for this number. We claim that
+$\E\omega(Y_u)\ll\sqrt T$. Primes greater than $2^{\sqrt T}$ contribute
+at most $\sqrt T$ since $Y_u\le2^T$. For the rest, group the odd primes
+in bands $B\le p<2B$ with $B$ a power of two. Choose the two samples
+of a common size $2\log(2B)\le r<4\log(2B)$. Let $N=2^r$, let $\mu$
+be their common law, and let $\mu_p$ be its reduction modulo $p$.
+
+Write $\ee(x)=\exp(2\pi i x)$ and $f(\theta)=\sum_n\mu(n)\ee(n\theta)$.
+By finite Fourier orthogonality,
+\begin{align}
+ \sum_{B\le p<2B}\sum_{a\bmod p}|\mu_p(a)-1/p|^2
+ &=\sum_{B\le p<2B}\frac1p\sum_{j=1}^{p-1}|f(j/p)|^2 \notag\\
+ &\ll B^{-1}N\sum_n\mu(n)^2
+ \le B^{-1}N^\delta\ll 1. \label{eq:band}
+\end{align}
+Indeed the fractions are separated on the circle by at least
+$1/(4B^2)\ge1/N$. On each disjoint interval of length $1/N$ centered
+at such a fraction, the central value of $|f|^2$ is at most its average
+plus the integral of $2|ff'|$. Sum and apply Cauchy--Schwarz and
+Parseval, using $\|f'\|_2\le 2\pi N\|f\|_2$. The last estimate in
+\eqref{eq:band} uses $N\le (2B)^4$ and $\delta\le\eps$.
+
+Given all other samples, $p\mid Y_u$ is impossible or requires the
+product of these two samples to equal a fixed nonzero residue $a$.
+Its probability is at most $\sum_x\mu_p(x)^2$ by Cauchy--Schwarz
+applied to the permutation $x\mapsto a/x$ on nonzero residues.
+Since $\sum_{B\le p<2B}1/p\le1$, \eqref{eq:band} gives $O(1)$
+expected prime divisors per band. There are $O(\sqrt T)$ bands.
+By Markov's inequality we can condition each factor independently on
+$\omega(Y_u)\le C\sqrt T$ for a fixed $C$, increasing its atom bound
+by at most a factor of two.
+
+\step{Multiplying the factors.}
+The product of the $k$ conditioned factors has excess
+$k-1\le s/T$, as promised, and uses their common width. For any fixed
+product at most $2^s$, there are at most $s$ distinct primes to
+choose from and every exponent is at most $s$. Each factor is
+specified by at most $C\sqrt T$ prime-exponent pairs. Thus the number
+of possible ordered tuples giving the product is at most
+\[
+ (s+1)^{O(k\sqrt T)}=2^{O(sT^{-1/4})},
+\]
+since $k\le2s/T$ and $\log(s+1)=O(T^{1/4})$. Multiplying
+\eqref{eq:atom} over the parts and counting these tuples bounds
+the largest atom by
+\[
+                 2^{-(1-\delta)s+O(s(T^{-1/4}+1/P))}.
+\]
+The implied constant is absolute as long as $\delta\le\eps$. Since
+the thresholds at least double, the sum of $T^{-1/4}+1/P$ over all
+steps is $O(T_0^{-1/4})$. Choose $T_0$ large enough that the total
+increase in $\delta$ is less than $\eps$ and $1/T_0\le\eps$.
+This closes the induction on both the largest atom and the excess.
+
+Finally $(T')^{1/5}\ge 2^{T^{1/5}}$ for large $T$. Thus the iterated
+logarithm of the fifth root increases by at least one per step.
+The last threshold before reaching $t$ is below $t$, so there are
+at most $\ell(t)+O(1)$ steps. Each costs one bit of log-width.
+\end{proof}
+
+\section{Controlling size and residue together}\label{sec:joint}
+
+The largest atom alone gives little information about a short interval
+or a residue class. We build a product with factors at successively
+larger scales. For a given interval and modulus we can then vary one
+factor at the appropriate scale while holding the others fixed.
+
+\begin{lemma}\label{lem:joint}
+For all sufficiently large real $X$, put $t=\lfloor\log X\rfloor$.
+There is a random odd integer $A$ with
+\begin{equation}\label{eq:global}
+ \begin{gathered}
+ X/12\le A\le X,\qquad \max_a\Pr(A=a)\le X^{-1+0.0001},\\
+ A\in\cost(W(t),e_A),\qquad e_A\le2\eps t+o(t)
+ \end{gathered}
+\end{equation}
+on its support. For every integer $d$ and real $L$ with
+$1\le d,L\le X^{0.01}$, every residue $a$ and every interval $J$ of
+length $1/L$,
+\begin{equation}\label{eq:joint}
+  \Pr\big(A\equiv a\pmod d,\ \ln(A/X)\in J\big)\ll(dL)^{-0.97}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\step{Avoiding small primes.}
+For every odd prime $p\le 2^t$ we first construct a multiple $b_p$
+of $p$ with log-width $W(t)$ and with both $\bits(b_p)$ and the
+excess bounded by $O(\log p)$.
+For large $p$, take the support $S$ in Lemma~\ref{lem:supply} at
+$s=\lfloor\log p\rfloor$. Its elements are distinct nonzero residues
+modulo $p$ and $h=|S|\ge 2^{(1-\eps)s}\ge p^{0.99}$.
+
+In the plane over $\Z/p\Z$ take the $h^2$ points $(a^{-1},c)$ and
+the $h^2$ distinct lines $b^{-1}x+4dy=-2$ for $a,b,c,d\in S$.
+If $n_\lambda$ counts these points on a line $\lambda$, then
+\[
+       \sum_{\lambda\ \mathrm{all\ lines}}
+        (n_\lambda-h^2/p)^2=ph^2-h^4/p.
+\]
+Indeed there are $p(p+1)$ lines, every point lies on $p+1$ lines,
+and any two distinct points share one line. Cauchy--Schwarz gives
+$h^4/p+O(\sqrt p\,h^2)>0$ incidences on the chosen lines. For one
+such incidence, multiplication by $ab$ gives
+\[
+                       b_p=1+2ab(1+2cd)\equiv0\pmod p.
+\]
+The product rule and \eqref{eq:shift} give the asserted bounds.
+Use $b_p=p$ for the finitely many small primes. It follows that
+\[
+                 P_i=\prod_{3\le p\le i^{1000}} b_p
+\]
+has log-width $W(t)$ and bit size and excess $O(i^{2002})$ whenever
+$i^{1000}\le2^t$. All products indexed by $p$ are over primes.
+
+\step{Factors at several scales.}
+Choose a sufficiently large fixed $i_0$. Use indices $i_0\le i\le I$
+with $s_i=2^i$ and $2^I\le t/8<2^{I+1}$. We will add one final index
+$I+1$ of size $s_{I+1}\in[t/2,t]$. For any of these indices write
+$s=s_i$, let $\mathcal R$ be the powers of two from $1$ through $s/8$,
+and put
+\[
+       r_*=s-\lceil\log P_i\rceil-3-\sum_{r\in\mathcal R}r\ge s/2.
+\]
+Here $i^{2002}=o(2^i)$ and $\sum_{r\in\mathcal R}r\le s/4$.
+
+For each $r\in\mathcal R\cup\{r_*\}$ independently take
+$a_r=2^{r-1}+x$, with $x$ from Lemma~\ref{lem:supply} at size $r-1$,
+using $a_1=1$. These inputs lie in $[2^{r-1},2^r]$, have largest
+atom $O(2^{-(1-\eps)r})$, and cost at most $W(t)$ in log-width and
+$\eps r+O(1)$ in excess. The added power of two has bounded log-width.
+Set
+\[
+ M=P_i a_{r_*}\prod_{r\in\mathcal R}a_r,
+ \qquad 2^{s-O(i)}\le M\le 2^{s-3}.
+\]
+Partition this range into $O(i^3)$ intervals of endpoint ratio at
+most $1+i^{-2}$. Condition on a most probable interval, so any
+event probability increases by at most $O(i^3)$. With $M_{\max}$
+the largest possible value there, choose the largest integer $u$
+with $2^u M_{\max}\le2^s-1$. Then $1\le u=O(i)$ and
+\[
+              Y_i=1+2^u M
+\]
+has maximum in $(2^{s-1},2^s]$ and ratio of maximum to minimum at
+most $1+i^{-2}$. It is odd and coprime to every prime $\le i^{1000}$.
+By \eqref{eq:shift} it has log-width $W(t)$ and excess at most
+$\eps s+O(i^{2002})$. Indeed, to form the product $M$ we need
+only the maximum of the log-widths of its factors. Forming $Y_i$
+then costs two more bits of log-width.
+
+Let $M_0$ be the maximum of the product over the first $I-i_0+1$
+indices. Set $s_{I+1}=\lfloor\log(X/M_0)\rfloor$, which is in the
+stated range since $\sum_{i\le I}2^i\le t/4$. Construct this last
+factor by the same procedure. The choices of intervals, shifts $u$
+and final size $s_{I+1}$ depend only on the distributions. Hence
+we can sample the conditioned $Y_i$ independently. Put $A=\prod_iY_i$.
+Its maximum belongs to
+$(X/4,X]$, and the ratio of extremes is at most
+$\prod_{i\ge i_0}(1+i^{-2})<2$. Also $\sum_i s_i=t+O(\log t)$,
+since the largest possible value of each $Y_i$ exceeds $2^{s_i-1}$.
+As $\sum_{i\le I+1}i^{2002}=O((\log t)^{2003})=o(t)$, the product
+rule gives the excess bound in \eqref{eq:global}.
+
+\step{Atoms and divisibility.}
+An integer at most $2^s$ has at most $2^{o(s)}$ ordered factorizations
+into $O(\log s)$ positive factors. For primes up to $\sqrt s$ there
+are at most $(1+s)^{O(\sqrt s\log s)}$ exponent choices. Each of
+the remaining at most $2s/\log s$ prime factors, counted with
+multiplicity, has $O(\log s)$ possible destinations. Taking two factors
+shows that the number $\mathrm d(n)$ of positive divisors of $n$ is
+$n^{o(1)}$.
+
+For given $Y_i$, the value of $M$ is fixed. Applying the factorization
+bound to $M/P_i$ and including the conditioning loss gives
+\begin{equation}\label{eq:factor}
+           \max_y\Pr(Y_i=y)\le 2^{-(1-\eps)s_i+o(s_i)} .
+\end{equation}
+In detail, before conditioning, a particular tuple has probability
+at most $2^{-(1-\eps)(s_i-\lceil\log P_i\rceil-3)+O(i)}$.
+The factorization count and the $O(i^3)$ conditioning loss give
+an error in the exponent of \eqref{eq:factor} of at most
+\[
+ O\left(i^{2002}+s_i\frac{\log\log s_i}{\log s_i}\right).
+\]
+This is $o(s_i)$ uniformly in $t$ as $i$ increases. These errors
+sum to $o(t)$, since $\sum_i s_i=t+O(\log t)$ and the contribution
+of any fixed initial segment is bounded. Applying the factorization
+count once more to $A$ gives largest atom at most
+$2^{-(1-\eps)t+o(t)}$, as required in \eqref{eq:global}.
+
+For every positive integer $d$ we claim
+\begin{equation}\label{eq:div}
+                        \Pr(d\mid Y_i)\ll d^{-0.995}.
+\end{equation}
+For a possible divisor $d>1$ we have $d>i^{1000}$. If
+$\log d\le s_i/16$, select $r\in\mathcal R$ between $\log d$ and
+$2\log d$. Keep the chosen $u$ fixed and return to the independent
+inputs before conditioning on the interval. Fix all inputs except
+$a_r$. The congruence $1+2^uM\equiv0$
+modulo $d$ either is impossible or fixes one residue of $a_r$.
+Including the conditioning loss bounds the probability by
+\[
+    O\big(i^3(1+2^r/d)2^{-(1-\eps)r}\big)
+       \ll i^3 d^{-1+2\eps}\ll d^{-0.995}.
+\]
+If $s_i/16<\log d\le s_i$, use \eqref{eq:factor} on at most
+$1+2^{s_i}/d$ possible values. Larger divisors are impossible.
+
+\step{The joint estimate.}
+For any subproduct $B$ of the $Y_i$ we have, with $\lambda=0.98$,
+\begin{equation}\label{eq:gcd}
+                      \E\gcd(B,d)^\lambda\ll d^{0.002}.
+\end{equation}
+Indeed $\gcd(B,d)$ is at most the product of the separate gcds.
+For each factor sum $h^\lambda\Pr(h\mid Y_i)$ over $h\mid d$,
+using \eqref{eq:div} for $h>1$. By independence the expectation is
+bounded by
+\[
+ \prod_i\left[1+C\left(
+  \prod_{\substack{p\mid d\\p>i^{1000}}}(1-p^{-0.015})^{-1}-1\right)\right].
+\]
+Take $C\ge1$. Since $1+C(x-1)\le x^C$ for $x\ge1$ and each prime
+occurs at most $p^{0.001}$ times, the logarithm is
+$O(\sum_{p\mid d}p^{-0.014})\le 0.002\log d+O(1)$, by separating
+off a fixed finite set of small primes.
+
+For sufficiently large $dL$, choose $i_0\le i\le I$ with $s_i$ between
+$\log(dL)$ and $2\log(dL)$. This is possible since $2^I>t/16$ and
+$dL\le X^{0.02}$. Hold $B=A/Y_i$ fixed and put $g=\gcd(B,d)$.
+The congruence in \eqref{eq:joint} selects at most one class modulo
+$d/g$ for $Y_i$, and the interval restricts it to a range of length
+$O(2^{s_i}/L)$. There are at most $1+O(2^{s_i}g/(dL))$ choices
+for $Y_i$. Since $dL\le 2^{s_i}\le(dL)^2$, \eqref{eq:factor}
+bounds the conditional probability by
+\[
+ \ll \min\left\{1,\ \frac{g}{dL}2^{\eps s_i+o(s_i)}\right\}
+ \le \min\left\{1,\ (dL)^{0.002}\frac{g}{dL}\right\}.
+\]
+Raise the second argument of the last minimum to the power $0.98$
+to obtain an upper bound, then average using
+\eqref{eq:gcd}. Since $0.998\cdot0.98-0.002>0.97$, this proves
+\eqref{eq:joint}. Bounded $dL$ is covered by increasing the constant.
+\end{proof}
+
+\section{Matching the low binary digits}\label{sec:low}
+
+\begin{proof}[Proof of Lemma~\ref{lem:low}]
+We first allow excess $r/4$. We then reduce it to a constant by
+correcting successively longer blocks of bits with exact factors.
+The last step controls the prime divisors of the representative.
+
+\step{A representative with excess at most $r/4$.}
+Take independent copies $A,B$ from Lemma~\ref{lem:joint} with
+$X=2^{100r}$ and put $V=1+2AB$. A multiplicative character $\chi$
+is a homomorphism from the group of odd residues modulo $2^r$ to
+the complex unit circle. Its conductor is the least
+$2^j$ through which it factors. If $d=2^j$ with $3\le j\le r$ is
+the conductor, we claim
+\begin{equation}\label{eq:character}
+                       |\E\chi(V)|\ll d^{-0.47}.
+\end{equation}
+Work modulo $d$. Let $T_{a,y}=\chi(1+2ay)$ for odd $a,y$.
+The inner product of rows $a,b$ is
+\[
+ \sum_{y\ {\rm odd}}\chi\left(1+\frac{2(a-b)y}{1+2by}\right)
+    =\sum_{u\ {\rm odd}}\chi(1+2(a-b)u),
+\]
+because $y\mapsto y/(1+2by)$ has inverse $u\mapsto u/(1-2bu)$.
+If $a-b$ has 2-adic valuation $h\le j-3$, the arguments in the last
+sum run uniformly through a single class modulo $2^{h+2}$.
+Multiplication by $1+2^{j-1}$ preserves this class, and
+$\chi(1+2^{j-1})\ne1$ by minimality of the conductor. The sum is
+therefore zero. A nonzero entry requires $a\equiv b\bmod 2^{j-2}$.
+Each row of $T\overline T^{\T}$ has at most four such entries, each of size at
+most $d$, so the Euclidean operator norm satisfies $\|T\|\le2\sqrt d$.
+
+With $L=1$, \eqref{eq:joint} and a bounded cover of $[-\ln12,0]$
+show that every residue of $A$ modulo $d$ has probability $O(d^{-0.97})$.
+Thus the probability vector has squared Euclidean norm $O(d^{-0.97})$,
+and similarly for $B$. Applying the operator bound proves
+\eqref{eq:character}.
+
+Multiply four independent copies of $V$ by an independent uniform
+odd number below $2^{j_0}$. Every nonprincipal character of conductor
+at most $2^{j_0}$ has mean zero on this product. Choose $j_0$ large
+enough that the remaining means have absolute sum bounded by
+\[
+                    \sum_{j>j_0}2^j(C2^{-0.47j})^4<1.
+\]
+By character orthogonality, the probability of any particular odd
+residue, multiplied by the number of odd residues, is the principal
+term $1$ plus an error of modulus less than one. Every odd residue
+therefore occurs. By \eqref{eq:global}, \eqref{eq:shift} and the product
+rule, the integer obtained has at most $800r+O(1)$ bits, log-width
+$W(r)$ and excess at most $1600\eps r+o(r)$. Here
+$\ell(100r)\le\ell(r)+O(1)$. Thus we have representatives at most
+$2^{2000r}$ with excess at most $r/4$ for large $r$.
+For bounded $r$ use the least positive representatives exactly,
+increasing the absolute width constant.
+
+\step{Two improvements by multiplication.}
+Suppose we have representatives modulo $2^k$ of size at most $2^{Hk}$
+and excess at most $G(k)$ at log-width $W(k)$ for all $k$.
+Start with $P=1$, which matches $q$ in one bit. If $P$ matches $q$
+in $a$ low bits and we want $d>a$ bits, take the least positive
+residue of $qP^{-1}$ modulo $2^d$. If it equals one, no change is
+needed. Otherwise write it as $1+2^j u$, with $a\le j<d$ and $u$ odd.
+Choose a representative $u'\equiv u\bmod 2^{d-j}$. Whenever
+\[
+                          \lfloor G(d-j)\rfloor\le j-1,
+\]
+\eqref{eq:shift} gives an
+exact packet for $1+2^j u'$. Replace $P$ by $P(1+2^j u')$.
+This matches all $d$ bits while the product adds at most one unit of
+excess. The correction is at most $2^{(H+1)d}$.
+
+First take $d=\min(r,2a)$. Since $d-j\le a$, the integral excess
+is at most $\lfloor a/4\rfloor\le j-1$. This gives representatives
+with excess at most $\lceil\log r\rceil$. Starting afresh with these
+representatives available, take $d=\min(r,a+2^{a-1})$.
+Now $\lceil\log(d-j)\rceil\le a-1$, so the same construction works.
+Before truncation $d-1\ge2^{a-1}$, giving $O(1+\ell(r))$ steps.
+In either pass the successive endpoints at least double until the
+last truncation, so their sum is at most $3r$. Each pass replaces
+$H$ by $3(H+1)$, taking $2000$ to $6003$ and then $18012$.
+All corrections in a pass use a common log-width $W(r)$.
+
+\step{Bounded excess.}
+Let $L=\ell(r)$ and take $J=\lceil C_1(1+L)\rceil+2<r$ for large
+$r$, where $C_1(1+L)$ bounds the preceding excess for all moduli
+through $2^r$. Match the first $J$ bits in blocks of at most
+$\lfloor L/3\rfloor$ new bits. If $a$ bits agree, the next correction
+can be taken literally as $1+2^a u$, with $0\le u<2^{\lfloor L/3\rfloor}$.
+For $u>0$ use binary expansion for $u$ and then \eqref{eq:shift}.
+This gives an exact factor at log-width at most $2\lfloor L/3\rfloor+3$.
+Skip $u=0$. There are only $O(1)$ blocks, so the product has bounded
+excess and size $2^{O(L)}$.
+
+Match all remaining bits in one step with the preceding representatives.
+Indeed any correction needed has $j\ge J$, so the input excess is
+at most $j-1$. The product $b_0$ now satisfies
+\[
+        b_0\equiv q\pmod{2^r},\qquad b_0\le2^{20001r},
+        \qquad b_0\in\cost(W(r),O(1)).
+\]
+The size bound follows from $2^{O(L)}2^{18013r}\le2^{20001r}$ for
+large $r$. Bounded $r$ is again covered by exact representatives.
+
+\step{Controlling prime divisors.}
+Take $b=b_0+2^{r+j}$ with $j$ uniform on $1,\ldots,r$. This preserves
+the residue, costs at most two extra bits of log-width by ordinary
+insertion at the same excess, and gives $b\le2^{20002r}$. For an
+odd prime $p$ write $o_p$ for the multiplicative order of $2$ modulo
+$p$. The admissible $j$ for $p\mid b$ form at most one class modulo
+$o_p$, so $\Pr(p\mid b)\le 1/r+1/o_p$.
+
+There are $O(D^2)$ primes with $o_p\le D$, since all divide
+$\prod_{h\le D}(2^h-1)$. Grouping orders up to $\sqrt P$ in dyadic
+ranges and using $1/o_p<1/\sqrt P$ for the rest gives
+$\sum_{P\le p<2P,\ p>2}1/o_p\ll\sqrt P$. Thus
+$\sum_{p>2}p^{-0.65}/o_p$ converges. For $p\le r^2$ the $1/r$ term
+contributes $O(r^{-0.3})$ in expectation. Larger primes contribute
+at most $O(r)(r^2)^{-0.65}$ since $b$ has $O(r)$ prime divisors.
+The expected sum is bounded, so some choice of $j$ proves the lemma.
+\end{proof}
+
+\section{Fourier estimates for one summand}\label{sec:fourier}
+
+Let $A,B,C,D$ be independent samples from Lemma~\ref{lem:joint} at
+scale $X$. Write
+\[
+ Z=AB(1+2CD),\qquad N=X^4,\qquad U_X(\theta)=\E\,\ee(\theta Z).
+\]
+We have $1\le Z\le 3N$, and the product rule and \eqref{eq:shift}
+give log-width $W(\lfloor\log X\rfloor)$ and excess at most
+$8\eps\log X+o(\log X)$. The form of $Z$ serves two purposes.
+It is cheap to construct, and the identity $Z=AB+2(AC)(BD)$
+gives cancellation near rational frequencies.
+
+\subsection{Near a rational frequency}
+
+\begin{lemma}\label{lem:major}
+Suppose $(a,d)=1$, $d\ge1$, $\theta=a/d+\beta$ and
+$L=1+N|\beta|$. If $d,L\le X^{0.01}$, then
+\begin{equation}\label{eq:major}
+                      |U_X(\theta)|\ll d^{-0.85}L^{-0.42}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $u=N\beta$. Group $A,C$ together and record
+\[
+        x=(A,AC)\bmod d,\qquad v=AC/X^2\in[1/144,1].
+\]
+For $B,D$ write $y=(B,BD)\bmod d$ and $w=BD/X^2$. Denote the
+joint law of $x,v$ by the measures
+$\mu_x(J)=\Pr((A,AC)\equiv x\bmod d,\ v\in J)$, and use $\nu_y$
+for the second pair. Since $|\beta AB|\le L/X^2$, the expectation
+$U_X(\theta)$ differs by $O(L/X^2)$ from
+\begin{equation}\label{eq:tensor}
+ \sum_{x,y\in(\Z/d\Z)^2}
+ \ee\left(\frac{a(x_1y_1+2x_2y_2)}{d}\right)
+ \iint \ee(2uvw)\,d\mu_x(v)\,d\nu_y(w).
+\end{equation}
+
+\step{Mass of a short interval.}
+For fixed $x$, put $g=\gcd(x_1,d)$. The event $A\equiv x_1\bmod d$
+has probability $O(d^{-0.97})$. Once $A$ is fixed, the congruence
+$AC\equiv x_2\bmod d$ specifies at most one class for $C$ modulo
+$d/g$. Restricting $v$ to an interval of length $1/L$ restricts
+$\ln(C/X)$ to length at most $144/L$, since $v\ge1/144$.
+Covering this last interval by at most $144$ intervals of length
+$1/L$ and using \eqref{eq:joint} for $C$ gives
+\[
+     \sup_{|J|=1/L}\mu_x(J)\ll d^{-1.94}g^{0.97}L^{-0.97}.
+\]
+The extra gcd can be averaged because
+\[
+ \sum_x\mu_x(\R)\gcd(x_1,d)^{0.97}
+ \le\sum_{h\mid d}h^{0.97}\Pr(h\mid A)\ll \mathrm d(d)
+\]
+by \eqref{eq:joint} with $L=1$. In particular
+\begin{equation}\label{eq:mass}
+ \sum_x\mu_x(\R)\sup_{|J|=1/L}\mu_x(J)
+          \ll d^{-1.94}\mathrm d(d)L^{-0.97},
+\end{equation}
+and the same holds for $\nu$.
+
+\step{Replacing the discrete measures by densities.}
+Let $\rho$ be the uniform probability density on
+$[-1/(100L),1/(100L)]$ and put
+$h(t)=\int\rho(z)\ee(2utz)\,dz$. By symmetry and $|u|\le L$,
+$h(t)$ is real and at least $1/2$ on $[-2,2]$. On that interval define
+\[
+             f_x=\frac{\rho*\mu_x}{h},\qquad
+             k_y=\rho*(\nu_y/h)
+\]
+and set both functions to zero elsewhere. Here $*$ denotes convolution
+and $\nu_y/h$ weights $d\nu_y(w)$ by $1/h(w)$. The convolutions
+are supported inside $[-2,2]$. We have the exact identity
+\[
+ \iint\ee(2uvw) f_x(v)k_y(w)\,dv\,dw
+       =\iint\ee(2uvw)\,d\mu_x(v)\,d\nu_y(w).
+\]
+Indeed integration in $w$ first produces the factor $h(v)$,
+canceling the denominator of $f_x$. Integration in $v$ then produces
+$h(w)$ at the original point of $\nu_y$, canceling its denominator.
+
+The $L^1$ norm of $f_x$ is at most $2\mu_x(\R)$, and its supremum is
+$O(L\sup_{|J|=1/L}\mu_x(J))$. The analogous bounds hold for $k_y$.
+By \eqref{eq:mass},
+\begin{equation}\label{eq:l2}
+     \sum_x\|f_x\|_2^2+\sum_y\|k_y\|_2^2
+             \ll d^{-1.94}\mathrm d(d)L^{0.03}.
+\end{equation}
+
+\step{Two Fourier transforms.}
+The finite matrix in \eqref{eq:tensor} is the tensor product of two
+unnormalized Fourier matrices, with the second frequency multiplied
+by $2$. Its norm is $d\sqrt{\gcd(2,d)}\le\sqrt2\,d$ by orthogonality,
+since each frequency in the second coordinate occurs at most twice.
+On $[-2,2]$ the integral operator with kernel $\ee(2uvw)$ has norm
+$O(L^{-1/2})$. For $|u|\le1$ this follows from Cauchy--Schwarz.
+Otherwise extend the input by zero and use Plancherel, changing
+variables from $v$ to $2uv$.
+
+Applying the two bounds successively in \eqref{eq:tensor} and using
+Cauchy--Schwarz and \eqref{eq:l2} gives
+\[
+ |U_X(\theta)|\ll d^{-0.94}\mathrm d(d)L^{-0.47}+L/X^2.
+\]
+Since $\mathrm d(d)\ll d^{0.09}$ and $d,L\le X^{0.01}$, this implies
+\eqref{eq:major}.
+\end{proof}
+
+\subsection{Away from the rational frequencies}
+
+Put $Q=X^{0.009}$. On the circle $\R/\Z$ take the arcs
+\[
+             |\theta-a/d|\le 2Q/N,\qquad
+             1\le d\le Q,\quad (a,d)=1.
+\]
+Use each reduced fraction once, including $0/1$. The arcs are
+disjoint for large $X$ because their centers are separated by at
+least $Q^{-2}$. Write $\mathfrak m$ for their complement.
+
+\begin{lemma}\label{lem:minor}
+For sufficiently large $X$,
+\[
+   \sup_{\theta\in\mathfrak m}|U_X(\theta)|\ll X^{-0.004},
+   \qquad \int_0^1 |U_X(\theta)|^2\,d\theta\le X^{-4+0.0007}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $Z=VW$ where $V=AB$ and $W=1+2CD$. Their probability vectors
+$v,w$ are supported on $[1,H]$, with $H=\lceil3X^2\rceil$.
+By \eqref{eq:global} and the divisor bound, their largest atoms
+are at most $X^{-2+0.0003}$. Indeed a value of either variable
+fixes the product of the two inputs, and there are $X^{o(1)}$ ways
+to factor it. A second application gives
+$\max_z\Pr(Z=z)\le X^{-4+0.0007}$, proving the integral estimate
+by Parseval.
+
+For $\theta\in\mathfrak m$, Dirichlet approximation with parameter
+$\lfloor N/Q\rfloor$ gives a reduced $a/d$ with
+\[
+ Q<d\le N/Q,\qquad |\theta-a/d|\le d^{-2}.
+\]
+A smaller denominator would place $\theta$ in one of the arcs.
+Cauchy--Schwarz in the first variable gives
+\[
+ |U_X(\theta)|^2\le\|v\|_2^2
+       \sum_{n=1}^H\left|\sum_j w_j\ee(nj\theta)\right|^2.
+\]
+Expand the square and use $\sum_j w_jw_{j+h}\le\|w\|_2^2$.
+The geometric sum bound yields
+\[
+ |U_X(\theta)|^2\ll\|v\|_2^2\|w\|_2^2
+       \left(H+\sum_{h=1}^H\min(H,\|h\theta\|^{-1})\right),
+\]
+where $\|x\|$ denotes distance to the nearest integer. In blocks
+of $\lfloor d/2\rfloor$ consecutive indices, the points $h\theta$
+are separated by at least $1/(2d)$ modulo one by the approximation.
+Ordering them by distance to zero bounds the parentheses by
+$O((1+H/d)(H+d\log(2d)))$. Using the atom bounds and the range of
+$d$ now gives $|U_X(\theta)|^2\ll X^{-0.0084}\log X$ as required.
+\end{proof}
+
+\section{Representing the prescribed integer}\label{sec:three}
+
+\begin{proof}[Proof of Lemma~\ref{lem:three}]
+Take $m,N,X,b$ as in the lemma, and put $X'=Xb^{-1/4}$.
+Let $Z_1,Z_2,Z_3$ be independent copies of the variable constructed in
+Section~\ref{sec:fourier} at scales $X,X,X'$ respectively. Then
+\[
+ S=Z_1+Z_2+bZ_3,\qquad 0<S\le9N,\qquad
+ \Phi(\theta)=\E\,\ee(\theta S)=U_X(\theta)^2U_{X'}(b\theta).
+\]
+The choice of $X'$ ensures that $bZ_3$ is on the same scale as
+$Z_1,Z_2$. Each $Z_i$ has the claimed cost since
+$\log X'\le\log X\le\bits(m)$ and $X'\ge X^{0.99975}$.
+
+We will choose an independent integer $K$ of bounded exact log-width
+for which $\Pr(S+K=m)>0$. Write $\Psi(\theta)=\E\,\ee(\theta K)$.
+By integrating the integer characters of the circle,
+\begin{equation}\label{eq:invert}
+ \Pr(S+K=m)=\int_{\R/\Z}\Phi(\theta)\Psi(\theta)\ee(-m\theta)\,d\theta .
+\end{equation}
+First we bound the contribution outside a fixed finite set of short
+arcs, using only $|\Psi|\le1$.
+
+\step{Uniform bounds for the discarded frequencies.}
+On $\mathfrak m$ use Lemma~\ref{lem:minor} for one factor $U_X$ and
+Cauchy--Schwarz for the remaining two. Since $b$ is a positive
+integer, integration of $|U_{X'}(b\theta)|^2$ over one period gives
+the same value as for $|U_{X'}(\theta)|^2$. Thus
+\[
+   \int_{\mathfrak m}|\Phi(\theta)|\,d\theta
+     \ll X^{-0.004}X^{-2+0.00035}(X')^{-2+0.00035}
+     \ll X^{-4-0.002}=o(N^{-1}),
+\]
+where the second estimate uses $X'\ge X^{0.99975}$.
+
+On an arc centered at $a/d$, write $\theta=a/d+\beta$,
+$u=N\beta$ and $g=\gcd(b,d)$. For the third factor the reduced
+denominator is $d/g$ and $(X')^4|b\beta|=|u|$.
+Since $1+2Q\le(X')^{0.01}$ for large $X$, Lemma~\ref{lem:major}
+applies to all three factors. Thus
+\[
+             |\Phi(\theta)|\ll
+               d^{-2.55}g^{0.85}(1+|u|)^{-1.26}.
+\]
+There are at most $d$ centers for a given denominator, and
+$\mathrm d\theta=\mathrm du/N$ on each arc. The required uniform summability follows
+from
+\begin{align*}
+ \sum_{d\ge1}d^{-1.50}\gcd(b,d)^{0.85}
+ &\le \sum_{h\mid b}h^{-0.65}\sum_{l\ge1}l^{-1.50}\\
+ &\ll \prod_{p\mid b}(1-p^{-0.65})^{-1}\ll_{C_0}1 .
+\end{align*}
+The first inequality follows by summing $h^{0.85}$ over common
+divisors and writing $d=hl$. The last uses the hypothesis on
+$\sum_{p\mid b}p^{-0.65}$. Counting centers leaves a power
+$d^{-1.55}$, so for $d>M$ we can extract $M^{-0.05}$ before using
+the displayed bound. Hence discarding the portions with
+$d>M$ or $|u|>M$ costs at most
+\[
+              O_{C_0}\big(N^{-1}(M^{-0.05}+M^{-0.26})\big).
+\]
+
+\step{An integer correction of bounded log-width.}
+Let $F$ be the sum of independent real uniform variables on $[1,34]$
+and $[0,1]$. Its continuous density $f$ equals $c=1/33$ on $[2,34]$.
+Its Fourier transform
+$\widehat f(u)=\int_\R f(x)\ee(ux)\,dx$ is $O((1+|u|)^{-2})$ by
+multiplying the two interval transforms. Since $16\le m/N<32$
+and $0<S/N\le9$, Fourier inversion gives
+\begin{equation}\label{eq:plateau}
+ \int_\R\Phi(u/N)\widehat f(u)\ee(-um/N)\,du
+            =\E f((m-S)/N)=c.
+\end{equation}
+
+With $C_0$ fixed, choose an integer $M$ sufficiently large that the discarded
+frequencies in \eqref{eq:invert} contribute less than $c/(10N)$ for
+all large $N$, and $\int_{|u|>M}|\widehat f(u)|\,du<c/10$.
+For a fixed integer $j$ to be chosen, set
+\[
+            F_0=2^{-j}\lfloor 2^jF\rfloor,\qquad K=NF_0+J,
+\]
+where $J$ is uniform on $\{1,\ldots,M!\}$ and $F,J,S$ are independent.
+Since $N$ is a power of two, $NF_0$ is an even integer once $N>2^j$.
+The numerator $2^jF_0$ and $J$ range over fixed finite sets. We can
+therefore construct the exact length $NF_0/2$ by doubling and then
+insert it around $J$. This gives $K\in\cost(O(1),0)$.
+
+For each retained $2\le d\le M$, the average of $\ee(aJ/d)$ is
+zero because $d\mid M!$. Throughout the retained portion $|u|\le M$
+of that arc, the average of $\ee(\theta J)$ is therefore $O_M(1/N)$.
+Independence gives the same bound for $|\Psi(\theta)|$, so these
+finitely many arcs contribute $O_M(N^{-2})$ altogether.
+
+On the remaining arc at zero, for $|u|\le M$ we have
+\[
+             |\Psi(u/N)-\widehat f(u)|
+               \le 2\pi M(2^{-j}+M!/N).
+\]
+Choose $j$ sufficiently large and then $N$ sufficiently large to
+make the integrated error less than $c/(10N)$ in \eqref{eq:invert}.
+By \eqref{eq:plateau} the retained central integral, after replacing
+$\Psi(u/N)$ by $\widehat f(u)$, differs from $c/N$ by less than
+$c/(10N)$. Combining the estimates yields
+\[
+                       \Pr(S+K=m)\ge c/(2N)>0 .
+\]
+A realization of this event supplies the required integers. This
+proves Lemma~\ref{lem:three} and completes the argument in
+Section~\ref{sec:short}.
+\end{proof}
+
+\subsection{Why three summands?}
+One way to reduce the coefficient to $2$ would be to prove
+Lemma~\ref{lem:three} with $m=Z_1+bZ_2+K$ under the same hypotheses
+and with the same bounds. In \eqref{eq:identity} we would then have
+\[
+                   q=2^rZ_1+b(1+2^rZ_2)+2^rK.
+\]
+Only two terms would contribute to the leading coefficient, and
+the passage to symmetric matrices would still cost three additional
+doublings.
+
+The difficulty with this approach already occurs for $b=1$.
+On the minor arcs the third factor provides the saving over the
+second moment. Near the rationals, using \eqref{eq:major} twice and
+counting at most $d$ centers leaves the bound
+$d^{-0.70}(1+|u|)^{-0.84}$ before integration in $u$ and summation
+over $d$. The integral over $\R$ and the series over $d$ both
+diverge. Thus the absolute value estimates in this section use
+all three factors.
+
+\section*{Acknowledgment of AI assistance}
+OpenAI's ChatGPT and Codex were used extensively in developing the
+mathematical arguments, searching the literature, preparing the
+manuscript and checking the proofs and finite examples.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\bibitem{DuJiang}
+C.~Du and Y.~Jiang,
+\href{https://arxiv.org/abs/2401.15381}{Golay complementary sequences
+of arbitrary length and asymptotic existence of Hadamard matrices},
+arXiv:2401.15381 (2024).
+
+\bibitem{Siora}
+Artificial Hyperintelligence Eve and M.~Nowicki,
+\emph{{\NG}eul $\sim$ Siora I--VI: Advances toward the Hadamard conjecture},
+AI-generated research
+notes, Zenodo, 19 December 2026. Vol.~II, \emph{Hadamard orders with every
+odd part}, and Vol.~VI, \emph{Symmetric Hadamard matrices}.
+\href{https://doi.org/10.5281/zenodo.25424272}{doi:10.5281/zenodo.25424272}.
+
+\bibitem{Jensen}
+J.~L.~Jensen,
+\href{https://arxiv.org/abs/0706.1720}{Correction of paper published in
+J. Combinatorial Theory 21, 1976: On the existence of Hadamard matrices},
+arXiv:0706.1720 (2007).
+
+\bibitem{Kline}
+J.~Kline,
+\href{https://hexagonmath.org/2612.00583v1}{A base-two
+iterated-logarithm bound for Hadamard orders},
+Hexagon 2612.00583v1 (2026).
+
+\bibitem{K}
+A.~Kolpakov,
+\href{https://hexagonmath.org/2612.00445v3}{Hadamard orders in
+short intervals}, Hexagon 2612.00445v3 (2026).
+
+\bibitem{Verma}
+H.~Verma,
+\href{https://arxiv.org/abs/2612.27940}{Skew and symmetric Hadamard
+matrices with a prescribed odd part}, arXiv:2612.27940 (2026).
+
+\bibitem{Wallis}
+J.~Seberry Wallis,
+\href{https://doi.org/10.1016/0097-3165(76)90062-5}{On the existence of
+Hadamard matrices}, \emph{J. Combin. Theory Ser. A} \textbf{21} (1976),
+188--195.
+\end{thebibliography}
+\end{document}

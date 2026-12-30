@@ -1,0 +1,48 @@
+\subsection{An exactness criterion for the orbit count}\label{sec:rigidity}
+Write $G_H$ for the full group of permutations of the rows induced by signed automorphisms of $H$. A closed quadruple of columns is a set of four distinct columns whose entrywise product is a constant sign vector (compare the row version in \cite{orrick}).
+
+\begin{theorem}[Projective-column rigidity]\label{thm:rigidity}
+Let $H$ be a real Hadamard matrix of order $m\ge12$ without closed quadruples of columns. Then two seeds $[H\mid DH\mid EH]$ are fully signed equivalent if and only if their four-colourings belong to the same $G_H\times S_4$ orbit. In particular $N(H)=B_{G_H}(H)$ in \eqref{eq:burnside-general}.
+\end{theorem}
+\begin{proof}
+Put $A=\F_2^m/\langle\boldsymbol{1}\rangle$. Encode signs by bits and regard each column up to overall sign as a point of $A$. Let $C\subset A$ be the set of projective columns of $H$; orthogonality ensures that $|C|=m$. Write $d,e\in A$ for the two switching masks. The projective columns of the seed form the multiset
+\[
+ M=C+T,\qquad T=\{0,d,e\}_{\rm multi},
+\]
+where sums are taken with multiplicity. A signed row operation acts on $A$ as $x\mapsto p(x)+a$, with $p$ a coordinate permutation and $a\in A$. Signed column permutations simply reorder the projective columns. Conversely an equality of projective column multisets under such an affine map gives a full signed equivalence, by matching each column with its signed image.
+
+For a multiset $X$ define $K_X(x)$ as the number of ordered pairs of occurrences $(u,v)$ in $X$ with $u+v=x$. Thus $K_C(0)=m$. If $x\ne0$, two distinct unordered pairs with sum $x$ must be disjoint (otherwise their shared element cancels). They would give a closed quadruple of columns, contrary to the hypothesis. Hence $K_C(x)\le2$ for $x\ne0$. Expanding the nine ordered pairs of occurrences in $T$ gives, also when some masks coincide,
+\begin{equation}\label{eq:correlation}
+ K_M(x)=3K_C(x)+2K_C(x+d)+2K_C(x+e)+2K_C(x+d+e).
+\end{equation}
+Let $V=\langle d,e\rangle\subseteq A$. If $x\notin V$, the right side is at most $18$. If $x\in V$, one of the four arguments is zero and its coefficient is at least two, so $K_M(x)\ge2m$. Since $2m>18$, we recover the subspace intrinsically:
+\begin{equation}\label{eq:recover}
+ V=\{x\in A:K_M(x)\ge2m\}.
+\end{equation}
+Translations of $M$ leave $K_M$ unchanged in characteristic two, while coordinate permutations transport it. Thus if $p(M)+a=M'$ for a second seed, then $p(V)=V'$.
+
+The multiset $T$ is determined up to translation by $V$. If $\dim V=0$, all three occurrences coincide. If $\dim V=1$, the two distinct elements of $V$ occur with multiplicities two and one, and translation by its nonzero element interchanges the possibilities. If $\dim V=2$, the three occurrences are distinct and their set omits one of the four points of $V$; translations act transitively on the omitted point. Consequently $p(T)=T'+b$ as multisets for some $b\in V'$. In particular the corresponding ordered triples are related by a permutation of their occurrences, followed by normalization of the first occurrence to zero.
+
+It remains to identify the allowed row permutations. Reduce the multiplicities of all multisets modulo two and use the group algebra $\F_2[A]$, writing $[x]$ for its basis element with $[x][y]=[x+y]$. If $t'=\sum_{u\in T'}[u]$ with occurrences counted, then $(t')^2=3[0]=[0]$, since all elements of $A$ have order dividing two and cross terms cancel. This holds even with repeats. Write $c=\sum_{x\in C}[x]$. The multiset equivalence implies in this algebra
+\[
+ [a+b]p(c)t'=ct'.
+\]
+Multiplying by $t'$ gives $[a+b]p(c)=c$. Both sides are indicator sums of sets (no repeated points), so this is equality of sets $p(C)+(a+b)=C$, not merely a weaker congruence of multiplicities. It realizes a signed automorphism of $H$, hence $p\in G_H$.
+
+Finally $p(T)=T'+b$ says exactly that the projective switching masks are related by block permutation and renormalization. Lifting the masks from $A$ to $\F_2^m$ may additionally add the all-ones vector to either mask; this is a global sign change of its block. These operations generate the four-colour action $S_4$ described in Section 2. Thus full equivalence implies the asserted orbit relation. The converse is Proposition~\ref{prop:burnside}.
+\end{proof}
+
+\begin{lemma}\label{lem:closed}
+A real Hadamard matrix with a closed quadruple of columns has order $4$ or an order divisible by $8$.
+\end{lemma}
+\begin{proof}
+After row and column sign changes, the first of the four columns is all $+1$ and the fourth is the product of the second and third. Orthogonality of the four columns makes the four joint sign patterns of the second and third columns occur equally often, each $m/4$ times. If $m>4$, take a fifth column and denote by $s_{uv}$ its sum on the rows with joint pattern $(u,v)$. Orthogonality to the four columns yields $\sum s_{uv}=\sum u s_{uv}=\sum v s_{uv}=\sum uv s_{uv}=0$. The coefficient matrix is a Hadamard matrix of order four, so all four sums vanish. Each sum has $m/4$ sign terms, hence $m/4$ is even.
+\end{proof}
+
+\begin{proposition}\label{prop:mod8}
+For every real Hadamard matrix $H$ of order $m\equiv4\pmod8$, $m\ge12$, the full signed-equivalence class count is exactly $B_{G_H}(H)$.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:closed} and Theorem~\ref{thm:rigidity}.
+\end{proof}
+The criterion explains the equality at order 12 without relying on the computational separation of representatives; the existing invariant certificates remain an independent check. The restriction on closed quadruples cannot simply be dropped. For the Sylvester matrix of order 16, let $D$ be the diagonal whose entries form a nonconstant column. Pointwise products of its columns are columns again, so $DH$ is a column permutation of $H$. The seeds $[H\mid H\mid H]$ and $[H\mid DH\mid H]$ are fully equivalent. Their colourings use one and two colours, respectively; no element of $G_H\times S_4$ can change that number. This exhibits additional full equivalences.

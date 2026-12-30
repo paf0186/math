@@ -1,0 +1,459 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=.88in,top=.85in,bottom=.8in,headheight=14pt,headsep=15pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\usepackage[expansion=false]{microtype}
+\ifdefined\pdfgentounicode\input{glyphtounicode}\pdfgentounicode=1\fi
+\definecolor{ink}{HTML}{184965}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Prescribing the size of maximal partial Hadamard matrices},pdfauthor={Jeffery Kline}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Prescribing the size of maximal partial Hadamard matrices}
+\fancyhead[R]{\small\color{ink}Version 1.1.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{^{\mathsf T}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ones}{\mathbf1}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=9000\widowpenalty=9000\displaywidowpenalty=9000
+
+\title{\vspace{-2.15em}\bfseries Prescribing the size of maximal partial Hadamard matrices}
+\author{Jeffery Kline}
+\date{December 15, 2026\\[3pt]\small Version 1.1.0\quad\href{https://doi.org/10.5281/zenodo.25257488}{doi:10.5281/zenodo.25257488}\\[2pt]First public release and DOI: December 15, 2026 (UTC, version 1.0.0)}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\maketitle
+\begin{abstract}
+A partial Hadamard matrix of length $n$ is a set of mutually orthogonal $\pm1$ rows of length $n$. It is maximal if no further $\pm1$ row is orthogonal to all of its rows, and its deficit is $n$ minus its number of rows. Beder asked which numbers of rows a maximal partial Hadamard matrix of length $n$ can have. We show that there is an absolute constant $c>0$ such that, for every fixed $\eps>0$ and every sufficiently large multiple of four $n$, every integer $d$ with $n^{2/3}(\log n)^{\eps}\le d\le cn$ is the deficit of a maximal partial Hadamard matrix of length $n$. So the proportion of integers in $[n-n^{2/3}(\log n)^{\eps},n)$ that are numbers of rows of maximal matrices tends to one. Kline's earlier modification of Young's construction gives larger orthogonal sets at these lengths, but at lengths $n\equiv4\pmod 8$ the numbers of rows of its maximal matrices are multiples of $4P$ for a prime $P$ near $n^{1/3}$. To set the deficit exactly, we apply the orthogonal reflection $I_4-J_4/2$, the map behind Orrick's switching of Hadamard matrices, to disjoint sets of four columns of such a matrix. Rows with an even number of minus signs on each reflected set stay $\pm1$ rows; the others are discarded. Three arrangements of reflected sets discard numbers of rows with no common factor, so together with deleting whole groups of $4P$ rows they reach every deficit in the range. Deleting rows usually spoils maximality, since a deleted row can be put back. Here the discarded rows are no longer $\pm1$ rows, and a congruence and an energy estimate show that undoing the reflections would turn any new row into one of them. Random signed column permutations and two certified maximal arrays of length 32 carry the result from $n\equiv4\pmod 8$ to all other lengths. Lean~4 checks these two arrays and their combination with any Hadamard matrix into longer maximal matrices. Separately, for $n\equiv4\pmod 8$, replacing the two lowest-weight blocks of Young's construction by any symmetric sign blocks from its Walsh--Paley algebra still forces a deficit of at least $(2n)^{2/3}-O(n^{1/3})$; Kline had proved this bound for Young's own blocks.
+\end{abstract}
+
+\section{Introduction}
+Which numbers of rows can a maximal set of mutually orthogonal $\pm1$ rows of a given length have? Call such a set of rows of length $n$ a \emph{partial Hadamard matrix}, call it \emph{maximal} if no further $\pm1$ row is orthogonal to all of its rows, and call $n$ minus its number of rows its \emph{deficit}. Beder~\cite[Section~2]{beder} asked which numbers of rows a maximal partial Hadamard matrix of length $n$ can have. From a computer search he conjectured that, when $4\mid n$, the number is a multiple of four, and that when $n$ is a power of two every partial Hadamard matrix extends to a Hadamard matrix. Bulutoglu and Kaziska~\cite{bk} refuted both conjectures with a maximal $13\times32$ array and tabulated the sizes of the maximal matrices they found for $n\le64$. Verheiden~\cite[Theorem~3.6]{verheiden}, extending Hall's theorem for $n-4$ rows, proved that $n-7$ orthogonal $\pm1$ rows always extend to a Hadamard matrix; so a maximal matrix with positive deficit has deficit at least 8.
+
+Write $R(n)$ for the largest number of mutually orthogonal $\pm1$ rows of length $n$. Young~\cite{young} proved that $n-R(n)=O(n^{3/4})$ for every positive multiple of four $n$. Kline~\cite{kline} modified Young's construction to show that $n-R(n)\le n^{2/3}(\log n)^\eps$ for every fixed $\eps>0$ and every sufficiently large multiple of four $n$, proved that the resulting arrays are maximal, and found at least $n^{1/3}(\log n)^{2\eps-1-o(1)}$ numbers of rows in $[n-n^{2/3}(\log n)^\eps,n)$ that are sizes of maximal matrices. Throughout, $\log$ is the natural logarithm. Our main result prescribes the deficit exactly.
+
+\begin{theorem}\label{main}
+There is an absolute constant $c>0$ with the following property. For every fixed $\eps>0$ and every sufficiently large multiple of four $n$, every integer $d$ with
+\[
+ n^{2/3}(\log n)^{\eps}\le d\le cn
+\]
+is the deficit of a maximal partial Hadamard matrix of length $n$.
+\end{theorem}
+
+By~\cite[Theorem~1]{kline} applied with $\eps/2$, each of these matrices has fewer rows than some partial Hadamard matrix of the same length; no Hadamard matrix of order $n$ is assumed. Theorem~\ref{main} applied with $\eps/2$ gives the following count.
+
+\begin{corollary}\label{count}
+Fix $\eps>0$ and put $B=n^{2/3}(\log n)^\eps$. For every sufficiently large multiple of four $n$, at least $\lfloor B\rfloor-n^{2/3}(\log n)^{\eps/2}$ of the $\lfloor B\rfloor$ integers in $[n-B,n)$ are numbers of rows of maximal partial Hadamard matrices of length $n$. In particular the proportion of such integers is $1-O((\log n)^{-\eps/2})$.
+\end{corollary}
+
+\begin{proof}
+Put $B'=n^{2/3}(\log n)^{\eps/2}$. For large $n$ we have $B\le cn$, so by Theorem~\ref{main} with $\eps/2$ every integer $d\in[B',B]$ is a deficit. The integers $r\in[n-B,n)$ correspond to the deficits $d=n-r$ in $(0,B]$, of which there are $\lfloor B\rfloor$. Those not covered satisfy $1\le d<B'$, and there are fewer than $B'$ of them.
+\end{proof}
+
+The theorem says nothing about deficits below $n^{2/3}(\log n)^\eps$. Whether a positive proportion of the deficits up to $n^{2/3}$ occur at every large length, whether the exponent $2/3$ can be lowered uniformly, and the Hadamard conjecture itself remain open. Which fixed deficits occur at some length is a different question, not treated here.
+
+\sub{Setting the deficit}
+Kline's arrays, with the parameters of Section~\ref{sec:core}, at a length $n=4m$ with $m$ odd consist of a square core of order $th$, with $t=4P$ for a prime $P\equiv1\pmod 4$ of order $n^{1/3}(\log n)^{-o(1)}$, followed by two blocks cut from Hadamard matrices; their deficit is $o(n^{2/3}(\log n)^{\eps})$. The core rows come in $h$ groups of $t$. Deleting whole groups changes the deficit by multiples of $4P$, and the delicate point is to keep maximality: a deleted row can usually be put back. In Section~\ref{sec:core} we delete whole groups and rebuild one of the two appended blocks so that no row can be put back.
+
+The step $4P$ is far too coarse to reach every integer. To adjust the deficit by smaller amounts we use the matrix $G=I_4-J_4/2$, an orthogonal involution. On four rows of a Hadamard matrix on which every column has an even number of minus signs, $G$ is Orrick's switching of a closed quadruple~\cite[Section~3.2]{orrick}; Abiad, Egan and Mohnen~\cite{aem} relate it to the Godsil--McKay and Wang--Qiu--Hu switchings of graphs. We apply its transpose to four columns of a partial Hadamard matrix on which some rows have an odd number of minus signs. Apply $G$ to a set of four columns that lie in one block column of the core. A row whose four entries there contain an even number of minus signs remains a $\pm1$ row; a row with an odd number becomes three zeros and one entry $\pm2$. All rows remain mutually orthogonal, so discarding the spoiled rows leaves a partial Hadamard matrix. Which rows are spoiled depends only on the blocks of the core that meet the chosen columns. In Young's block algebra these are Walsh blocks, which spoil nothing, and blocks of the form $Q_0-2I_t$, which spoil four rows each. Section~\ref{sec:reflect} chooses three arrangements of reflected sets. They discard $4\mu$, $4(\mu+\omega)$ and $J_*$ rows, where $\mu$ and $\mu+\omega$ are coprime integers of size $(\log n)^{o(1)}$ and $J_*$ is odd. Combinations of these three, with $o(P)$ arrangements in all, discard any number of rows in a prescribed residue class modulo $4P$ (Section~\ref{sec:hit}).
+
+\sub{Why no row can be added}
+Suppose a new $\pm1$ row is orthogonal to all retained rows. Apply $G$ again on the reflected columns. The result is an integral vector, orthogonal to every unspoiled row of the original matrix, which is a $\pm1$ vector except on reflected sets where all its entries became even. A congruence modulo four, combined with a bound on the energy that the core can absorb, shows that no reflected set is of that kind: every nonempty subset of the reflected sets in one arrangement spoils at least $4g$ rows an odd number of times, for a power of two $g\to\infty$, and each such row costs about $n^2/4$ of an energy budget smaller than $n^2$. So the pulled-back vector is a $\pm1$ row orthogonal to all but the spoiled rows of the original matrix. The maximality argument for the original matrix, refined in Section~\ref{sec:maximal}, then forces it to coincide with one of the spoiled rows up to sign. Its image under the reflections is not a $\pm1$ row, a contradiction.
+
+\sub{Other lengths}
+When $n=bw$ with $b\in\{2,4,8,16\}$ and $w/4$ odd, we place $b$ of our maximal matrices of length $w$, each with deficit at most a small constant times $w$ and with deficits adding to $d$, in the blocks of a Walsh matrix of order $b$, after signed permutations of their columns that send their tails to disjoint positions and are otherwise random (Section~\ref{sec:other}). With probability tending to one the result is maximal; the matrices may come from different primes. When $128\mid n$ we replace groups of rows of a Walsh product $W_{32}\otimes W_J\otimes A$ by two maximal arrays of length 32 and deficits 8 and 19. An exact computation certifies that the sum of their kernels contains no $\pm1$ vector, which is the property the replacement needs; maximality of each array alone would not suffice. No Hadamard matrix of order $n/32$ is assumed: when the power of two dividing $n$ is large, one is constructed from Kolpakov's theorem, and otherwise none is used.
+
+\sub{A wider barrier}
+Kline~\cite[Theorem~1]{kline} showed that every array of Young's two-block construction has deficit at least $(2n)^{2/3}-O(n^{1/3})$: the residue condition in Young's lemma~\cite[Lemma~2]{young} forces a block $D_0=Q_0-2I_t$ into the Gram identity, and its square costs $(t-2)^2$ on the direction of one appended block. In Young's construction the two lowest binary weights carry $D_0$ and $Q_0$. One might hope to avoid the cost by replacing them. For $n\equiv4\pmod 8$ we show that this cannot work within Young's block algebra. Let $f_0,\dots,f_3$ be the Walsh columns of order four, $v_j=f_j\otimes\ones_P$, $Q_j=v_jv_j\Tr$ and $t=4P$. Call a symmetric $\pm1$ matrix of order $t$ a \emph{Walsh--Paley block} if, for each Walsh offset $a\in\F_2^2$, its $P\times P$ part at offset $a$ is $x_aI+y_aU+z_a(J-I)$, where $U$ is the Paley matrix of order $P$, $x_a=\pm1$ and exactly one of $y_a,z_a$ is nonzero and equal to $\pm1$.
+
+\begin{theorem}\label{barrier}
+Let $n=4m$ with $m$ odd, let $P\equiv1\pmod 4$ be prime, $t=4P$, let $g\ge256$ be a power of two and $r$ the least nonnegative residue of $m$ modulo $g$. Let $E,F$ be Walsh--Paley blocks and $s_0,s_1,h$ positive integers with $th=n-s_0-s_1$ and $s_0,s_1\ge h$. Suppose that
+\[
+ nI_t-s_0Q_0-s_1Q_1\equiv r(EE\Tr-FF\Tr)\pmod g
+\]
+and that $nI_t-s_0Q_0-s_1Q_1-(g-r)FF\Tr$ is positive semidefinite. Then $F$ acts on $v_0$ or on $v_1$ as a scalar of absolute value at least $t-4$, and the deficit $\delta=s_0+s_1$ satisfies
+\[
+ \delta\ge(g-r)(t-4)^2,\qquad \delta\ge\frac{2n}{t+2},\qquad\text{hence}\qquad \delta\ge(2n)^{2/3}-O(n^{1/3}).
+\]
+If $E$ is $D_2=Q_2-2I_t$ or $D_3=Q_3-2I_t$, then $F$ is $\pm Q_0$ or $\pm Q_1$, and $\delta\ge(g-r)t^2$.
+\end{theorem}
+
+Young's residue construction meets the hypotheses with $E=D_0$ and $F=Q_0$ (Section~\ref{sec:barrier}). Theorem~\ref{barrier} keeps the structure of Young's lemma, the congruence modulo $g$ with weights $r$ and $g-r$, and frees the two block types; it says nothing about constructions that change that structure, other block algebras, or $R(n)$. Moving Young's exceptional block $D_0$ to the unused direction $D_2$ appears to give valid parameters at the same scale (we sketch this in Section~\ref{sec:barrier}), but by the last part of the theorem the companion block must then be $\pm Q_0$ or $\pm Q_1$, and the bound persists.
+
+\sub{Outline}
+Section~\ref{sec:core} prepares the base arrays at lengths $n\equiv4\pmod 8$ and proves that deleting whole groups keeps them maximal. Section~\ref{sec:reflect} computes which rows each reflection spoils and builds the three arrangements. Section~\ref{sec:maximal} proves maximality after the reflections, and Section~\ref{sec:hit} reaches every deficit. Section~\ref{sec:other} treats the other lengths and the certificate of length 32. Section~\ref{sec:barrier} proves Theorem~\ref{barrier}.
+
+\subsection{Earlier work and credit}
+Young~\cite{young} (also~\cite{young-hex}) introduced the two-block construction, its Gram identity, the residue construction of his Lemma~2 and the block algebra used throughout. Kline~\cite{kline} replaced Young's greedy lists by Kolpakov's exact packets~\cite{kolpakov}, chose the second prime by averaging over the first with Koukoulopoulos's theorem~\cite[Theorem~1.3]{kouk}, proved that the resulting arrays are maximal, and proved the bound $(2n)^{2/3}-O(n^{1/3})$ for Young's own block types at every multiple of four, with a better constant than Theorem~\ref{barrier}. Theorem~\ref{barrier} frees the two lowest block types but needs $n\equiv4\pmod8$; neither statement contains the other, and both have the leading term $(2n)^{2/3}$; the base arrays of Section~\ref{sec:core} are his, with the adjustments described there. Beder~\cite{beder} posed the question answered asymptotically here, and Bulutoglu and Kaziska~\cite{bk} refuted his conjectures, tabulated small sizes and proved the lemma that tensoring a maximal array with a Hadamard matrix keeps it maximal. Kline~\cite{kline-deficits} showed that, over all lengths, the positive deficits of maximal partial Hadamard matrices are exactly $8$, $12$ and every integer from $14$ on, each occurring at every sufficiently large power of two, and that at the lengths $28h$, $32h$, $36h$ and $40h$, for every Hadamard order $h$, the deficits up to $16h$, $19h$, $21h$ and $23h$ are exactly $0$, $8$, $12$ and every integer from $14$ to that bound. At those lengths this contains Theorem~\ref{main}; Theorem~\ref{main} applies at every sufficiently large multiple of four, but only to deficits from $n^{2/3}(\log n)^{\eps}$ on. Craigen, Faucher, Low and Wares~\cite{cflw} defined maximal partial Hadamard matrices in the same sense and gave maximal arrays with $2^t$ rows and $2^ts$ columns for odd $s>1$. Verheiden's completion theorem~\cite{verheiden} is quoted above. The reflection $G$ is the map behind Orrick's closed-quadruple switching~\cite{orrick}, which preserves Hadamard matrices; its use here, on four columns where some rows have an odd number of minus signs, followed by discarding those rows, is to change the number of rows while keeping maximality. We make no claim that the two arrays of length 32 are new.
+
+\section{The base arrays and deleting whole groups}\label{sec:core}
+In Sections~\ref{sec:core}--\ref{sec:hit}, $n=4m$ with $m$ odd and $n$ is sufficiently large. We use the notation of Young~\cite[Sections~2--3]{young} as modified in~\cite[Sections~3--5 and~8]{kline}, and recall what we need. Throughout, $L=\log n$.
+
+\sub{The arrays}
+Let $f_0,\dots,f_3$ be the Walsh columns of order four ($f_0=\ones_4$), $F_j=f_jf_j\Tr$, $U$ the symmetric Paley matrix of order $P$ (a prime $P\equiv1\pmod4$), $J$ the all-ones matrix of order $P$, $t=4P$, $v_j=f_j\otimes\ones_P$, $Q_j=v_jv_j\Tr$ and $D_0=Q_0-2I_t$. Let $R$ be the involutory permutation that flips the first Walsh bit, so $Rv_j=(-1)^jv_j$. Kline's array~\cite{kline} at length $n$ is
+\[
+ A=[\,S\mid P_0\otimes v_0\mid P_1\otimes v_1\,],\qquad SS\Tr=I_h\otimes(nI_t-s_0Q_0-s_1Q_1),
+\]
+where $S$ is a $\pm1$ matrix of order $th$, $P_j$ consists of $h$ rows of a Hadamard matrix of order $s_j$, $s_0=p_0+1$ for a prime $p_0\equiv3\pmod4$ and $g\mid s_1$. Here $W$ is Kolpakov's packet width, a power of two at least $\log^*n$, and $k=W^2$, $g=2^k$, $K=g^2$, as in~\cite[Section~8]{kline}; so $g\to\infty$ and $g=L^{o(1)}$. Every positive multiple of $W$ up to $n$ is a Hadamard order~\cite[Lemma~5]{kolpakov}, and $32W\mid g$ for large $n$, so $s_1$ and $s_1/32$ are Hadamard orders. The block indices of $S$ are triples (outer, middle, inner) with the outer coordinate modulo $2q$ and middle and inner coordinates in $\{0,\dots,g-1\}$, so $h=2qK$; we order block rows with the outer index most significant. A row or column inside a block is indexed by $(\alpha,p)$ with $\alpha\in\F_2^2$ and $p\in\F_P$.
+
+We use the following facts, from~\cite[Section~5]{kline} and Young's Gram identity. The matrix $S$ is nonsingular and commutes with $\Gamma=I_h\otimes(nI_t-s_0Q_0-s_1Q_1)$, because its blocks commute with $Q_0$ and $Q_1$; hence $S\Tr S=S^{-1}\Gamma S=\Gamma=SS\Tr$. Let $V$ be the space of core vectors that lie, in every block, in the span of $v_0,v_1$; equivalently, they are constant on each of the two \emph{halves} of a block, the sets of $2P$ indices on which $f_1$ is constant. Both $S$ and $S\Tr$ preserve $V$ and $V^\perp$. On the direction $j$ the matrix $S$ acts as $2T_j$ with $T_j$ integral, $T_jT_j\Tr=(\lambda_j/4)I_h$, $\lambda_j=n-ts_j$, and $\lambda_j/4=m-Ps_j$ odd. Write $\Pi$ for subtraction of the mean on each half. Two core rows in the same half of a block differ in exactly $n/2$ positions: their inner product is $-(s_0+s_1)=th-n$.
+
+\sub{The first prime}
+Put $Y=n^{1/3}/g^2$. We take $P\equiv1\pmod 4$ in $[Y,2Y]$, prime to $m$, with a prime $p_0$ in the window $N_P<p_0\le N_P+\Delta_P/8$, $p_0\equiv\rho_0-1\pmod{16K}$, of~\cite[Section~3]{kline}, where $N_P=n/(t+2)$ and $\Delta_P=n/t^2$. The averaging argument of~\cite[Section~3]{kline} applies at this $Y$. With $X=\lceil n/Y\rceil$, $H=\lfloor n/(2048Y^2)\rfloor$ and $Q=16K$ we have $H\asymp n^{1/3}g^4$, $X^{1/2}\asymp n^{1/3}g$ and $Q^2=256g^4\le H/X^{1/6}$, which is the condition $Q^2\le H/X^{1/15+\eps'}$ of~\cite[Theorem~1.3]{kouk} with $\eps'=1/10$. That theorem counts pairs (modulus, start) failing in some reduced class, so the class may depend on $P$; at most $O(QY/L^4)$ primes $P$ fail, against $\gg Y/L$ primes $P\equiv1\pmod4$ in $[Y,2Y]$. At most three primes of this size divide $m$. With this $P$,
+\[
+ P^3/M=O(g^{-4}),\qquad tg^3/\Delta_P=O(g^{-3}),\qquad \Delta_P/(tK)\asymp g^4\to\infty,
+\]
+where $M=(m-\mu)/(32K)$ and $\mu$ is defined below, so the width choices of~\cite[Section~4]{kline} go through. The base deficit is $d_0=s_0+s_1=(1+O(1/P))\,n/(2P)\asymp n^{2/3}g^2=o(n^{2/3}L^\eps)$, and $s_j/h=1+O(1/P)$.
+
+\sub{Two adjustments of the layout}
+First, the residue construction~\cite[Section~3]{young}. Write $m=ge+r$ with $r$ odd in $[1,g)$. In place of Young's mask $c$ use $\theta\in\{1,2,3,4\}$ with $\theta\equiv e\pmod4$; split the bits from position~3 upwards equally, up to rounding, between Young's masks $c_0,c_1$, and give the unused low bits to $c_0$; the two runs still have length $\gg k$, as the anticommuting families require. Choose $\ell$ with
+\[
+ r\ell\equiv(e-\theta)/4\pmod{8g},\qquad \ell\equiv0\pmod3,\qquad 8g\le\ell<32g,
+\]
+possible since $r$ is odd and the moduli are coprime, and put
+\[
+ \omega=1+4\ell g,\qquad \mu=\omega r+g\theta .
+\]
+Then $\mu$ is Young's multiplicity of $D_0$, and $m-\mu=g(e-\theta-4\ell r)$ is divisible by $32K$. Also $\gcd(\mu,\omega)=\gcd(\theta,\omega)=1$, since $\omega$ is odd and $\omega\equiv1\pmod 3$; here $\theta\ne0$ is essential. Young's other two coefficients, $\omega(g-r)+gc_0+K$ and $gc_1$, are $O(g^3)$, and the second is divisible by $g$, so his residue and width argument is unchanged. Place the exceptional list, of length $\ell$, first, at the positive offsets $1,\dots,\ell$.
+
+Second, isolate a pivot for each Walsh mode on both sides. In~\cite[Section~2]{young} and~\cite[Section~4]{kline} the Paley types $F_i\otimes U\pm F_j\otimes I_P$ receive multiplicities from a nonnegative integer table with row margins $x_i$ and column margins $y_j$, where $x_i\sim M/P$ for every $i$, $y_0,y_1=o(M/P)$ and $y_2,y_3\sim2M/P$; the type $F_i\otimes U\pm F_j\otimes I_P$ uses the entry in row $i$ and column $j$, and any nonnegative table with these margins may be used. Before matching the margins, give each of the eight cells in columns 2 and 3 the multiplicity $\lfloor M/(10P)\rfloor$; the remaining margins stay nonnegative, so a table exists, and each of these eight cells has multiplicity $\gg M/P\asymp q$. For each mode we use one of these cells as a zero type and one as a pivot type, written below by the two Walsh indices of $F_i\otimes U+F_j\otimes I_P$:
+\begin{center}
+\begin{tabular}{ccc}
+mode & zero type & pivot type\\\hline
+0&12&02\\ 1&03&13\\ 2&33&32\\ 3&22&23
+\end{tabular}
+\end{center}
+All eight types are distinct, have multiplicity $\gg q$, and act on their mode as stated (zero, or $4U$ on modes 0 and 1 and $4I$ on modes 2 and 3, up to the inner factors); see also \texttt{code/local\_checks.py}. Split each zero list into two nearly equal lists flanking a single word split off the pivot type, and give each part its own complementary words; this adds a bounded number of lists, still $o(k)$ shifts, and does not change the sum of Grams. Take the gap radius at least $\eta q$ for an absolute $\eta>0$, small enough that the pivot offsets stay away from $0$ and $q/2$.
+
+\begin{lemma}[Two intervals]\label{lem:two}
+Let $x$ be an integral core vector, $b=Sx$, and $0<a<\eta q$. If $b$ lies in $V$ on all blocks whose outer index is outside $[0,a)\cup[q,q+a)$, then $b$ is constant modulo $m$ on every half.
+\end{lemma}
+
+\begin{proof}
+Since $\gcd(2P,m)=1$, $\Pi$ is defined modulo $m$, and $S\Tr\Pi b=\Pi S\Tr Sx=n\Pi x\equiv0\pmod m$. The four Walsh modes are invariant direct summands modulo $m$ (as $4P$ is a unit) and $R$ preserves each of them. On modes 0 and 1 the spatial part of $\Pi b$ lies in the zero-sum module, on modes 2 and 3 in the whole module. Fix a mode and let $y$ be that part of $\Pi b$; it is supported on outer indices in $[0,a)\cup[q,q+a)$. Let $z$ be Young's signed cyclic shift, with $z^{2q}=-I$; multiplication by $z^{\pm q}$ maps this set of outer indices to itself. The singleton pivot word at offset $u$ contributes to $S$, on this mode,
+\[
+ (z^u-z^{-u})\otimes M_1+z^q(z^u+z^{-u})\otimes M_2 ,
+\]
+where $M_1,M_2$ are the inner factors times the spatial multiplier. Each $M_i$ is invertible modulo $m$: the inner factor (Young's $H_U$ restricted to the mode, tensored with the Walsh matrix $W_k$) has Gram $KI$, and the spatial multiplier is $4U$ on the zero-sum module, where $U^2=PI$, or $4I$. Restrict $S\Tr y=0$ to the outputs at outer indices $([0,a)\cup[q,q+a))-u$. Only offsets within $a$ of $u$ or $q+u$ contribute there; by the gap, the zero type annihilates this mode, the offsets $0$, $q$ and the exceptional offsets $1,\dots,\ell$ lie farther than $a$, and the terms at $-u$ and $q-u$ land in the translate by $+u$, which is disjoint because $2u\in[2\eta q,q-2\eta q]$. Undoing the shift, keeping the wrap signs, gives
+\[
+ \bigl(I\otimes M_1\Tr+(z^q)\Tr\otimes M_2\Tr\bigr)y'=0 ,
+\]
+where $y'$ is $y$ read on its support, and the same restriction at the translate by $+u$ gives $\bigl(-I\otimes M_1\Tr+(z^q)\Tr\otimes M_2\Tr\bigr)y'=0$. Subtracting, $2(I\otimes M_1\Tr)y'=0$, so $y'=0$ modulo $m$. Both equations are needed: a single combined coefficient need not be invertible.
+\end{proof}
+
+\sub{Deleting whole groups}
+Fix an absolute $\tau>0$, small as below. For $1\le l\le \tau h$, drop the first $l$ block rows (in the order above) of $S$ together with their rows of $P_0\otimes v_0$ and $P_1\otimes v_1$. Keep the first appended block, with its rows $B_0$, and replace the second by $B_1\otimes v_1$, where $B_1$ is an $(h-l)\times s_1$ orthogonal $\pm1$ array built as follows. Let $C_8$ and $C_{19}$ be the $24\times32$ and $13\times32$ arrays of Section~\ref{sec:cert}, and $W_{32}$ the Walsh matrix. Take the rows $w_i$ of a Hadamard matrix of order $s_1/32$ and, for each $i$, the rows $c\otimes w_i$ with $c$ a row of $C_8$, $C_{19}$ or $W_{32}$. With $a$ copies of $C_8$ and $b$ of $C_{19}$ the deficit of $B_1$ is $8a+19b$, which takes every integer value from $126$ to $19s_1/32-180$ with $a+b\le s_1/32$. We need $s_1-h+l$ in that range. In the width choice of~\cite[Section~4]{kline}, $s_1$ ranges over an interval $[N_P,N_P+\Delta_P/4]$ in steps of $4tK$, and $\Delta_P/(tK)\asymp g^4\to\infty$; choose $s_1\ge N_P+\Delta_P/8$. Then $s_1-h\ge\Delta_P/8\to\infty$, since $h\le N_P$. Also $t(N_P-h)=s_0+s_1-2N_P\le3\Delta_P/8+1$, so $s_1-h+l\le\Delta_P/2+\tau h\le19s_1/32-180$ for $\tau\le1/2$ and large $n$, as $\Delta_P=o(N_P)$ and $h\le N_P\le s_1$. The core Gram gives orthogonality. The deficit becomes $d_0+4Pl$.
+
+Let $\beta>0$ be the least squared distance from a $\pm1$ vector of length 32 to $\ker C_8+\ker C_{19}$; it is positive because that sum contains no $\pm1$ vector (Section~\ref{sec:cert}). The row space of $B_1$ contains $E\otimes\R^{s_1/32}$, where $E$ is the intersection of the row spaces of $C_8$ and $C_{19}$, the orthogonal complement of the kernel sum. Reshaping a $\pm1$ vector $y$ of length $s_1$ as a $32\times(s_1/32)$ matrix and projecting each column onto $E$ gives
+\begin{equation}\label{eq:gap}
+ \|B_1y\|^2\ge s_1\cdot\beta s_1/32=\gamma s_1^2,\qquad \gamma=\beta/32,
+\end{equation}
+for every $\pm1$ vector $y$ of length $s_1$.
+
+\begin{lemma}\label{lem:base}
+There are absolute constants $\tau,\eta>0$ such that, for all sufficiently large $n=4m$ with $m$ odd and every $1\le l\le \tau h$, the array $H$ just described is maximal.
+\end{lemma}
+
+\begin{proof}
+Let $(x,y_0,y_1)$ be a $\pm1$ row orthogonal to every row of $H$, split into core and tails, and put $b=Sx$ on all block rows, including the dropped ones. On a surviving block row $b=-(B_0y_0)\otimes v_0-(B_1y_1)\otimes v_1\in V$. The dropped block rows have outer indices in $[0,\lceil l/K\rceil)$, and $\lceil l/K\rceil\le2\tau q+1<\eta q$ for small $\tau$, so Lemma~\ref{lem:two} shows that $b$ is constant modulo $m$ on every half. Two entries of $b$ in one half differ by a multiple of four, since the corresponding core rows differ in $n/2$ positions; as $m$ is odd they differ by a multiple of $n$. Also $\|\Pi b\|^2=n\|\Pi x\|^2\le nth<n^2$. In a half of length $L_0=2P\ge4$ whose entries take two values one unit of $n$ apart with multiplicities $j$ and $L_0-j$, the squared deviation is $j(L_0-j)n^2/L_0$; a range of two units costs at least $2n^2$. So at most one half is nonconstant, with a single exception, and $\Pi b=0$ or $\Pi b=\pm n\Pi e_i$ for one dropped index $i$. By $S\Tr\Pi b=n\Pi x$, either $x\in V$ or $x=\pm S\Tr e_i+v$ with $v\in V$.
+
+Uniformity. Take $P\ge P_*$ for a large absolute $P_*$. All non-Paley blocks lie at outer differences in a bounded union of intervals of total length $O(q/P_*)+o(q)$, so each block row has a proportion $O(1/P_*)+o(1)$ of non-Paley blocks. The Paley types $F_a\otimes U\pm F_j\otimes I_P$ with $j\in\{0,1\}$ also act on direction $j$, but they occupy fewer than $4P^2=o(q)$ offsets. Each list occupies an interval of outer differences and there are boundedly many lists; hence the columns touched by the omitted rows of $T_0,T_1$ number at most $(O(1/P_*+\tau)+o(1))h$; the bound $L_0'/q=O(1/P)$ for the total length $L_0'$ of the non-Paley lists also follows from the energy estimate of~\cite[Section~6]{kline}.
+
+\emph{One exception.} In every Paley block of row $i$ each half of that row contains both signs, so $v$ vanishes there; $v=a_0\otimes v_0+a_1\otimes v_1$ is supported on the non-Paley blocks of row $i$, with coefficients bounded by 2. On retained rows $SS\Tr e_i$ vanishes, so $B_1y_1=-2(T_1a_1)_{\mathrm{ret}}$ and $\|B_1y_1\|^2\le\lambda_1\|a_1\|^2\le(O(1/P_*)+o(1))h^2$, since $\lambda_1=O(h)$. This contradicts~\eqref{eq:gap} for large $P_*$.
+
+\emph{No exception.} Write $x=a_0\otimes v_0+a_1\otimes v_1$; in each block one coefficient is $\pm1$ and the other $0$. On retained rows $(T_ja_j)_{\mathrm{ret}}=-B_jy_j/2$, whose entries have a common parity, since two rows of $B_j$ differ in the even number $s_j/2$ of places. Modulo 2, $T_j$ is orthogonal and fixes the all-ones vector, its row norms $\lambda_j/4$ being odd. So $a_j$ has constant parity off the columns touched by the omitted rows of $T_j$. Hence one direction $j$ has $|a_j|=1$ at $h-(O(1/P_*+\tau)+o(1))h$ positions, and
+\begin{align*}
+ s_j^2\ge\|B_jy_j\|^2&=\lambda_j\|a_j\|^2-4\|(T_ja_j)_{\mathrm{drop}}\|^2\\
+ &\ge\lambda_j\|a_j\|^2-\bigl(O(1/P_*+\tau)+o(1)\bigr)h^2\ge\bigl(\tfrac{13}{8}-O(1/P_*+\tau)-o(1)\bigr)h^2 ,
+\end{align*}
+where the dropped rows of $T_j$ are supported on the touched columns, so $4\|(T_ja_j)_{\mathrm{drop}}\|^2\le\lambda_j\cdot\#\{\text{touched columns}\}$ as $|a_j|\le1$ and $4T_j\Tr T_j=\lambda_jI$; we also used $h\sim N_P$ and $\lambda_j=n-ts_j\ge2N_P-t\Delta_P/4\ge13N_P/8$, since $s_j\le N_P+\Delta_P/4$ and $t\Delta_P=n/t\le3N_P/2$. This is impossible since $s_j/h=1+O(1/P_*)$, once $P_*$ is large and $\tau$ small. None of these estimates compares $\tau$ with a quantity depending on $n$.
+\end{proof}
+\section{Which rows a reflection spoils}\label{sec:reflect}
+Let $G=I_4-J_4/2$. It is symmetric, orthogonal and an involution. For a $\pm1$ vector $c$ of length four, $Gc=c-\tfrac12(\textstyle\sum c)\ones_4$. If $c$ has an even number of minus signs then $\sum c\in\{0,\pm4\}$ and $Gc$ is again a $\pm1$ vector; if the number is odd then $\sum c=\pm2$ and $Gc$ has three zeros and one entry $\pm2$. A \emph{reflection} applies $G$ to four columns of the core that share one spatial coordinate $p'$; they lie in one block column (a full reflection) or two (a pair reflection), as described below. It \emph{spoils} the rows with an odd number of minus signs there. Reflections used together act on disjoint sets of columns, and different events below use different spatial coordinates.
+
+\sub{Where the blocks $D_0$ are}
+In Young's array~\cite[Section~3, display of $S$]{young} the binary matrices $C(r)$ are sums of $S_b=I\otimes J_0\otimes W^{\otimes b}$ over the set bits $b$ of $r$, and $S_b$ is supported on the pairs of indices whose highest differing bit is $b$. So the support of column $j$ of $C(r)$ is
+\[
+ N_j=\{i\ne j:\ \text{bit }\lfloor\log_2(i\oplus j)\rfloor\text{ of }r\text{ is set}\},\qquad |N_j|=r .
+\]
+
+\begin{lemma}\label{lem:nbhd}
+Fix the block column with outer index $u$, middle index $0$ and inner index $j$. Up to sign and the flip $R$, the blocks $D_0$ in this block column are exactly at the following block rows:
+\begin{itemize}
+\item outer $u$, middle $0$, inner $i\in N_j$; and outer $u$, any middle in the support of column $0$ of $C(\theta)$, any inner index;
+\item outer $u\pm a$ and $u+q\pm a$ for $1\le a\le\ell$, any middle, inner $i\in N_j$.
+\end{itemize}
+There are $r+g\theta+4\ell gr=\mu$ of them, and none at outer $u+q$. At the shifted offsets the flip depends on the offset and the middle indices but not on the inner index; at the centre there is no flip.
+\end{lemma}
+
+\begin{proof}
+Young's core is $S=I_{2q}\otimes Z+\sum_U U\otimes H_U\otimes V_U$ with $Z=I_g\otimes T+Y\otimes W_k$, $T=C(r)D_0+BQ_0$ and $Y=C(\theta)D_0+C(c_0)Q_0+C(c_1)Q_1$. At the centre, middle $0$ gives $T$, which carries $D_0$ exactly at inner $i\in N_j$; middle $\nu\ne0$ gives $Y_{\nu0}W_k$, which carries $D_0$ exactly when $\nu$ is in the support of column $0$ of $C(\theta)$, at every inner index, since $C(\theta)$ has zero diagonal and $W_k$ has full support. Each offset $a\in[1,\ell]$ lies in exactly one word of the exceptional list, for which $V_U=T$; the word contributes at $\pm a$ through $f-f^*$ and at $q\pm a$ through $z^q(f+f^*)$, and $H_U$ has full support with entries $\pm I,\pm R$ depending on the outer and middle indices. The offset $q$ carries $W_kQ_0$, and no other block of the construction is $\pm D_0$ or $\pm RD_0$.
+\end{proof}
+
+At a fixed spatial coordinate, the four entries of a block of any other type in a fixed row form a signed Walsh row, which has an even number of minus signs. In a block $D_0$ exactly one of the four entries is reversed in the row with $p=p'$. Hence:
+
+\begin{itemize}
+\item A \emph{full reflection} takes the four columns $(\beta,p')$, $\beta\in\F_2^2$, of one block column. It spoils exactly the four rows with $p=p'$ in each block row of Lemma~\ref{lem:nbhd}: $4\mu$ rows.
+\item A \emph{pair reflection} takes the two columns $(\beta,p')$, $\beta\in L$, for a two-element set $L\subset\F_2^2$, in each of two block columns with inner indices $j,j'$ and the same outer and middle indices. In a Paley or other ordinary block the two products over $L$ agree, since the inner factors are overall signs and the type is the same; at a shifted exceptional offset the two blocks are $D_0$ or $Q_0$ up to a common flip and signs; at the centre with middle $\nu\ne0$ both carry $Y_{\nu0}$. So the pair reflection spoils rows only at $p=p'$, only in block rows where exactly one of the two blocks is $D_0$, that is on the symmetric difference of the two lists of Lemma~\ref{lem:nbhd} (inner indices $N_j\triangle N_{j'}$ at all shifted offsets, and at the centre with middle $0$), and there it spoils the two rows $\alpha$ with $\alpha$ in $L$ translated by the common flip.
+\end{itemize}
+
+\sub{Three arrangements}
+Use relative outer centres $-\ell$, $0$ and $1$, all with middle index $0$. Put $X=N_0\triangle N_1$ and $Y'=N_0\triangle N_2$. Since $r$ is odd, $X=\{0,1\}$. If bit 1 of $r$ is $0$, then $Y'=\{1,3\}$; if it is $1$, then $Y'=\{0,2\}$ (indices $\ge4$ cancel). So $X\cap Y'=\{j_*\}$ with $j_*=1$ if bit 1 of $r$ is $0$ and $j_*=0$ otherwise. Put $j_F=j_*\oplus1$; then $j_*\in N_{j_F}$ because $r$ is odd.
+\begin{enumerate}
+\item One full reflection at centre $0$, inner $0$: it spoils $4\mu$ rows.
+\item Two full reflections at centre $0$, inners $0$ and $1$, at the same spatial coordinate: by Lemma~\ref{lem:nbhd} the second list adds the inner index $0$ in each of $\omega=1+4\ell g$ block rows, so they spoil $4(\mu+\omega)$ rows.
+\item Three reflections at one spatial coordinate: a full reflection at centre $-\ell$ with inner $j_F$; a pair reflection at centre $0$ with inners $0,1$ and $L=\{0,1\}$; and a pair reflection at centre $1$ with inners $0,2$ and $L=\{0,2\}$. Let $J_*$ be the number of rows they spoil.
+\end{enumerate}
+
+\begin{lemma}\label{lem:odd}
+$J_*$ is odd and $J_*=O(g^3)$.
+\end{lemma}
+
+\begin{proof}
+In a block row met by the full reflection the cost is four. Elsewhere, the two pair reflections together spoil an odd number of rows exactly where both act, because their two Walsh pairs, translated by any flips, are cosets of the distinct subgroups $\langle1\rangle$ and $\langle2\rangle$ of $\F_2^2$ and so meet in one point. Both act at a block row only at inner index $j_*$, and at the following outer offsets: at $0$ and at $1$ with middle $0$ only; at $-(\ell-1),\dots,-1$, at $q-\ell+1,\dots,q-1$, at $2,\dots,\ell$ and at $q+2,\dots,q+\ell$ with every middle index. The full reflection centred at $-\ell$ meets inner index $j_*$ (as $j_*\in N_{j_F}$) at every middle index on its shifted offsets $-2\ell,\dots,-1$ and $q-2\ell,\dots,q-1$ and also acts at $-\ell$ itself, which is not a common offset. So it masks all $g$ middle indices at $-(\ell-1),\dots,-1$ and $q-\ell+1,\dots,q-1$, and the common block row at offset $0$, middle $0$; it masks none at $2,\dots,\ell$, $q+2,\dots,q+\ell$ or $1$. The unmasked common block rows are therefore the $2(\ell-1)g$ at $2,\dots,\ell$ and $q+2,\dots,q+\ell$, an even number, and the single one at offset $1$, middle $0$. Hence $J_*$ is odd. The bound follows from the block counts, as $\ell=O(g)$.
+\end{proof}
+
+\begin{lemma}\label{lem:subset}
+For each arrangement and each nonempty subset of its reflections, at least $4g$ rows are spoiled by an odd number of the selected reflections.
+\end{lemma}
+
+\begin{proof}
+A single full reflection spoils $4\mu\ge4g$ rows. For both full reflections of arrangement 2, the rows spoiled by exactly one of them include the four rows in each of the $\omega$ block rows that carry inner index $0$ in the second list only: $8\omega\ge4g$. In arrangement 3, if the full reflection is selected, use the outer offset $-2\ell$, where it acts alone, on $g\,r$ block rows; otherwise, if the pair centred at $1$ is selected, use the offset $\ell+1$, where it acts alone: $2\cdot g\cdot|Y'|=4g$ rows; otherwise the pair centred at $0$ acts alone at any shifted offset: $2\cdot g\cdot|X|=4g$ rows.
+\end{proof}
+
+\sub{Placement}
+Translate the three centres together by $\lceil l/K\rceil+2\ell+1$. The spoiled rows then have outer indices, modulo $q$, in $[\lceil l/K\rceil+1,\lceil l/K\rceil+3\ell+2]$, so they miss the dropped block rows, and together with them they lie in $[0,a)\cup[q,q+a)$ with $a=\lceil l/K\rceil+3\ell+4<\eta q$, provided $2\tau<\eta$ and $n$ is large. The placement does not depend on the spatial coordinate. All arrangements use the same five block columns (outer, middle, inner) equal to $(-\ell,0,j_F)$, $(0,0,0)$, $(0,0,1)$, $(1,0,0)$, $(1,0,2)$ after translation, each at its own spatial coordinate. If $s=o(P)$ arrangements are used, each half of every surviving block retains at least $2P-2s$ rows, and some spatial coordinate is used by none of them.
+\section{Why no row can be added}\label{sec:maximal}
+Let $H$ be the array of Lemma~\ref{lem:base} for some $1\le l\le \tau h$, and choose $s=o(P)$ arrangements of Section~\ref{sec:reflect}, each at its own spatial coordinate, placed as described there. Apply all their reflections to $H$ and discard the spoiled rows; call the result $H'$. Its rows are mutually orthogonal $\pm1$ rows, because the reflections act on disjoint columns by an orthogonal map.
+
+\begin{proposition}\label{prop:max}
+$H'$ is maximal.
+\end{proposition}
+
+\begin{proof}
+Let $c'$ be a $\pm1$ row orthogonal to every row of $H'$, and let $c=\hat Gc'$, where $\hat G$ applies $G$ on every reflected four; as $G$ is a symmetric involution, $c'=\hat Gc$ and $c$ is orthogonal to every retained row of $H$. Write $c=(x,y_0,y_1)$ in core and tail coordinates. Then $x$ is integral and $\|x\|^2=th$. On a reflected four, $x$ is a $\pm1$ quadruple if $c'$ has an even number of minus signs there, and otherwise has three zeros and one entry $\pm2$; call the four \emph{active} in the second case. Put $b=Sx$ on all block rows.
+
+\emph{Constancy modulo $m$.} On a block row outside the outer indices $[0,a)\cup[q,q+a)$ of the placement, every row of $H$ is retained, so $b$ equals $-(B_0y_0)\otimes v_0-(B_1y_1)\otimes v_1$ there and lies in $V$. By Lemma~\ref{lem:two}, $b$ is constant modulo $m$ on every half. Also $\|\Pi b\|^2=n\|\Pi x\|^2\le nth<n^2$.
+
+\emph{No active four.} Fix a half of a surviving block and a retained reference row $i_0$ of it whose spatial coordinate is used by no arrangement. For another row $i$ of the half, $b_i-b_{i_0}=\langle S_i-S_{i_0},x\rangle$, where the two core rows differ in exactly $n/2$ positions. If $x$ were a $\pm1$ vector this would be $\equiv0\pmod4$, since $n/2$ is even. Replacing $x$ on an active four by its even entries changes $\langle S_i-S_{i_0},x\rangle$ by twice the parity of the number of disagreements of $S_i$ and $S_{i_0}$ there, modulo four, and $S_{i_0}$ has an even number of minus signs on every reflected four. Hence
+\[
+ b_i-b_{i_0}\equiv2\,\#\{\text{active fours on which row $i$ of $H$ has an odd number of minus signs}\}\pmod4 .
+\]
+Call row $i$ \emph{odd} if this number is odd. The difference of the entries of $b$ at an odd and an even row of one half is $\equiv2\pmod 4$ and $\equiv0\pmod m$, so its absolute value is at least $2m=n/2$. Each arrangement meets a half in at most two rows, so a half of length $L_0=2P$ contains $a'\le2s$ odd rows, and its squared deviation is at least $a'(L_0-a')(n/2)^2/L_0\ge(1-s/P)a'n^2/4$. If some four is active, then some arrangement has a nonempty set of active fours, and by Lemma~\ref{lem:subset} at least $4g$ rows are odd; all lie in surviving blocks by the placement. Summing over halves, $\|\Pi b\|^2\ge(1-s/P)gn^2>n^2$, a contradiction. So no four is active, and $c$ is a $\pm1$ row.
+
+\emph{At most one exceptional row.} Now all differences of entries of $b$ within a half, including halves of dropped blocks, are divisible by $4$ and by $m$, hence by $n$. As in the proof of Lemma~\ref{lem:base}, either $\Pi b=0$, or $\Pi b=\pm n\Pi e_i$ for a single row index $i$. If $\Pi b=0$, or if $i$ lies in a dropped block, then $b$ is constant on every surviving half, so $c$ is orthogonal to every row of $H$, contrary to Lemma~\ref{lem:base}. So $i$ lies in a surviving half; it is not retained, since the retained entries of that half all equal the common value. So row $i$ of $H$ is spoiled.
+
+\emph{The exceptional row.} Change the sign of $c$ if necessary so that $\Pi b=n\Pi e_i$. From $S\Tr\Pi b=n\Pi x$ we get $\Pi x=\Pi S\Tr e_i$. Let $u_k$ denote the vector with core $\Pi S\Tr e_k$ and zero tails; it is the orthogonal projection of row $k$ of $H$ onto the space of vectors whose core lies in $V^\perp$ and whose tails vanish. So $c$ and $H_i$ have the same projection $u_i$. Choose a retained row $j$ in the half of $i$. Since $S$ commutes with $\Pi$ and $SS\Tr$ acts as $n$ on $V^\perp$,
+\[
+ \langle u_i,u_j\rangle=n\,e_i\Tr\Pi e_j=-n/L_0,\qquad \|u_i\|^2=\|u_j\|^2=n(1-1/L_0).
+\]
+The residuals $c-u_i$, $H_i-u_i$ and $H_j-u_j$ have squared norm $n/L_0$, and since $c$ and $H_i$ are orthogonal to $H_j$, the residuals of $c$ and of $H_i$ both have inner product $n/L_0$ with the residual of $H_j$. Equality in the Cauchy--Schwarz inequality forces both to equal it, so $c=H_i$. Then $c'=\hat GH_i$, which is not a $\pm1$ row because row $i$ is spoiled. This contradiction proves maximality.
+\end{proof}
+
+\section{Reaching every deficit}\label{sec:hit}
+\begin{proposition}\label{prop:odd}
+There is an absolute $\tau_1>0$ such that, for every fixed $\eps>0$ and every sufficiently large $n=4m$ with $m$ odd, every integer $d$ with $n^{2/3}(\log n)^\eps\le d\le \tau_1n$ is the deficit of a maximal partial Hadamard matrix of length $n$ of the form $H'$ of Section~\ref{sec:maximal}.
+\end{proposition}
+
+\begin{proof}
+Take $\tau_1<\tau/2$, choose $P$ as in Section~\ref{sec:core} and let $d_0=s_0+s_1$. Since $d_0=o(n^{2/3}L^\eps)$ and $P=o(n^{2/3})$, we have $d\ge d_0+12P$ for large $n$. Let $R\in[4P,8P)$ with $R\equiv d-d_0\pmod{4P}$ and $l=(d-d_0-R)/(4P)$. Then $l\ge1$, and $l\le \tau_1n/(4P)\le \tau h$ for large $n$, as $4Ph=n(1+O(1/P))$.
+
+As $J_*$ is odd, choose $z\in\{0,1,2,3\}$ with $zJ_*\equiv R\pmod4$ and put $T=(R-zJ_*)/4$, so $P-O(g^3)\le T<2P$. Since $\gcd(\mu,\mu+\omega)=\gcd(\mu,\omega)=1$, there is $0\le y<\mu$ with $y(\mu+\omega)\equiv T\pmod\mu$, and $x=(T-y(\mu+\omega))/\mu$ is a nonnegative integer because $\mu(\mu+\omega)=O(g^6)=o(P)$. Use $x$ arrangements of the first kind, $y$ of the second and $z$ of the third. They discard $4\mu x+4(\mu+\omega)y+J_*z=R$ rows, and $s=x+y+z\le T/\mu+\mu+3=o(P)$. By Proposition~\ref{prop:max} the resulting array is maximal, and its deficit is $d_0+4Pl+R=d$.
+\end{proof}
+
+All constants in Sections~\ref{sec:core}--\ref{sec:hit} are absolute: $\eta$ is fixed by the layout, $\tau$ by Lemma~\ref{lem:base} together with $2\tau<\eta$, and $\tau_1<\tau/2$. We make no claim about effective values. How large $n$ must be depends on $\eps$.
+
+\section{Other lengths}\label{sec:other}
+Every multiple of four is $n=bw$ with $w=4m$, $m$ odd and $b$ a power of two. The case $b=1$ is Proposition~\ref{prop:odd}. Section~\ref{sec:mix} treats $b\in\{2,4,8,16\}$, Section~\ref{sec:high} treats $b\ge32$, that is $128\mid n$, and Section~\ref{sec:cert} gives the certificate used in Sections~\ref{sec:core} and~\ref{sec:high}.
+
+\subsection{Random signed permutations}\label{sec:mix}
+Fix $b\in\{2,4,8,16\}$. Let $H'$ be an array of Proposition~\ref{prop:odd} at length $w$, with prime $P=w^{1/3-o(1)}$ and core $S$.
+
+\begin{lemma}\label{lem:bounded}
+Let $z$ be an integral vector with entries in $[-b,b]$ orthogonal to every row of $H'$, and let $x$ be the core of $\hat Gz$. Then $y=2x$ is integral with entries in $[-4b,4b]$, and there is an integral vector $e$ with at most $512b^2$ nonzero entries, each of absolute value less than $23b$, such that
+\begin{equation}\label{eq:shape}
+ y=\tfrac14S\Tr e+v,\qquad v\in V .
+\end{equation}
+Consequently the number of such $z$ is $\exp(O_b(w/P+\log w))=\exp(o(w))$. Moreover, for $u\ge0$, among such $z$ whose core has at most $u$ marked positions, where a position is marked if $z$ is nonzero there (respectively, if $|z|<b$ there), the number of possible core marked sets is at most $\exp(C_b(1+u/P)\log w)$.
+\end{lemma}
+
+\begin{proof}
+Since $G$ has entries $\pm\frac12$, the entries of $x$ are half-integers bounded by $2b$, so $y$ is integral with entries bounded by $4b$. The vector $\hat Gz$ is orthogonal to every retained row of $H$, so, as in the proof of Proposition~\ref{prop:max}, $Sy$ lies in $V$ outside the outer intervals of the placement and Lemma~\ref{lem:two} shows that $Sy$ is constant modulo $m$ on every half. Moreover $\|\Pi Sy\|^2/m^2=w\|\Pi y\|^2/m^2\le16b^2w^2/m^2=256b^2$. On each half subtract the most frequent value; if $a$ entries of a half of length $L_0$ differ from it, the squared deviation of the half, in units of $m^2$, is at least $a/2$, because the sum of the squared multiplicities of the values is at most $L_0(L_0-a)$. Hence at most $512b^2$ entries differ from the most frequent value of their half, and the range on a half is at most $\sqrt{512}\,b<23b$. This gives $e$ with $Sy-me$ constant on every half. Since $S\Tr$ preserves $V$ and $S\Tr S-wI$ maps into $V$, we get $wy-mS\Tr e\in V$, which is~\eqref{eq:shape}.
+
+For the count: there are $w^{O_b(1)}$ choices of $e$; given $e$, one entry of $y$ on each half determines $y$ on that half; $y$ determines the core of $z$ off the reflected fours, and on each reflected four $z=\hat Gx$; and the tails have length $O(w/P)$ with entries in $[-b,b]$.
+
+For the marked sets, fix $e$, so that $c=\tfrac14S\Tr e$ is known and $y=c+v$ with $v\in V$; on each half $v$ takes a single value, which we call the \emph{level} of the half. All reflections lie in the five block columns of Section~\ref{sec:reflect}, a number independent of $w$; recording one value of $y$ on each of their ten halves, at cost $O_b(1)$ each, determines $y$, and hence $z$, there. Now consider a half outside these five block columns. There the core of $z$ equals $x=y/2$, so $|y|=2|z|\le2b$. Call a level $\xi$ \emph{admissible} for the half if $c+\xi$ lies in $[-2b,2b]$ at every position of the half and a strict majority of its positions are unmarked when $y=c+\xi$. If the half has fewer than $P$ marked positions, its true level is admissible, and every admissible level gives the same marked set. For the nonzero set, a strict majority of the entries $c+\xi$ vanish, so $-\xi$ is the majority value of $c$ on the half and $\xi$ is unique. For the set $|z|<b$, that is $|y|<2b$, two different admissible levels $\xi,\xi'$ share an unmarked position, where $c+\xi$ and $c+\xi'$ are both $\pm2b$, so $\xi'=\xi\pm4b$; then $c+\xi$ and $c+\xi'$ both lie in $[-2b,2b]$ only if they are the constants $\mp2b$ and $\pm2b$, so both versions are constant and unmarked, and the marked set of the half is empty either way. Hence $e$ determines the marked set except on halves with at least $P$ marked positions, of which there are at most $u/P$; for each of these we record its location ($O(w)$ choices) and one value of $y$ ($O_b(1)$ choices), which determine $y$ and the marked set there. Together with the $w^{O_b(1)}$ choices of $e$ and the $O_b(1)$ choices on the ten reflected halves, the number of marked sets is at most $w^{O_b(1)}O_b(w)^{u/P}\le\exp(C_b(1+u/P)\log w)$.
+\end{proof}
+
+\begin{proposition}\label{prop:mix}
+There is a constant $\kappa_b>0$ with the following property. Let $H'_1,\dots,H'_b$ be arrays of Proposition~\ref{prop:odd} at the same length $w$, possibly with different primes (each of order $w^{1/3}(\log w)^{-o(1)}$, as chosen in Section~\ref{sec:core}), each with deficit at most $\kappa_bw$, and let $w_1,\dots,w_b$ be the rows of a Walsh matrix of order $b$. For $w$ sufficiently large there are signed permutation matrices $\sigma_1,\dots,\sigma_b$ of order $w$ such that the rows of $w_i\otimes H'_i\sigma_i$, $1\le i\le b$, form a maximal partial Hadamard matrix of length $bw$, with deficit the sum of the deficits of the $H'_i$.
+\end{proposition}
+
+\begin{proof}
+The rows are orthogonal $\pm1$ rows by the product formula, and the deficits add. Choose the $\sigma_i$ at random as follows: first choose disjoint sets of positions for the tails of the $H'_i$, of total size $T=O_b(w/\min_iP_i)=o(w)$; then map each core uniformly onto the complement of its tails and each tail uniformly onto its set, independently; and choose independent fair signs for all columns.
+
+A further row is a $b\times w$ $\pm1$ matrix $X$ such that row $i$ of $Y=W_bX$, where $W_b$ is the Walsh matrix, is orthogonal to every row of $H'_i\sigma_i$. Its entries are integers in $[-b,b]$ and every column of $Y$ has squared norm $b^2$. So row $i$ of $Y$ is the image under $\sigma_i$ of a bounded integral vector $z_i$ orthogonal to the rows of $H'_i$, as in Lemma~\ref{lem:bounded}. Call a column of $Y$ \emph{pure of type $j$} if only its entry in row $j$ is nonzero (then it is $\pm b$), and \emph{mixed} otherwise.
+
+\emph{Few departures from one type.} Fix $j$ and let $s$ be the number of columns that are not pure of type $j$. If $s=0$, then row $j$ of $Y$ divided by $b$ is a $\pm1$ vector orthogonal to $H'_j\sigma_j$, contradicting Proposition~\ref{prop:max}. If $s>0$, some other row has a nonempty support of size at most $s$. A nonzero kernel vector of an orthogonal $\pm1$ array of length $w$ and deficit $d_i$ has support at least $w/d_i$, since the kernel projector has diagonal entries $d_i/w$; so $s\ge1/\kappa_b$. The positions where row $j$ has absolute value less than $b$ are exactly the union of the supports of the other rows, and every such position is marked in at least two rows; since the tails are disjoint, one of these marks lies in a core. So some row has a core marked set of size $u\ge s/b$, each point of which must lie in the marked set of another row or in a tail. Given the tail sets and the other permutations, the image of this marked set is a uniform $u$-subset of a set of size at least $w-T$, so the covering has probability at most $((bs+T)/(w-T))^{s/b}$ when the base is below one. By Lemma~\ref{lem:bounded}, the marked sets of all rows and the choice of the distinguished rows cost at most $\exp(C'_b(1+s/\min_iP_i)\log w)$. For $s\le\sqrt w$ the base is at most $w^{-1/5}$, and choosing $1/\kappa_b>10b(C'_b+2)$ makes the sum over $s\ge1/\kappa_b$ tend to zero. For $\sqrt w<s\le\delta w$ with $\delta=1/(8b)$ the base is at most $1/2$ and the enumeration cost is $\exp(o(s))$, so these terms also sum to $o(1)$.
+
+\emph{Many departures from every type.} Now every type has more than $\delta w$ departures. Fix all the unpermuted kernel vectors; by Lemma~\ref{lem:bounded} there are $\exp(o(w))$ choices. If at least $\delta w/2$ columns are mixed, condition on the permutations: at a mixed column choose an entry of nonzero absolute value less than $b$; changing its sign alone changes every entry of $W_b^{-1}$ of the column by an amount strictly between zero and two, so at most one of the two signs gives a $\pm1$ column, and the probability that all mixed columns are valid is at most $2^{-\delta w/2}$. Otherwise each row has at least $\delta w/2$ zeros, at the pure columns of other types, so at least $\delta w/2-T$ zeros in its core off the tails. Validity requires every column to contain a nonzero entry. Expose $\lfloor\delta w/8\rfloor$ positions off the tails one at a time; at each, the conditional probability that every row is zero there is at least $(\delta/4)^b$ for large $w$, so the probability that no exposed position is zero in every row is $\exp(-\Omega_b(w))$. Both bounds beat $\exp(o(w))$. So with probability tending to one no further row exists.
+\end{proof}
+
+\begin{proposition}\label{prop:mixlen}
+Let $\kappa=\min_b\kappa_b$. For every fixed $\eps>0$ and all sufficiently large $n=bw$ with $b\in\{2,4,8,16\}$ and $w\equiv4\pmod 8$, every integer $d$ with $n^{2/3}(\log n)^\eps\le d\le\min(\tau_1,\kappa)\,w$ is the deficit of a maximal partial Hadamard matrix of length $n$.
+\end{proposition}
+
+\begin{proof}
+Write $d=d_1+\dots+d_b$ with integers differing by at most one. Then $d_i\ge d/b-1\ge b^{-1/3}w^{2/3}(\log w)^\eps-1\ge w^{2/3}(\log w)^{\eps/2}$ once $(\log w)^{\eps/2}\ge2b^{1/3}$, so the threshold depends on $\eps$; and $d_i\le\min(\tau_1,\kappa)w$. Proposition~\ref{prop:odd} with $\eps/2$ gives arrays $H'_i$ at length $w$ with deficits $d_i$, and Proposition~\ref{prop:mix} combines them.
+\end{proof}
+
+\subsection{Lengths divisible by 128}\label{sec:high}
+Write $n=32Jw$ with $J$ a power of two and $w=4m$, $m$ odd. Let $W$, $g=2^{W^2}$ and $K=g^2$ be as in Section~\ref{sec:core}, taken at length $n$; so $W\to\infty$ and $g=(\log n)^{o(1)}$. Let $C_8$ and $C_{19}$ be the arrays of Section~\ref{sec:cert}, with $24$ and $13$ rows of length 32.
+
+\begin{lemma}\label{lem:kron}
+Let $w_1,\dots,w_N$ be the rows of a Hadamard matrix of order $N$, and for each $i$ let $C_i$ be one of $C_8$, $C_{19}$ or the Walsh matrix $W_{32}$. The rows $c\otimes w_i$, with $c$ a row of $C_i$, form a maximal partial Hadamard matrix of length $32N$ whose deficit is the sum of the deficits of the $C_i$. In particular every $d$ with $126\le d\le19N-180$ is such a deficit.
+\end{lemma}
+
+\begin{proof}
+Orthogonality and the deficit follow from the product formula. Reshape a further row as a $32\times N$ matrix $X$; then $C_iXw_i\Tr=0$ for every $i$, and $NX=\sum_i(Xw_i\Tr)w_i$, so every column of $X$ lies in $\ker C_8+\ker C_{19}$ (the kernel of $W_{32}$ is zero). That sum contains no $\pm1$ vector (Section~\ref{sec:cert}). For the deficits: given $126\le d\le19N-180$, choose $0\le i\le18$ with $8i\equiv d\pmod{19}$; then $j=(d-8i)/19$ is an integer with $j\ge0$, since $d-8i\ge126-144>-19$; then $19(i+j)=d+11i\le19N+18$, so $i+j\le N$, and we use $i$ copies of $C_8$ and $j$ of $C_{19}$.
+\end{proof}
+
+\emph{Case $4J\ge W$.} Then $W\mid n/32$, and by Kolpakov's theorem~\cite[equation~(2) and Lemma~5]{kolpakov} as used in~\cite[Section~7.1]{kline}, there is an exact packet of length $n/(32W)$ and width $W$, hence a Hadamard matrix of order $n/32$ (direct sums of copies of a packet raise its width to any larger power of two~\cite{kolpakov}). Lemma~\ref{lem:kron} with $N=n/32$ gives every deficit from $126$ to $19n/32-180$.
+
+\emph{Case $4J<W$.} Then $32J=(\log n)^{o(1)}$. Take one of Kline's arrays $A=[S\mid P_0\otimes v_0\mid P_1\otimes v_1]$ at length $w$, with the notation of Section~\ref{sec:core} at $w$ (and $\lambda_j=w-ts_j$), with the prime $P$ chosen below. Order Young's translated lists so that the exceptional list and all lists of non-Paley types come first, with total length $L_0'$; this is free, since translating the words does not change the complementary identities. Every non-Paley block of $S$ then has outer difference in $[-L_0',L_0']\cup(q+[-L_0',L_0'])$, and $L_0'/q=O(1/P)$ by~\cite[Section~6]{kline} (the counts $b_j=O(M/P^3)$ are included in $L_0'$). Take $\lfloor2q/256\rfloor$ consecutive outer indices and, in each of their block rows, the single row with index $(\alpha,p)=(0,0)$; call this set of rows $I$, so $|I|\ge h/300$. All rows of $I$ meet Paley blocks on a common set of at least $0.99h$ block columns, which we call good; they contain at least $0.98w$ coordinates.
+
+\begin{lemma}\label{lem:good}
+Let $x$ be a $\pm1$ vector of length $w$ orthogonal to every row of $A$ outside $I$, and $z=x-\sum_{i\in I}c_ir_i$ with $c_i=\langle x,r_i\rangle/w$, where $r_i$ are the rows in $I$. Then $z$ vanishes on every good coordinate.
+\end{lemma}
+
+\begin{proof}
+$z$ is orthogonal to every row of $A$, so its core is $a_0\otimes v_0+a_1\otimes v_1$. Since $x$ and $r_i$ are both orthogonal to a common row of $A$ outside $I$, $\langle x,r_i\rangle\equiv0\pmod4$, so each $c_i$ has odd denominator and all entries of $z$ lie in $\Z_{(2)}$ with a common residue modulo $2$. On a good block column, at the positions $(\beta,u)$ with $u\ne0$ of a run where $z$ is constant, equal to $a$ say, every $r_i$ restricted to the run is $\pm\chi(-u)$ times a common sign, where $\chi$ is the quadratic character (all rows of $I$ have $p=0$, and Young's flip changes only the Walsh index). So $x=a+b'\chi(-u)$ on the run for some $b'$; both values of $\chi$ occur, so $a\in\{-1,0,1\}$. With the common residue, either all good entries of $z$ vanish or all are $\pm1$.
+
+Suppose they are all $\pm1$. Then $\|z\|^2\ge0.98w$, and $\|x\|^2=\|z\|^2+w\sum c_i^2$ gives $\sum c_i^2\le0.02$. Each tail $z_j$ differs from a $\pm1$ vector by a combination of distinct rows of $P_j$ with coefficients $\pm c_i$, so $\|z_j\|\le\sqrt{s_j}(1+\sqrt{0.02})$. The entries $a_0\pm a_1$ are odd, so $a_j\in\Z_{(2)}$; the entries of $P_jz_j=-2T_ja_j$ are congruent modulo four, as rows of $P_j$ differ in $s_j/2$ positions, and $T_j$ is orthogonal modulo two and fixes the all-ones vector, so $a_j$ has constant parity. On the good blocks exactly one of $a_0,a_1$ is $\pm1$, so one direction $j$ has $|a_j|=1$ on at least $0.99h$ blocks, and
+\[
+ 1.625N(0.99h)\le\lambda_j\|a_j\|^2=\|P_jz_j\|^2\le s_j^2(1+\sqrt{0.02})^2,
+\]
+using $\lambda_j\ge1.625N$, $s_j\le1.01N$ and $h\ge0.99N$ for $P$ large, with $N=w/(t+2)$. Since $1.625(0.99)^2>(1.01)^2(1+\sqrt{0.02})^2$, this is impossible.
+\end{proof}
+
+Start from $W_{32}\otimes W_J\otimes A$, with $W_J$ the Walsh matrix of order $J$ with rows $\beta_l$. For any of the $J|I|$ pairs $(l,i)$ with $i\in I$, replace the rows $W_{32}\otimes\beta_l\otimes r_i$ by $C\otimes\beta_l\otimes r_i$ with $C\in\{C_8,C_{19},W_{32}\}$. The rows remain orthogonal, and the deficit becomes $32J(s_0+s_1)+8a+19b'$ with $a$ copies of $C_8$ and $b'$ of $C_{19}$, $a+b'\le J|I|$.
+
+\begin{lemma}\label{lem:partial}
+Each such array is maximal.
+\end{lemma}
+
+\begin{proof}
+Reshape a further row as a tensor $X$ of shape $32\times J\times w$. Each slice $X_{\alpha,\gamma,\cdot}$ is orthogonal to every row of $A$ outside $I$, since the unchanged groups carry the invertible Walsh factors. By Lemma~\ref{lem:good}, on a good coordinate $u$ we have $X_{\cdot,\gamma,u}=\sum_{i\in I}r_i(u)\,C^{(i)}_{\cdot,\gamma}$ with $C^{(i)}_{\alpha,\gamma}=w^{-1}\sum_vX_{\alpha,\gamma,v}r_i(v)$. Orthogonality to the replaced rows gives $C_{l,i}C^{(i)}\beta_l\Tr=0$ for each $l$, so every column of $C^{(i)}$ lies in $\ker C_8+\ker C_{19}$, and so does the $\pm1$ vector $X_{\cdot,\gamma,u}$, contradicting Section~\ref{sec:cert}.
+\end{proof}
+
+\emph{Reaching $d$.} Let $\rho=10^{-5}$, $n^{2/3}(\log n)^\eps\le d\le \tau_2n$ with $\tau_2$ small, $Y=(1+\rho)n/(2d)$, and choose a prime $P\equiv1\pmod4$ in $[Y,(1+\rho)Y]$ for which the second prime of~\cite[Section~3]{kline} exists at length $w$. This is possible by the averaging of~\cite[Section~3]{kline}: with $X=\lceil w/Y\rceil$, $H=\lfloor w/(2048Y^2)\rfloor$ and $Q=16K$ we have $Q^2\le H/X^{1/6}$, which is the condition of~\cite[Theorem~1.3]{kouk} with exponent $1/15+1/10$, so at most $O(QY/(\log n)^4)$ primes fail, fewer than the $\gg_\rho Y/\log Y$ primes $P\equiv1\pmod4$ in the interval once $\tau_2$ is small enough that $Y$ exceeds a fixed threshold. In this range $P^3/M=O(JK/g^6)=o(1)$ and $tg^3/(w/t^2)=O(J/g^3)=o(1)$, so the width choices of~\cite[Section~4]{kline} go through uniformly. Then $32J(s_0+s_1)=n/(2P)(1+O(1/P))$, so for $\tau_2$ small $\rho d/2\le d-32J(s_0+s_1)\le3\rho d$, and $8J|I|\ge8\cdot0.45d/(32\cdot300)>3\rho d$, while $\rho d/2\ge126$. Every integer $e$ with $126\le e\le8J|I|$ is $8a+19b'$ with $a+b'\le e/8\le J|I|$, by the argument of Lemma~\ref{lem:kron}; so $d$ is reached, and Lemma~\ref{lem:partial} gives maximality.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $c=\min(\tau_1,\kappa,\tau_2,1/4)/16$. Proposition~\ref{prop:odd} covers $n\equiv4\pmod8$; Proposition~\ref{prop:mixlen} covers $n=bw$ with $b\in\{2,4,8,16\}$, since $cn\le\min(\tau_1,\kappa)w$; and Section~\ref{sec:high} covers $128\mid n$.
+\end{proof}
+
+\subsection{The certificate of length 32}\label{sec:cert}
+The arrays $C_8$ ($24\times32$) and $C_{19}$ ($13\times32$) are given in the file \texttt{code/data/seed-pair-8-19.json} of the release repository, each row as a 32-bit mask whose bit $j$ is set when column $j$ is $-1$. Their rows are mutually orthogonal within each array, and the 37 rows together have rank 32. Let $E$ be the intersection of their row spaces; its orthogonal complement is $\ker C_8+\ker C_{19}$.
+
+\begin{proposition}\label{prop:cert}
+$\ker C_8+\ker C_{19}$ contains no $\pm1$ vector. In particular each of $C_8$ and $C_{19}$ is maximal.
+\end{proposition}
+
+The first claim is the property used in Lemmas~\ref{lem:base}, \ref{lem:kron} and~\ref{lem:partial}; maximality of each array alone would not suffice for mixing. It is checked by two computations in the repository. The first, \texttt{code/seed\_pair\_check.py}, works modulo the prime $p=1000003$: it verifies the orthogonality, the rank 32 modulo $p$, and two relations $a\Tr C_8+b\Tr C_{19}\equiv0\pmod p$ whose common rows $u_1,u_2$ admit no $\pm1$ vector $x$ with $u_1x\equiv u_2x\equiv0\pmod p$, by splitting the 32 coordinates into halves and comparing the $2^{16}$ pairs of signed sums from each half. Each modular relation lifts to a rational one with denominators prime to $p$: choose 32 rows independent modulo $p$, lift the other coefficients to integers and solve for the chosen ones by Cramer's rule, whose determinant is a unit modulo $p$; the lifted common row lies in $E$, so it annihilates $\ker C_8+\ker C_{19}$, and a $\pm1$ vector in that sum would contradict the modular check. The second, \texttt{code/kernel\_sum\_exact.py}, avoids modular arithmetic: it computes a basis of $E$ (of dimension 5) consisting of integer vectors, by exact rational elimination; they span $E$ over $\mathbb{Q}$ and need not form a basis of the lattice $E\cap\Z^{32}$, and it checks by the same splitting that no $\pm1$ vector is orthogonal to $E$. Both scripts include controls: the modular test is run on inputs whose answer is known, and in the exact test deleting a row of $C_{19}$ must admit a $\pm1$ vector. The squared distance from a $\pm1$ vector to $\ker C_8+\ker C_{19}$ therefore has a positive minimum $\beta$, used in~\eqref{eq:gap}. A third certificate, a single integer vector orthogonal to $\ker C_8+\ker C_{19}$ and to no $\pm1$ vector, is checked in Lean; see the end of Section~\ref{sec:barrier}.
+
+Bulutoglu and Kaziska~\cite{bk} exhibited a maximal $13\times32$ array; we make no claim that $C_8$ or $C_{19}$ is new.
+
+\section{A wider barrier}\label{sec:barrier}
+\sub{Young's construction meets the hypotheses}
+In Young's Gram identity~\cite[Section~3]{young}, as adjusted in~\cite[Sections~3--5]{kline} or in Section~\ref{sec:core}, $nI_t-s_0Q_0-s_1Q_1$ is a sum of squares of the block types with nonnegative integral multiplicities. The two lowest binary weights of the residue construction carry $D_0$ with multiplicity $\equiv r\pmod g$ and $Q_0$ with multiplicity $\equiv g-r\pmod g$ (for instance $\mu=\omega r+g\theta$ and $\omega(g-r)+gc_0+K$ in Section~\ref{sec:core}, with $\omega\equiv1\pmod g$), and every other multiplicity is divisible by $g$. Since $Q_0^2=tQ_0$, this gives the congruence of Theorem~\ref{barrier} with $E=D_0$ and $F=Q_0$, and the positive semidefiniteness, because the multiplicity of $Q_0^2$ is at least $g-r$.
+
+\sub{Transforms}
+Index the $t$ coordinates by $(\alpha,p)\in\F_2^2\times\F_P$. A Walsh--Paley block is $\sum_aT_a\otimes(x_aI+y_aU+z_a(J-I))$, with $T_a$ the translation by $a$; it is symmetric because $U$ is. For $j\in\F_2^2$ let $X_j=\sum_a(-1)^{a\cdot j}x_a$, and define $Y_j,Z_j$ likewise; these are integers with $|X_j|\le4$ and $|Y_j|+|Z_j|\le4$. On the mode $f_j\otimes\R^P$ the block acts as $(X_j-Z_j)I+Y_jU+Z_jJ$. Since $U^2=PI-J$ and $UJ=0$, its square acts there as
+\[
+ A_jI+B_jU+(C_j-A_j)J/P,\qquad A_j=(X_j-Z_j)^2+PY_j^2,\quad B_j=2(X_j-Z_j)Y_j,\quad C_j=(X_j+(P-1)Z_j)^2,
+\]
+so $A_j$ is its eigenvalue on zero-sum vectors of the mode and $C_j$ its eigenvalue on $f_j\otimes\ones_P$. Also $|B_j|\le2(4+|Z_j|)(4-|Z_j|)\le32$. Subscripts $E$ and $F$ refer to the two blocks.
+
+\begin{lemma}\label{lem:scalar}
+Under the congruence of Theorem~\ref{barrier}, for every mode $j$,
+\[
+ A_{E,j}-A_{F,j}\equiv4\pmod{g/2},\qquad B_{E,j}=B_{F,j},
+\]
+and for $j\in\{2,3\}$, $C_{E,j}-C_{F,j}\equiv4\pmod g$.
+\end{lemma}
+
+\begin{proof}
+Apply the congruence, as an identity between integral matrices modulo $g$, to the integral vector $f_j\otimes e_i$. On this mode $Q_0$ and $Q_1$ act as multiples of $J$. Comparing the diagonal entry with the two off-diagonal entries (at quadratic residues and nonresidues), and subtracting twice the diagonal from their sum, gives $2r(A_E-A_F)\equiv2n\pmod g$ and $2r(B_E-B_F)\equiv0\pmod g$, with no division by $P$. As $m\equiv r\pmod g$, $n\equiv4r\pmod g$, and $r$ is odd, so invertible modulo $g$. Hence $A_E-A_F\equiv4$ and $B_E-B_F\equiv0$ modulo $g/2\ge128$; since $|B_E-B_F|\le64$, the second is an equality. On the modes $j=2,3$ neither $Q_0$ nor $Q_1$ acts, and applying the congruence to $f_j\otimes\ones_P$ gives $r(C_E-C_F)\equiv n\equiv4r\pmod g$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{barrier}]
+\emph{The direct case.} Let $E=D_2$. Then $D_2^2=(t-4)Q_2+4I$, so $A_E=4$ and $B_E=0$ at every mode, $C_E=(t-2)^2$ at mode 2 and $C_E=4$ at mode 3. By Lemma~\ref{lem:scalar}, $B_F=0$ and $A_F\equiv0\pmod{128}$ at every mode. So one of $X_F-Z_F$ and $Y_F$ vanishes; the other then vanishes too, because $0<(X_F-Z_F)^2\le64$ and $0<PY_F^2\le16P$ with $P$ odd are not divisible by $128$. Hence $Y_F=0$, so $y_F=0$ by inversion of the transform, $z_F$ is a $\pm1$ vector, and $X_F=Z_F$. At modes 2 and 3, $C_E\equiv4\pmod{32}$, since $(t-2)^2=4(2P-1)^2$; so $C_F=P^2X_F^2\equiv0\pmod{32}$, which forces $X_F=0$ there, as $X_F\in\{0,\pm2,\pm4\}$. The transform of a $\pm1$ vector of length four is either $\pm2$ at every mode or $\pm4$ at a single mode; so $x_F=z_F=\pm f_0$ or $\pm f_1$ as functions of $a$, and $F=\pm Q_0$ or $\pm Q_1$, which acts on $v_0$ or $v_1$ with eigenvalue $\pm t$. The case $E=D_3$ is the same with modes 2 and 3 exchanged. (The constant equation at mode 2 also requires $g\mid16(P-1)$, and the full congruence requires $g\mid8(P-1)$; when these fail, the direct case is vacuous.)
+
+\emph{The general case.} For each block, $X$ is even and $Y+Z$ is even, so $X-Z$ and $Y$ have the same parity. If both are odd for one block, $A\equiv1+P\equiv2\pmod4$ for it, and $A_E-A_F\equiv0\pmod4$ makes both odd for the other block too; then $A_E\equiv A_F\equiv1+P\pmod8$, contradicting $A_E-A_F\equiv4\pmod8$. So at every mode put $a=(X-Z)/2$ and $b=Y/2$, integers with $|a|+|b|\le4$, $|b|\le2$, and
+\begin{equation}\label{eq:ab}
+ a_Eb_E=a_Fb_F,\qquad a_E^2+Pb_E^2-a_F^2-Pb_F^2\equiv1\pmod{32}.
+\end{equation}
+A nonzero common product is impossible: its absolute value is $1,2,3$ or $4$, the unordered pair $\{|a|,|b|\}$ is then $\{1,1\},\{1,2\},\{1,3\}$ or $\{2,2\}$ for both blocks, and the two sums $a^2+Pb^2$ have the same parity. So the product is zero; each sum is $0$ or $1$ modulo $4$, so the first is $1$ and the second $0$: exactly one of $a_E,b_E$ is nonzero, and it is odd, while $a_F$ and $b_F$ are even.
+
+By Parseval, $\sum_jY_{F,j}^2=4\sum_ay_{F,a}^2\le16$, and every $Y_{F,j}$ is divisible by $4$; so either $Y_F=0$ or $Y_F$ is $\pm4$ at one mode. In the latter case $y_F$ is $\pm1$ at every offset, so $z_F=0$, and $X_F=X_F-Z_F$ is divisible by four, hence $\pm4$ at one mode, which differs from the mode of $Y_F$ because $a_Fb_F=0$. The second sum in~\eqref{eq:ab} is then $4$ at one of these modes and $4P$ at the other; at both, $a_E^2+Pb_E^2\equiv5\pmod8$, which forces $|b_E|=1$ and $a_E=0$, and then $P\equiv5\pmod{32}$ at the first and $P\equiv4P+1\pmod{32}$ at the second, which is impossible.
+
+So $Y_F=0$, $z_F$ is a $\pm1$ vector, and $x_F,z_F$ are both $\pm1$ vectors. At an unused mode, $C_F\equiv4\pmod{16}$ is impossible, since then $C_E\equiv8\pmod{16}$ would be a square $\equiv8\pmod{16}$. As $4\mid P-1$, $C_F=(X_F+(P-1)Z_F)^2\equiv X_F^2\pmod{16}$ when $Z_F$ is even, so $X_F\ne\pm2$ there. Hence $X_F$ is $\pm4$ at one mode, and so is $Z_F$, because $X_F-Z_F\equiv0\pmod4$. At unused modes $C_F\equiv0\pmod{16}$, so $C_E\equiv4\pmod{16}$, which forces $X_E=\pm2$ there, and then $C_E/4$ is an odd square, $\equiv1\pmod8$, so $C_F/4\equiv0\pmod8$ there. At the mode of $X_F$, $C_F/4$ is four times an odd square, so that mode is $0$ or $1$. There remain three possibilities.
+\begin{itemize}
+\item $X_F=Z_F$: then $F=\pm Q_0$ or $\pm Q_1$, with eigenvalue $\pm t$ on $v_0$ or $v_1$.
+\item $X_F=-Z_F$: the second sum in~\eqref{eq:ab} is $16$ at one mode and $0$ elsewhere. At that mode $|b_E|=1$, since $a_E^2\le9$ for odd $a_E$, so $P\equiv17\pmod{32}$; at the other modes the first sum is $\equiv1\pmod{32}$, which then forces $b_E=0$, so $Y_E$ is $\pm2$ at a single mode, which is not the transform of an integral vector.
+\item The modes of $X_F$ and $Z_F$ differ: the second sum is $4$ at both, so $|b_E|=1$ at both and $P\equiv5\pmod{32}$. At the mode of $Z_F$, $a_E=0$, so $X_E=Z_E$. If this mode were unused, then $X_E=Z_E=\pm2$ there, and $C_E/4=P^2\equiv9\pmod{16}$ while $C_F/4=4(P-1)^2\equiv0\pmod{16}$, contradicting $C_E-C_F\equiv4\pmod{64}$. So it is $0$ or $1$, and there $F$ acts on $f_j\otimes\ones_P$ with eigenvalue $\pm4(P-1)=\pm(t-4)$.
+\end{itemize}
+In every case $F$ acts on $v_0$ or $v_1$ as a scalar $\lambda$ with $|\lambda|\ge t-4$, and $|\lambda|=t$ in the direct case.
+
+\emph{The deficit.} Let $v_j$ be that direction. Since the matrix $nI_t-s_0Q_0-s_1Q_1-(g-r)FF\Tr$ is positive semidefinite, testing it on $v_j$ gives $n-ts_j\ge(g-r)\lambda^2$. As $s_j\ge h$, $n-ts_j=t(h-s_j)+s_0+s_1\le\delta$, so $\delta\ge(g-r)(t-4)^2$, and $\delta\ge(g-r)t^2$ in the direct case. Also $\delta=n-th\ge2h=2(n-\delta)/t$, so $\delta\ge2n/(t+2)$. Since $g-r\ge1$, $t\le\sqrt\delta+4$ and $2n\le\delta(t+2)\le\delta(\sqrt\delta+6)$, which gives $\delta\ge(2n)^{2/3}-O(n^{1/3})$.
+\end{proof}
+
+The bound $t-4$ cannot be replaced by $t$ in general: for $P=5$ the third possibility occurs.
+
+\begin{remark}
+We sketch why moving Young's exceptional block to an unused direction appears feasible at the same scale; we have not checked every step of~\cite[Sections~3--4]{kline} under the new residue class, and nothing below is used elsewhere. Replace $D_0$ by $D_2$ everywhere in the residue construction. $D_2$ is a symmetric $\pm1$ matrix that commutes with $R$ and with the spatial factors used, including the matrices $L_\nu$ of Young's lists, and the binary matrices $H_U^b$ still anticommute with $C(c)$; so Young's Gram computation goes through, with fixed terms $4\mu I+\mu(t-4)Q_2+t\tilde B_0Q_0+t\tilde B_1Q_1$, where $\mu$ is Young's multiplicity of $D_0$ and $\tilde B_0,\tilde B_1$ are his coefficients of $Q_0,Q_1$. Take $P\equiv1\pmod{8K}$ in $[Y,1.1Y]$ with $Y=n^{1/3}/g^2$; by the Siegel--Walfisz theorem~\cite{mv} there are $\gg Y/(K\log n)$ such primes, more than the $O(KY/(\log n)^4)$ failures of the second prime in~\cite[Section~3]{kline}. With $L=\mu(P-1)/(8K)$ and $\rho_j=-t\tilde B_j$, replace the conditions of~\cite[Section~4]{kline} by $x_0+x_1\equiv4M-L$, $x_2\equiv-4u+L\pmod P$ and $z_2=(x_2-(P-4)u-L)/P$; then $y_2+(P-2)^2u+P^2z_2=M-PL$, the other targets are unchanged, and the nonnegativity estimates hold because $L=O(gP)=o(M/P)$. But by Theorem~\ref{barrier} with $E=D_2$, the companion block must be $\pm Q_0$ or $\pm Q_1$, and the deficit stays at least $(2n)^{2/3}-O(n^{1/3})$. In fact $n-ts_0\ge\tilde B_0t^2\ge Kt^2$ already holds in this construction.
+\end{remark}
+
+Theorem~\ref{barrier} concerns the two lowest weights with the congruence and positivity structure of Young's lemma, $n\equiv4\pmod8$, $t=4P$ and the two tails $Q_0,Q_1$. It does not cover independent choices at every binary weight, block types outside the Walsh--Paley algebra, noncommuting replacements, other tails, or arbitrary partial Hadamard matrices.
+
+
+\paragraph{Formal verification.} The release repository contains a Lean~4 formalization of parts of the argument (directory \texttt{lean/}). It checks Lemma~\ref{lem:kron} in a general form: if orthogonal $\pm1$ arrays $C_1,\dots,C_N$ of a common length $m$ have kernels whose sum contains no $\pm1$ vector, and $w_1,\dots,w_N$ are the rows of a Hadamard matrix of order $N$, then the rows $c\otimes w_i$, with $c$ a row of $C_i$, form a maximal partial Hadamard matrix of length $mN$; for the hypothesis it suffices that one vector is orthogonal to every kernel and to no $\pm1$ vector. It checks Proposition~\ref{prop:cert} through such a vector rather than through the two computations of Section~\ref{sec:cert}: an integer vector $u$ with $a\Tr C_8=b\Tr C_{19}=16u$ for explicit integer vectors $a,b$ is orthogonal to $\ker C_8+\ker C_{19}$, and no subset of the absolute values of its entries sums to half of their total. A script transcribes the arrays and the vectors $u,a,b$ into the Lean source from \texttt{code/data/seed-pair-8-19.json} and \texttt{code/data/prop17-single-vector.json}. With the deficit count of Lemma~\ref{lem:kron}, also checked, this gives, for every Hadamard matrix of order $N$ and every $d$ with $126\le d\le19N-180$, a machine-checked maximal partial Hadamard matrix of length $32N$ and deficit $d$, as used in the case $4J\ge W$ of Section~\ref{sec:high}; an instance with the Walsh matrix of order 32 covers every $d$ from 126 to 428 at length 1024. The formalization also checks single steps of Sections~\ref{sec:core}--\ref{sec:other} in abstract form: that $G$ is a symmetric orthogonal involution and which $\pm1$ quadruples it keeps $\pm1$; that reflecting disjoint sets of four columns of an orthogonal $\pm1$ array and keeping the rows that remain $\pm1$ gives an orthogonal $\pm1$ array, whose deficit exceeds the original one by the number of rows discarded; the size of the sets $N_j$, the symmetric differences $X$ and $Y'$, and the coset fact in the proof of Lemma~\ref{lem:odd}; the choice of $x$, $y$ and $z$ in the proof of Proposition~\ref{prop:odd}; the squared deviation of two adjacent values used in Lemma~\ref{lem:base} and the bound $a/2$ used in Lemma~\ref{lem:bounded}; and two steps of Lemma~\ref{lem:bounded} in abstract form: that a level is admissible when the entries it produces are bounded and fewer than half of the positions are marked, and that any two admissible levels give the same marked set, in both senses of marked. That the halves satisfy the bound, and that a half with fewer than $P$ marked positions has fewer than half of its positions marked, is proved on paper only. Only these steps are formalized. Everything else is proved on paper only: that Kline's arrays satisfy the hypotheses of these steps, the remaining steps of Sections~\ref{sec:core}--\ref{sec:other}, and Theorems~\ref{main} and~\ref{barrier}.
+
+\section*{Role of AI}
+AI assisted the derivations, the computer verification, the literature search and the exposition under the author's direction. Process-separated AI reviews checked the proofs and certificates; they are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.
+
+\setlength{\itemsep}{2pt}
+\section*{Correction (December 20, 2026)}
+Version 1.1.0 of this paper (December 15, 2026) stated in its paragraph on formal verification that Lean checks the step of Lemma~\ref{lem:bounded} that a half with fewer than $P$ marked positions has an admissible level. Lean checks that step only for a level whose entries are bounded and at which fewer than half of the positions are marked; that the halves meet these two conditions is proved on paper only. We found this during our own review on December 20, 2026; it was not reported to us. We are correcting the record. No theorem, proof or computation changes.
+
+\section*{Release history}
+Version 1.0.0 was released publicly at {\def\UrlBreaks{\do\/\do-}\url{https://github.com/jeff-kline/prescribed-maximal-hadamard-sizes}} on December 15, 2026, at 17:56 UTC, and its DOI, \href{https://doi.org/10.5281/zenodo.25249694}{doi:10.5281/zenodo.25249694}, was registered the same minute. It contains every theorem and proof given here. Version 1.1.0, which added the Lean formalization, was released the same day at 22:20 UTC, and its DOI, \href{https://doi.org/10.5281/zenodo.25257488}{doi:10.5281/zenodo.25257488}, was registered at 22:21 UTC. This copy differs from version 1.1.0 only in the version line, the running head, the correction above, the release dates and this section.
+
+\begin{thebibliography}{99}
+\bibitem{aem} A.~Abiad, R.~Egan and S.~Mohnen, From Butson Hadamard switching to graph switching and back, \href{https://arxiv.org/abs/2611.18296}{arXiv:2611.18296} (2026).
+\bibitem{beder} J.~H. Beder, Conjectures about Hadamard matrices, \emph{J. Statist. Plann. Inference} \textbf{72} (1998), 7--14. \href{https://doi.org/10.1016/S0378-3758(98)00020-2}{doi:10.1016/S0378-3758(98)00020-2}.
+\bibitem{bk} D.~A. Bulutoglu and D.~M. Kaziska, A counterexample to Beder's conjectures about Hadamard matrices, \emph{J. Statist. Plann. Inference} \textbf{139} (2009), 3381--3383. \href{https://doi.org/10.1016/j.jspi.2009.02.003}{doi:10.1016/j.jspi.2009.02.003}.
+\bibitem{cflw} R.~Craigen, G.~Faucher, R.~Low and T.~Wares, Circulant partial Hadamard matrices, \emph{Linear Algebra Appl.} \textbf{439} (2013), 3307--3317. \href{https://doi.org/10.1016/j.laa.2013.09.004}{doi:10.1016/j.laa.2013.09.004}.
+\bibitem{kline} J.~Kline, Partial Hadamard matrices with deficit near $n^{2/3}$, version 1.0.0 (2026). \href{https://doi.org/10.5281/zenodo.25221567}{doi:10.5281/zenodo.25221567}.
+\bibitem{kline-deficits} J.~Kline, Which deficits occur for maximal partial Hadamard matrices?, version 1.0.0 (2026). \href{https://doi.org/10.5281/zenodo.25249135}{doi:10.5281/zenodo.25249135}.
+\bibitem{kolpakov} A.~Kolpakov, Hadamard orders in short intervals, \href{https://hexagonmath.org/abs/2612.00445}{hexagon:2612.00445v3} (2026).
+\bibitem{kouk} D.~Koukoulopoulos, Primes in short arithmetic progressions, \emph{Int. J. Number Theory} \textbf{11} (2015), 1499--1521. \href{https://doi.org/10.1142/S1793042115400035}{doi:10.1142/S1793042115400035}.
+\bibitem{mv} H.~L. Montgomery and R.~C. Vaughan, \emph{Multiplicative Number Theory I. Classical Theory}, Cambridge University Press, 2007.
+\bibitem{orrick} W.~P. Orrick, Switching operations for Hadamard matrices, \emph{SIAM J. Discrete Math.} \textbf{22} (2008), 31--50. \href{https://doi.org/10.1137/050641727}{doi:10.1137/050641727}; \href{https://arxiv.org/abs/math/0507515}{arXiv:math/0507515}.
+\bibitem{verheiden} E.~Verheiden, Integral and rational completions of combinatorial matrices, \emph{J. Combin. Theory Ser.~A} \textbf{25} (1978), 267--276. \href{https://doi.org/10.1016/0097-3165(78)90019-5}{doi:10.1016/0097-3165(78)90019-5}.
+\bibitem{young} C.~Young, An asymptotic form of the Hadamard conjecture, \href{https://arxiv.org/abs/2612.12372v1}{arXiv:2612.12372v1} (2026).
+\bibitem{young-hex} C.~Young, An asymptotic form of the Hadamard conjecture, \href{https://hexagonmath.org/abs/2612.00752}{hexagon:2612.00752v1} (2026).
+\end{thebibliography}
+\end{document}

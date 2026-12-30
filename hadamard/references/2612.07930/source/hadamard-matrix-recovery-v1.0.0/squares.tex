@@ -1,0 +1,110 @@
+\paperpart{S}{A square expansion for the bias of polynomial scores}\label{square}
+Part C gives empirical averages. Here we bound the matrix of expectations, using only the Hadamard identities and independence across cells. Parts V and G use this bound.
+
+Write $S(Y)=H\circ Y$. The target $H$ may vary with $n$ and is available only in the proof.
+Consider arrays $H\circ W^{(a)}$ with independent identically distributed real cell vectors $(W^{(a)}_{ij})_a$, having fixed finite moments of every order. Include the constant multiplier one. Use fixed linear combinations, odd entrywise products, and matrix products $AB^\top C/n$. Longer alternating odd products with the corresponding normalization follow by composition. All coefficients and program sizes are fixed.
+\begin{theorem}[Bias at any fixed polynomial depth]\label{mom}
+For any such output $Y$, there is a scalar $m$ independent of order and target such that
+\[
+ \norm{\E S(Y)-m\one}_F=O(n^{1/4}),\qquad
+ \norm{\E S(Y)}_{\max}=O(1).
+\]
+The same estimates hold for the expectation of any fixed polynomial in the gauged entries of several outputs at the same cell, relative to its own scalar. In particular every fixed absolute moment is uniformly bounded.
+\end{theorem}
+
+Even entry products in the gauge reduce to odd physical products by appending $H$. For an output $Y$ and a $0/1$ coordinate $O$ of the cell vector, the restriction of $Y$ to the cells where $O=1$ is the odd product $(H\circ O)\circ(H\circ O)\circ Y=O\circ Y$, and appending the coordinate $1-O$ gives the restriction to the cells where $O=0$. So the mask restrictions of Part~B are included. The estimate permits order-one deviations on $O(\sqrt n)$ cells.
+
+\subsection{Diagrams and reductions}
+A diagram has row vertices and column vertices, a connected bipartite graph of allowed corners, a distinguished corner with row $i$ and column $j$ (the pins), and $k$ squares. One square $(x,y\,\vert\,a,b)$ uses its four corners with multiplicity, and contributes the sign
+\[
+ H_{xa}H_{xb}H_{ya}H_{yb}.
+\]
+Here and below a vertex also denotes its assigned index. Repeated vertices on either axis are allowed within a square. For each row $x$, make a multigraph on its corner neighbors by adding an edge $ab$ for each occurrence of $x$ on a square $(x,y\,\vert\,a,b)$. Count both occurrences if $x=y$. Require this link graph to be connected, including the convention that a singleton is connected. Require the same for column links. In particular the graph on rows with one edge $xy$ per square is connected, since rows sharing a column are connected through its link. The same holds for the column graph.
+
+With $r$ free rows and $c$ free columns define $f(i,j)$ as the sum of the product of square signs over all assignments of the free vertices, divided by $n^k$. All labels are unrestricted, including coincidences. Equivalently it is $n^e$ times the uniform average, where $e=r+c-k$.
+
+\begin{proposition}[A bound for one pinned diagram]\label{prop:diagram}
+For each diagram $D$ with the connectivity conditions above there exist $a_D\in\{0,1\}$ and a finite $C_D$ such that for every order $n$ and every real sign Hadamard $H$ of that order,
+\[
+     \max_{i,j}|f(i,j)|\le1,\qquad
+     \sum_{i,j}\big(f(i,j)-a_D\big)^2\le C_D\sqrt n .
+\]
+\end{proposition}
+
+\begin{flipcor}[Constant one]\label{cor:one}
+In Proposition~\ref{prop:diagram} one can take $C_D=1$. Moreover $f\equiv1$ for every $H$ when $a_D=1$.
+\end{flipcor}
+
+\paragraph{\texorpdfstring{Proof of Corollary~\ref{cor:one}.}{Proof of Corollary 3.}}
+This is the tensor power trick. If $H$ and $K$ are sign Hadamard matrices of orders $n$ and $m$, so is $H\otimes K$, of order $nm$. Index its rows and columns by pairs. Each square sign for $H\otimes K$ is the product of the corresponding signs for $H$ and $K$, the free labels range over pairs and $(nm)^{-k}=n^{-k}m^{-k}$. Hence $f_{H\otimes K}((i,i'),(j,j'))=f_H(i,j)f_K(i',j')$, so the sums $\Sigma_1(H)=\sum_{i,j}f_H(i,j)$ and $\Sigma_2(H)=\sum_{i,j}f_H(i,j)^2$ are multiplicative. For $n=1$ every square sign is one and $f=1$. Fix $H$ of order $n\ge2$ and apply Proposition~\ref{prop:diagram} to the $t$-fold power $H^{\otimes t}$, of order $n^t$. If $a_D=0$ this gives $\Sigma_2(H)^t\le C_Dn^{t/2}$ for every $t$, so $\Sigma_2(H)\le\sqrt n$. If $a_D=1$, put $\mu=\Sigma_1(H)/n^2$ and $\sigma=\Sigma_2(H)/n^2$, so that $|\mu|\le1$ and $0\le\sigma\le1$ by the first bound. Expanding the square gives $n^{2t}(\sigma^t-2\mu^t+1)\le C_Dn^{t/2}$, so $\sigma^t-2\mu^t+1\to0$ as $t\to\infty$. This is impossible if $|\mu|<1$, since the left side is then at least $1-2|\mu|^t$, and impossible if $\mu=-1$, since then $\sigma=1$ and the left side is $4$ for odd $t$. Thus $\mu=1$, and $f_H\equiv1$ because $|f_H|\le1$.
+
+For sums of products of entries of general matrices indexed by a graph, Mingo and Speicher~\cite{ms} give sharp bounds in terms of operator norms. Proposition~\ref{prop:diagram} concerns the signs of a Hadamard matrix and uses its orthogonality identities.
+
+\paragraph{From programs to diagrams.}
+Every expected signed output is a fixed finite linear combination of these functions. Start at the pinned corner. Expanding a cubic matrix product attaches a square at the current corner, with one fresh row, one fresh column and an expense $1/n$. Its other three corners carry the three gauged inputs. Odd entrywise products expand at the same corner without a sign. Attaching a square preserves all link connectivities. At the leaves use the ordinary moment--cumulant formula on the multiplier variables. A joint cumulant vanishes unless all its cells are equal, and otherwise is constant. For each block identify its rows and its columns. There is no distinctness constraint between blocks. Identifying two corners preserves connected links since each pair of united links shares the opposite neighbor after the identifications. This gives exactly the stated diagrams.
+
+\paragraph{\texorpdfstring{Proof of Proposition~\ref{prop:diagram}.}{Proof of Proposition 1.}}
+The parity graph keeps corners used an odd number of times by the squares. Each vertex has even parity degree, equal to the number of odd-degree vertices of its link. A free vertex of parity degree two can be averaged by orthogonality, identifying its two distinct neighbors. Indeed $n^{-1}\sum_u H_{ua}H_{ub}=\mathbf 1_{\{a=b\}}$ and at most one neighbor is pinned. Keep that vertex as a formal isolate in parity. In the sum convention the factor $n$ from its summation is exactly its free label. The new links are connected by the common neighbor just used. Continue to exhaustion.
+
+If a free row $x$ is isolated in parity, choose an incident square with another row $y\ne x$ using connectivity of the row graph. Set $x=y$ everywhere and erase that square. This preserves $f$. The product was independent of $x$, and the factor $n$ from summing $x$ cancels the erased normalization. Keep the quotient of the full corner graph. In the merged row link the two old links each lose their copy of $ab$. The link at $x$ was connected and even, so deleting one edge preserves connectivity on its entire support. It therefore restores the removed connection in the other link and attaches the two parts. For $a=b$ these are loops and the shared vertex suffices. The column links only lose loops after identification. The argument for a column is identical. These operations leave a diagram in which each free vertex has parity degree at least four, or just the two pins. In the latter case write $k'$ for the number of remaining squares. Then $f=n^{-k'}$. Take the order-independent constant to be one when $k'=0$ and zero otherwise. In the second case the residual is at most $1/n$ in each cell and has Frobenius norm at most one. Thus no term depending on $n$ enters the scalar $m$.
+
+\subsection{Counting the gain from a row order}
+For the reduced diagram with free vertices, both axes have free vertices. Put $d_x$ equal to the number of square occurrences of row $x$, and $s_x$ equal to the size of its corner neighborhood. Then $\sum_x d_x=2k$, $s_x\le d_x+1$, and a free row has $d_x\ge3$.
+
+Averaging a free column first gives a factor bounded by one. At each of its parity row neighbors, as a function of that row's label alone with all others fixed, this factor has normalized $L^2$ norm $n^{-1/2}$ by orthogonality. Average free rows successively in any order. At a row use up to two still available incident parity factors by Cauchy--Schwarz and discard the other factors incident in parity to that row, bounding them by one. A pin column gives only signs. Since the normalized $L^2$ norm is exactly $n^{-1/2}$ for every fixed value of the other labels, the iterated Cauchy--Schwarz bound gains $n^{-1/2}$ for each factor used, including when just one is used at a row.
+
+For bookkeeping mark columns seen on their first appearance in the \emph{full} corner neighborhoods along the order. If a free row sees $u$ free columns for the first time, of which $v$ are parity neighbors, we can charge a loss of $u-\min(2,v)$ unused factors. Previously seen factors need never be counted for a gain. If this row has a square to a previously visited row, the loss is at most $d_x-3$. Indeed $u\le d_x-1$ since two neighbors are already seen, or one is seen and the link contains a loop. When $v<2$, use instead the bound $s_x-4\le d_x-3$ on all even neighbors. The first free row without that adjacency has loss at most $d_x-1$ by the same reasoning.
+
+Assume $r\ge c$, transposing if necessary. Start with the pinned row, then follow a connected row order. The pinned row loses at most $d_i$ since the pinned column is excluded. From the $c$ free factors we therefore earn at least
+\[
+        c-2k+3r=2e+r-c.
+\]
+This proves $\abs{f}\le1$, also when the displayed lower bound is negative.
+
+\subsection{The squared estimate}
+Glue two copies just at their pinned corner, and now average both pins too. The resulting unpinned diagram has
+\[
+ R=2r+1,\quad C=2c+1,\quad K=2k,\qquad
+ n^{-2}\norm f_F^2=n^{2e}\ \E_{\rm labels}\prod\text{square signs}.
+\]
+Call the glued row the root. All other rows still have parity degree at least four. Write $h=d_i$, $s=s_i$, $p$ for the original parity degree there. The doubled root has $d=2h$ occurrences and $2s-1$ neighbors. Its odd neighbors are exactly the two separate copies of the original odd neighbors other than $j$.
+
+Starting at the root costs at most $d-1$ unused columns. Indeed if $p>0$ there are at least two odd neighbors in the double. If $p=0$, $s\le h$ since a connected nonempty even link contains a cycle. The connected-order gain is therefore at least
+\[
+                  C-2K+3R-2=4e+2(r-c)+2 .
+\]
+If $r>c$ this already gives $\norm f_F=O(1)$. For $r=c$ we want just one more unit of gain, giving $\norm f_F\le n^{1/4}$. We can work on either axis. In particular a gain $4e+3$ gives $n^{-2}\norm f_F^2\le n^{-3/2}$, with no assumption of independence between two evaluations at the same pins.
+
+Suppose we visit a component of the original row graph minus $i$ in the first copy, in connected order, then the root, then the rest in connected order. The initial row costs at most its usual $d_x-3$ plus two. It suffices that the root now lose at most $d-4$. Let $b$ be the number of distinct columns in the root squares joining that component to $i$, and let $w$ count the odd neighbors of $i$ other than $j$ in the original diagram. At least $b$ columns have been seen and the second copy supplies at least $w$ new odd columns. The desired saving follows whenever
+\begin{equation}\label{test}
+                2(h+1-s)+b+\min(2,w)\ \ge\ 5 .
+\end{equation}
+Here the first term is the deficit of the doubled neighborhood size from $d+1$.
+
+We detail the cases where this test is needed. Take a representation minimizing the sum of the two pinned occurrence counts among reduced representations of the same function, identically for all targets and orders, with the same $r,c,k$. The following local change will be used at either pin. If the link at $i$ runs through $a,t,b$ with $t\ne j$ of degree two and distinct edges to $a,b$, replace
+\[
+ (i,x\,\vert\,a,t),\ (i,y\,\vert\,t,b)
+ \quad\longrightarrow\quad
+ (i,x\,\vert\,a,b),\ (x,y\,\vert\,t,b)
+\]
+where $x,y\ne i$, possibly equal. The products of signs agree. For $a\ne b$ the link at $i$ shortens, that at $x$ replaces $at$ by $ab,bt$, and that at $y$ keeps $tb$, with both changes combined if $x=y$. At $t$ splice $x,i,y$ into $x,y$, deleting the corner $(i,t)$. At $b$ the connection from $i$ to $y$ goes via $x$, and at $a$ nothing changes. All links and the corner graph remain connected. When $b\ne j$ this change lowers the sum of pinned counts. The case $a=b=j$ below does not lower it and is treated separately. In particular a path starting at $j$ with at least two edges can always be shortened in this way.
+
+\begin{itemize}
+\item If $s\le h-1$, any component gives \eqref{test}. If $s=h$ and $p>0$, some component has $b\ge2$. Otherwise every square joining $i$ to another row gives a loop in the link, and at least one such square exists because the row graph is connected and contains a free row. Squares with both rows $i$ give pairs of identical edges. A connected link with just one excess edge over a tree cannot have both a loop and a repeated nonloop edge. With loops alone it has a single vertex and $p=0$. Thus $b\ge2$ is available and $w\ge1$ suffices.
+\item If $s=h$ and $p=0$, the link is a cycle, allowing lengths one and two. Indeed each degree is positive and even and their sum is twice the vertex count. A cycle of length at least three shortens as above, starting at $j$. For length two, on $j,t$, both squares involve another row since the row graph is connected. Apply the change with $a=b=j$. The column link at $j$ replaces $x,i,y$ by two copies of $ix$ and one $xy$, so it remains connected. This leaves just one square at $i$, of the form $(i,x\,\vert\,j,j)$, exactly as for length one. Delete it and $i$, taking $(x,j)$ as new pins. The deleted row was a leaf in the corner graph and its link at $j$ used only the neighbor $x$ in the row graph. The link at $x$ loses a loop. The original $f(i,j)$ is the average over $x$ of the smaller function $g(x,j)$ because the expense $1/n$ averages that label. This averaging preserves constants and contracts Frobenius norm on copying the average to every $i$.
+\item Otherwise $s=h+1$, so the link is a tree. No square uses $i$ twice. If some component has two or more incident squares to $i$, then $b\ge3$. For $w\ge2$ this gives \eqref{test}. If $w<2$, the tree has exactly two odd vertices, one of them $j$. Such a tree is a path with endpoint $j$ and would shorten. In the remaining case every incident square is a bridge of the row graph.
+\end{itemize}
+Apply the same alternatives to the other axis. Thus unless we have the desired bound or a reduction to fewer squares, every square at the pinned row is a row bridge and every square at the pinned column is a column bridge.
+
+\subsection{Cutting a square}
+We finish by induction on $k$, with an inner reduction on the number of free vertices for fixed $k$. The inductive assertion is $f=a\one+E$ with $a$ fixed and $\norm E_F=O(n^{1/4})$, together with the uniform bound already proved. The case of just pins, the reductions and the squared bound give all cases except the simultaneous bridges. The pinned corner occurs in some square, since otherwise the connected links at its two endpoints would both be singletons with no incident squares, leaving no other vertices. Choose such a square $(i,x\,\vert\,j,y)$. Here $x\ne i$ and $y\ne j$, since in the tree case no square uses $i$ twice and the link at $i$ has no loop.
+
+Deleting its two projected bridge edges separates the row graph and the column graph each into two components. Every remaining square is in one of the four rectangles. Each rectangle gives a smaller diagram rooted at its corresponding corner of the cut square. Here are details ensuring that this is a factorization. A row other than $i,x$ can use only one column component by connectivity of its link, and likewise for columns other than $j,y$. At $i$ and $x$ deleting the link edge $jy$ leaves a connected link on each side containing its corresponding endpoint, since no other link edge crosses the split. The column argument is identical. Keep the four cut corners even for a singleton link. A component of a rectangle's corner graph disjoint from its cut corner would contain neither boundary endpoint of that rectangle, so could not be joined to the rest of the original corner graph. Thus all four diagrams meet the connectivity conditions, with no shared free variables except the two new pins $x,y$.
+
+Let their functions be $f_{00}, f_{01}, f_{10}, f_{11}$ in the order indicated by the two splits. Summing $x,y$ gives exactly
+\[
+ f=f_{00}\circ S\left(\frac{S(f_{01}) S(f_{11})^\top S(f_{10})}{n}\right).
+\]
+Here $f_{00}$ uses the old pins, $f_{01}$ uses $(i,y)$, $f_{10}$ uses $(x,j)$ and $f_{11}$ uses $(x,y)$. There is one new factor $1/n$ for the removed square. Each $S(f_{ab})$ is a constant times $H$ plus an error of Frobenius norm $O(n^{1/4})$, hence has operator norm $O(\sqrt n)$. Telescoping the triple product preserves the Frobenius error, since the other two operator norms cancel $n$. Multiplying entrywise by $f_{00}$ preserves it by the uniform bound. The constant parts compose by $HH^\top H/n=H$. Thus the new constant is the product of the four child constants and still belongs to $\{0,1\}$. This closes the induction and proves Proposition~\ref{prop:diagram}.
+
+For Theorem~\ref{mom} sum the finitely many diagrams with their cumulant coefficients. Their weighted constants give $m$, and the triangle inequality gives the Frobenius bound. Applying the same expansion to even powers bounds the absolute moments of all lower orders.\hfill$\square$

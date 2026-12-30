@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,longtable,array}
+\usepackage[margin=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sgnset}{\{ -1,1\}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\F}{\mathbb F}
+\title{Three Signed Hadamard Blocks: Exact Extension Maxima and Structural Rigidity of Equivalence Classes}
+\author{Viktor Diakin\\\small Viramelis Laboratory (independent research)\\\small \href{https://orcid.org/0009-0005-9821-6604}{ORCID 0009-0005-9821-6604}}
+\date{6 December 2026 \;--\; Preprint, version 1.3}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H$ be a real Hadamard matrix of order $12$, and let $D,E$ be arbitrary diagonal sign matrices of that order. We determine the maximum number of pairwise orthogonal sign rows of length $36$ containing the rows of $S=[H\mid DH\mid EH]$. The $4^{12}$ ordered choices of $(D,E)$ fall into $65$ classes under signed row and column equivalence. We compute the exact maximum for each class by exhaustive integer enumeration, explicit witnesses, Bessel bounds and exact clique decisions. The largest total is $28$, attained in precisely three classes (223,344 ordered choices); 31 classes admit no additional row. The ceiling $28$ also follows from noncompletability and Verheiden's seven-row completion theorem, so the contribution is the classwise classification, its sharpness, and the fractional obstruction described below. In class 57 the residual Gram matrix admits an exact nonnegative rational decomposition over all allowed sign directions, yet at most ten mutually orthogonal new rows exist. Doubling preserves this gap and produces examples of width $36\cdot2^j$ with 24 missing rows and exactly ten addable rows. Two implementations of the finite computations and their witnesses accompany the preprint. Beyond order 12, we give a general orbit bound from Burnside's lemma and prove by disjoint certified bounds at order 16 that the number of full signed-equivalence classes depends on the underlying Hadamard matrix, not its order alone. We prove a structural rigidity criterion: absence of a closed quadruple of columns makes the orbit bound exact for the full row automorphism group, even when equivalence mixes columns between blocks. This applies at every existing order $m\equiv4\pmod8$, $m\ge12$, and to first Paley matrices with $q\ge11$. For prime $q>11$ the full class count reduces to a divisor sum; at order $10{,}474{,}832$ it is an integer with $6{,}306{,}456$ decimal digits.
+\end{abstract}
+\noindent\textbf{Keywords:} partial Hadamard matrix; completion; signed equivalence; maximum clique; Gram matrix; fractional relaxation; closed quadruple; orbit count.\\
+\textbf{MSC (2020):} 05B20, 05C69, 05B15.
+
+\section{Problem and main result}
+A partial Hadamard matrix of width $n$ and height $k$ is a matrix $S\in\sgnset^{k\times n}$ satisfying $SS^T=nI_k$. A completion is obtained by adding sign rows, without removing or changing the prescribed rows. For a fixed seed define
+\[
+ M(S)=\max\{r: S\text{ is contained as rows in an }r\times n\text{ partial Hadamard matrix}\}.
+\]
+All matrices in the family
+\begin{equation}\label{seed}
+ S(D,E)=[H\mid DH\mid EH],\qquad HH^T=12I_{12},\quad D^2=E^2=I_{12},
+\end{equation}
+are partial Hadamard matrices because each block contributes $12I_{12}$ to the row Gram matrix. We use signed row and column permutations for equivalence; in particular this permits mixing columns belonging to distinct blocks. Such operations preserve $M$ by transporting any extension.
+
+\begin{theorem}\label{thm:main}
+For every real Hadamard matrix $H$ of order $12$, the family \eqref{seed} has exactly $65$ equivalence classes. The exact values of $M$ are given in Table~\ref{tab:classes}; their distribution is in Table~\ref{tab:hist}. In particular $\max_{D,E}M(S(D,E))=28$, attained exactly in classes $3,35,36$ (zero-based IDs). There are $31$ classes with $M=12$. Exactly $223344$ of the $4^{12}=16777216$ ordered switch pairs attain $28$ for the normalized base.
+\end{theorem}
+
+Theorem~\ref{thm:rigidity} extends the classification of the equivalence relation, though not the extension spectrum, to every base of order at least 12 without closed quadruples of columns. Propositions~\ref{prop:mod8} and \ref{prop:paley-exact} identify two infinite regimes where this applies; Theorem~\ref{thm:base-dependence} shows why a fixed-base count cannot in general be determined from the order alone.
+
+The result concerns this family, not all partial matrices of width $36$. It does not settle the Hadamard conjecture. Full matrices of order $36$ exist, and a checked example is supplied. The seven-row completion theorem of Verheiden \cite[Theorem 9.1, p.~25]{verheiden} implies that any noncompletable seed of width $36$ has $M\leq 28$: if it had at least $29$ rows, a $29\times36$ submatrix containing the seed would complete. Thus the novelty claim is not the numerical ceiling by itself; the exact spectrum, extremal seeds, and fractional example are the objects studied here.
+
+\begin{table}[htbp]
+\centering
+\caption{Distribution of exact maximum total heights $M$. The last column weights classes by the number of ordered pairs $(D,E)$ for a fixed base.}\label{tab:hist}
+\begin{tabular}{rrr}\toprule
+$M$ & Classes & Ordered switch pairs\\\midrule
+12&31&4,488,928\\
+16&1&190,080\\
+17&2&1,425,600\\
+18&6&1,463,616\\
+19&1&190,080\\
+20&8&992,784\\
+21&3&1,663,200\\
+22&4&2,328,480\\
+24&6&3,811,104\\
+28&3&223,344\\\midrule
+Total&65&16,777,216\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reduction to 65 equivalence classes}
+The unique equivalence class of Hadamard matrices of order $12$ is a classical fact (Hall's classification; see \cite{cameron}). We use its normalized Paley representative, with row and column labels $0,\ldots,11$, first row and column all $+1$, and, for $i,j\geq1$,
+\[
+ H_{ij}=\begin{cases}+1&(j-i)\bmod 11\in\{1,3,4,5,9\},\\-1&\text{otherwise.}\end{cases}
+\]
+The identity $HH^T=12I$ is checked exactly. If $H'=PHQ$ for signed permutation matrices $P,Q$, multiplication of the seed by $P^T$ on the left and $Q^T$ on each column block gives a seed with $H$ and diagonals $P^TDP,P^TEP$. Thus the reduction covers all bases of order $12$.
+
+\paragraph{Colours and row action.}
+Write each pair of row signs as a colour $(d_i,e_i)\in\F_2^2$, where a bit equal to $1$ denotes a minus sign. Flipping the signs of the second and third blocks induces translations on the four colours. Swapping the second and third blocks induces $(d,e)\mapsto(e,d)$; swapping the first and second and renormalizing each row induces $(d,e)\mapsto(d,d+e)$. These generate $\operatorname{AGL}(2,2)=S_4$. Therefore unlabelled colour classes are set partitions of twelve positions into at most four nonempty parts.
+
+The data file \texttt{certificates.json} contains seven row permutations $p$ and a column index $t$ for each. To verify that these act by equivalence, form $H'_{ij}=H_{p(i),j}H_{i,t}$ and check equality of the sets of $24$ signed columns of $H'$ and $H$. This equality supplies a signed column permutation. The induced permutation on a colour mask is $z\mapsto\sum_{j:z_j=1}2^{p(j)}$ (using inverse permutations gives the same orbits). Together these generators produce a subgroup of order $95040$, computed by closure. Every partition is encoded by its sorted tuple of nonzero $12$-bit masks. Each representative's orbit is obtained by repeated application of the generators; the supplied list contains $65$ representatives with disjoint orbits of the recorded sizes. There are exactly
+\[
+ \sum_{b=1}^{4}\left\{\begin{matrix}12\\b\end{matrix}\right\}
+ =1+2047+86526+611501=700075
+\]
+unlabelled partitions, using Stirling numbers of the second kind. The union of the computed orbits has this size. An orbit of $o$ partitions with $b$ parts covers $o\,4!/(4-b)!$ labelled pairs; the sum is $4^{12}$.
+
+\paragraph{Independent orbit count.}
+An independent implementation explicitly generated the permutation group and used Burnside's lemma on the action on labelled colourings. For a row permutation $g$ and colour permutation $\pi$, a cycle of length $\ell$ in $g$ contributes $|\operatorname{Fix}(\pi^\ell)|$ fixed colourings on that cycle. Hence the number of orbits is
+\[
+ \frac{\sum_{g,\pi}\prod_{\ell\in\operatorname{cyc}(g)}|\operatorname{Fix}(\pi^\ell)|}{95040\cdot24}
+ =\frac{148262400}{2280960}=65.
+\]
+The two orbit algorithms agree on every orbit size.
+
+\paragraph{Full signed equivalence.}
+The orbit construction so far proves an upper bound of $65$ classes, since other signed permutations might identify representatives. Theorem~\ref{thm:rigidity} below provides an analytic proof of exactness in this order; two exact invariants also independently exclude additional identifications. First, put $C=|S^TS|$ entrywise; for every triple of distinct columns $i,j,k$, form the sorted triple $(C_{ij},C_{ik},C_{jk})$. The multiset of these triples is invariant under arbitrary signed row and column permutations. Second, for a four-element set $R$ of rows let
+\[
+ W(R)=\left|\sum_{j=0}^{35}\prod_{i\in R}S_{ij}\right|.
+\]
+For each row $i$, form a histogram of $W(R)$ over $R\ni i$, and sort the resulting twelve histograms. Column signs cancel in products of four entries, and the absolute value cancels row signs. This second invariant also survives arbitrary row and column permutations. The ordered pairs of invariants are distinct for all 65 representatives, checked by \texttt{audit/certificates.py}. Consequently the orbits are also the full signed-equivalence classes within this family.
+
+\section{Exact extension as a graph problem}
+For a seed $S$, define $\mathcal V(S)=\{v\in\sgnset^{36}:Sv=0\}/\{v\sim-v\}$. A direction can occur at most once in an orthogonal extension. On these directions define a simple graph $\Gamma(S)$ by joining two distinct vertices whenever their dot product is zero (independent of sign choices). Then
+\begin{equation}\label{clique} M(S)=12+\omega(\Gamma(S)).\end{equation}
+Represent a row by the integer $\sum_{j=0}^{35}2^j\mathbf 1_{v_j=-1}$; two rows are orthogonal exactly when the XOR of their masks has popcount 18. All mask IDs use zero-based coordinates. The original enumeration fixes the first coordinate of the middle block positive, while the independent enumeration fixes the final coordinate positive; canonicalization reconciles them.
+
+\paragraph{Two exhaustive enumerations.}
+Write $v=(x,y,z)^T$ with three sign blocks of length 12. The equation for admissibility is $Hx+DHy+EHz=0$. Multiplying by $H^TE$ gives
+\[
+ 12z=-H^TEHx-H^TEDHy.
+\]
+Enumerate all $2^{11}$ normalized choices of $x$ and all $2^{12}$ choices of $y$. Each determines $z$ uniquely; retain exactly those for which every right-hand coordinate is $\pm12$. This is exhaustive modulo a common sign. The independent enumeration splits $S=(A\mid B)$ after column 18. For all $2^{18}$ left sign vectors $l$ and $2^{17}$ right vectors $r$ with the last sign fixed, sort the twelve-coordinate integer keys $Al$ and $-Br$ and emit all pairs with equal keys. Every normalized candidate appears exactly once. The keys have coordinates in $[-18,18]$, so the comparison uses exact integers. The two sets agree element by element for every class: a total of $213861$ directions across the 65 representatives, including 31 empty sets.
+
+\paragraph{Upper and lower bounds.}
+The lower bounds are explicit sets of masks in \texttt{witnesses.json} and independently obtained sets in \texttt{witnesses\_audit.json}. Membership in the full candidate set and pairwise XOR popcount 18 verify each lower bound. Four nonempty classes use Bessel bounds after exact finite checks in Section~\ref{sec:bessel}; the other 30 require exact clique decisions. For each of these, the original code excludes a clique of size $a+1$, where $a=M-12$ is the witnessed size. The second implementation independently verifies both sizes $a$ and $a+1$.
+
+For clarity, the following recurrence is sufficient for the independent decision algorithm. For a candidate set $P$ and target $q$, return false if $|P|<q$, and true if $q=0$. Construct up to $q-1$ disjoint independent sets in $P$ by greedy choices. If they cover $P$, no $q$-clique exists. Otherwise every $q$-clique meets the uncovered set. For each uncovered vertex $v$, remove it from the current pool and recurse on its neighbors still in the pool with target $q-1$. A successful recursive call gives a clique by adjoining $v$; if every branch fails, every possible $q$-clique has been excluded. Induction on $q$ proves soundness and completeness. The actual solver first fixes the least vertex of a clique and removes local vertices of degree below $q-2$. In class 8 a symmetry-reduced run was also performed, but an independent all-root run gave the same negative decision, so the upper bound does not depend on graph symmetry reduction.
+
+For the hardest graph cases 8,25,29 and the fractional case 57, respectively, the independent negative runs excluded cliques of size 11,7,13,11. Classes 35 and 36 excluded size 17. No negative result is based on a timeout or a heuristic failure. Combining the witnessed lower bounds with these exhaustive upper bounds and the complete orbit reduction proves Theorem~\ref{thm:main}. Code and logs, rather than a separately checkable full branch tree, are supplied for these decisions. Reproduction requires rerunning the exact solver or an equivalent decision algorithm.
+
+\section{Short upper bounds for four classes}\label{sec:bessel}
+If an extension has $12+a$ rows $r$, their normalized versions $r/6$ are orthonormal. Bessel's inequality gives, for any $u\in\mathbb R^{36}$,
+\begin{equation}\label{bessel}
+ \sum_{r}\langle r,u\rangle^2\leq36\|u\|^2.
+\end{equation}
+\paragraph{Classes 1 and 3.} Choose $u$ supported on columns $0,12,24$, with all three entries equal to one. If $t$ prescribed rows agree with the three signs up to a common sign, each contributes 9; every other row contributes at least 1. Thus $12+a+8t\leq108$. In classes 1 and 3 the respective values are $t=11$ and $t=10$, giving $a\leq8$ and $a\leq16$. Both are attained by the supplied witnesses.
+
+\paragraph{Class 4.} The exhaustive candidate list has exactly four middle-block directions, with canonical $12$-bit masks $31,626,1222,1707$, each appearing 512 times. For any one such direction $y$, put $u=(0,y,0)$. The prescribed block $DH$ contributes 144 to the sum in \eqref{bessel}, and a new row with middle block $\pm y$ contributes 144. The budget is 432, so there are at most two rows per direction. Hence $a\leq8$, attained by a witness.
+
+\paragraph{Class 5: parity and a rank-one certificate.}
+Here $(d,e)=(1536,2048)$, so $D$ flips rows 9 and 10, and $E$ flips row 11. Let $p,q,r$ denote these three rows of $H$ as column vectors. Multiplying the admissibility equation by $H^T/12$ yields
+\[
+ x+y+z=\alpha p+\beta q+\gamma r,\qquad
+ \alpha=\frac{\langle p,y\rangle}{6},\quad
+ \beta=\frac{\langle q,y\rangle}{6},\quad
+ \gamma=\frac{\langle r,z\rangle}{6}.
+\]
+The vectors $p,q,r$ are pairwise orthogonal sign vectors. The four relative patterns $(p_jq_j,p_jr_j)$ each occur three times, by the pairwise orthogonality equations. Each coordinate of $x+y+z$ is an odd integer. After multiplication by $p_j$, this implies that all four numbers $\alpha\pm\beta\pm\gamma$ are odd integers; negating them gives the other four sign choices. Taking differences in which just one sign changes shows $\alpha,\beta,\gamma\in\mathbb Z$. The vectors $p,q$ differ at six coordinates, so $\langle p,y\rangle-\langle q,y\rangle$ is divisible by four. Thus $6(\alpha-\beta)\equiv0\pmod4$, and $\alpha,\beta$ have the same parity. The oddness of $\alpha+\beta+\gamma$ makes $\gamma$ odd. Because $|\gamma|\leq2$, it equals $\pm1$.
+
+Now set $u=(0,0,r)$ in \eqref{bessel}. Each new row consumes exactly $36$, while the prescribed rows consume $144$ out of $36\cdot12=432$. Therefore $a\leq(432-144)/36=8$. Eight compatible rows are supplied. This replaces the need for the larger PSD certificate in the proof of the bound, although the original certificate remains in the archive and is checked. Its exact minimum and budget are $L=1439341562880$ and $B=11998258182144$, with $9L-B=955815883776>0$.
+
+\section{The Gram relaxation and a fractional exception}
+Let $G=nI-S^TS$ for a $k\times n$ partial Hadamard seed. It is positive semidefinite. If a full completion exists, then
+\begin{equation}\label{gram} G=\sum_{v\in\mathcal V(S)}w_v vv^T,\qquad w_v\in\mathbb Z_{\geq0}.\end{equation}
+Conversely, an integral solution gives a full completion: taking traces forces $\sum_vw_v=n-k$, and adding the prescribed number of sign rows gives a square matrix with column Gram matrix $nI$. It therefore also has row Gram matrix $nI$; duplicates cannot occur. Dropping integrality yields a fractional feasibility problem, different from completion by rational-valued matrix entries \cite{verheiden1980}.
+
+\begin{theorem}\label{thm:fractional}
+Among the 65 classes of \eqref{seed}, exactly class 57 satisfies the fractional version of \eqref{gram}. It has 818 admissible sign directions, an exact rational Gram decomposition and $M=22$ (ten additional rows). No integral completion exists.
+\end{theorem}
+\begin{proof}
+In a full Hadamard matrix of width 36, for any three distinct columns $i,j,k$ and signs $s,t$, exactly nine rows obey $v_iv_j=s$, $v_iv_k=t$. Indeed the indicator is $(1+s v_iv_j)(1+t v_iv_k)/4$, and summing gives $36/4$ by column orthogonality. The same identity is a linear constraint on a fractional Gram solution with nonnegative weights. In 23 classes the prescribed rows already exceed nine for a triple, precluding even fractional completion. Of the 42 remaining classes, 19 have no admissible direction. This count is compatible with the 31 empty graphs overall, since 12 empty cases are in the first group.
+
+For each of 22 further classes the file \texttt{certificates.json} supplies an integer linear functional $\ell$ on symmetric matrices with
+\[
+ \min_{v\in\mathcal V(S)}(24\ell(vv^T)-\ell(G))>0.
+\]
+All these margins are checked using exact arithmetic (minimum 3214 among the 22 certificates). A nonnegative fractional decomposition would have weight sum 24 by the trace identity, and summing the strict inequalities would give a contradiction.
+
+For class 57 the four colour parts, in the order $(+,+),(-,+),(+,-),(-,-)$, are $\{0,1,2,3\}$, $\{4,5,8\}$, $\{6,7,9\}$ and $\{10,11\}$. In the certificate file, 236 distinct admissible directions have positive integer numerators $b_v$, with all other weights zero and denominator
+\[
+ Q=47506242303181497370611.
+\]
+The exact checks give $\sum_vb_v=24Q$ and $\sum_v b_vvv^T=QG$ in every matrix entry. Thus $w_v=b_v/Q$ is feasible. A clique of size 10 and the exhaustive exclusion of size 11 establish $M=22$ by \eqref{clique}, proving the claim.
+\end{proof}
+
+\section{Lifting the obstruction}
+\begin{lemma}\label{lem:double}
+Let $S$ be any $k\times n$ partial Hadamard matrix and $K$ a full Hadamard matrix of order $n$. Define
+\[
+ S'=\begin{bmatrix}K&K\\S&-S\end{bmatrix}.
+\]
+Then $S'$ has $n+k$ orthogonal sign rows of width $2n$. Its graph of admissible sign directions is isomorphic to that of $S$. The deficiency is unchanged, and fractional feasibility of \eqref{gram} is preserved in both directions.
+\end{lemma}
+\begin{proof}
+The row Gram identity follows by block multiplication. For a new row $(x,y)$, orthogonality to $[K\mid K]$ implies $K(x+y)=0$, hence $y=-x$. Orthogonality to the second block then gives $Sx=0$. Dot products of two new rows are twice those of the corresponding $x$ vectors, giving the graph isomorphism. The new residual matrix is $G'=\left[\begin{smallmatrix}G&-G\\-G&G\end{smallmatrix}\right]$. The decomposition weights of $G$ transfer unchanged to $(v,-v)$, and restricting a decomposition of $G'$ to its first principal block yields the reverse implication.
+\end{proof}
+Since a full Hadamard matrix of order 36 is available and the ordinary doubling construction produces full matrices of order $36\cdot2^j$, Theorem~\ref{thm:fractional} and Lemma~\ref{lem:double} give, for every $j\geq0$, a partial matrix of width $n=36\cdot2^j$ and height $n-24$ with feasible rational Gram weights and exactly 10 addable rows. At least 14 rows always remain missing, although the prescribed height divided by width tends to one.
+
+For the other 64 classes there is a separate tensor lift. If $U$ is a full Hadamard matrix of order $t$, each new row orthogonal to $S\otimes U$ has $t$ slices $v_b\in\mathcal V(S)$ up to sign: invertibility of $U$ forces $Sv_b=0$ for every $b$. The residual matrix is $tG\otimes I_t$. A full completion would give, on one slice, a nonnegative Gram decomposition of $tG$; dividing by $t$ contradicts the fractional infeasibility already proved. Thus none of these tensor seeds can be completed. This argument does not assert their exact extension maxima after tensoring.
+
+\input{general_orbits.tex}
+
+\section{Relation to previous work and scope of novelty}
+Horizontal concatenation of truncated Hadamard blocks is not new; see de Launey and Gordon \cite{delauneygordon} and the asymptotic construction of partial Hadamard matrices \cite{delauney}. The clique formulation is also established in earlier search methods, e.g. \cite{alvarez}. Craigen et al. \cite{circulant} study maximal heights for a different family of cyclically shifted rows. Verheiden \cite{verheiden,verheiden1980} is directly relevant to completion at small deficiency and to rational completions. After normalizing one row to all $+1$ and transposing, the seed can also be interpreted as a binary strength-two orthogonal array with 36 runs and 11 prescribed factors; extending it adds factors. Related work on Plackett--Burman projections and array classification includes \cite{lin,oa}.
+
+The comparison in the accompanying audit searched for the specific three-block switch family, its equivalence classes, exact extension heights, and the fractional obstruction, including orthogonal-array formulations. No matching full classification or identical fractional certificate was located in the examined literature. The literature comparison in the original audit did not separately establish priority of the new order-16 counterexample or the structural rigidity criterion and exact Paley class count; no such priority claim is made here. The criterion uses closed quadruples, studied by Orrick in switching theory, and the classical Paley automorphism-group result of Kantor, neither of which is claimed as new. This is a bounded literature search, not a proof of absolute priority. The result is a computer-assisted classification; the known seven-row completion theorem is not claimed as new. In particular the sharpness of the ceiling is established by actual witnesses, not inferred from that theorem.
+
+\section{Reproducibility and attribution}
+The accompanying code and data contain the normalized base, seven symmetry generators, representatives, exact witnesses, fractional and separating certificates, and complete reproducible decision procedures. All final decisions use integer arithmetic; a numerical method originally used to find the PSD certificate is not needed to verify it. Files \texttt{maxima\_final.tsv} and \texttt{audited.tsv} provide the exact results, including the orbit weights. The original and independently obtained witnesses are both supplied. The primary verifier checks the printed total against $12+a$, unique IDs $0$--$64$, exact triple counts and the rank-one class 5 bound. Run the scripts without Python's \texttt{-O} option, with NumPy and a C++17 compiler. The original audit implementation and logs are preserved separately.
+
+The investigation, mathematical derivations, computations and manuscript were prepared with AI assistance from OpenAI GPT-6.2 (High). A separate computational audit used OpenAI GPT-6.2 Astra (Extra High) and implemented an independent enumeration and clique solver. These reasoning-effort settings were recorded by the submitting author. The general orbit bound, order-16 separation, projective-column rigidity proof and Paley example were developed with further OpenAI GPT-6.2 assistance. The finite computations are accompanied by a separate exact verifier; the rigidity and Paley applicability arguments are given in full in the text. This is a model-assisted computational audit, not external human peer review or an endorsement by OpenAI. The author is responsible for the scientific claims. No institutional affiliation with OpenAI is claimed. The audit report is dated 6 December 2026. The earlier exploratory research notes are retained as supplementary material; separate periodic-autocorrelation experiments are not part of the proof of Theorem~\ref{thm:main}.
+
+\section{Conclusion}
+The order-12 classification determines the complete extension spectrum and demonstrates a fractional obstruction that survives lifting. The structural criterion gives an independent analytic explanation for the exact orbit reduction at order 12 and extends the class count to any Hadamard base without closed quadruples of columns, at order at least 12. The order-16 examples show both that the count depends on the base and that full equivalence can be strictly coarser than the natural orbit relation. For first Paley matrices of prime parameter $q>11$, the full class count is an exact divisor sum, rather than a bound. These counting results do not determine extension maxima beyond the stated cases. Extending the exact extension spectrum and characterizing equivalence in the presence of closed quadruples remain open directions.
+
+\clearpage
+\section{Complete class table}
+For each zero-based class ID, the decimal masks $d,e$ encode minus signs on the corresponding diagonal (bit $j=1$ means minus at row $j$). $N$ is the number of ordered switch pairs in the class, $v=|\mathcal V(S)|$, $a=\omega(\Gamma(S))$ and $M=12+a$. The last column identifies the upper-bound method. Explicit witnesses for all nonempty classes are in the accompanying files. In particular the three extremal classes have $(d,e)=(1024,2048),(1055,2816),(2816,3103)$ and weights $1584,31680,190080$.
+\input{class_table.tex}
+
+\begin{thebibliography}{99}
+\bibitem{cameron} P. J. Cameron, \emph{Hadamard matrices}, Encyclopaedia of Design Theory. \url{https://webspace.maths.qmul.ac.uk/p.j.cameron/design/encyc/topics/had.pdf}.
+\bibitem{verheiden} E. P. Verheiden, \emph{Arithmetical Properties of Combinatorial Matrices}, PhD thesis, California Institute of Technology, 1978, \S9, Theorem 9.1, p.~25. \href{https://doi.org/10.7907/N7SA-NA13}{doi:10.7907/N7SA-NA13}.
+\bibitem{delauneygordon} W. de Launey and D. M. Gordon, A remark on Plotkin's bound, \emph{IEEE Trans. Inform. Theory} \textbf{47} (2001), 352--355. \href{https://doi.org/10.1109/18.904534}{doi:10.1109/18.904534}.
+\bibitem{delauney} W. de Launey, On the asymptotic existence of partial complex Hadamard matrices and related combinatorial objects, \emph{Discrete Appl. Math.} \textbf{102} (2000), 37--45. \href{https://doi.org/10.1016/S0166-218X(99)00229-2}{doi:10.1016/S0166-218X(99)00229-2}.
+\bibitem{alvarez} V. \'Alvarez, J.-A. Armario, M.-D. Frau, F. Gudiel, M.-B. G\"uemes, E. Mart\'in and A. Osuna, Searching for partial Hadamard matrices, 2012. \href{https://arxiv.org/abs/1201.4021}{arXiv:1201.4021}.
+\bibitem{circulant} R. Craigen, G. Faucher, R. Low and T. Wares, Circulant partial Hadamard matrices, \emph{Linear Algebra Appl.} \textbf{439} (2013), 3307--3317. \href{https://doi.org/10.1016/j.laa.2013.09.004}{doi:10.1016/j.laa.2013.09.004}.
+\bibitem{lin} D. K. J. Lin and N. R. Draper, Projection properties of Plackett and Burman designs, \emph{Technometrics} \textbf{34} (1992), 423--428. \href{https://doi.org/10.1080/00401706.1992.10484953}{doi:10.1080/00401706.1992.10484953}.
+\bibitem{oa} P. T. Eendebak et al., OApackage (orthogonal array enumeration and classification software, with bibliography). \url{https://github.com/eendebakpt/oapackage}.
+\bibitem{verheiden1980} E. Verheiden, Integral and rational completions of Hadamard matrices, \emph{J. Combin. Theory Ser. A} \textbf{29} (1980), 336--345. \href{https://doi.org/10.1016/0097-3165(80)90028-X}{doi:10.1016/0097-3165(80)90028-X}.
+\bibitem{sloane} N. J. A. Sloane, \emph{A Library of Hadamard Matrices}, entry \texttt{had.16.2.txt}. \url{https://neilsloane.com/hadamard/had.16.2.txt}.
+\bibitem{paley} R. E. A. C. Paley, On orthogonal matrices, \emph{J. Math. Phys.} \textbf{12} (1933), 311--320.
+\bibitem{orrick} W. P. Orrick, Switching operations for Hadamard matrices, \emph{SIAM J. Discrete Math.} \textbf{22} (2008), 31--50. \href{https://doi.org/10.1137/050641727}{doi:10.1137/050641727}.
+\bibitem{kantor} W. M. Kantor, Automorphism groups of Hadamard matrices, \emph{J. Combin. Theory} \textbf{6} (1969), 279--281. \url{https://pages.uoregon.edu/kantor/PAPERS/AutHadMat.pdf}.
+\bibitem{hasse} A. V. Sutherland, \emph{Hasse's theorem, point counting}, MIT 18.783 Elliptic Curves, Lecture 7 (2021). \url{https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/resources/mit18_783s21_notes7/}.
+\end{thebibliography}
+\end{document}

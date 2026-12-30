@@ -1,0 +1,1059 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{inkblue}{RGB}{24,65,103}
+\usepackage[colorlinks=true,allcolors=inkblue,bookmarksnumbered,
+  pdftitle={A positive lower density of real Hadamard orders},
+  pdfauthor={Caden Young},
+  pdfkeywords={Hadamard matrices, weighing matrices, lower density, primes, sieve methods}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\T}{\mathsf T}
+\newcommand{\step}[1]{\par\smallskip\noindent\emph{#1}\enspace}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\widowpenalty=6000
+\clubpenalty=6000
+\title[Positive density of Hadamard orders]{A positive lower density of\\ real Hadamard orders}
+\author{Caden Young}
+\date{}
+
+\begin{document}
+\begin{abstract}
+We prove that the orders of real Hadamard matrices have positive
+lower density. More precisely, for all sufficiently large $X$, at
+least $cX$ distinct odd integers $m\le X$ admit a Hadamard matrix
+of order $64m$, where $c>0$ is an absolute constant. We construct
+weighing matrices whose columns fall into classes of equal size,
+with one nonzero entry per class in each row. For a fixed number
+of classes these sizes add. We combine a small power of two with
+a second size equal to eight times an odd integer. Two second
+moment estimates count the distinct orders obtained in this way.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Write $H(v)$ if there is a matrix $A\in\{-1,1\}^{v\times v}$
+with $AA^\T=vI_v$. How many distinct orders $v$ occur up to $x$?
+Put
+\[
+                    D(x)=\#\{1\le v\le x:H(v)\}.
+\]
+Every Hadamard order greater than two is divisible by four. The
+Hadamard conjecture would therefore give $D(x)=x/4+O(1)$.
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $\delta>0$ and $x_0$ such that
+\[
+                    D(x)\ge\delta x\qquad(x\ge x_0).
+\]
+In fact, as $X\to\infty$,
+\begin{equation}\label{eq:odd}
+         \#\{1\le m\le X:m\text{ odd and }H(64m)\}\gg X .
+\end{equation}
+\end{theorem}
+
+Thus for a positive proportion of odd integers, six doublings
+suffice to reach a Hadamard order. Restricting to odd $m$ in
+\eqref{eq:odd} puts all the orders counted there in a single
+residue class modulo $128$.
+
+We expect that the constant $\delta$ can be improved substantially.
+We make no attempt to optimize it here, since even the asymptotic
+formula $D(x)\sim x/4$ would allow infinitely many exceptions.
+The remaining challenge is to pass from a positive proportion of
+the multiples of four to all of them, as the Hadamard conjecture
+requires.
+
+De Launey and Gordon~\cite{DG} studied $D(x)$ by counting products
+of known orders. A different approach is to bound the number of
+doublings needed for each odd integer. For example,
+\cite[Corollary~1.2]{Y} gives $D(x)\gg x/8^{\log^* x}$, even for
+symmetric matrices, where $\log^*x$ counts the binary logarithms
+needed to reach a value at most two. The denominator still tends
+to infinity. Here we allow the odd part to vary and keep the
+number of doublings fixed.
+
+\subsection{Adding widths}
+Suppose the columns of a weighing matrix can be partitioned into
+$t$ classes of size $b$ so that each row has one nonzero entry
+in each class. We call $b$ the width. If $H(b)$ holds, we can
+fill the zeros to obtain $H(tb)$. The important point is that
+at a fixed $t$ we can add widths by taking direct sums.
+
+For $t=8n$ we obtain two widths. One is a small power of two,
+available for every $n$ by the packet method of
+Kolpakov~\cite{K}. The other has exactly three factors of two.
+We obtain it for many odd $n$ by pairing the rows of four
+weighing matrices. This second width can be quite large, but
+the greatest common divisor of the two widths divides eight.
+Consequently their nonnegative integer combinations include
+$8p$ for every sufficiently large prime $p$. For suitable $p$
+we can also construct a Hadamard matrix of order $8p$. Filling
+the classes now gives order $64pn$.
+
+We count distinct integers twice. In Sections~\ref{sec:parameters}--%
+\ref{sec:moment} we show that the construction of the second
+width gives $\gg Z$ distinct odd $n$ between $5Z$ and $17Z$.
+In Section~\ref{sec:finish} we choose the scale $Z$ separately
+for each $p$ and count distinct products $pn$. The lower bound
+on the number of prime tuples uses the complexity-one case of
+Green and Tao's theorem~\cite{GT}. For pairs of primes in one
+variable we need only upper bounds.
+
+Except in the appendix, logarithms are natural. We write
+$\nu_2(b)$ for the exponent of two in $b$, $(a,b)$ for the
+greatest common divisor and $[a,b]$ for the least common multiple.
+All matrices are real.
+
+\section{Column classes and widths}\label{sec:width}
+
+A \emph{weighing matrix} of weight $t$ is a square matrix $W$
+with entries in $\{0,1,-1\}$ and $WW^\T=tI$. Write $R(t,b)$
+if there is such a matrix of order $tb$ whose columns carry
+$t$ labels, with exactly one nonzero entry of each label in
+every row. Since $W^\T W=tI$, each column contains $t$ signs.
+Counting signs of any fixed label gives exactly $b$ columns
+with that label.
+
+\begin{lemma}\label{lem:rules}
+The following three rules hold.
+\begin{enumerate}
+\item If $R(t,b)$ and $R(t,d)$ hold, then so does $R(t,b+d)$.
+\item If $R(t,b)$ and $H(b)$ hold, then $H(tb)$ holds.
+\item Suppose a weighing matrix of order $2Nb$ and weight $N$
+has $2N$ column labels. If its rows can be paired so that each
+pair together sees each label exactly once on its nonzero
+entries, then $R(2N,b)$ holds.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For the first rule take a direct sum, using the same label set.
+For the second, group columns by label and right multiply each
+group by a Hadamard matrix of order $b$. Only one sign contributes
+to each output entry and the row Gram matrix is multiplied by $b$.
+
+For the third, the original rows $r,s$ of a pair have disjoint
+supports, since a shared column would repeat a label. Replace
+them by $r+s,r-s$. Both new rows have the union of the original
+supports, with one sign of each label. Applying this transformation
+to every pair doubles the weight and preserves orthogonality.
+\end{proof}
+
+\begin{lemma}\label{lem:dyadic}
+Uniformly for positive integers $N\le U$, as $U\to\infty$, there
+is a power of two $d_0$ such that
+\begin{equation}\label{eq:dyadic}
+                  R(2N,d_0),\qquad d_0\le(\log\log U)^{o(1)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:packet} in the appendix we can take a polynomial
+matrix $P(z)=\sum_{i=0}^{N-1}P_i z^i$ of order $2d_0$ with
+$P(z)P(z^{-1})^\T=2NI$ and $2d_0\le(\log\log U)^{o(1)}$ a
+power of two. In every $P_i$ each row has one sign of each of
+two fixed column colors and zeros elsewhere. Let $S$ be the
+cyclic shift of order $N$. Then
+\[
+                       W=\sum_{i=0}^{N-1}S^i\otimes P_i
+\]
+has row Gram matrix $2NI$ since $S^\T=S^{-1}$. Label each column
+by its block column and its color. Each block row contains every
+coefficient once, in a different block column. This gives the
+$2N$ required labels.
+\end{proof}
+
+\begin{corollary}\label{cor:largepower}
+For all sufficiently large $U$, if $1\le v\le U$ and
+$2^{\nu_2(v)}\ge(\log\log U)^{1/3}$, then $H(v)$ holds.
+\end{corollary}
+
+\begin{proof}
+Write $v=2^j m$ with $m$ odd. Apply Lemma~\ref{lem:dyadic} at
+$N=m$. A Sylvester matrix of order $d_0$ gives $H(2d_0m)$ by
+Lemma~\ref{lem:rules}. Since $2d_0\le 2^j$ for large $U$, we
+can tensor with a Sylvester matrix of order $2^j/(2d_0)$.
+\end{proof}
+
+\section{Pairing rows in four weighing matrices}\label{sec:pair}
+
+We divide each of four Hadamard matrices into square blocks of
+side $s$. Two pairs of these matrices will have the property
+that every block of one commutes with every block of the other.
+We use $s=4$, although the construction also works for $s=1$.
+
+For an odd prime $q$ we use a conference matrix $C$ of order
+$q+1$, with zero diagonal, signs elsewhere and $CC^\T=qI$.
+In the Paley construction~\cite{Paley}, the finite part is
+$(\chi(i-j))_{i,j\in\mathbb F_q}$ for the quadratic character
+$\chi$, with $\chi(0)=0$. Adjoin a last row and column of ones
+with zero corner. The finite row sums vanish, and two different
+finite rows have inner product $-1$ before adjoining the last
+column. Indeed the ratios $(i-j)/(i'-j)$ for $j\ne i'$ run
+through all field elements other than one.
+
+\begin{lemma}\label{lem:pair}
+Let $q$ be an odd prime and $\ell,c$ positive integers with
+$\ell\ge3c$. Put
+\[
+ r=\ell-c,\quad t=(q+1)\ell,\quad a=t-2c,\quad N=t-c,\quad d=[c,r].
+\]
+For $j=\ell,a,r,c$ suppose $H_j$ is a Hadamard matrix of order
+$sj$, divided into $j$ by $j$ blocks of side $s$. Suppose the
+blocks of $H_\ell$ commute with those of $H_r$, and the blocks
+of $H_a$ commute with those of $H_c$. Then
+\begin{equation}\label{eq:pair}
+                              R(2sN,4d).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\step{A block identity.}
+Let $P$ have $m$ by $m$ blocks of side $s$ and $K$ have $d$ by
+$d$ blocks of side $s$. On triples $(z,i,h)$ with coordinates
+of sizes $m,d,s$, let $\widehat P$ act on $(z,h)$ fixing $i$,
+and let $\widehat K$ act on $(i,h)$ fixing $z$. In their product
+the block from $(z',i')$ to $(z,i)$ is $P_{zz'}K_{ii'}$.
+Thus $\widehat P$ and $\widehat K$ commute if the blocks commute
+across the two inputs. In this case, if $PP^\T=vI$ and
+$KK^\T=wI$, then
+\begin{equation}\label{eq:block}
+ \mathcal W(P,K)=
+ \begin{pmatrix}
+       \widehat P&\widehat K\\
+       \widehat K^\T&-\widehat P^\T
+ \end{pmatrix},
+ \qquad
+ \mathcal W(P,K)\mathcal W(P,K)^\T=(v+w)I .
+\end{equation}
+The upper right Gram block is
+$\widehat P\widehat K-\widehat K\widehat P$.
+The diagonal blocks follow from the row and column Grams.
+
+For $j=r,c$ take $K_j=I_{d/j}\otimes H_j$. Color its $d$ block
+columns by position within a copy, from $1$ to $j$. In both
+$K_j$ and $K_j^\T$ each row sees one full group of $s$ signs
+in each color.
+
+\step{Lists of omitted labels.}
+Start with $2N$ base labels. Each will give $s$ actual labels.
+Partition the base labels into four sets $A,B,E,F$ of sizes
+$a,a,c,c$. Divide $A\cup E\cup F$ into $q+1$ groups of size
+$\ell$, with $E,F$ in the first group. In each group we make
+a list of $\ell$ subsets of size $c$ in which each point occurs
+$c$ times.
+
+In the first group list $E$ and $F$ each $c$ times. On the
+remaining $\ell-2c\ge c$ points take the cyclic intervals of
+size $c$, one for each starting point. Use the same interval
+construction on all $\ell$ points of each other group. Deleting
+the copies of $E,F$ leaves a list of $a$ subsets of $A$, still
+with degree $c$ at each point. Make corresponding lists for
+$B\cup E\cup F$.
+
+For any list of $m$ sets on $m$ points, all of size $j$ and
+with each point used $j$ times, there are $j$ bijections from
+positions to points whose values at each position give its set.
+Indeed the incidence graph is regular bipartite, so successive
+applications of Hall's theorem partition its edges into perfect
+matchings. Repeated sets have separate vertices.
+
+\step{The two larger matrices.}
+Take $P=C\otimes H_\ell$ with $C$ a conference matrix of order
+$q+1$. By \eqref{eq:block}, $\mathcal W(P,K_r)$ has order
+$2std$ and weight $s(q\ell+r)=sN$. Use $A\cup E\cup F$ for
+both halves of its columns. In each group take the complements
+of the prescribed sets within that group. The resulting list
+has set size and degree $r$, so it gives $r$ bijections.
+
+A column in either half has coordinates $(g,z,i,h)$ where $g$
+is the group, $z$ is a position in it, $1\le i\le d$ and
+$1\le h\le s$. Its base label is the value at $z$ of the
+bijection selected by the color of $i$ in $K_r$ for group $g$.
+Append the last \emph{column} coordinate $h$ to the base label.
+
+Consider a row $(g,z,i,h)$ in either half. In the part involving
+$\widehat P$ or $\widehat P^\T$, the coordinate $i$ stays fixed.
+The row therefore sees every base label of every other group by
+the corresponding bijection. Each occurs with all $s$ last
+coordinates exactly once since every nonzero block of $P$ is
+full. In the other part the row sees the $r$ base labels in
+group $g$ outside the prescribed set at $z$, again with every
+last coordinate exactly once. The row thus omits just that set
+from $A\cup E\cup F$. There are $2sd$ rows per list position.
+Make a second matrix with $B$ in place of $A$.
+
+\step{The two smaller matrices.}
+Use two copies of $\mathcal W(H_a,K_c)$, each of order $2sad$
+and weight $s(a+c)=sN$. Label the left columns by $A$ and
+the right columns by $B$. In each half use the $c$ bijections
+for the list on the corresponding $a$ points, now taking the
+sets themselves. Again the color of $i$ selects the bijection,
+and we append the last column coordinate.
+
+The top rows see all of $A$ and one listed subset of $B$.
+The bottom rows see all of $B$ and one listed subset of $A$.
+Each of the last coordinates occurs exactly once for each
+base label seen. Across the two copies each pattern occurs
+$2sd$ times per list position.
+
+\step{Pairing.}
+Take the direct sum of the four matrices. A row of the first
+large matrix missing $S\subseteq A$ sees
+$(A\setminus S)\cup E\cup F$. Its complement is $B\cup S$,
+available in the small matrices with the required multiplicity.
+The same applies with $A,B$ interchanged. Pair the rows missing
+$E$ in one large matrix with those missing $F$ in the other,
+in both directions. Each exceptional omission occurs $2sdc$
+times in each large matrix.
+
+This pairs the rows on all $2sN$ actual labels. The order is
+$4sd(t+a)=8sdN$. The third rule of Lemma~\ref{lem:rules}, with
+initial weight $sN$, gives \eqref{eq:pair}.
+\end{proof}
+
+\subsection{Commuting blocks of side four}
+
+\begin{lemma}\label{lem:quaternion}
+For each odd positive integer $w$ such that $2w-1$ is prime
+there are Hadamard matrices $X_w,Y_w$ of order $4w$ with the
+following property. Every block of side four of any $X_w$
+commutes with every such block of any $Y_{w'}$, even for
+different parameters. We may also include $X_1$.
+\end{lemma}
+
+\begin{proof}
+Put $p=2w-1$, so $p\equiv1\pmod4$. We first put the symmetric
+conference matrix of order $2w$ in the form
+\begin{equation}\label{eq:conf}
+       \begin{pmatrix} A&B\\ B&-A\end{pmatrix},
+       \qquad AB=BA,\qquad A^2+B^2=pI ,
+\end{equation}
+with $A,B$ symmetric. Index the rows and columns by the lines
+in $\mathbb F_p^2$, choosing one nonzero representative $x$ of
+each line. The entries are $\chi(\det(x,y))$. Representatives
+$(j,1)$ and $(1,0)$ give the conference matrix above, since
+$\chi(-1)=1$. Changing the representatives conjugates the
+matrix by a diagonal sign matrix.
+
+Choose a nonsquare $\lambda$ and put
+$T(x_1,x_2)=(\lambda x_2,x_1)$. Since $T^2=\lambda I$ and
+$\lambda$ is a nonsquare, $T$ pairs the lines without fixed
+points. Take representatives $x_1,\ldots,x_w$ of one line
+from each pair, followed by $Tx_1,\ldots,Tx_w$. Applying $T$
+to both arguments multiplies the character of the determinant
+by $\chi(-\lambda)=-1$. Applying it to one argument gives the
+same character whichever argument we choose, since
+$\det(Tx,y)=-\det(x,Ty)$. This gives the block form. Squaring
+the conference matrix gives the identities in \eqref{eq:conf}.
+
+For $e$ in the basis $1,\mathbf i,\mathbf j,\mathbf k$ of the
+real quaternions let $L_e,R_e$ denote left and right multiplication
+by $e$. In either family $M_e$ the four matrices are signed
+permutation matrices with disjoint supports. For $e\ne f$,
+\[
+                   M_eM_f^\T+M_fM_e^\T=0 .
+\]
+Indeed the transpose corresponds to multiplication by the
+conjugate, and
+$e\bar f+f\bar e=\bar e f+\bar f e=0$. Form the matrix
+\begin{equation}\label{eq:quat}
+ (A+I)\otimes M_1+(A-I)\otimes M_{\mathbf i}
+          +B\otimes M_{\mathbf j}+B\otimes M_{\mathbf k}.
+\end{equation}
+The four coefficient matrices are sign matrices, since $A$
+has zero diagonal and signs elsewhere and $B$ is full.
+The four supports therefore give a sign in every position
+of \eqref{eq:quat}. The coefficients are symmetric and commute,
+so all mixed terms in the row Gram matrix vanish. The sum of
+the coefficient squares is $2(A^2+B^2+I)=4wI$.
+
+Using $L_e$ gives $X_w$ and using $R_e$ gives $Y_w$.
+Associativity makes every left multiplication commute with
+every right multiplication. Finally take $X_1=\sum_e L_e$,
+whose row Gram matrix is $4I$ by the same identities.
+\end{proof}
+
+\subsection{An auxiliary prime construction}
+
+\begin{lemma}\label{lem:aux}
+If $p$ is an odd prime and $H(p-1)$ holds, then $H(4p)$ holds.
+\end{lemma}
+
+\begin{proof}
+Use disjoint sets $A,B,E,F$ of sizes $p-1,p-1,1,1$. Take a
+conference matrix of order $p+1$ on $A\cup E\cup F$ and another
+on $B\cup E\cup F$. For a Hadamard matrix $J$ of order $p-1$
+take also
+\[
+                 \mathcal W(J,[1])=
+                 \begin{pmatrix}J&I\\ I&-J^\T\end{pmatrix},
+\]
+with left labels $A$ and right labels $B$. The three matrices
+have weight $p$ and total order $4p$. In their direct sum
+each conference row misses its own label within its label set.
+For $z\in A$ the row missing $z$ pairs with the row seeing
+$B\cup\{z\}$ in $\mathcal W$, and likewise with $A,B$
+interchanged. Pair the two exceptional omissions in each
+conference matrix with the opposite omissions in the other.
+This gives $R(2p,2)$ by Lemma~\ref{lem:rules}. Filling with the
+order-two Walsh matrix gives $H(4p)$.
+\end{proof}
+
+\section{The parameters to count}\label{sec:parameters}
+
+For a large real number $Z$ put
+\[
+        Y=\exp(\sqrt{\log Z}),\qquad
+        \Delta=2^{\lceil\log_2(\log Z)\rceil}.
+\]
+Thus $\log Z\le\Delta<2\log Z$. We will prove the following
+estimate at every sufficiently large scale.
+
+\begin{lemma}\label{lem:supply}
+There are $\gg Z$ distinct odd integers $n\in[5Z,17Z]$ for
+which some positive integer $b$ satisfies
+\begin{equation}\label{eq:supply}
+           R(8n,b),\qquad \nu_2(b)=3,\qquad b\le48Y^2 .
+\end{equation}
+\end{lemma}
+
+\subsection{Three small primes}
+Choose odd integers $u\in[Y,2Y]$ and $v\in[2Y,3Y]$, put
+$L=u+2v$ and require
+\begin{equation}\label{eq:forms}
+                   2u-1,\qquad 2v-1,\qquad 2L-1
+\end{equation}
+to be prime. There are $\gg Y^2/(\log Y)^3$ such pairs.
+Indeed, setting $u=2i+1$ and $v=2j+1$ gives the affine forms
+\[
+                   4i+1,\qquad 4j+1,\qquad 4i+8j+5 .
+\]
+Their linear parts are pairwise nonproportional, so the system
+has complexity at most one by taking the other two forms in
+singleton classes. At an odd prime $p$ the three zero sets
+are nonparallel lines with no common point. They exclude
+$3p-3$ of the $p^2$ points. The local factor is therefore
+\[
+      \frac{1-(3p-3)/p^2}{(1-1/p)^3}=1+\frac1{(p-1)^3}.
+\]
+At two the factor is eight. In particular the local product
+converges to a positive number.
+
+The unconditional complexity-one case of Green and
+Tao~\cite[Corollary~1.7]{GT} applies on our box of area
+comparable to $Y^2$ with all three values comparable to $Y$.
+The count weighted by the product of the three von Mangoldt
+functions is $\gg Y^2$. The contribution from proper prime
+powers is $O(Y^{3/2}(\log Y)^4)$, since fixing one form leaves
+$O(Y)$ choices. On prime triples each weight is $O((\log Y)^3)$,
+giving the asserted lower bound.
+
+\subsection{A prime in a progression}
+For $V$ large, $k\le(\log V)^2$ and $(a,k)=1$, we use
+\begin{equation}\label{eq:sw}
+   \#\{V\le q\le2V:q\text{ prime},\ q\equiv a\pmod k\}
+                \gg\frac{V}{\varphi(k)\log V}.
+\end{equation}
+This is the Siegel--Walfisz theorem, with $\varphi$ denoting
+Euler's totient. It also follows by retaining one modulus in
+Wu and Xi~\cite[Lemma~2.1]{WX}, with error exponent five and
+a fixed nonzero smooth weight between zero and one supported
+in $(1,2)$.
+
+For each pair $u,v$ choose a prime $q\in[Z/Y,2Z/Y]$ satisfying
+\begin{equation}\label{eq:res}
+                     q\equiv 2uL^{-1}-1\pmod{2\Delta}.
+\end{equation}
+The inverse need only be taken modulo $\Delta$. The residue
+is $1$ modulo four since $u,L$ are odd. As
+$2\Delta=O(\log(Z/Y))$ and $\varphi(2\Delta)=\Delta$,
+\eqref{eq:sw} gives $\gg Z/(Y\Delta\log Z)$ choices uniformly.
+
+\subsection{The resulting width}
+Write $Q=(q+1)/2$. Then $QL\equiv u\pmod\Delta$. Put
+\begin{equation}\label{eq:n}
+                        n=2QL-u=qL+2v .
+\end{equation}
+This integer is odd and $5Z\le n\le16Z+6Y\le17Z$ since
+$5Y\le L\le8Y$. In Lemma~\ref{lem:pair} take
+\[
+    s=4,\quad \ell=L,\quad c=u,\quad r=2v,\quad
+    a=2(QL-u),\quad N=n .
+\]
+Here $v\ge u$ gives $\ell\ge3c$. The primes in \eqref{eq:forms}
+supply $X_L,Y_u,Y_v$ by Lemma~\ref{lem:quaternion}. The integer
+$a\asymp Z$ is divisible by $2\Delta$, so Corollary~\ref{cor:largepower}
+with $U=40Z$ gives a Hadamard matrix $J_a$ of order $a$.
+With $W_2=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$
+the four inputs are
+\[
+ H_\ell=X_L,\qquad H_r=W_2\otimes Y_v,\qquad
+ H_c=Y_u,\qquad H_a=J_a\otimes X_1 .
+\]
+The required blocks commute by Lemma~\ref{lem:quaternion}.
+Since $d=[u,2v]=2[u,v]$, we obtain $R(8n,b)$ with
+\[
+               b=4d=8[u,v]\le8uv\le48Y^2,\qquad \nu_2(b)=3 .
+\]
+
+Let $T(n)$ count the triples $(u,v,q)$ satisfying these
+conditions and giving $n$. We count each triple once,
+regardless of the choices of matrices and labels. We have
+proved the first moment bound
+\begin{equation}\label{eq:first}
+             \sum_n T(n)\gg\frac{ZY}{\Delta\log Z\,(\log Y)^3}.
+\end{equation}
+To obtain Lemma~\ref{lem:supply} we must control how often
+different triples give the same integer.
+
+\section{Two uniform sieve bounds}\label{sec:sieve}
+
+For a nonzero integer $k$ put
+\[
+                          G(k)=\prod_{p\mid k}(1+4/p)
+\]
+over primes. Then $G$ is submultiplicative and
+$G(k)\ll_\eps |k|^\eps$ for every $\eps>0$.
+Consider $j=1$ or $2$ integer linear polynomials
+$a_i x+b_i$ with $a_i>0$, nonproportional if $j=2$. Put
+\[
+       K=\begin{cases}
+          a_1 & (j=1),\\
+          a_1a_2(a_1b_2-a_2b_1) & (j=2).
+          \end{cases}
+\]
+
+\begin{lemma}\label{lem:sieve}
+In any interval of length $M\ge2$ the number of integers at
+which all $j$ polynomials take prime values larger than
+$M^{1/100}$ is
+\begin{equation}\label{eq:sieve}
+                         \ll\frac{M}{(\log M)^j}G(K).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At primes $3\le p\le M^{1/100}$ not dividing $K$ we exclude
+the $j$ distinct roots. Skip all other primes. The arithmetic
+large sieve~\cite[Theorem~45]{Tao} with cutoff $\sqrt M$
+gives an upper bound with numerator $O(M)$ and denominator
+\[
+               \sum_{e\le\sqrt M}\prod_{p\mid e}\frac{j}{p-j},
+\]
+where $e$ runs over squarefree integers formed from the chosen
+primes. Without the cutoff the sum is the product of
+$(1-j/p)^{-1}$ over these primes, which is
+$\gg(\log M)^j/G(K)$ by Mertens' theorem. Indeed the factor
+lost at $p\ge5$ dividing $K$ is at most $1+4/p$, and we may
+absorb the prime three into the constant.
+
+In the unrestricted sum the weighted mean of $\log e$ is at most
+\[
+             j\sum_{p\le M^{1/100}}\frac{\log p}{p}
+                          \le 0.03\log M
+\]
+for large $M$, since the fraction of the weight with $p\mid e$
+is $j/p$ at each chosen prime. Thus a fixed positive fraction
+of the weight remains for $\log e\le\frac12\log M$. This proves
+\eqref{eq:sieve}.
+\end{proof}
+
+\begin{lemma}\label{lem:weighted}
+Fix $C,c_0>0$ and $J\ge0$. Let $x$ run over integers $|x|\le CY$
+in one residue class modulo $m\le Y^{1/5}$ for which all $j$
+polynomials take prime values at least $c_0Y$. For any integer
+$|z|\le CY$,
+\begin{equation}\label{eq:weighted}
+   \sum_{x\ne z}G(x-z)^J
+          \ll_J\frac{Y}{m(\log Y)^j}G(K)G(m)^{O_J(1)} .
+\end{equation}
+The constants may also depend on $C,c_0$. For the unweighted
+count we may include $x=z$.
+\end{lemma}
+
+\begin{proof}
+The unweighted count follows from Lemma~\ref{lem:sieve} on
+substituting the progression. In general expand
+\[
+       G(x-z)^J=\sum_{\substack{e\mid x-z\\e\ \mathrm{squarefree}}}
+                 \prod_{p\mid e}\big((1+4/p)^J-1\big).
+\]
+The coefficients are nonnegative and at most $A^{\omega(e)}/e$
+for a constant $A=A(J)$, where $\omega(e)$ counts distinct
+prime factors. At a single point the contribution from
+$e>Y^{1/10}$ is at most
+\[
+         Y^{-1/10}(1+A)^{\omega(|x-z|)}=Y^{-1/10+o(1)}.
+\]
+Here $(1+A)^{\omega(k)}\ll_{\eps,A} k^\eps$ follows by using
+$1+A\le p^\eps$ for all sufficiently large primes. There are
+$O(Y/m)$ candidate points, so this tail is negligible even
+before imposing primality.
+
+For $e\le Y^{1/10}$ the two congruences, if compatible, give a
+progression of step $l=[m,e]$. Under the substitution $x=x_0+ly$
+the slopes and, when present, the determinant are each multiplied
+by $l$. The new factor in \eqref{eq:sieve} is therefore at most
+$G(K)G(m)G(e)$, since $G$ depends only on the prime divisors.
+The interval in $y$ has length comparable to
+$Y/l\gg Y^{7/10}$, so its logarithm is comparable to $\log Y$.
+The prime values in the statement exceed the required threshold.
+
+Using $1/l=(m,e)/(me)$, it remains to bound
+\[
+       \sum_{e\ \mathrm{squarefree}}
+          \frac{A^{\omega(e)}G(e)(m,e)}{e^2}
+                       \ll_J G(m)^{O_J(1)} .
+\]
+The Euler factors are $1+O_J(1/p^2)$ off $m$ and
+$1+O_J(1/p)$ on $m$, as required.
+\end{proof}
+
+\section{Counting distinct values}\label{sec:moment}
+
+\begin{proof}[Proof of Lemma~\ref{lem:supply}]
+We will show that
+\begin{equation}\label{eq:second}
+          \sum_n T(n)^2
+          \ll \frac{ZY^2}{\Delta^2(\log Z)^2(\log Y)^6}.
+\end{equation}
+For two triples giving the same $n$, equation~\eqref{eq:n} gives
+\[
+                          qL-q'L'=2(v'-v) .
+\]
+If $v=v'$, the primes $q,q'$ exceed both $L,L'$ and hence are
+equal. All parameters then agree. There are $O(ZY)$ such pairs
+even on ignoring the primality conditions. This is negligible
+in \eqref{eq:second} since
+$\Delta^2(\log Z)^2(\log Y)^6\ll(\log Z)^7=o(Y)$.
+
+\step{The two large primes.}
+Suppose $v\ne v'$ and put $h=(L,L')$. Since $h$ is odd, it
+divides $v-v'$ and hence $u-u'$. Also
+$n-u=2(QL-u)$ is divisible by $2\Delta$, and the same holds
+for $n-u'$. Thus
+\begin{equation}\label{eq:common}
+                        u\equiv u'\pmod{2h\Delta}.
+\end{equation}
+For fixed $u,v,u',v'$, the first representation places $n$ in
+one class modulo $2\Delta L$ by \eqref{eq:res}, and the second
+in one class modulo $2\Delta L'$. If compatible, the combined
+step is $2\Delta LL'/h$. Use the full interval $[5Z,17Z]$ for
+$n$, keeping the original restrictions on the primes.
+
+As functions of the progression index, $q=(n-2v)/L$ and
+$q'=(n-2v')/L'$ have slopes $2\Delta L'/h$ and $2\Delta L/h$.
+Their determinant up to sign is $4\Delta(v'-v)/h\ne0$. The
+interval in the index has length comparable to
+$Zh/(\Delta Y^2)=Z^{1-o(1)}$ and both primes exceed its
+hundredth root. Every odd prime dividing the product of the
+slopes and the determinant divides $LL'(v-v')$. It follows
+from Lemma~\ref{lem:sieve} that the number of choices of the
+two large primes is
+\begin{equation}\label{eq:large}
+             \ll \frac{Zh}{\Delta Y^2(\log Z)^2}
+                                      G(LL'(v-v')) .
+\end{equation}
+
+\step{The small parameters.}
+It remains to prove
+\begin{equation}\label{eq:small}
+             \sum h\,G(LL'(v-v'))
+                        \ll\frac{Y^4}{\Delta(\log Y)^6},
+\end{equation}
+where the sum is over ordered pairs of choices in
+\eqref{eq:forms} with $v\ne v'$ satisfying \eqref{eq:common},
+and $h=(L,L')$ in each term. We need both the saving
+$1/\Delta$ and a bounded average contribution from the
+common divisor.
+
+If $h>Y^{1/10}$, ignore primality and the modulus $\Delta$.
+Both $L,L'$ are multiples of $h$ and $u\equiv u'\pmod h$.
+Thus there are $O(Y^4/h^3)$ choices at each $h$, even for $h$
+comparable to $Y$. As $G(LL'(v-v'))\le Y^{o(1)}$, this part
+of the sum is
+\[
+                 \ll Y^{4+o(1)}\sum_{h>Y^{1/10}}h^{-2}
+                       \ll Y^{39/10+o(1)},
+\]
+which suffices since $\Delta\ll(\log Y)^2$.
+
+For a fixed smaller odd $h$ we require only $h\mid L,L'$ and
+that $u,u'$ lie in a common class modulo $h\Delta$. We sum over
+that class last. By submultiplicativity and the arithmetic-geometric
+mean inequality,
+\[
+        G(LL'(v-v'))\le
+              \frac{G(L)^3+G(L')^3+G(v-v')^3}{3}.
+\]
+For fixed $u,u'$ sum first over $L,L'$. The primes depending
+on $L$ are $2L-1$ and $L-u-1$. The determinant is $-2u-1$,
+so the factor $G(K)$ in Lemma~\ref{lem:weighted} is
+$\ll G(2u+1)$. The same holds for $L'$ with $u'$ in place of $u$.
+
+For the term involving $G(v-v')^3$, fix $L'$ and use
+\[
+                 2(v-v')=L-(L'+u-u') .
+\]
+The right side is nonzero and $G(v-v')$ is bounded by $G$
+of the right side. We may therefore use \eqref{eq:weighted}
+with shift $L'+u-u'$ for $L$ and its unweighted version for
+$L'$. For the other two terms use shift zero in the weighted
+variable. Each term summed over $L,L'$ is consequently
+\[
+             \ll\frac{Y^2G(h)^{O(1)}}{h^2(\log Y)^4}
+                                      G(2u+1)G(2u'+1).
+\]
+
+Now impose primality of $2u-1,2u'-1$. For $u$ apply
+\eqref{eq:weighted} with variable $x=2u+1$, prime $x-2$,
+shift zero and modulus $2h\Delta\le Y^{1/5}$. Do the same
+for $u'$. Since $\Delta$ is a power of two, $G(2h\Delta)\ll G(h)$.
+Summing over the $h\Delta$ possible common classes gives, before
+the factor $h$, a bound
+\[
+            \ll\frac{Y^4G(h)^{O(1)}}{h^3\Delta(\log Y)^6}.
+\]
+Multiplying by $h$ and summing proves \eqref{eq:small}, since
+$\sum_{h\ge1}G(h)^{O(1)}/h^2$ converges.
+
+Combining \eqref{eq:large} and \eqref{eq:small} proves
+\eqref{eq:second}. With \eqref{eq:first}, Cauchy--Schwarz gives
+\[
+        \#\{n:T(n)>0\}\ge
+                   \frac{(\sum_n T(n))^2}{\sum_n T(n)^2}\gg Z .
+\]
+Every one of these $n$ satisfies \eqref{eq:supply}.
+\end{proof}
+
+\section{Fitting the width inside an order}\label{sec:finish}
+
+\subsection{An example}
+Take $u=v=3$ and $q=5$ in the matrix construction. Then
+$L=9$, $r=6$, $a=48$ and $n=51$. The primes $5$ and $17$
+supply the quaternion matrices, and we can take $J_{48}$ to
+be $X_3$ tensored with a Sylvester matrix of order four.
+Lemma~\ref{lem:pair} gives $R(408,24)$.
+
+For the other width we need a packet of length $204$ and
+order $32$. The operations in Appendix~\ref{sec:packets} give
+lengths $3=2\cdot1+1$ and $17=2\cdot8+1$ at order eight.
+Their product gives length $102$. Double the length and take
+four copies in direct sum to reach order $32$. The cyclic
+substitution in Lemma~\ref{lem:dyadic} now gives $R(408,16)$.
+Since $24+16=40$, we have $R(408,40)$. Lemma~\ref{lem:aux}
+at $p=5$ gives $H(20)$ from $H(4)$, hence $H(40)$ by doubling.
+Filling the classes gives order
+\[
+                         408\cdot40=64\cdot5\cdot51=16{,}320 .
+\]
+
+\subsection{The general count}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $x$ be sufficiently large and $M$ the least power of two
+at least $(\log\log x)^{1/2}$. Take all primes in the set
+\[
+ \mathcal P=\{p:\exp(10\sqrt{\log x})\le p\le x^{1/10},
+                         \ p\equiv1\pmod M,\ p\text{ prime}\}.
+\]
+For each $p\in\mathcal P$, Corollary~\ref{cor:largepower} at
+$U=x$ gives $H(p-1)$. By Lemma~\ref{lem:aux} and doubling we
+have $H(4p)$ and $H(8p)$. Moreover
+\begin{equation}\label{eq:reciprocal}
+        S=\sum_{p\in\mathcal P}\frac1p
+                  \gg\frac{\log\log x}{M}\longrightarrow\infty .
+\end{equation}
+Indeed, on each full dyadic interval $[V,2V]$ in the indicated
+range, \eqref{eq:sw} gives a reciprocal sum
+$\gg1/(\varphi(M)\log V)$ uniformly since $M\le\log V$.
+For $V=2^j$ the sum of $1/j$ from a constant times
+$\sqrt{\log x}$ to a constant times $\log x$ is comparable to
+$\log\log x$.
+
+\step{Filling the classes.}
+For each $p\in\mathcal P$ put $Z=x/(2048p)$. Since
+$Z\ge x^{9/10}/2048$, Lemma~\ref{lem:supply} applies uniformly.
+For each resulting odd $n$ we have $R(8n,b)$ with
+\[
+         b\le48\exp(2\sqrt{\log x}),\qquad \nu_2(b)=3 .
+\]
+Apply Lemma~\ref{lem:dyadic} with $N=4n\le x$ and $U=x$ to
+get $R(8n,d_0)$ for a power of two
+$d_0\le(\log\log x)^{o(1)}$. Thus $(b,d_0)\mid8$ and
+$bd_0\le8p$ for all sufficiently large $x$.
+
+Choose the least nonnegative $i$ with $ib\equiv8p\pmod{d_0}$.
+Such an $i$ exists and $i<d_0$, so $8p=ib+jd_0$ for some
+integer $j\ge0$. Adding widths and then filling with a Hadamard
+matrix of order $8p$ gives
+\[
+                 R(8n,8p),\qquad H(64pn) .
+\]
+Since $n\le17Z$, the order is at most $(17/32)x$.
+
+\step{Counting the products.}
+Take each available $n$ just once at each $p$. We have
+$\gg\sum_{p\in\mathcal P}x/(2048p)\gg xS$ pairs $(p,n)$.
+Let $A(m)$ count the pairs giving $m=pn$. For each prime
+divisor $p$ of $m$ there is only one possible $n$, so
+\[
+            A(m)\le\sum_{\substack{p\in\mathcal P\\p\mid m}}1 .
+\]
+Counting multiples of each prime and of each product of two
+distinct primes gives
+\[
+       \sum_{m\le x}A(m)^2\le
+       x\sum_{p\in\mathcal P}\frac1p+
+       x\sum_{\substack{p,p'\in\mathcal P\\p\ne p'}}\frac1{pp'}
+                                 \le x(S+S^2).
+\]
+By Cauchy--Schwarz and \eqref{eq:reciprocal},
+\[
+          \#\{m:A(m)>0\}\gg\frac{(xS)^2}{x(S+S^2)}
+                           =x\frac{S}{1+S}\gg x .
+\]
+All these $m$ are odd and at most $x/64$, and each gives
+$H(64m)$. Since $m\mapsto64m$ is injective, this proves both
+assertions at every sufficiently large scale.
+\end{proof}
+
+\appendix
+\section{The dyadic width}\label{sec:packets}
+
+We need a partition of the columns at every length. We derive
+it from the packet operations and the method of matching the
+low binary digits in Kolpakov~\cite[Sections~2--4]{K}. Using
+the five squares case of Drappeau and Shao~\cite[Theorem~1.1]{DS}
+allows us to use a single recursion. The resulting bound is
+weaker than Kolpakov's but suffices here.
+
+All logarithms in this appendix are binary. Put
+$P^*(z)=P(z^{-1})^\T$. A \emph{packet} of length $a$ and
+order $k=2^w$, $w\ge1$, is a square polynomial matrix
+\[
+             P(z)=\sum_{i=0}^{a-1}P_i z^i,\qquad PP^*=2aI_k ,
+\]
+with the following coefficient condition. Use the same
+balanced two-coloring on both axes. In each $P_i$ every row
+has one sign in each column color and every column has one
+sign in each row color. All other entries are zero. We call
+$w$ the cost.
+
+\begin{lemma}\label{lem:packet}
+For a positive integer $t$ let $F(t)$ be the least cost
+sufficient for every positive integer length below $2^t$.
+With $\log^*$ counting logarithms down to at most two,
+\[
+                         F(t)=O(11^{\log^* t}) .
+\]
+In particular every positive integer $N\le U$ has a packet
+of length $N$ and order $k\le(\log\log U)^{o(1)}$ as
+$U\to\infty$, uniformly in $N$.
+\end{lemma}
+
+\subsection{Two operations}
+The order-two Walsh matrix is a packet of length one.
+Replication by direct sum increases the cost by any prescribed
+nonnegative integer. Simultaneous permutations of both axes
+allow any prescribed balanced coloring. Write $D_0,D_1$ for
+the diagonal projections onto the two colors and put
+$D(z)=D_0+zD_1$.
+
+\step{Product.}
+For packets $P,Q$ of lengths $a,b$ at the same order, the matrix
+\[
+                        P(z^{2b})D(z^b)Q(z)
+\]
+has length $2ab$ at that order. The Gram identity follows
+from $DD^*=I$. The coefficient at $2bi+bc+j$, for
+$0\le i<a$, $c=0,1$ and $0\le j<b$, is $P_iD_cQ_j$.
+Every row selects one intermediate index of color $c$ and
+obtains a signed row of $Q_j$. Starting from a column of
+$Q_j$ gives the column condition. Taking $b=1$ doubles a
+length at no extra cost.
+
+\step{Insertion.}
+For packets $P,Q$ of lengths $a,b$ at costs $w,v$ we can obtain
+length $2a+b$ at cost $w+v+1$. Choose a packet $C$ of length
+one at the order of $P$. Put
+\[
+     U=(CD(z^{a+b})P(z))\otimes I_{2^v},\qquad
+     V=I_{2^w}\otimes z^aQ(z) .
+\]
+Writing $T^\#=z^{2a+b-1}T^*$, use the matrix
+\[
+                      \begin{pmatrix}U&V\\-V^\#&U^\#\end{pmatrix}.
+\]
+The two tensor factors commute, also after taking adjoints.
+The upper right Gram block is $z^{-(2a+b-1)}(-UV+VU)=0$
+and both diagonal blocks equal $(4a+2b)I$. Here $P^*P=2aI$
+follows by squareness over the rational function field, and
+likewise for $Q$.
+
+On the two exterior intervals of length $a$ only the diagonal
+blocks occur, with the same coefficient selection as in the
+product operation. On the middle interval of length $b$ only
+the other two blocks occur. Reversal exchanges the exterior
+intervals and preserves the middle one. Color by the sum modulo
+two of the tensor colors, ignoring the block. In each coefficient
+row or column one tensor index stays fixed and the other sees
+one sign of each color, as required.
+
+In particular $F(t)$ is finite. We have lengths one and two
+and can repeatedly add two by insertion.
+
+\subsection{One recursion}
+
+\begin{proof}[Proof of Lemma~\ref{lem:packet}]
+Fix $t$ sufficiently large and put $B=\lceil C_0\log(2t)\rceil$
+for a sufficiently large absolute constant $C_0$. Write
+$f=F(B)$ and $w=5f+4$. We will prove
+\begin{equation}\label{eq:rec}
+                          F(t)\le11F(B)+12 .
+\end{equation}
+
+\step{Allowing excess length.}
+For any positive integer $m$ with $s\le t$ bits we can make
+a packet of length $2^e m$ at cost $w$ with $0\le e\le s/32$.
+For $s\le B$ take $e=0$. Otherwise the theorem of Drappeau
+and Shao~\cite[Theorem~1.1]{DS} with $k=2$ writes $m$ as a
+sum of at most five positive squares all of whose prime
+factors are at most $s^\kappa$ for some absolute $\kappa$.
+Indeed the prime factors of the squares are those of their
+roots, and any zero terms may be dropped.
+
+In each square group the prime factors with multiplicity,
+closing a group as soon as its product reaches $2^{64}$.
+A final shorter group may be left alone. For the square one
+take a single factor one. Each group product is at most
+$2^{64}s^\kappa<2^B$. If there are $g$ groups then
+$64(g-1)<s$. At cost $f$ take the packet product of the $g$
+exact lengths. This gives the square multiplied by $2^{g-1}$.
+
+Take $e=1+\max(g-1)$ over the summands, so $e\le s/32$ for
+large $s$. By doubling, arrange the first square at exponent
+$e$ and each other square at exponent $e-1$. Insert the others
+in turn as the $a$ in $2a+b$. The resulting length is $2^e m$
+at cost at most $5f+4=w$.
+
+\step{Reducing the excess.}
+For any odd $h$ with $s\le t$ bits we can make $2^e h$ with
+$e\le\lceil\log t\rceil$ at cost at most $2w+3$. We may
+assume $s>B$. Let $R$ be the largest power of two at most $s/4$,
+so $s/8<R\le s/4$. Starting at the integer $P=1$, successively
+correct the low digits for $a=1,2,4,\ldots,R/2$. Given
+$P\equiv h\pmod{2^a}$, write
+\[
+          hP^{-1}\equiv1+2^a d_a\pmod{2^{2a}},
+                  \qquad 0\le d_a<2^a ,
+\]
+and multiply $P$ by the representative $1+2^a d_a$. This
+gives agreement modulo $2^{2a}$ at the next step.
+
+If $d_a>0$, the first step gives a packet for $d_a$ with
+excess at most $\lfloor a/32\rfloor\le a-1$. Double to length
+$2^{a-1}d_a$ and insert around one. Thus every correction
+factor has an exact packet at cost at most $w+2$, including
+the case $d_a=0$.
+
+At the end $P\equiv h\pmod{2^R}$ and
+\[
+                     \log P\le\sum_a2a=2R-2<s-1 .
+\]
+The product of the packets for the correction factors has
+length $2^eP$ with $e\le\log R$, using length one for an
+empty product. Since $P<2^{s-1}\le h$, the integer
+$M=(h-P)/2^R$ is positive and has at most $s$ bits. Its
+allowed excess $s/32$ is less than $R$, so we may double
+up to length $2^{e+R-1}M$. Inserting this around $2^eP$
+gives $2^eh$ at cost at most $(w+2)+w+1$.
+
+\step{Recovering the exact length.}
+For an odd target $n<2^t$ take $b$ to be its least positive
+residue modulo $2^{1+\lceil\log t\rceil}$. Since
+$1+\lceil\log t\rceil\le B$, this length costs at most $f$.
+If $n=b$ we are done. Otherwise write $n-b=2^j h$ with $h$
+odd. As $j-1\ge\lceil\log t\rceil$, the preceding construction
+for $h$ can be doubled to length $2^{j-1}h$. Insert around
+$b$. The cost is at most $2w+3+f+1=11f+12$. Even targets
+follow by doubling, proving \eqref{eq:rec}.
+
+\step{Size.}
+Stop \eqref{eq:rec} below a sufficiently large fixed constant.
+The depth is at most $\log^*t+O(1)$. Indeed, for fixed
+$K>2C_0+2$, any input at most $Ky$ has next argument at most
+$\lceil C_0\log(2Ky)\rceil\le K\log y$ for sufficiently
+large $y$. Iterate this comparison with $y=t,\log t,\ldots$.
+Summing the resulting geometric series gives
+$F(t)=O(11^{\log^*t})$.
+
+Finally $11^{\log^*y}=o(y)$, as follows by iterating
+$11\log y\le y/2$ down to a fixed threshold. Taking three
+logarithms first gives $11^{\log^*U}=o(\log\log\log U)$.
+Applying the cost bound with $t=\lfloor\log U\rfloor+1$
+and exponentiating gives $k\le(\log\log U)^{o(1)}$.
+\end{proof}
+
+\section*{Acknowledgment of AI assistance}
+OpenAI's ChatGPT and Codex were used extensively in developing the
+mathematical arguments, searching the literature, preparing the
+manuscript and checking the proofs and finite examples.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\bibitem{DG}
+W.~de Launey and D.~M.~Gordon,
+\href{https://doi.org/10.1007/s12095-010-0028-9}{On the density
+of the set of known Hadamard orders}, \emph{Cryptogr. Commun.}
+\textbf{2} (2010), 233--246.
+
+\bibitem{DS}
+S.~Drappeau and X.~Shao,
+\href{https://doi.org/10.4064/aa8448-7-2016}{Weyl sums, mean
+value estimates, and Waring's problem with friable numbers},
+\emph{Acta Arith.} \textbf{176} (2016), 249--299.
+
+\bibitem{GT}
+B.~Green and T.~Tao,
+\href{https://doi.org/10.4007/annals.2010.171.1753}{Linear
+equations in primes}, \emph{Ann. of Math.} (2) \textbf{171}
+(2010), 1753--1850.
+
+\bibitem{K}
+A.~Kolpakov,
+\href{https://hexagonmath.org/2612.00445v3}{Hadamard orders in
+short intervals}, Hexagon 2612.00445v3 (2026).
+
+\bibitem{Paley}
+R.~E.~A.~C.~Paley,
+\href{https://doi.org/10.1002/sapm1933121311}{On orthogonal
+matrices}, \emph{J. Math. Phys.} \textbf{12} (1933), 311--320.
+
+\bibitem{Tao}
+T.~Tao,
+\href{https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/}%
+{254A, Notes 4: Some sieve theory}, lecture notes, 21 January 2015.
+
+\bibitem{WX}
+J.~Wu and P.~Xi,
+\href{https://doi.org/10.1007/s00209-016-1737-3}{Quadratic
+polynomials at prime arguments}, \emph{Math. Z.} \textbf{285}
+(2017), 631--646.
+
+\bibitem{Y}
+C.~Young,
+\href{https://hexagonmath.org/2612.06253}{An iterated logarithm
+bound for ordinary and symmetric Hadamard orders},
+Hexagon 2612.06253 (2026).
+\end{thebibliography}
+\end{document}
