@@ -29,9 +29,10 @@ conditional on the following explicit propositions.
 
 * `AllSI` is the interval estimate in Proposition 5 for every positive
   modulus up to the scale. The derivation from (D) is on paper.
-* `ShortWidth` is the part of Farrell, Hexagon 2612.10590v1, Lemma 2,
-  giving a labelled matrix and a bound on its width. It does not
-  require the retained row matching.
+* `ShortWidth` assumes the width conclusion of Farrell, Hexagon
+  2612.10590v1, Lemma 2, with one threshold and cost constant for all
+  admissible packet orders. The paper uses only the slowly growing
+  choice. Lean does not require the retained row matching.
 * `Counting` deduces the two exceptional set bounds for arithmetic
   certificates from `ModelSI`, the conclusion of Lemma 6. The gap
   estimate and the divisor counts are proved on paper.

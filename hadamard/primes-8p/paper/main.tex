@@ -703,9 +703,15 @@ of distinct rows. The imported \code{Young.H} uses Mathlib's
 
 Theorem~\ref{main} is proved on paper from (D). The Lean theorem
 \code{orders} takes \code{AllSI}, \code{ShortWidth} and
-\code{Counting} as explicit hypotheses. The second is the part of
-\cite[Lemma~2]{paired} giving the width and its cost. The third
-deduces the two exceptional set bounds for arithmetic certificates
+\code{Counting} as explicit hypotheses. The second assumes the
+width conclusion of \cite[Lemma~2]{paired} in a uniform form.
+One threshold for $u$ and one constant in $d\le CB^2L^{12}$
+must work for every cutoff $x$ and every dyadic $B\ge8$ admitting
+packets through $x$, subject to the stated arithmetic conditions.
+This hypothesis imposes no growth bound on $B$. The paper proof
+uses only the slowly growing choice through $4X$ specified in
+\cite[Section~2]{paired} and \cite[Section~2.1]{young}.
+The third hypothesis deduces the two exceptional set bounds for arithmetic certificates
 from the weighted estimate \code{ModelSI} of Lemma~\ref{model}.
 It includes the Fourier approximation and divisor counts.
 A certificate \code{Cert start C m} specifies a scale, the
