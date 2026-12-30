@@ -513,6 +513,11 @@ The proof of the fixed-size law uses the following calculations.
   described by their coordinate lines and selected quadruples.
   [GraphBasisCornerAudit.lean](GraphBasisCornerAudit.lean) applies
   this test to the canonical reflections.
+* [GraphListAudit.lean](GraphListAudit.lean) checks the class
+  bijection. Every independent choice gives a completion. Each
+  completion is equivalent to the representative of a unique
+  choice, for every fixed pair of reference lines. The audit
+  also checks the finite failure bound and its limit.
 * [WalshMarksAudit.lean](WalshMarksAudit.lean) identifies a Walsh
   edge by a binary determinant. For any fixed incidence matrix
   it bounds the error in the product law when the plane parameters

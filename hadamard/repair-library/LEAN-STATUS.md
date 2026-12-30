@@ -169,6 +169,7 @@ calculation uses `WholeLines.Bernoulli`.
 | Canonical reflections and unique selection up to signed permutations | Formal, `graphBasis_orth`, `graphBasisRestr_mul_border`, `graphBasisRestr_relabel_iff`, `graphBasis_classification` | GraphBasisAudit.lean |
 | Sign test for the canonical representatives | Formal, `graphBasis_signs_iff_no_graphEdge` | GraphBasisCornerAudit.lean |
 | Compatibility of two half-lines and simultaneous sign test on the selected blocks | Formal, `corner_sign_iff_not_graphEdge`, `simultaneous_signs_iff_no_graphEdge` | GraphCornerAudit.lean |
+| All completion classes, uniform failure bound and convergence to zero | Formal, `graphRepresentative_completion`, `graph_completion_classes`, `graph_completion_list`, `finite_graph_completion_law`, `graph_completion_law` | GraphListAudit.lean |
 | Walsh determinant criterion, edge probabilities for independent plane parameters and their limit | Formal, `walsh_graphEdge_iff_det_ne_zero`, `walshMarkEvent_iff_graphEdge`, `walsh_mark_probability`, `walsh_mark_probability_tendsto` | WalshMarksAudit.lean |
 | Minority parity obstruction with explicit tolerances | Formal, `pair_residual_bounds`, `largest_pair_balances`, `minority_residual_obstruction` | Audit.lean |
 | A deleted closed quadruple gives an inequivalent switch | Formal, `switch_dot_bound`, `mismatch_bound`, `closed_ambiguous` | CompletionAudit.lean |
@@ -203,7 +204,12 @@ description of all coefficient lines or disjointness fails on one
 axis by `spanConstant K / sqrt x` under the same size hypotheses.
 The corner audit tests adjacency by the row inner products on the
 common submatrix. It takes the descriptions of the basis rows and
-the occurrence of each selected quadruple as hypotheses. The proposed decoder using disjoint
+the occurrence of each selected quadruple as hypotheses.
+The class theorem combines both axes, using the original `Agrees`
+and `Equivalent` predicates. For every pair of reference lines it
+gives a completion for each independent choice and a unique choice
+for each completion up to equivalence. The probability that this
+fails is at most `2 * spanConstant K / sqrt x`. The proposed decoder using disjoint
 closed triples in [row products](row-products/README.md) is an
 open question.
 
