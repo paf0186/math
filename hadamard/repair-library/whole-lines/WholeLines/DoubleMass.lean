@@ -233,4 +233,8 @@ theorem sampled_remainder_sq_le (H : Matrix I I ℚ) (R : Finset I)
     ∑ L ∈ S, ∑ M ∈ S, if L = M then 0 else centeredGram H B L ^ 2 * centeredGram H B M ^ 2)
     (fun B _ => sum_nonneg (fun L _ => sum_nonneg (fun M _ => by split_ifs <;> positivity))) hA
 
+def sampledOffdiagSq (H : Matrix I I ℚ) (R : Finset I) : ℚ :=
+  ∑ A ∈ sampledPairs R, ∑ B ∈ sampledPairs R, if A = B then 0 else
+    (∑ X ∈ sampledPairs R, centeredGram H A X * centeredGram H X B)^2
+
 end WholeLines
