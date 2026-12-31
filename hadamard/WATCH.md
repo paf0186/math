@@ -13,34 +13,38 @@ the active approaches is Hexagon 2612.12670.
 
 ## Relevant
 
-Work that bears on one of these:
+Progress towards the conjecture itself, or a new limit on a method
+aimed at it. Expect one or two a week at most. Examples:
 
 - Constructions aimed at many or all orders 4m with m odd, including
-  density results and bounds on the number of doublings.
-- Packet constructions (Kolpakov), Young's weighing-matrix and pairing
-  constructions, and anything that refines or limits them.
-- Lifts that reach new orders through conference matrices or similar
-  ingredients, and new families of conference matrices.
+  density results and bounds on the number of doublings (for example
+  Young's almost all multiples of eight, Kolpakov's and Jaskovic's
+  doubling bounds).
+- New techniques that change what packet, weighing-matrix or pairing
+  constructions can reach, or results showing what they cannot reach.
+- Lifts or other two-part constructions that reach new families of
+  orders four times an odd number.
 - Quaternary (fourth root) Hadamard matrices at orders 2m with m odd,
-  or other routes from complex matrices to real ones.
-- Partial Hadamard matrices, completion, near misses and repair of
-  approximate matrices.
-- Obstructions: results showing a method cannot reach some orders.
-- New Hadamard matrices at orders where none was known.
+  for many m at once.
+- Partial Hadamard matrices, completion and repair, when the result
+  moves the deficit or the error bound for general orders (for example
+  Kline's deficit near n^(2/3)).
 
 ## Related
 
-Hadamard matrices and close relatives that are not on those lines:
-skew, symmetric and regular Hadamard matrices, weighing matrices,
-orthogonal designs, Golay and other complementary sequences, maximal
-determinants, classification at small orders.
+Hadamard work that a reader of the conjecture would know about but
+that does not move it: surveys, single new orders found by
+construction or search, recovery and identification of a known
+matrix, regular, skew, symmetric and structured families, weighing
+matrices, orthogonal designs, complementary sequences, maximal
+determinants, automorphisms and classification at small orders.
 
 ## Also posted
 
 Lightly related work, one line each: complex and Butson Hadamard
 matrices for their own sake, mutually unbiased bases and other quantum
 uses, Hadamard transforms in coding, signal processing or machine
-learning.
+learning. A batch of similar papers gets one line with a count.
 
 ## People
 
