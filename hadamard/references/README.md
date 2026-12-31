@@ -72,7 +72,7 @@ but not about Hadamard matrices, so it is not copied here.
 
 ## Other recent preprints
 
-Linked, not copied: these carry no explicit license.
+Linked here, since these carry no license allowing redistribution. Reading copies are kept in the private repository `paf0186/hadamard-papers`.
 
 | Source | Title | Result | Cited by |
 |---|---|---|---|
