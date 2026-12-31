@@ -10,4 +10,5 @@ and how to repeat it.
 | [Balanced counts, row pairs and orientation signs](pairing.md) | Equal counts for complementary patterns suffice to pair the rows in Young's construction, and at orders four modulo eight at most $2^{2N}$ of the $2^{Nb}$ orientations succeed. Lean proofs in [hadamard/pairing](../pairing/) |
 | [The repair route](repair-route.md) | Working notes on reaching a Hadamard matrix from a near miss: Henriksson's reduction, related papers, the sharp threshold $16n$ for repair within two entries, a family of stuck matrices at $16n$, and open questions |
 | [Matching squares and quaternary supports](matching-quaternary/README.md) | The density obstruction, the repair threshold at equality and the cost of changing real and imaginary positions |
+| [Quaternary matrices of order twice an odd integer](quaternary/README.md) | Density restrictions for sparse imaginary entries and fixed spectra, binary sign equations and searches on periodic pairs |
 | [Paired widths experiments](../paired-widths/experiments.md) | Small completions, extra skew matching tests and a cyclic search on the 47 open orders below 10000, which found no new order |
