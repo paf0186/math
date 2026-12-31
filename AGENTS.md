@@ -42,7 +42,7 @@ The questions so far, as of 30 December 2026:
 | [hadamard/README.md](hadamard/README.md) | Index of folders and of the Hexagon papers |
 | `hadamard/<topic>/paper/` | Each deposited paper, its source exactly as deposited. Do not edit; a new version is a new deposit |
 | `submitted-lean/<name>/` | Lean snapshots that earlier papers cite. Never change them; continue the work in a separate project. Newer papers cite commits of `main` instead ([GIT.md](GIT.md)) |
-| `hadamard/references/` | The core reference set |
+| `hadamard/references/` | The core reference set. Papers whose license allows redistribution are copied here; others are linked from the README and their reading copies go in the private repository `paf0186/hadamard-papers` (local clone `~/hadamard-papers`), which must stay private |
 | `hadamard/notes/` | Shorter write-ups that are not papers |
 | `hadamard/survey/` | The literature survey and table of orders |
 | `tools/` | `lean-env.sh` for Lean builds, `hexagon/` for deposits |
