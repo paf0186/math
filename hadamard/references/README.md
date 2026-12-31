@@ -70,6 +70,14 @@ but not about Hadamard matrices, so it is not copied here.
 | 2612.11823 | A Lean proof of Young's theorem on multiples of eight | [young-eight](../young-eight/paper/) | |
 | 2612.11970 | Sign matrices with Gram error below $16n$ are within two entries of a Hadamard matrix | [near-miss-threshold](../near-miss-threshold/paper/) | |
 
+## Other recent preprints
+
+Linked, not copied: these carry no explicit license.
+
+| Source | Title | Result | Cited by |
+|---|---|---|---|
+| [hadamard-matrix-notes/hadamard, commit 569a714](https://github.com/hadamard-matrix-notes/hadamard/blob/569a714050d8bc02ae95cb0a46d81c3202256f4a/research/BH4m.pdf) (30 December 2026, anonymous, AI-assisted, marked provisional) | Quaternary Hadamard matrices at almost all multiples of four | Quaternary order $4m$ for all but $O(X(\log\log X/\log X)^{1/4})$ integers $m\le X$, with no hypothesis on zeros of $L$-functions, and quaternary order $2p$ for almost all primes $p\equiv1\pmod8$. Posted the same day as Farrell 12647, which reaches a closely related result by a different method | |
+
 ## Cited from outside this set
 
 Links only. These are the outside works cited most often by the
