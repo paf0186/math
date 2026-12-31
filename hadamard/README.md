@@ -3,6 +3,8 @@
 Work on which orders admit a real Hadamard matrix: code and proofs for
 papers on Hexagon, and a survey of the literature.
 
+[Update on Recent progress on the Hadamard conjecture](notes/update-2612.12670.md) follows Section 6 of [Hexagon 2612.12670v1](https://hexagonmath.org/2612.12670v1) on repair and quaternary matrices.
+
 | Folder | Contents |
 |---|---|
 | [survey](survey/README.md) | Literature survey through 19 December 2026, its bibliography, the table of orders and the script that rechecks it |
