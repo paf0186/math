@@ -1,0 +1,1184 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Quaternary Hadamard orders 4m for almost all odd m},
+  pdfauthor={Patrick Farrell}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\hexagon}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
+\newcommand{\proofroot}{https://github.com/paf0186/math/tree/da4a5a65c2271205ebeb6f59d888e97b6b073339}
+\newcommand{\prooflink}[2]{\href{\proofroot/hadamard/primes-8p/#1}{\code{#2}}}
+\title{Quaternary Hadamard orders $4m$ for almost all odd $m$}
+\author{Patrick Farrell}
+\email{patrick@mulberrytree.us}
+\date{}
+\begin{document}
+\begin{abstract}
+We construct fourth-root Hadamard matrices of order $4m$ and tiled
+real Hadamard matrices of order $8m$ for almost all odd $m$.
+For almost all primes $P$ both matrices exist at the odd part $m$
+of $P-1$. We obtain real order $32P$ for almost all primes and
+order $8P$ for almost all $P\equiv1\pmod4$. The respective
+exceptional proportions are $O((\log\log x/\log x)^{3/16})$.
+We use a signed symmetry in Young's construction
+\cite[Theorem~2.1]{young} and the power-of-two case of Alp\"oge's
+Dirichlet nonvanishing theorem \cite[p.~1]{alpoge}, \cite{grh}.
+For odd $m$, a nontrivial ordinary real fill at $4m$ has width
+two, where the labelled existence problem is equivalent to $H(4m)$.
+Over the fourth roots the signed construction reaches almost all
+these orders, and an ordinary fill at $2m$ requires the full
+target matrix.
+Young obtained real matrices at almost all multiples of eight
+\cite[Theorem~1.1]{young}. Farrell \cite[Theorem~1]{prime}
+obtained order $64P$ for almost all primes and $4P$ for almost
+all $P\equiv1\pmod8$. The latter order is retained here.
+Young's divisor estimate also gives the quaternary result on
+a set of relative density $11/12$ among odd integers, up to
+$o(x)$ exceptions, without using Dirichlet GRH.
+\end{abstract}
+\maketitle
+
+{\small\noindent
+Hadamard Lab independently posted
+\href{https://github.com/hadamard-matrix-notes/hadamard/blob/569a714050d8bc02ae95cb0a46d81c3202256f4a/research/BH4m.pdf}{a closely related preprint}
+on the same day as the first version of this paper. By a different
+method, and without the nonvanishing theorem for Dirichlet
+$L$-functions used here, they obtain the bound
+$O((\log\log x/\log x)^{1/4})$ for the exceptional proportion of
+$m\le x$ at quaternary order $4m$, compared with
+$O((\log\log x/\log x)^{3/16})$ here.
+\par}
+
+\section{Results}
+
+We construct fourth-root Hadamard matrices of order $4m$ for
+almost all odd $m$ and real Hadamard matrices of order $8P$ for
+almost all primes $P\equiv1\pmod4$.
+
+Write $H(v)$ for the existence of a real sign matrix $A$ of order
+$v$ with $AA\tr=A\tr A=vI$. Write $Q(v)$ for the analogous
+existence statement with entries in $\{1,-1,i,-i\}$ and
+$AA^*=A^*A=vI$, where $*$ is conjugate transpose. Write $T(2v)$
+if a witness to $H(2v)$ can be arranged in fixed row and column
+pairs such that each $2\times2$ cell is Hadamard. Equivalently the
+four signs in each cell have product $-1$.
+
+\begin{samepage}
+\begin{theorem}\label{thm:orders}
+For all but $o(x)$ odd integers $m\in[1,x]$ we have
+$Q(4m)$ and $T(8m)$. For all but $o(x/\log x)$ odd primes
+$P\in[1,x]$, write $P=2^jm+1$ with $j\ge1$ and $m$ odd.
+Then $Q(4m)$ and $T(8m)$ hold, as do all applicable rows of the
+following table.
+\[
+\begin{array}{@{}ll@{}}
+\toprule
+\text{Condition} & \text{Simultaneous conclusions}\\
+\midrule
+\text{All }j & H(32P)\\
+j=1 & Q(16P),\ T(32P),\ H(32P)\\
+j\ge2 & Q(P-1),\ T(2(P-1)),\ H(8P)\\
+j=2 & Q(4P),\ T(8P),\ H(8P)\\
+j\ge3 & Q(2P),\ T(4P),\ H(4P)\\
+\bottomrule
+\end{array}
+\]
+The integer limit is over natural $x$ and the prime limit is
+over real $x$. The theorem is formal in Lean.
+\end{theorem}
+\end{samepage}
+
+\begin{theorem}\label{thm:rate}
+For the two samples and the same conjunctions as in
+Theorem~\ref{thm:orders}, the respective exceptional counts are
+$O(xf(x))$ and $O((x/\log x)f(x))$, where
+\[
+     f(x)=\left(\frac{\log\log x}{\log x}\right)^{3/16}.
+\]
+The theorem is formal in Lean.
+\end{theorem}
+
+The analytic input for the two theorems is the following
+restriction of Alp\"oge's proof of Dirichlet GRH
+\cite[p.~1]{alpoge}, \cite[\code{src/Main.lean}]{grh}.
+We use (G) in the notation of Farrell \cite[Section~1]{prime}.
+For every power of two $q$, including one, every Dirichlet
+character $\chi$ modulo $q$, and every $s\in\mathbb C$ with
+$\Re s>1/2$, we have $L(s,\chi)\ne0$ whenever $\chi$ is
+nonprincipal or $s\ne1$. This includes imprimitive characters.
+
+There is also a proof for a subset of the odd integers using
+Young's divisor estimate independently of Dirichlet GRH. Let $\mathcal A$
+be the set of odd $m>1$ for which $m-1\ne4^h(8t+1)$ for every
+$h\ge1$ and $t\ge0$. The premise \code{YoungDivisorEstimate}
+is Young's successful-divisor estimate \cite[Sections~8 to~11]{young}
+in exponent form for every admissible schedule, as specified in
+Section~\ref{sec:young}.
+
+\begin{theorem}\label{thm:young}
+Assume \code{YoungDivisorEstimate}. The number of $m\in\mathcal A$
+in $[1,x]$ for which the conjunction $Q(4m)$ and $T(8m)$ fails is
+$o(x)$ as natural $x$ tends to infinity. This implication is formal
+in Lean. Young's unconditional divisor estimate supplies the
+premise by the argument on paper in Section~\ref{sec:young}.
+\end{theorem}
+
+\begin{proposition}\label{prop:density}
+The ratio $\#(\mathcal A\cap[1,x])/\#\{m\in[1,x]:m\text{ odd}\}$
+tends to $11/12$ as natural $x$ tends to infinity. This is formal in
+Lean.
+\end{proposition}
+
+The order $8P$ in Theorem~\ref{thm:orders} covers the class
+$P\equiv5\pmod8$, for which Farrell \cite[Theorem~1]{prime} gave
+$H(16P)$. The order $4P$ for $P\equiv1\pmod8$ recovers the
+earlier real order, now with tiled witnesses. The prime estimate
+requires a count at prime predecessors. Young's integer bound
+\cite[Theorem~1.1]{young} alone could allow exceptions at every
+odd part of $P-1$ for a fixed $j$.
+
+The fourth-root results concern orders $4\bmod8$, where
+ordinary real filling has the restriction proved in
+Section~\ref{sec:wall}. The entries
+record $2\times2$ rotation cells in real order $8m$. Thus the
+obstruction to ordinary filling at $4m$ depends on the real
+sign alphabet. A real matrix at $4m$ would itself give $Q(4m)$.
+Expanding $Q(4m)$ gives $H(8m)$, an order already covered for
+almost all $m$ by Young
+\cite[Theorem~1.1]{young}. Obtaining $Q(2m)$ would give the
+stronger conclusion of a paired real matrix at $4m$.
+
+The quaternary conjecture asks for $Q(v)$ at every even
+order $v$. See the review of Turyn \cite[zbMATH review]{turyn}
+and the account of Seberry's conjecture by Egan et al.\
+\cite[Section~5.3, Problem~8]{eklo}. We know of no
+earlier result giving $Q(4m)$ for a set of odd $m$ of positive
+lower density. A closely related result, by a different method,
+was posted independently on the same day as the first version of
+this paper; see the note after the abstract.
+Young's theorem \cite[Theorem~1.1]{young} already gives
+$Q(8m)$ for almost all $m$ by inclusion of the real signs.
+The exponents in the asymptotic quaternary constructions of
+Craigen, Holzmann and Kharaghani \cite[Corollaries~3.3 and~4.5]{chk}
+depend on the odd part. De Launey's positive proportion theorem
+\cite[Theorem~1.1]{delauney} likewise allows an exponent
+$t\le 2+\epsilon\log_2 m$ at order $2^tm$.
+De Launey and Gordon \cite[Theorem~3.5]{delauneygordon}
+count $o(x)$ orders up to $x$ in the monoid generated by their
+specified real constructions. The quaternary constructions
+from Paley conferences and Williamson-type matrices give
+particular orders \cite[Section~2]{eklo},
+\cite[Theorems~3 and~4]{wallis}. The shifted prime power,
+complex Golay and quaternary Legendre families given in
+\cite[Section~2]{eklo}, \cite[Corollary~6]{golay}
+and \cite[Theorems~1.2 and~1.3]{jedwab} each count a
+density zero set at the fixed power of two considered here.
+
+\section{Signed labelled matrices}\label{sec:signed}
+
+Write $R(t,b)$ for a real weighing matrix of order $tb$ with
+$WW\tr=tI$, entries $0,1,-1$, and $t$ column classes of size $b$,
+each met by one nonzero entry of each row. Young
+\cite[Sections~2 and~2.1]{young} uses two operations. Direct sums
+with a shared label set add widths, and multiplying each class on
+the right by a real Hadamard matrix of order $b$ fills all entries
+and scales the Gram by $b$.
+
+For natural $k$ put
+\[
+ B=2^{k+1},\qquad g=16^{6B},\qquad G_0=64g,\qquad
+ D=2gG_0,\qquad M=Dg.
+\]
+The hypothesis \code{Packets}$(x,k)$ says that packets of order $B$
+exist at every positive length $l\le x$. A packet is a polynomial
+matrix $A(z)=\sum_{a=0}^{l-1} A_a z^a$ with two equally sized
+classes of indices. Each row of each $A_a$ has one sign in each
+column class and each column has one sign in each row class.
+Other entries vanish. With $A^*(z)=A(z^{-1})\tr$ its aperiodic
+Gram identities are $AA^*=A^*A=2lI$. These are the packets of
+Young \cite[Section~2.1]{young}.
+
+For natural numbers $x,k,n,e,u,Q_0$ impose the following shared
+hypotheses, including the cutoff in \code{Dimensions}.
+\[
+\begin{gathered}
+ k\ge2,\qquad \code{Packets}(x,k),\qquad
+ e,u\text{ odd},\qquad 10\le u,\qquad Q_0>0,\qquad g\mid Q_0,\\
+ L=De,\qquad Q_0L=n+u\le x,\qquad p=n-u-1\text{ prime},\\
+ u\ge8gG_0^2,\qquad L-u\ge8gG_0^2,\qquad
+ L\ge100(u+1),\qquad L\ge u(\log u)^3,\qquad \log u\ge10,\\
+ u+1=a_1^2+a_2^2+a_4^2\quad(a_1,a_2,a_4\text{ nonnegative integers}).
+\end{gathered}
+\]
+Write $\operatorname{Cells}(v)$ if there is a witness to $H(2v)$
+in row and column pairs with every cell of the form
+$\left(\begin{smallmatrix}a&b\\-b&a\end{smallmatrix}\right)$,
+where $a,b\in\{1,-1\}$.
+
+\begin{theorem}\label{thm:signed}
+There is a natural constant $C$ such that for every choice of the
+shared inputs above an $R(2n,4d')$ exists with $d'$ positive and
+odd and $d'\le CB^2L^{14}$. It has signed row and column
+permutations $D_r,D_c$ with
+\[
+ D_rW=WD_c,\qquad D_r^2=D_c^2=-I.
+\]
+The column permutation takes each label to its mate under a
+fixed point free involution on the labels. This is formal in Lean.
+\end{theorem}
+
+\begin{proposition}\label{prop:cells}
+There is a natural constant $C$ such that for every choice of the
+shared inputs and every natural $r\ge CB^3L^{14}$, $H(4r)$ implies
+$\operatorname{Cells}(4nr)$. There is also a natural constant for
+which the same hypotheses imply $Q(4nr)$. Both implications are
+formal in Lean.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:signed}]
+Put $v=L-u$ and $a=u+1$. Since $Q_0L$ is even and $u$ is odd,
+$n$ is odd. Until the final row pairing, the
+matrices have weight $n$. A row sees an $n$-set of labels, its
+pattern. We balance the counts of complementary patterns using
+Young's corrections \cite[Sections~4 to~7]{young}. We describe what
+must change so that the corrections preserve the signed action.
+
+Use Young's two sides $A,A'$ with paired ordinary groups of
+size $L$, and shared labels $E$ \cite[Section~4.1]{young}.
+The involution $\tau$ exchanges corresponding labels of $A,A'$ and
+the members of the $u$ position pairs in $E$ from Section~4.2.
+Any summand together with its copy relabelled by $\tau$ has the
+required action by signed exchange of copies on both axes.
+
+Take the $2d$ copies of Young's first matrix in $d$ such pairs.
+The two diagonal blocks agree by skewness, and the local
+omissions are unions of position pairs by the order two tensor
+factor. When the identity supplies a marker in $E$, relabelling
+just exchanges the two rows with those omissions. The pattern
+counts thus agree with those of Young \cite[Section~4.2]{young}.
+
+In the four-square step of Young \cite[Sections~4.3 and~4.4]{young},
+use the three given squares and a zero third square, with its
+matrix zero of order one. Lemma~4.1 and the bounds following
+it give odd $d=O(L^4)$. The two channel matrices are now
+\[
+ D_0=\begin{pmatrix}P_1&0\\0&P_1\end{pmatrix},\qquad
+ D_1=\begin{pmatrix}P_2&P_4\\P_4&-P_2\end{pmatrix},
+\]
+where $P_1,P_2,P_4$ are the symmetric square factors from
+Section~4.3. Thus both channel matrices are symmetric, and
+the second matrix has
+blocks
+\[
+ W^{(2)}=\begin{pmatrix}U&V\\V&-U\end{pmatrix},\qquad
+ K=\begin{pmatrix}0&I\\-I&0\end{pmatrix},\qquad
+ KW^{(2)}=W^{(2)}(-K).
+\]
+The halves have identical channel labellings after identifying
+the two sides. The absolute support of $V$ is symmetric by Young's
+block formula. A sparse entry returning to the omitted dense
+label cannot use the term with $J$ in that formula, which flips
+the tag. In the identity term only the first square factor
+remains. The channel shifts are injective in its coordinate, so
+a return uses a diagonal entry of that factor. The sign record
+occurs for both channel bits since each bit at a fixed channel
+has one position carrying that label. Thus the number of returns
+to any label is even. We use this in both corrections.
+
+\subsection*{Ordinary groups}
+
+In one ordinary group let $f(S,b)$ count rows missing the
+$a$-set $S$ from the dense side and taking the opposite marker
+$b$, minus rows seeing the complement of that pattern. Interchange
+the sides to define $f'$. With the groups identified, $f=f'$ by
+the action. Put $N=\|f\|_1+\|f'\|_1\le8dL$. Young
+\cite[Sections~4.1 and~4.5]{young} gives zero totals at each
+marker and zero point degrees and even pair degrees in the sum
+over markers. The mixed matrix $C_{xb}=\sum_{S\ni x}f(S,b)$ has
+zero row and column sums and is symmetric. Its diagonal is
+even by the return count and the $2d$ copies of the first matrix.
+
+Choose the same root $o$ on both sides and write $w_i=e_i-e_o$
+for $i\ne o$. Zero margins give
+$C=\sum_{i,j\ne o}C_{ij}w_iw_j\tr$.
+Take the strict upper triangle and half the diagonal of this
+coefficient array, writing the result as an integral matrix in
+the rooted basis. The sum of that matrix and its transpose is
+$C$. Cancel each coefficient by the joint move of Young
+\cite[Section~6.4, part~1]{young} together with its relabelled
+mate. The pair supplies the rooted rectangle and its transpose
+on each side. Young \cite[Section~5.1]{young} realizes either sign
+by adding copies.
+
+The sum of absolute coefficients is at most $aN$. These joint
+moves sum to zero over markers as vectors on sets. Each remaining
+marker has zero point degrees, and the remaining norm is
+$O(aN)$. Use Young \cite[Lemma~5.1(i) and Section~6.4, part~2]{young}
+to move the rectangles at individual markers to one marker.
+Use Lemma~5.1(ii) there to decompose the sum at that marker
+into third differences and doubled rectangles. Cancel those
+using part~3. These moves act on one array and their mates act on
+the other. The costs are $O(a^2\cdot aN)$ and $O(a^3N)$.
+As in Young \cite[Section~6.5]{young} the groups run in parallel,
+with unchanged labellings where needed. The number $s$ of pairs
+of Section~6 copies is $O(dL^4)$.
+
+\subsection*{The exceptional group}
+
+Write $A_*=A\setminus A_0$ for the unprimed ordinary labels and
+$\Omega=A_0\cup A'_0\cup E$ for the $2v$ exceptional labels.
+Orient an exceptional pattern towards the side containing $A_*$,
+using $e_{T^c}=-e_T$ in the quotient by balanced vectors of full
+patterns, as in Young \cite[Section~7.2]{young}. Write $g_0$ for the
+counts of $v$-sets within $\Omega$ on the initial rows containing
+$A_*$. Put $\rho S=\Omega\setminus\tau S$ and extend linearly.
+The opposite rows have counts $\tau g_0$, so the oriented
+defect is $(1-\rho)g_0$.
+
+Let $t$ be the mass of $g_0$ and $d_x$ its degree at $x$.
+Put $J_0=L-2u$. The first matrix has $L$ such rows per copy,
+with $a$ omissions per dense position and one occurrence
+per opposite marker. A marker in $E$ restores an omission.
+The second matrix has $2dJ_0$ such rows, with $2d$ omissions
+per dense label and $2da$ occurrences per sparse label
+\cite[Sections~4.2 and~4.4]{young}. This gives the degrees below.
+\[
+\begin{array}{@{}lrr@{}}
+\toprule
+\text{Label} & \text{First matrix, all copies} & \text{Second matrix}\\
+\midrule
+x\in A_0  & 2d(L-a)   & 2d(J_0-1)\\
+x\in A'_0 & 2d        & 2da\\
+x\in E    & 2d(L-a+1) & 0\\
+\bottomrule
+\end{array}
+\]
+Hence $t=2d(L+J_0)$, all degrees are even, and
+$d_x+d_{\tau x}=t$. Every pair degree from the first matrix
+is even. In the second matrix at most one dense label is omitted
+per row, so two dense labels occur together an even number of
+times. Two sparse labels also do so. Sum the even intersections
+of their orthogonal columns in $V$, using the fact that a row
+never sees the same label twice.
+
+Index the label pairs by listing $A_0$ and one member of each
+shared pair on the first side. The only possible odd pair degrees
+are across the two sides. On $A_0\times A'_0$, dense presence can
+be replaced modulo two by omission since each sparse degree is
+even. The resulting binary matrix $M_0$ of cross pair degrees
+is symmetric by $|V|=|V\tr|$ with identical labels on the axes.
+It has zero diagonal by the return count and zero margins since
+each omitted label has $2d$ channels with $a$ leaves per channel.
+Shared labels give zero entries modulo two.
+
+We now choose a representative for the defect. Subtract
+twice a list of $t/2$ transversals of the label pairs from
+$g_0$, using $x$ in $d_x/2$ slots for each pair independently
+and using its mate in the others. Each transversal is fixed
+by $\rho$. This clears the mass and point degrees and preserves
+pair parity and $(1-\rho)g_0$. Over $\mathbb F_2$, the rooted
+basis expresses $M_0$ as a sum of $w_iw_j\tr+w_jw_i\tr$ for
+nonroot $i<j$. For each term subtract $\Delta+\rho\Delta$,
+where $\Delta$ is the rectangle of Young \cite[Section~5]{young}
+exchanging $(i,o)$ and $(j',o')$ with $v-2$ common points away
+from the endpoints. The rectangle has zero mass and point
+degrees. Its cross pair degrees are $w_iw_j\tr$. Complementation
+preserves pair degrees when the mass and point degrees vanish,
+so $\rho\Delta$ gives the transpose. The new representative
+$g_1$ has zero point degrees, even pair degrees and norm
+at most $2t+8\binom{v-1}{2}$. The defect $(1-\rho)g_1$ is
+unchanged.
+
+Include the exceptional contributions of the ordinary corrections
+by keeping the first copy of each of the $s$ pairs. Write $h$ for
+their oriented exceptional vector. Each ordinary table of a copy
+has zero totals at each marker and zero point degrees after
+summing over markers. For a joint move these identities follow
+from the opposite coefficients at its two markers and the exchange
+of one leaf. The other moves use rectangles and third differences
+with zero total and point degrees.
+
+To see the corresponding identities on the exceptional group,
+fix an unprimed ordinary label $z$. For exceptional $x,y$, test a
+full pattern by the indicator that it contains $z,x$, minus the
+same for its complement. Also use the test with $z,x,y$ for
+$x\ne y$. On ordinary patterns the exceptional memberships are
+constant at fixed side. Each test is affine in the indicator of
+$z$, which is constant, determined by the marker alone, or
+one minus the indicator that the omitted set contains $z$.
+The two zero conditions make the ordinary contribution vanish.
+On the full copy the first test sums to zero and the second
+sums to an even integer by Young \cite[Section~7.1]{young}.
+For the second, modulo two the test expands into a constant,
+three single indicators and three pair indicators. The order is
+divisible by four, each point occurs in half the rows and each
+pair occurs evenly by column orthogonality. On the oriented
+exceptional vector these tests give its point and pair degrees.
+Thus $h$ has zero point degrees and even pair degrees.
+
+The mate contributes $-\rho h$ since relabelling exchanges the
+ordinary sides and complementation reorients the pattern.
+The defect is now $(1-\rho)(g_1+h)$. A Section~6 copy has at
+most $4bL$ exceptional rows with $b=8B\operatorname{lcm}(L/2,L/2-u)$.
+Since $b=O(BL^2)$, $s=O(dL^4)$ and $v\le L$, the norm of $g_1+h$
+is $O(dBL^7)$. Apply Young \cite[Lemma~5.1(ii)]{young} to
+$-(g_1+h)$ on $\Omega$. Adjoin $A_*$ to the background of each
+difference and realize it using Young \cite[Sections~5.1 and~7.2]{young}.
+The $O(v^3dBL^7)$ differences use at most a constant number of
+cycle units each. Adjoin the relabelled mate of every unit.
+Their combined contribution is $-(1-\rho)(g_1+h)$.
+The subtractions used to choose the representative have required
+no removal of actual rows.
+
+If $t_c=O(dBL^{10})$ is the number of cycle units before
+adjoining mates, the order divided by $2n$ is
+$4d+4bs+8Bt_c=4d'$. Here the individual copies have orders
+$4nb$ and $8nB$, respectively
+\cite[Sections~6.2 and~7.2]{young}. The increments are divisible
+by eight. Thus $d'$ is odd, and $d=O(L^4)$ gives
+$d'=O(B^2L^{14})$ with an absolute constant.
+
+\subsection*{Matching and filling}
+
+The unsigned row action takes a pattern $S$ to $\tau S$.
+Since $n$ is odd, $\tau S\ne S$. If $\tau S=S^c$, pair each
+row with its image. Otherwise choose a bijection between rows
+of pattern $S$ and rows of pattern $S^c$ and transport it by
+the action to the other two patterns. Their counts agree
+because the defects vanish. This gives an equivariant matching.
+Apply the order two Walsh matrix $F_2$ to each pair. The two
+supports are disjoint, so the rows now see each label once and
+the Gram doubles. A signed permutation block $S_0$ of size two
+becomes $F_2 S_0 F_2/2$, again a signed permutation. Indeed
+conjugation by $F_2/\sqrt{2}$ exchanges a swap and a single
+coordinate sign change up to signs, and these generate the
+signed permutations. The squares of the actions are preserved.
+This gives the claimed signed labelled matrix.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cells}]
+The packet at length $n$ gives $R(2n,B/2)$ by cyclic evaluation
+\cite[Section~2.1]{young}. Adjoin its relabelled mate to give
+signed width $B$. Since $d'$ is odd, choose $0\le i<B/4$ with
+$i d'\equiv r\pmod{B/4}$. Taking $C$ large enough ensures
+$d'B\le r$ and hence $4r=4d'i+Bj_0$ for some integer $j_0\ge0$.
+Add those widths.
+
+On each pair of label classes order and sign the columns so the
+column action is a rotation with identity blocks. Fill both
+classes with the same $H(4r)$ witness. The fill commutes with
+that action, gives sign entries, and multiplies the Gram by $4r$.
+Order and sign each row orbit in the same rotation convention.
+Every cell then commutes with the order two rotation matrix
+$\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$
+and hence has the required form. Sending the cell to $(a+ib)$
+respects multiplication and sends transpose to conjugation.
+Divide by $1+i$ to obtain fourth-root entries with Gram $4nrI$.
+\end{proof}
+
+\section{Transfers at an odd prime}\label{sec:transfer}
+
+\begin{lemma}\label{lem:orient}
+For every natural $v$, $Q(v)$ implies $\operatorname{Cells}(v)$
+and conversely. Also $Q(v)$ implies $T(2v)$, which implies
+$H(2v)$. These implications are formal in Lean.
+\end{lemma}
+
+\begin{proof}
+The real representation
+$R(a+ib)=\left(\begin{smallmatrix}a&-b\\b&a\end{smallmatrix}\right)$
+respects products and sends conjugation to transposition.
+Replace each entry $z$ by $R(z)F_2$, where $F_2$ is the order
+two Walsh matrix. The Gram is multiplied by two, and every
+cell is a sign matrix of determinant $-2$. Swapping the two
+columns in every column pair changes all determinants to $+2$.
+The four sign cells with this determinant are exactly the
+rotation cells. For the converse use the map from the proof
+of Proposition~\ref{prop:cells}. The implications through
+$T(2v)$ follow from the cell definitions. Allowing both determinants
+gives the paired real matrices of Kline
+\cite[Section~2, Definition~3]{kline}.
+\end{proof}
+
+\begin{proposition}\label{prop:scale}
+Let $P$ be an odd prime and $s$ a natural number with $s=1$ or
+$s=2$. Then $Q(s(P-1))$ implies $Q(4s^2P)$. This is formal
+in Lean.
+\end{proposition}
+
+The scale $s=1$ is the prime case of Miyamoto
+\cite[Theorem~7]{miyamoto}, as stated by Kline
+\cite[Section~1]{kline}. Miyamoto uses a conference matrix of
+order $P+1$ and a quaternary matrix of order $P-1$. Kline
+\cite[Theorem~1]{kline} gives the more general real implication
+from $T(2(P-1))$ and a symmetric or skew-symmetric conference of
+order $P+1$. Burdette and Nicoar\u{a}
+\cite[Section~5, Lifting the rectangle]{bn} observe that
+the real lift gives $T(8P)$. Its superposition fills entire
+Hadamard cells, including the diagonal holes filled by Walsh
+cells and the central square with complementary conference
+supports. The proof below obtains $T(8P)$ at scale one by
+first producing a quaternary matrix of order $4P$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:scale}]
+We adapt the labelled construction of Farrell
+\cite[Section~8, equation~(8)]{prime}. Put $a=P-1$, take a
+witness $J$ to $Q(sa)$ and take the Paley conference matrix $C$
+of order $P+1$ used there. It has zero diagonal, signs off the
+diagonal and Gram $PI$. Write $F_s$ for the Walsh matrix on
+the elementary abelian group of order $s$, with $F_1=(1)$.
+
+Use two ordinary sides of $a$ points each and two extra points
+shared between the sides. Give each point $s$ labels indexed by
+the group of $F_s$. On each side with its extras take $s$ copies
+of $C\otimes F_s$. A row sees every label on that side with
+its extras except the labels of one point. Each point is omitted
+by $s^2$ rows on each side that contains it. On separate columns
+put
+\[
+ U=J\otimes I_s,\qquad V=I_{sa}\otimes F_s,\qquad
+ Z=\begin{pmatrix}U&V\\V^*&-U^*\end{pmatrix}.
+\]
+The diagonal blocks of $ZZ^*$ are $sPI$ and the upper right
+block is $UV-VU=0$. In each half label column $(z,h,i)$ by
+$(z,h+i)$, where $z$ is an ordinary point on its side. A row
+sees every label of its own ordinary side and all labels of
+one opposite point. Each opposite point occurs in $s^2$ rows
+of that half.
+
+In the direct sum match each row omitting an ordinary point
+to a row of $Z$ seeing that point and the opposite side.
+Across the two conference sides match omissions of opposite
+extra points. The counts agree. The matched supports are
+disjoint and the labels are complementary. Row sums and
+differences double the weight to $2sP$ and leave one entry per
+label, always a fourth root. Each of the $2sP$ labels is on $2s$
+columns. Ordinary labels get $s$ from a conference side and
+$s$ from $Z$. Each extra label gets $s$ from each conference
+side. Fill within each label with $F_{2s}$. The order is $4s^2P$ and the Gram is $4s^2PI$.
+\end{proof}
+
+\begin{proposition}\label{prop:half}
+Let $P$ be prime with $P\equiv1\pmod4$. Then $Q((P-1)/2)$
+implies $Q(2P)$. This is formal in Lean.
+\end{proposition}
+
+\begin{proof}
+Use the real transfer at scale one of Farrell
+\cite[Section~8, equation~(8)]{prime} with the projective
+pairing of Young \cite[Section~4.4]{young}. We check the
+determinants. Let $c$ be a nonsquare in $\mathbb F_P$ and put
+$L_0(x,y)=(cy,x)$. Since $L_0^2=cI$, this is an involution
+on projective points, with no fixed point since an eigenvalue
+would square to $c$. Choose representatives
+$v,L_0v$ in each pair, in that order. With quadratic character
+$\chi$ put $C_{ij}=\chi(\det(v_i,v_j))$. This matrix is
+symmetric because $\chi(-1)=1$. For two distinct rows the
+determinant forms are independent, so the sum of the products
+of their characters over all vectors is zero. This sum is $P-1$
+times the sum on the chosen representatives. Each squared row
+norm is $P$. For distinct pairs the block is
+\[
+              \begin{pmatrix}a&b\\b&-a\end{pmatrix},
+\]
+with signs $a,b$, since $\det L_0=-c$ and
+$\det(L_0v,w)=-\det(v,L_0w)$. On a common pair the diagonal
+is zero and the off-diagonal signs agree.
+
+Reserve one pair as extra points and let $\tau$ interchange
+the points within each pair. The input gives a real $J$
+of order $P-1$ whose cells have determinant $+2$ by
+Lemma~\ref{lem:orient}. Identify its pairs on each axis with
+the ordered ordinary pairs. Form
+\[
+ C\oplus C\oplus\begin{pmatrix}J&I\\ I&-J\tr\end{pmatrix}.
+\]
+This matrix has order $4P$ and Gram $PI$. Number the conference
+copies and the two halves of the last matrix by $s=0,1$.
+Group an ordinary conference row $(s,i)$ with row $(1-s,i)$ of
+the last matrix, and an ordinary conference column $(s,i)$ with
+column $(s,i)$ of the last matrix. Group extra row $(0,i)$ with
+$(1,\tau i)$, and extra column $(0,i)$ with $(1,i)$. Apply
+$F_2$ on both axes in these groups to give Gram $4PI$.
+
+Write $d,t$ for the new row and column bits and put
+$e=(-1)^d$, $f=(-1)^t$. Order the final row pairs as
+$(i,d),(\tau i,1-d)$ and column pairs as $(j,t),(\tau j,t)$,
+with the representative first in each. Ordinary sides remain
+fixed. On the same ordinary side the entries are those of $C$
+off the point diagonal and $ef$ on it. On a common pair the
+diagonal becomes $ef,-ef$. Across ordinary sides the entries
+are those of $J$ or $-J\tr$ multiplied by $ef$. The input
+determinant is $+2$ and only the second row has the opposite
+$e$, so the determinant is $-2$. From ordinary rows to extras
+the conference cell is multiplied by $1$ on side zero and $f$
+on side one. From extras to ordinary columns the cell is
+unchanged on side zero. On side one its rows are exchanged
+and multiplied by $e,-e$ so its determinant stays $-2$.
+On the extra square the off-diagonal signs agree, say $b$,
+and the diagonal is $efb,-efb$. These cases give only sign
+cells of determinant $-2$. Reverse each column pair and
+apply Lemma~\ref{lem:orient} to obtain $Q(2P)$.
+\end{proof}
+
+To obtain the table from $Q(4m)$, take $s=2$ if $j=1$. For
+$j\ge2$, a Walsh factor of order $2^{j-2}$ gives $Q(P-1)$ and
+Lemma~\ref{lem:orient} gives the tiled predecessor.
+If $j=2$, Proposition~\ref{prop:scale} at $s=1$ gives $Q(4P)$.
+If $j\ge3$, a Walsh factor of order $2^{j-3}$ on $Q(4m)$
+gives the input to Proposition~\ref{prop:half}. The real orders
+follow by tiling the respective complex outputs and doubling
+the real orders by Walsh matrices as needed. This uses the
+same successful odd part for every applicable row.
+
+\section{Counting the exceptions}\label{sec:count}
+
+\subsection*{The cofactor test}
+
+For a dyadic block $X\le m<2X$ put $\mathcal L=\log X$. Use a
+common packet order through $8X$ as in Farrell
+\cite[Section~3]{prime}, with $M=(\log\log X)^{o(1)}$ and
+$64\mid M$. Take the extended grid of Farrell
+\cite[Section~9.1]{prime}, consisting of dyadic $R$ with
+$\mathcal L^{4000}\le R$ and $2R\le X^{1/10}$. The original
+grid uses $\exp(\mathcal L^{9/10})$ as its lower cutoff.
+For a prime divisor $r\in(R,2R]$ put $n=m/r$ and define
+\[
+ Y=R^{1/100},\qquad H_R=\lfloor Y/\mathcal L^4\rfloor,\qquad
+ z=H_R\lfloor n/H_R\rfloor.
+\]
+The test asks for primes $p,e$ with
+\[
+  z-4H_R\le p<z-3H_R,\qquad Y<e\le2Y,\qquad
+  Me\mid w=2n-1-p.                                      \tag{1}\label{eq:test}
+\]
+The cofactor lies between $X/(2R)$ and $2X/R$. For a success put
+$L=De$, $Q_0=w/L$ and $u=n-1-p$. We have $g\mid Q_0$,
+$w=n+u\le4X$, and $3H_R\le u\le5H_R-2$. The interval for $p$
+lies above two for large $X$, so $u$ is odd. Uniformly on the
+extended grid, $H_R\gg\mathcal L^{36}$ and
+$L/u\ge D\mathcal L^4/5$. Together with $M=(\log\log X)^{o(1)}$,
+these imply all the size hypotheses of Theorem~\ref{thm:signed},
+including $L\ge u(\log u)^3$. For every fixed $C$,
+\[
+ CB^3L^{14}\le CB^3(2D)^{14}R^{14/100}=R^{14/100+o(1)}<r.
+\]
+Thus $H(4r)$ and a three-square gap $u+1$ suffice for $Q(4m)$.
+The same inequalities hold on the original grid.
+
+Use as eligible divisors the primes $r\equiv1\pmod8$ for which
+the earlier original test of Farrell \cite[Sections~6, 8 and~9.3]{prime}
+succeeds at the odd part of $r-1$. That test uses filling primes
+congruent to one modulo the packet modulus of its own block.
+It gives $H(8m_0)$ at the odd part $m_0$ of $r-1$. Since
+$8\mid r-1$, Walsh multiplication gives $H(r-1)$, and the
+real transfer in \cite[Section~8, equation~(8)]{prime} gives
+$H(4r)$. This eligibility test only uses the earlier real result.
+By Farrell \cite[Proposition~2 and Section~9.3]{prime}, the
+nonvanishing theorem bounds misses of the original test up to $y$
+by $O((y/\log y)\exp(-\sqrt{\log\log y}))$. The omitted
+primes have convergent reciprocal sum by partial summation.
+Imposing any fixed lower threshold on the original blocks
+changes this sum by at most a finite amount.
+
+For a success in \eqref{eq:test}, $u+1\equiv1-n\pmod{64}$.
+By the three-square theorem the only forbidden gaps are
+$4^h(8t+7)$ for integers $h,t\ge0$ \cite[\code{ThreeSquares.sum_three_sq_iff}]{three}.
+For each odd
+residue $a$ of $m$ modulo~64, let $\mathcal T_a$ consist of the
+eligible divisors on the extended grid for which $n$ is in
+one of the classes in the table below. This is a fixed test on
+the residue of $r$ once $a$ is fixed. The eight residues of
+$r\equiv1\pmod8$ give the eight residues of $n$ over $a\bmod8$,
+since multiplication by $a$ and inversion are bijective.
+\[
+\begin{array}{@{}lll@{}}
+\toprule
+\text{Class of }a & \text{Retained classes of }n
+       &\text{Number modulo }64\\
+\midrule
+3\bmod4 & \text{All} & 8\\
+5\bmod8 & \text{All except }5\bmod32 & 6\\
+1\bmod8 & 9\bmod16,\ 33\bmod64,\ 49\bmod64 & 6\\
+\bottomrule
+\end{array}
+\]
+In the first row the gap has valuation one. In the second
+its valuation is two and the excluded class is the one giving
+odd part seven modulo eight. In the last row the first two
+choices give valuations three and five, and the last gives
+odd part one modulo four at valuation four. Every retained
+class therefore gives a three-square gap.
+
+\subsection*{The exceptional counts}
+
+For a reduced class modulo $64$, partial summation using Farrell
+\cite[Theorem~3.4]{after} gives
+$(\log\log z_1-\log\log y_1)/32+O(1)$ for the sum of
+$1/r$ on $[y_1,z_1]$, and the same for $1/(r-1)$. The error is
+bounded uniformly for $3\le y_1\le z_1$. Use the endpoints
+$\mathcal L^{4000}$ and $X^{1/10}$, rounded to full dyadic
+scales. Removing ineligible primes costs $o(1)$ since their
+reciprocal sum converges. Hence
+\[
+ S_a=\sum_{r\in\mathcal T_a}\frac1{r-1}
+ \ \ge\ \frac{6}{32}(\log\mathcal L-\log\log\mathcal L)-O(1),
+ \qquad \exp(-S_a)\ll f(X).
+\]
+The same lower bound holds for the sum of $1/r$.
+
+For $2^j\le\mathcal L^3$, the prime upper sieve of Farrell
+\cite[Section~9.2, equation~(10)]{prime} bounds the number of
+odd $m$ in the block with $2^jm+1$ prime and no divisor in
+$\mathcal T_a$ by $O((X/\mathcal L)\exp(-S_a))$, uniformly in
+$j$. Apply it to the full sample with $\mathcal T_a$ fixed
+before restricting to the residue of $m$.
+
+For the integer count use the arithmetic large sieve of Farrell
+\cite[Theorem~2.5]{after} at level $q_0=\lfloor X^{1/10}\rfloor^5$,
+excluding residue zero at each $r\in\mathcal T_a$. The full
+product of the denominator weights is
+$\prod_{r\in\mathcal T_a}(1+1/(r-1))$. Its reciprocal is at
+most $\exp(-\sum_{r\in\mathcal T_a}1/r)\ll f(X)$. Under the
+normalized weights each prime enters the product $d$ with
+probability $1/r$. With $l=\lfloor X^{1/10}\rfloor$, the mean
+of $\log d$ is at most $2\log l$ for large $X$ by partial
+summation using Farrell \cite[Theorem~3.4]{after}. Markov's
+inequality leaves at least $3/5$ of the weight at $d\le l^5$.
+The sieve numerator is $O(X+q_0^2)=O(X)$. This gives
+$O(Xf(X))$ integers in the block avoiding $\mathcal T_a$.
+
+If $m$ has a divisor in the chosen set and no passing one,
+charge it to a failing pair $(m,r)$. The cofactor failure
+bound of Farrell \cite[Sections~5 and~9.1]{prime}
+on the extended grid is $O((X/R)/\mathcal L^4)$ per scale
+for cofactors in the required interval. Before requiring
+$2^jm+1$ to be prime the charge is at most
+\[
+ \sum_R\sum_{\substack{R<r\le 2R\\r\in\mathcal T_a}}
+             O(X/(R\mathcal L^4))\ll X/\mathcal L^3,
+\]
+by the harmonic sum over all integers up to $X$. There are
+only 32 odd residues $a$. Summing over them gives the claimed
+block bounds for misses of the signed test, hence upper
+bounds for the exceptional matrix counts.
+
+Sum the integer bounds over dyadic blocks with $m>\sqrt x$
+and add the smaller integers. For the prime count use the
+cutoffs of Farrell \cite[Section~9.3]{prime}. Primes with
+$2^j>(\log x)^2$ are one modulo the least power of two above
+$(\log x)^2$, costing $O(x/\log^2 x)$ even among integers.
+Among the other levels, $m\le\sqrt x$ costs
+$O(\sqrt x\log\log x)$. On the remaining blocks
+$\log X\asymp\log x$ and $2^j\le\mathcal L^3$ for large $x$.
+Their block lengths sum to $O(\sum_{j\ge1}x/2^j)=O(x)$.
+The discarded terms fit the claimed bounds. The transfers in
+Section~\ref{sec:transfer} then give Theorem~\ref{thm:rate},
+and $f(x)\to0$ gives Theorem~\ref{thm:orders}.
+
+\section{A density proof from Young's divisor estimate}\label{sec:young}
+
+\subsection*{Young's divisor estimate}
+
+For every natural $X$ take a packet order $B(X)=2^{k(X)+1}$
+with $k(X)\ge2$ and $\code{Packets}(4X,k(X))$. A schedule
+is admissible if $\log B(X)=O(11^{\log^* X})$, with the binary
+iteration stopping at at most two as in Young
+\cite[Section~2.1]{young}. Use the original grid of
+Section~\ref{sec:count}, with $M$ from this schedule and the
+divisor set of primes in its scales congruent to $1\bmod M$.
+Let $\mu(X)$ be the sum of their reciprocals. A success for $m$
+means a divisor $r$ in this set passing \eqref{eq:test} at
+$n=m/r$.
+
+The Lean premise \code{YoungDivisorEstimate} says that for every
+admissible schedule there are a real sequence $\epsilon(X)\to0$
+and a constant $C>0$ such that for all sufficiently large
+natural $X$ we have $\mu(X)=(\log\log X)^{1-\epsilon(X)}$ and
+at most $CX/\mu(X)$ odd $m$ in the closed interval $[X,2X]$
+with no success. The constant, sequence and thresholds can
+depend on the schedule.
+
+Here is why Young's published estimate supplies this premise.
+Young \cite[Section~11]{young} derives
+$\mu(X)=(\tfrac1{10}\log\log X+O(1))/\varphi(M)$.
+The growth bound on an admissible schedule gives
+$M=(\log\log X)^{o(1)}$ by the argument of
+\cite[Section~2.1]{young}. Thus the displayed formula implies
+the required exponent form. The sharper formula is used here
+on paper. The formal implication uses only the exponent form
+and the failure bound stated at the start of
+\cite[Section~9]{young} and proved in Section~11.
+
+Young's count in \cite[Sections~8 to~11]{young} extends to
+these schedules because it uses only the common dyadic modulus
+at each $X$ and its growth bound. In Lemma~9.1, $e>Y>H_R$ is
+coprime to $H_R M$, and the error $O(Y^8H_R M/(X/R))$ tends to
+zero. In Lemma~9.2 the shifts have dyadic step $M$ and the
+diagonal cost $O(M\mathcal L^2/H_R)$ is negligible. Sections~10.1
+and~10.2 use $M\le\mathcal L$ eventually and the reduced class
+$2d-1\bmod M$, fixed across divisors because $r\equiv1\pmod M$.
+Losses that are powers of $\mathcal L$ are absorbed by the
+savings there. Section~11 uses this same modulus in both divisor
+moments. Once the common modulus is dyadic, these bounds
+use only its stated growth condition.
+
+\subsection*{The congruence and the density}
+
+Fix a natural $A\ge1$. Enlarge the packet order to a fixed
+minimum so that $2^{A+3}\mid M$, possible since $M=2^{7+72B}$.
+Direct sums permit this enlargement and preserve admissibility
+\cite[Section~2.1]{young}. If a divisor passes, then
+$n\equiv m\pmod M$ and the gap satisfies $u+1\equiv1-m\pmod M$.
+For $m\in\mathcal A$ with $v_2(m-1)<A$, this determines both
+the gap's valuation and its odd part modulo eight. The
+three-square criterion \cite[\code{ThreeSquares.sum_three_sq_iff}]{three}
+would exclude the gap exactly when $m-1=4^h(8t+1)$.
+Thus the gap is a sum of three squares.
+
+On the original grid the size estimates of Section~\ref{sec:count}
+apply. In this test $r\equiv1\pmod M$ supplies $H(4r)$ directly.
+Young \cite[Section~2.2 and Lemma~3.1(i)]{young} uses $g\mid r-1$
+to obtain a skew conference of order $r-1$. Adding the
+identity gives $H(r-1)$ and the prime transfer of Young
+\cite[Lemma~3.3]{youngdensity} gives $H(4r)$.
+An alternative, used in Lean, is to use $B\mid r-1$.
+The packet of length $(r-1)/B$ and its Walsh fill give $H(r-1)$
+by Young \cite[Sections~2 and~2.1]{young}, and the same prime
+transfer gives $H(4r)$. Hence Proposition~\ref{prop:cells} and
+Lemma~\ref{lem:orient} yield both desired matrices.
+
+For fixed $A$ the analytic exceptions sum to $o(x)$ over
+dyadic blocks, because $\mu(X)\to\infty$. The discarded
+valuations require $m\equiv1\pmod{2^A}$ and cost at most
+$x/2^A+1$. Take the upper limit after division by $x$ and
+then let $A$ grow. This proves Theorem~\ref{thm:young}.
+For Proposition~\ref{prop:density}, the excluded classes
+$1+4^h\bmod 8\cdot4^h$ are disjoint because they have different
+valuations of $m-1$. Their relative densities among odds
+sum to $\sum_{h\ge1}2/(8\cdot4^h)=1/12$. The classes with
+$h>H_0$ lie in $1\bmod 4^{H_0+1}$, so their upper relative
+density tends to zero as $H_0$ grows. Omitting $m=1$ does not
+change the limit.
+
+\section{Ordinary filling at four times an odd integer}\label{sec:wall}
+
+Let $N=4m$ with $m$ odd. The minus-sign matrix of a doubly
+normalized real Hadamard matrix of order $N$ has binary rank
+$N-2$. This is the rank of the complementary Hadamard design
+by the rank dichotomy of Assmus and Key \cite[Section~2]{assmus},
+with the incidence convention of Lander
+\cite[Sections~1.1 and~1.2]{lander}. Orrick
+\cite[Theorem~4.3(1)]{orrick} records dimension $N-1$ for the
+code that records plus signs as ones. Adding the first row
+to every other row gives the minus-sign rows, which all have
+first coordinate zero. The all-ones first row therefore adds
+one dimension to their span. Farrell \cite[Section~1]{paired}
+gives the column product form. A nonempty proper even set of
+columns cannot have constant entrywise product. To see this, normalize the first row and
+column to signs $+1$ and let $B_0=(J-H)/2$, where $J$ is
+all ones. Each nonfirst column has $2m$ ones and two such
+columns meet in $m$ ones. Over $\mathbb F_2$ we have
+\[
+ B_0^{\mathsf T}B_0=0\oplus(I_{N-1}+J_{N-1}),\qquad
+ \ker B_0=\langle e_1,\mathbf 1\rangle .
+\]
+The first identity gives rank at least $N-2$. The displayed
+generators are in the kernel by normalization and row balance,
+giving equality. The indicator of an even set with constant
+product lies in this kernel, whose only even vectors are
+$0,\mathbf 1$.
+
+For a nontrivial ordinary fill of $R(t,b)$ at order $tb=N$,
+with $t,b>1$, the width must be two. If $4\mid b$, each row
+of the filling Hadamard matrix has the same row product since
+the distance between any two of its rows is the even number
+$b/2$. The signs multiplying those rows do not affect the
+product. The columns of a filled class would then violate
+the column product restriction. At order $b>2$ a real
+Hadamard matrix requires $4\mid b$, as can be seen by
+normalizing one of three rows and counting the four sign pairs
+in the other two. At $b=2$ the width assertion $R(2m,2)$ is
+equivalent to $H(4m)$. Filling gives one direction. For the
+other, apply $F_2/2$ to consecutive column pairs of a Hadamard
+matrix, leaving one sign in each pair and halving the Gram.
+This restriction concerns ordinary fills and the argument
+here is on paper.
+
+Young's ordinary fill has width $4r$ and order $8nr$
+\cite[Sections~2 and~8]{young}. The signed version represents
+its rotation cells by complex entries, giving a matrix of half
+the order, $Q(4nr)$. Thus the signed fill supplies witnesses
+at $4m$ by encoding two real coordinates in each complex
+coordinate. The ordinary real fill at $4m$ still faces the
+equivalent width-two problem.
+
+At prime targets we combine the signed Young construction
+at the odd part of $P-1$ with a conference transfer at
+$P$. When $j\ge2$ this supplies the predecessor $Q(P-1)$
+and gives $H(8P)$. When $j\ge3$ the halved quaternary input
+gives $H(4P)$. The primes give a density zero set of orders
+among odd targets, by the prime number theorem. There is no
+evident continuation of this argument to almost all odd targets.
+
+A transfer requiring a real conference matrix of order $m+1$
+at a general odd target $m$ has its own restriction. For $m>1$,
+the conference matrix can be made symmetric for $m\equiv1\pmod4$
+and skew-symmetric for $m\equiv3\pmod4$
+\cite[Corollary~2.2]{dgs}. In the first case Belevitch's condition
+requires $m$ to be a sum of two squares
+\cite[Condition~2.5]{vanlint}. Such integers have density zero
+by Landau's theorem \cite[Section~1, equation~(1.2)]{berndt}.
+For example, Turyn's $Q(22)$ and $Q(34)$, recorded by
+Wallis \cite[p.~259]{wallis}, exist although symmetric
+conference matrices of those orders are impossible. In the second case a skew
+conference matrix $C$ gives the skew Hadamard matrix $I+C$
+of order $m+1$. Requiring it at almost all such $m$ would
+already require skew Hadamard matrices at almost all orders
+$4t$ with $t$ odd, by taking $m=4t-1$.
+
+Turyn's expansion \cite[Theorem~1]{wallis} gives $H(4m)$ from
+$Q(2m)$. Compressing real rotation cells, as in this paper, would
+require such cells at real order $4m$. An ordinary real fill
+at that order would already require the labelled matrix
+equivalent to $H(4m)$.
+
+At order $2m$ with $m$ odd, a direct ordinary fill over the
+fourth roots must have one class or width one. For the
+argument on paper, write $2m=tb$ and let the labelled
+weighing matrix $W$ have entries zero or fourth
+roots, one nonzero per class in each row, and $WW^*=tI$.
+Consider a filling block with $b>1$. Reduction of the inner
+product of two of its rows in
+$\mathbb Z[i]/(1+i)\cong\mathbb F_2$ sends each fourth root to
+one, so orthogonality requires $b$ even. Then $t$ is odd.
+The reduction of $W$ is invertible by $WW^*=tI$ and sends
+each class indicator to the all-ones vector. This forces $t=1$.
+With one class the filling block must have order $2m$. With
+width one the weighing matrix itself is already a quaternary
+Hadamard matrix of order $2m$.
+
+This leaves open whether constructions with other arrangements
+of blocks can give $Q(2m)$ for almost all odd $m$.
+Proposition~\ref{prop:half} reaches $Q(2P)$ at primes
+$P\equiv1\pmod4$ when $Q((P-1)/2)$ exists, using a
+conference matrix.
+
+A continuation would need a second component available at
+almost all orders that can combine with a multiple of eight
+matrix without losing the factor of two needed at $4m$.
+The results here supply structured matrices for almost all odd
+parts. Young's divisor estimate supplies them for almost all
+$m\in\mathcal A$ without using Dirichlet GRH. Those matrices can serve as
+one component if a second construction can use their rotation
+cells.
+
+\appendix
+\section{Lean statements and audits}\label{sec:lean}
+
+The \href{\proofroot}{Lean repository} contains the proofs at
+the following revisions of \code{paf0186/math} and Mathlib,
+respectively.
+\begin{quote}
+\code{da4a5a65c2271205ebeb6f59d888e97b6b073339}\\
+\code{3b556f815b813d7d43e156c4ffc2c07abb413ce0}.
+\end{quote}
+Paths below are relative to \code{hadamard/primes-8p}.
+The builds use Lean \code{4.38.0-rc2}. The project READMEs
+give the import revisions and reproduction commands.
+The saved audits allow only \code{propext},
+\code{Classical.choice} and \code{Quot.sound}.
+
+The asymptotic and transfer declarations are in
+\code{Young.SignedOrders}, with the one qualification given
+below. The package audit files are under \code{package/Package/}.
+\begin{itemize}
+\item Theorem~\ref{thm:orders} is \code{signedOrdersClosed}
+  and Theorem~\ref{thm:rate} is \code{signedRateOrdersClosed},
+  both in \prooflink{package/Package/Closed.lean}{Closed.lean}.
+  \prooflink{package/Package/ClosedAudit.lean}{ClosedAudit.lean}
+  checks both declarations and the imported nonvanishing theorem.
+\item Theorem~\ref{thm:young} is \code{young_almost_odd_tiled}
+  and Proposition~\ref{prop:density} is \code{young_admissible_density}.
+  Both are in \prooflink{package/Package/Young.lean}{Young.lean} and
+  checked by \prooflink{package/Package/FinalAudit.lean}{FinalAudit.lean}.
+\item Theorem~\ref{thm:signed} is \code{signedWidth}.
+  Proposition~\ref{prop:cells} is \code{cells} and \code{quaternary}.
+  Their namespace is \code{Young.Eight.Rows.Signed} and
+  they are in \prooflink{signed-lemma/Signed.lean}{signed-lemma/Signed.lean}.
+  All three are checked by
+  \prooflink{signed-lemma/Audit.lean}{signed-lemma/Audit.lean}.
+  The same audit checks the converse to \code{cellsOfQuaternary}
+  in Lemma~\ref{lem:orient}. Its name in the signed namespace is
+  \code{Cells.quaternary}.
+\item The other implications of Lemma~\ref{lem:orient} are
+  \code{cellsOfQuaternary}, \code{tiledOfQuaternary} and
+  \code{realOfTiled}, in
+  \prooflink{package/Package/Transfers/Cells.lean}{Transfers/Cells.lean},
+  checked by \prooflink{package/Package/CellsAudit.lean}{CellsAudit.lean}.
+\item Proposition~\ref{prop:scale} is \code{scaleTransfer},
+  in \prooflink{package/Package/Transfers/Scale.lean}{Transfers/Scale.lean}.
+
+  Proposition~\ref{prop:half} is \code{determinantTransfer}, in
+  \prooflink{package/Package/Transfers/Determinant.lean}{Transfers/Determinant.lean}.
+  Both are checked by
+  \prooflink{package/Package/FinalAudit.lean}{FinalAudit.lean}.
+\end{itemize}
+
+\code{dyadicG} specializes \code{LFunction_ne_zero_of_half_lt_re}
+to (G). The supporting proofs are \code{signedOrders} in
+\prooflink{package/Package/Orders.lean}{Orders.lean} and
+\code{signedRateOrders} in
+\prooflink{package/Package/RateOrders.lean}{RateOrders.lean}.
+Theorem~\ref{thm:young} takes \code{YoungDivisorEstimate} as
+its only premise. The final package audit prints the definitions
+it uses. For instance, \code{Tiled v} denotes real order $2v$.
+Section~\ref{sec:wall} is on paper.
+See \prooflink{package/status.md}{status.md} for the supporting audits.
+
+\begin{thebibliography}{99}
+
+\bibitem{alpoge}
+L. Alp\"oge, Untitled note on the Riemann hypothesis.
+\href{https://alpo.ge/remark.pdf}{alpo.ge/remark.pdf}, 20 November 2026.
+The proof is the Lean development \cite{grh}.
+
+\bibitem{grh}
+L. Alp\"oge and Lean community contributors,
+A Lean proof of the Riemann hypothesis and of GRH for Dirichlet
+$L$-functions.
+\href{https://github.com/leanprover-community/riemann-hypothesis/tree/cd181234705059a5719c24808d66945e79a23cab}{Revision cd18123}, 2026.
+Theorem \code{LFunction_ne_zero_of_half_lt_re} in \code{src/Main.lean},
+statement in \code{src/Statements.lean}.
+
+\bibitem{assmus}
+E. F. Assmus, Jr. and J. D. Key, Hadamard matrices and their
+designs: a coding-theoretic approach.
+Trans. Amer. Math. Soc. 330 (1992), pp. 269 to 293.
+\href{https://doi.org/10.2307/2154164}{DOI 10.2307/2154164}.
+
+\bibitem{berndt}
+B. C. Berndt and P. Moree, Sums of two squares and the
+tau-function: Ramanujan's trail.
+\href{https://arxiv.org/abs/2409.03428v1}{arXiv:2409.03428v1}.
+
+\bibitem{bn}
+T. Burdette and R. Nicoar\u{a}, A three-entry approach to real
+Hadamard matrices.
+\href{https://arxiv.org/abs/2612.25699v3}{arXiv:2612.25699v3}.
+
+\bibitem{chk}
+R. Craigen, W. H. Holzmann and H. Kharaghani, On the
+asymptotic existence of complex Hadamard matrices.
+J. Combin. Des. 5 (1997), pp. 319 to 327.
+\href{https://onlinelibrary.wiley.com/doi/abs/10.1002/\%28SICI\%291520-6610\%281997\%295\%3A5\%3C319\%3A\%3AAID-JCD1\%3E3.0.CO\%3B2-I}{Publisher record}.
+
+\bibitem{golay}
+R. Craigen, W. H. Holzmann and H. Kharaghani, Complex Golay
+sequences: structure and applications.
+Discrete Math. 252 (2002), pp. 73 to 89.
+\href{https://www.sciencedirect.com/science/article/pii/S0012365X01001625}{Publisher record}.
+
+\bibitem{delauney}
+W. de Launey, On the asymptotic existence of Hadamard matrices.
+J. Combin. Theory Ser. A 116 (2009), pp. 1002 to 1008.
+\href{https://arxiv.org/abs/1003.4001}{arXiv:1003.4001}.
+
+\bibitem{delauneygordon}
+W. de Launey and D. M. Gordon, On the density of the set of
+known Hadamard orders. Cryptogr. Commun. 2 (2010), pp. 233 to 246.
+\href{https://arxiv.org/abs/1004.4872}{arXiv:1004.4872}.
+
+\bibitem{dgs}
+P. Delsarte, J. M. Goethals and J. J. Seidel, Orthogonal
+matrices with zero diagonal. II.
+Canad. J. Math. 23 (1971), pp. 816 to 832.
+\href{https://doi.org/10.4153/CJM-1971-091-x}{DOI 10.4153/CJM-1971-091-x}.
+
+\bibitem{eklo}
+R. Egan, I. S. Kotsireas, S. London and P. \'O Cath\'ain,
+Recent progress in the construction of Hadamard matrices.
+\href{https://arxiv.org/abs/2610.27175v3}{arXiv:2610.27175v3}.
+
+\bibitem{after}
+P. Farrell, Hadamard orders after Young: almost all multiples of 64,
+prime targets, explicit bounds, and a formal verification of Young's
+theorem. \hexagon{2612.09452v1}.
+
+\bibitem{paired}
+P. Farrell, Paired widths at orders four times an odd integer.
+\hexagon{2612.10590v1}.
+
+\bibitem{prime}
+P. Farrell, Hadamard orders $4P$ for almost all primes
+$P\equiv1\pmod8$ via Young's construction. \hexagon{2612.11821v1}.
+
+\bibitem{jedwab}
+J. Jedwab and T. Pender, Two constructions of quaternary
+Legendre pairs of even length. Combin. Theory 5 (2025), no. 2,
+paper 15. \href{https://escholarship.org/uc/item/71m2d1sj}{Journal record}.
+
+\bibitem{kline}
+J. Kline, A Hadamard matrix of order 4792.
+\href{https://doi.org/10.5281/zenodo.24597897}{Zenodo 24597897},
+version 0.1.0, 27 November 2026.
+\href{https://github.com/jeff-kline/hadamard-order-4792/blob/v0.1.0/paper/main.tex}{Source}.
+
+\bibitem{lander}
+E. S. Lander, Symmetric designs: an algebraic approach.
+London Mathematical Society Lecture Note Series 74,
+Cambridge University Press, 1983. ISBN 9780521286930.
+
+\bibitem{miyamoto}
+M. Miyamoto, A construction of Hadamard matrices.
+J. Combin. Theory Ser. A 57 (1991), pp. 86 to 108.
+\href{https://doi.org/10.1016/0097-3165(91)90008-5}{DOI 10.1016/0097-3165(91)90008-5}.
+
+\bibitem{orrick}
+W. P. Orrick, Switching operations for Hadamard matrices.
+SIAM J. Discrete Math. 22 (2008), pp. 31 to 50.
+\href{https://doi.org/10.1137/050641727}{DOI 10.1137/050641727}.
+
+\bibitem{three}
+J. P. Traverso Gianini, The three squares theorem in Lean.
+\href{https://github.com/jtraverso/three-squares-gauss-legendre/tree/783ec66b0db2ff2acf75cc2cd22a9e69737411b5}{Revision 783ec66},
+\code{ThreeSquaresLib/Main.lean}.
+
+\bibitem{turyn}
+R. J. Turyn, Complex Hadamard matrices.
+In Combinatorial Structures and Their Applications,
+Gordon and Breach, 1970, pp. 435 to 437.
+\href{https://portal.mardi4nfdi.de/wiki/Publication:5675731}{zbMATH record}.
+
+\bibitem{vanlint}
+J. H. van Lint and J. J. Seidel, Equilateral point sets in
+elliptic geometry.
+Proc. K. Ned. Akad. Wet. Ser. A 69 (1966), pp. 335 to 348.
+\href{https://pure.tue.nl/ws/files/1655945/593474.pdf}{Journal PDF}.
+
+\bibitem{wallis}
+J. Wallis, Complex Hadamard matrices.
+Linear Multilinear Algebra 1 (1973), pp. 257 to 272.
+\href{https://documents.uow.edu.au/~jennie/WEBPDF/028_1973.pdf}{Journal PDF}.
+
+\bibitem{youngdensity}
+C. Young, A positive lower density of real Hadamard orders.
+\hexagon{2612.08633v1}.
+
+\bibitem{young}
+C. Young, Almost all multiples of eight are Hadamard orders.
+\hexagon{2612.10047v1}.
+
+\end{thebibliography}
+\end{document}
