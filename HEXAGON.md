@@ -79,11 +79,16 @@ each. A submission under review is not yet public.
 
 ## After depositing
 
-1. Add a "Submitted version" section to the paper's README in the form
+1. Copy the paper's scratch directory (`meta.json`, `draft.id` and the
+   JSON responses, never the credential) to
+   `/home/paf/hadamard-work/deposits/<identifier>-<name>/`. A later
+   version starts from the first deposit's draft id with
+   `POST /submissions/{draftId}/revise`.
+2. Add a "Submitted version" section to the paper's README in the form
    of `hadamard/near-miss-threshold/paper/README.md`: date, licence, the
    source as deposited, and the Lean link at its commit.
-2. Update `hadamard/README.md`: the paper row with its Hexagon link,
+3. Update `hadamard/README.md`: the paper row with its Hexagon link,
    and remove "Not deposited" from the result folders it covers.
-3. Merge the paper's branch into `main` and push.
-4. Do not edit the deposited `main.tex` afterwards. A correction is a
+4. Merge the paper's branch into `main` and push.
+5. Do not edit the deposited `main.tex` afterwards. A correction is a
    new version on Hexagon.
