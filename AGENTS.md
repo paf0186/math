@@ -45,6 +45,7 @@ The questions so far, as of 30 December 2026:
 | `hadamard/references/` | The core reference set. Papers whose license allows redistribution are copied here; others are linked from the README and their reading copies go in the private repository `paf0186/hadamard-papers` (local clone `~/hadamard-papers`), which must stay private |
 | `hadamard/notes/` | Shorter write-ups that are not papers |
 | `hadamard/survey/` | The literature survey and table of orders |
+| `hadamard/WATCH.md` | What the [daily Hadamard summary](https://github.com/paf0186/hadamard-digest) reports; edit it to steer the summary. How the summary works, and how to change and deploy it, is in that repo's README |
 | `tools/` | `lean-env.sh` for Lean builds, `hexagon/` for deposits |
 
 ## How the work is done
