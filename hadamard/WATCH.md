@@ -55,6 +55,7 @@ Ronan Egan, Ilias Kotsireas, Padraig O Cathain.
 
 ## Leave out
 
-Our own papers (author Patrick Farrell) unless someone else's paper
-responds to them. The Hadamard product of matrices, Hadamard's
+Our own papers (author Patrick Farrell) as daily entries. The Sunday
+summary does include them, where they are part of the week's
+sequence of results. The Hadamard product of matrices, Hadamard's
 inequality and Hadamard spaces, which share only the name.
